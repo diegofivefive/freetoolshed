@@ -97,14 +97,13 @@ export const TOOLS: Tool[] = [
     paidAlternative: "Wolfram Alpha",
   },
   {
-    name: "Floor Plan Maker",
-    slug: "floor-plan-maker",
+    name: "Starmind Night Sky Simulator",
+    slug: "starmind-sky-simulator",
     description:
-      "Design room layouts with drag-and-drop furniture, walls, and rooms. Export as SVG, PNG, or PDF.",
-    category: "Design",
-    icon: "LayoutGrid",
-    paidAlternative: "SmartDraw",
-    badge: "Under Construction",
+      "See how SpaceX's 1 million FCC-approved Starmind satellites would fill the night sky, with real stars, planets, light pollution, and adjustable brightness.",
+    category: "Science",
+    icon: "Satellite",
+    paidAlternative: "SkySafari",
   },
   {
     name: "Flowchart Maker",
