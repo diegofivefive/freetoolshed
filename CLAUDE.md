@@ -33,6 +33,7 @@ src/
 ├── app/
 │   ├── layout.tsx              → Root layout (nav, theme provider, ad shell)
 │   ├── page.tsx                → Homepage / tool directory
+│   ├── simulators/             → Simulators section (see "Simulators Section" below)
 │   ├── tools/
 │   │   ├── layout.tsx          → Shared tool layout (sidebar, ad placements)
 │   │   ├── invoice-generator/
@@ -53,7 +54,9 @@ src/
 │   └── shared/                 → Reusable: FileUpload, ExportButton, AdSlot
 ├── lib/
 │   ├── utils.ts
-│   ├── seo.ts                  → generateToolMetadata, generateToolJsonLd, generatePageMetadata
+│   ├── seo.ts                  → generateToolMetadata, generateToolJsonLd, generatePageMetadata,
+│   │                             generateSimulatorMetadata, generateSimulatorJsonLd
+│   ├── tools.ts / simulators.ts → TOOLS and SIMULATORS lists
 │   ├── invoice/                → Invoice generator lib (types, templates, schema)
 │   └── resume/                 → Resume builder lib (types, templates, schema, storage, ats-checker)
 ├── styles/
@@ -188,29 +191,41 @@ src/lib/[tool-slug]/
 └── ...            → Tool-specific utilities
 ```
 
-### Standalone HTML Simulators
-Some tools (e.g. `starmind-sky-simulator`) are self-contained HTML/WebGL simulators rather than React components. They follow the normal tool page structure (page.tsx, loader, main component, seo-content, ToolGuide, integration checklist), except that the main component shows the simulator in an iframe.
+### Simulators Section (`/simulators`)
+Simulators are a separate section from Tools: interactive models of science and real events (e.g. Starmind night sky, the AI agent Hugging Face incident, a planned solar system simulator). They have **no paid-alternative framing**: no "Free X — alternative to Y" title, no "Replaces Y" badge, no paid-vs-free comparison table.
+
+- **List:** `src/lib/simulators.ts` (`SIMULATORS`, type `Simulator` in `src/types`). It feeds the `/simulators` index, the homepage "Simulators" section, the sitemap and house ads. A `badge` (e.g. "Coming Soon") keeps an entry out of the sitemap and house ads.
+- **SEO:** `generateSimulatorMetadata` / `generateSimulatorJsonLd` in `src/lib/seo.ts` (canonical `/simulators/[slug]`, `EducationalApplication`).
+- **Layout:** `src/app/simulators/layout.tsx`, the same ad/sidebar shell as tools (leaderboard, sidebar, guide portal).
+- **Page order:** breadcrumbs (Home › Simulators › Name), `<h1>` (plain name, no "Free"), one-line subtitle, `<ToolByline />`, 2×2 feature cards, simulator loader, mid-content `<AdSlot>`, `<SeoContent />` (intro, features, how-to, sources, FAQ + FAQPage JSON-LD).
 
 ```
-src/app/tools/[tool-slug]/
-├── page.tsx                    → same SEO shell as every tool
-├── _components/
-│   ├── [tool-name].tsx         → <SimulatorEmbed slug="[tool-slug]" title="..." /> + <ToolGuide>
-│   ├── [tool-name]-loader.tsx
-│   └── seo-content.tsx
-└── _sim/                       → simulator source (private folder, not routed)
-    ├── README.md               → what the files are, data sources
-    ├── src/index.html          → entry page; must have <meta name="viewport">
-    ├── src/*.js, src/*.css     → linked from index.html with <script src> / <link rel="stylesheet">
-    ├── scripts/                → optional data-packing scripts
-    └── raw-data/               → optional downloads (git-ignored)
+src/app/simulators/
+├── layout.tsx
+├── page.tsx                        → /simulators index (cards from SIMULATORS)
+└── [sim-slug]/
+    ├── page.tsx                    → simulator page (see order above)
+    ├── _components/
+    │   ├── [name].tsx              → <SimulatorEmbed slug="[sim-slug]" title="..." /> + <ToolGuide>
+    │   ├── [name]-loader.tsx       → dynamic import, ssr: false
+    │   └── seo-content.tsx
+    └── _sim/                       → simulator source (private folder, not routed)
+        ├── README.md               → what the files are, data sources
+        ├── src/index.html          → entry page; must have <meta name="viewport">
+        ├── src/*.js, src/*.css     → linked from index.html with <script src> / <link rel="stylesheet">
+        ├── scripts/                → optional data-packing scripts
+        └── raw-data/               → optional downloads (git-ignored)
 ```
 
-- `pnpm build:sims` (also run by `pnpm build`) runs `scripts/build-sims.mjs`, which inlines each `_sim/src/index.html` with its local scripts and styles into `public/embeds/[tool-slug].html` and adds `noindex` + a canonical link to the tool page. Commit the built file along with the source.
+Standalone HTML build:
+- `pnpm build:sims` (also run by `pnpm build`) runs `scripts/build-sims.mjs`. It finds every `_sim/src/index.html` under `src/app/simulators/*` (and `src/app/tools/*`), inlines its local scripts and styles into `public/embeds/[slug].html`, and adds `noindex` + a canonical link to its page. Slugs must be unique across both sections. Commit the built file along with the source.
 - `src/index.html` opens directly in a browser for development; the built embed is also a standalone file that runs offline.
 - `<SimulatorEmbed>` (`src/components/shared/simulator-embed.tsx`) provides the frame plus Full screen and Open in new tab buttons.
 - `/embeds/*` is allowed in same-origin iframes via `next.config.ts` headers; everything else stays `X-Frame-Options: DENY`.
 - `_sim/` is excluded from ESLint and Tailwind class scanning. Simulators must not load anything from the network.
+- Moving or renaming a simulator: add permanent redirects in `next.config.ts` for the old page URL and the old `/embeds/` file.
+
+Adding a simulator: add the `SIMULATORS` entry and the folder above. The sitemap, index, homepage and house ads pick it up automatically.
 
 ### page.tsx Template
 ```tsx

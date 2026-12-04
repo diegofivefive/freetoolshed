@@ -1,4 +1,5 @@
 import { TOOLS } from "@/lib/tools";
+import { SIMULATORS } from "@/lib/simulators";
 import { TOOLKIT_TOOLS } from "@/lib/media-toolkit/constants";
 
 /**
@@ -37,7 +38,16 @@ export function getHouseAdCreatives(): HouseAdCreative[] {
     icon: tool.icon,
   }));
 
-  return [...topLevel, ...toolkit];
+  const simulators: HouseAdCreative[] = SIMULATORS.filter((sim) => !sim.badge).map(
+    (sim) => ({
+      name: sim.name,
+      href: `/simulators/${sim.slug}`,
+      description: sim.description,
+      icon: sim.icon,
+    }),
+  );
+
+  return [...topLevel, ...toolkit, ...simulators];
 }
 
 /** Strip trailing slashes so path comparisons are stable. */

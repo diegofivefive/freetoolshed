@@ -34,7 +34,23 @@ const nextConfig: NextConfig = {
       {
         // Floor Plan Maker was retired and replaced by the Starmind simulator.
         source: "/tools/floor-plan-maker",
-        destination: "/tools/starmind-sky-simulator",
+        destination: "/simulators/starmind-night-sky",
+        permanent: true,
+      },
+      {
+        // Starmind moved from Tools into the Simulators section.
+        source: "/tools/starmind-sky-simulator",
+        destination: "/simulators/starmind-night-sky",
+        permanent: true,
+      },
+      {
+        source: "/embeds/starmind-sky-simulator.html",
+        destination: "/embeds/starmind-night-sky.html",
+        permanent: true,
+      },
+      {
+        source: "/embeds/starmind-sky-simulator",
+        destination: "/embeds/starmind-night-sky.html",
         permanent: true,
       },
     ];

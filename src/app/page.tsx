@@ -4,6 +4,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { TOOLS } from "@/lib/tools";
+import { SIMULATORS } from "@/lib/simulators";
 
 export default function HomePage() {
   return (
@@ -58,6 +59,41 @@ export default function HomePage() {
           <p className="mt-2 text-sm text-muted-foreground">
             We&apos;re building free alternatives to expensive software. Check back soon.
           </p>
+        </section>
+      )}
+
+      {SIMULATORS.length > 0 && (
+        <section className="mt-12">
+          <div className="mb-4 flex items-baseline justify-between gap-4">
+            <h2 className="text-xl font-semibold">Simulators</h2>
+            <Link
+              href="/simulators"
+              className="text-sm text-muted-foreground hover:text-foreground"
+            >
+              All simulators →
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SIMULATORS.map((sim) => (
+              <Link
+                key={sim.slug}
+                href={`/simulators/${sim.slug}`}
+                rel={sim.badge ? "nofollow" : undefined}
+              >
+                <Card className="h-full transition-colors hover:border-brand/50 hover:bg-muted/50">
+                  <CardHeader>
+                    <div className="flex items-center justify-between gap-2">
+                      <CardTitle className="text-base">{sim.name}</CardTitle>
+                      <Badge variant="secondary" className="text-xs">
+                        {sim.badge ?? sim.topic}
+                      </Badge>
+                    </div>
+                    <CardDescription>{sim.description}</CardDescription>
+                  </CardHeader>
+                </Card>
+              </Link>
+            ))}
+          </div>
         </section>
       )}
 

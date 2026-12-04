@@ -113,50 +113,6 @@ export function SeoContent() {
       </section>
 
       <section>
-        <h2 className="text-xl font-semibold">
-          Starmind Simulator vs. Planetarium Apps
-        </h2>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[600px] border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-border text-left">
-                <th className="py-2 pr-4 font-semibold">Feature</th>
-                <th className="py-2 pr-4 font-semibold">Free Tool Shed</th>
-                <th className="py-2 font-semibold">
-                  Typical planetarium apps (SkySafari, Stellarium)
-                </th>
-              </tr>
-            </thead>
-            <tbody className="text-muted-foreground">
-              {[
-                ["Price", "Free", "Free to paid, depending on app and edition"],
-                ["Install or account needed", "No, runs in the browser", "Usually an app install"],
-                ["Simulates a future 1M-satellite constellation", "Yes", "No, shows current satellites"],
-                ["Deployment timeline to 2040", "Yes", "No"],
-                ["Adjustable satellite brightness", "Yes", "No"],
-                ["Naked-eye satellite vs. star counts", "Yes", "No"],
-                ["Real stars, Moon and planets", "Yes (8,404 stars)", "Yes (much larger catalogs)"],
-                ["Light pollution control", "Yes (Bortle 1–9)", "Varies by app"],
-              ].map((row) => (
-                <tr key={row[0]} className="border-b border-border/50">
-                  {row.map((cell, i) => (
-                    <td
-                      key={i}
-                      className={`py-2 ${i < row.length - 1 ? "pr-4" : ""} ${
-                        i === 1 ? "font-medium text-foreground" : ""
-                      }`}
-                    >
-                      {cell}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section>
         <h2 className="text-xl font-semibold">Sources</h2>
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
           FCC authorization coverage (Spaceflight Now, New Atlas, Engadget,

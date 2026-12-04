@@ -55,7 +55,7 @@ export function StarmindSkySimulator() {
   return (
     <>
       <SimulatorEmbed
-        slug="starmind-sky-simulator"
+        slug="starmind-night-sky"
         title="Starmind night sky simulator"
         note="Runs entirely in your browser (WebGL 2). Best on a desktop."
       />

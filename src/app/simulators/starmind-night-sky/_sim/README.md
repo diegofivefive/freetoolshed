@@ -13,16 +13,16 @@ organized and built.
 | `raw-data/` | Downloaded catalogs (git-ignored) |
 
 Open `src/index.html` directly in a browser while editing. Then run
-`pnpm build:sims` to update `public/embeds/starmind-sky-simulator.html`.
+`pnpm build:sims` to update `public/embeds/starmind-night-sky.html`.
 That built file is also the standalone version: it runs offline on its own.
 
 Rebuilding the packed data is only needed to change the catalogs (e.g. the
 V ≤ 6.5 star limit):
 
 ```bash
-python3 -I src/app/tools/starmind-sky-simulator/_sim/scripts/pack.py \
-  src/app/tools/starmind-sky-simulator/_sim/raw-data \
-  src/app/tools/starmind-sky-simulator/_sim/src/data.js
+python3 -I src/app/simulators/starmind-night-sky/_sim/scripts/pack.py \
+  src/app/simulators/starmind-night-sky/_sim/raw-data \
+  src/app/simulators/starmind-night-sky/_sim/src/data.js
 ```
 
 `raw-data/` holds the Yale Bright Star Catalog 5th ed. (`bsc5.dat`),

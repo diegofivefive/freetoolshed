@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Standalone HTML simulators; built into public/embeds by scripts/build-sims.mjs.
     "src/app/tools/*/_sim/**",
+    "src/app/simulators/*/_sim/**",
   ]),
 ]);
 

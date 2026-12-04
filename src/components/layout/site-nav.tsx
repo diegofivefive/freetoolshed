@@ -13,6 +13,12 @@ export function SiteNav() {
 
         <div className="flex items-center gap-1">
           <Link
+            href="/simulators"
+            className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Simulators
+          </Link>
+          <Link
             href="/about"
             className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >

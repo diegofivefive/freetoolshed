@@ -1,22 +1,21 @@
-import { generateToolMetadata, generateToolJsonLd } from "@/lib/seo";
+import { generateSimulatorMetadata, generateSimulatorJsonLd } from "@/lib/seo";
 import { ToolByline } from "@/components/shared/tool-byline";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { SeoContent, STARMIND_FAQS } from "./_components/seo-content";
 import { StarmindSkySimulatorLoader } from "./_components/starmind-sky-simulator-loader";
 import { AdSlot } from "@/components/layout/ad-slot";
 
-const toolConfig = {
+const simConfig = {
   name: "Starmind Night Sky Simulator",
   description:
     "See how SpaceX's 1 million Starmind satellites would fill the night sky from any location, with real stars, the Moon, planets, light pollution and an adjustable brightness model.",
-  slug: "starmind-sky-simulator",
-  paidAlternative: "SkySafari",
+  slug: "starmind-night-sky",
 };
 
-export const metadata = generateToolMetadata(toolConfig);
+export const metadata = generateSimulatorMetadata(simConfig);
 
 export default function StarmindSkySimulatorPage() {
-  const jsonLd = generateToolJsonLd(toolConfig);
+  const jsonLd = generateSimulatorJsonLd(simConfig);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -41,18 +40,18 @@ export default function StarmindSkySimulatorPage() {
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
+          { label: "Simulators", href: "/simulators" },
           { label: "Starmind Night Sky Simulator" },
         ]}
       />
 
       <h1 className="text-3xl font-bold tracking-tight">
-        Free Starmind Night Sky Simulator
+        Starmind Night Sky Simulator
       </h1>
       <p className="mt-2 text-lg text-muted-foreground">
         See how SpaceX&apos;s FCC-approved constellation of 1 million orbital
-        data center satellites would change the night sky where you live. A
-        free alternative to SkySafari for exploring satellite skies. No sign-up
-        required.
+        data center satellites would change the night sky where you live. Free,
+        runs in your browser, no sign-up required.
       </p>
 
       <ToolByline />

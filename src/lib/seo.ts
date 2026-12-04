@@ -113,3 +113,64 @@ export function generatePageMetadata({
     },
   };
 }
+
+/** Metadata for a page in the /simulators section (no paid-alternative wording). */
+export function generateSimulatorMetadata({
+  name,
+  description,
+  slug,
+}: {
+  name: string;
+  description: string;
+  slug: string;
+}): Metadata {
+  const shortTitle = `${name} — Free Online Simulator`;
+  const brandedTitle = `${shortTitle} | ${SITE_NAME}`;
+  const url = `${SITE_URL}/simulators/${slug}`;
+  const metaDescription = `${description} Free, runs in your browser, no sign up.`;
+
+  return {
+    title: shortTitle,
+    description: metaDescription,
+    openGraph: {
+      title: brandedTitle,
+      description: metaDescription,
+      url,
+      siteName: SITE_NAME,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: brandedTitle,
+      description: metaDescription,
+    },
+    alternates: {
+      canonical: url,
+    },
+  };
+}
+
+export function generateSimulatorJsonLd({
+  name,
+  description,
+  slug,
+}: {
+  name: string;
+  description: string;
+  slug: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    description,
+    url: `${SITE_URL}/simulators/${slug}`,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Web",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  };
+}

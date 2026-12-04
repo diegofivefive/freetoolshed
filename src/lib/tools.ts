@@ -97,15 +97,6 @@ export const TOOLS: Tool[] = [
     paidAlternative: "Wolfram Alpha",
   },
   {
-    name: "Starmind Night Sky Simulator",
-    slug: "starmind-sky-simulator",
-    description:
-      "See how SpaceX's 1 million FCC-approved Starmind satellites would fill the night sky, with real stars, planets, light pollution, and adjustable brightness.",
-    category: "Science",
-    icon: "Satellite",
-    paidAlternative: "SkySafari",
-  },
-  {
     name: "Flowchart Maker",
     slug: "flowchart-maker",
     description:

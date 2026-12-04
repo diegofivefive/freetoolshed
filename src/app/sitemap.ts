@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SIMULATORS } from "@/lib/simulators";
 
 const BASE_URL = "https://freetoolshed.com";
 
@@ -62,12 +63,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/tools/screen-recorder`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/tools/starmind-sky-simulator`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.8,
@@ -140,5 +135,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...staticPages, ...toolPages];
+  const simulatorPages: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE_URL}/simulators`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    ...SIMULATORS.filter((sim) => !sim.badge).map((sim) => ({
+      url: `${BASE_URL}/simulators/${sim.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+  ];
+
+  return [...staticPages, ...toolPages, ...simulatorPages];
 }
