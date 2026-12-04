@@ -1,12 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { ExternalLink, Maximize2 } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { SimulatorEmbed } from "@/components/shared/simulator-embed";
 import { ToolGuide } from "@/components/shared/tool-guide";
 import type { ToolGuideSection } from "@/components/shared/tool-guide";
-
-const EMBED_SRC = "/embeds/starmind-sky-simulator.html";
 
 const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
@@ -56,44 +52,13 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
 ];
 
 export function StarmindSkySimulator() {
-  const frameRef = useRef<HTMLIFrameElement>(null);
-
-  const goFullscreen = () => {
-    void frameRef.current?.requestFullscreen?.();
-  };
-
   return (
     <>
-      <div className="overflow-hidden rounded-lg border border-border bg-black">
-        <div className="flex items-center justify-between gap-2 border-b border-border bg-card px-3 py-2">
-          <p className="text-sm text-muted-foreground">
-            Runs entirely in your browser (WebGL 2). Best on a desktop.
-          </p>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={goFullscreen}>
-              <Maximize2 />
-              Full screen
-            </Button>
-            <a
-              href={EMBED_SRC}
-              target="_blank"
-              rel="noopener"
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-            >
-              <ExternalLink />
-              Open in new tab
-            </a>
-          </div>
-        </div>
-        <iframe
-          ref={frameRef}
-          src={EMBED_SRC}
-          title="Starmind night sky simulator"
-          allow="fullscreen"
-          allowFullScreen
-          className="block h-[min(80vh,760px)] min-h-[560px] w-full border-0"
-        />
-      </div>
+      <SimulatorEmbed
+        slug="starmind-sky-simulator"
+        title="Starmind night sky simulator"
+        note="Runs entirely in your browser (WebGL 2). Best on a desktop."
+      />
       <ToolGuide sections={TOOL_GUIDE_SECTIONS} />
     </>
   );

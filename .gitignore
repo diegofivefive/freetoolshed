@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Raw downloads for standalone simulators (re-downloadable; packed into _sim/src)
+/src/app/tools/*/_sim/raw-data/

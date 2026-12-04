@@ -67,6 +67,18 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full`}
     >
       <head>
+        {/*
+          The Cloudflare build (wrangler/esbuild with keepNames) inserts
+          __name(fn, "name") calls into functions, including the next-themes
+          function that is turned into an inline <script>. Browsers have no
+          __name helper, so that script threw and the theme was applied late.
+          This no-op stand-in must run before any such inline script.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.__name=window.__name||function(f){return f};",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(generateOrganizationJsonLd()) }}

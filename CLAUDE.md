@@ -188,6 +188,30 @@ src/lib/[tool-slug]/
 └── ...            → Tool-specific utilities
 ```
 
+### Standalone HTML Simulators
+Some tools (e.g. `starmind-sky-simulator`) are self-contained HTML/WebGL simulators rather than React components. They follow the normal tool page structure (page.tsx, loader, main component, seo-content, ToolGuide, integration checklist), except that the main component shows the simulator in an iframe.
+
+```
+src/app/tools/[tool-slug]/
+├── page.tsx                    → same SEO shell as every tool
+├── _components/
+│   ├── [tool-name].tsx         → <SimulatorEmbed slug="[tool-slug]" title="..." /> + <ToolGuide>
+│   ├── [tool-name]-loader.tsx
+│   └── seo-content.tsx
+└── _sim/                       → simulator source (private folder, not routed)
+    ├── README.md               → what the files are, data sources
+    ├── src/index.html          → entry page; must have <meta name="viewport">
+    ├── src/*.js, src/*.css     → linked from index.html with <script src> / <link rel="stylesheet">
+    ├── scripts/                → optional data-packing scripts
+    └── raw-data/               → optional downloads (git-ignored)
+```
+
+- `pnpm build:sims` (also run by `pnpm build`) runs `scripts/build-sims.mjs`, which inlines each `_sim/src/index.html` with its local scripts and styles into `public/embeds/[tool-slug].html` and adds `noindex` + a canonical link to the tool page. Commit the built file along with the source.
+- `src/index.html` opens directly in a browser for development; the built embed is also a standalone file that runs offline.
+- `<SimulatorEmbed>` (`src/components/shared/simulator-embed.tsx`) provides the frame plus Full screen and Open in new tab buttons.
+- `/embeds/*` is allowed in same-origin iframes via `next.config.ts` headers; everything else stays `X-Frame-Options: DENY`.
+- `_sim/` is excluded from ESLint and Tailwind class scanning. Simulators must not load anything from the network.
+
 ### page.tsx Template
 ```tsx
 import { generateToolMetadata, generateToolJsonLd } from "@/lib/seo";

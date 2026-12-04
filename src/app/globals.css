@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Standalone simulators (each tool's _sim folder) carry their own CSS; keep them out of class scanning. */
+@source not "./tools/*/_sim";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
