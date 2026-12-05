@@ -285,6 +285,46 @@
   .track input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(245,165,36,.6); }
   .clock { min-width: 150px; color: var(--text); font-variant-numeric: tabular-nums; font-size: 13px; }
 
+
+  /* Story mode: the map, a short narration and the timeline; the controls and lists hide. */
+  .storybox { display: none; grid-area: story; border-top: 1px solid var(--line); background: var(--panel);
+    padding: 12px 18px 12px; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; }
+  body.story .storybox { display: grid; }
+  body.story .app { grid-template: "top" auto "map" minmax(260px, 1fr) "story" auto "time" auto / minmax(0, 1fr); }
+  body.story aside, body.story .log, body.story .caption, body.story header .scenario { display: none; }
+  body.story footer > button, body.story footer > label { display: none; }
+  .st-body { min-width: 0; }
+  .st-text, .st-watch { max-width: 860px; }
+  .st-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .st-count { font-variant-numeric: tabular-nums; }
+  .st-date { color: var(--accent); font-weight: 600; letter-spacing: .01em; }
+  .st-dots { display: flex; gap: 5px; margin-left: 4px; }
+  .st-dot { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+  .st-dot::after { content: ""; position: absolute; left: 7px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #2a3550; }
+  .st-dot.past::after { background: #8a6420; }
+  .st-dot.on::after { background: var(--accent); box-shadow: 0 0 0 3px rgba(245,165,36,.25); }
+  .st-title { margin: 2px 0 4px; font-size: 19px; line-height: 1.2; font-weight: 650; text-transform: none; letter-spacing: 0; color: var(--text); }
+  .st-text { margin: 0 0 6px; font-size: 14.5px; line-height: 1.5; color: #d9dfe9; }
+  .st-watch { margin: 0 0 4px; font-size: 12.5px; color: #b7a9f5; }
+  .st-watch::before { content: "Watch: "; color: var(--muted); }
+  .st-src { margin: 0; font-size: 11.5px; color: var(--muted); }
+  .st-nav { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+  .st-btn { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; cursor: pointer; min-height: 40px; white-space: nowrap; }
+  .st-btn:disabled { opacity: .4; cursor: default; }
+  .st-btn.ghost { background: none; }
+  .st-btn.main { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 650; min-width: 120px; }
+  .st-btn.main.pulse { animation: stpulse 1.6s ease-in-out infinite; }
+  @keyframes stpulse { 50% { box-shadow: 0 0 0 6px rgba(245,165,36,.22); } }
+  .st-btn:focus-visible, .st-dot:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 2px; }
+  .st-whatif { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 6px 0 8px; }
+  .wi { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); }
+  .wi-txt { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: #c7cfdc; min-width: 0; }
+  .wi-txt b { color: var(--text); font-size: 13px; }
+  .wi .st-btn { padding: 6px 10px; min-height: 34px; font-size: 12.5px; }
+  .st-btn.wide { grid-column: 1 / -1; justify-self: start; }
+  .switch.mode button[aria-pressed="true"] { background: #2f3b57; color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .st-btn.main.pulse { animation: none; } }
+
   .detailed-only { display: none; }
   body.detailed .detailed-only { display: block; }
   body.detailed span.detailed-only, body.detailed a.detailed-only { display: inline; }
@@ -302,6 +342,13 @@
     header { flex-wrap: wrap; row-gap: 4px; }
     footer { flex-wrap: wrap; }
     .legend { display: none; }
+    body.story .app { grid-template: "top" auto "map" 400px "story" auto "time" auto / minmax(0, 1fr); }
+    .storybox { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }
+    .st-nav { justify-content: stretch; margin-top: 10px; }
+    .st-nav .st-btn { flex: 1; }
+    .st-nav .st-btn.ghost { flex: 0 0 auto; }
+    .st-text { font-size: 14px; }
+    body.story .moment { display: none; } /* the narration already says it */
   }
 </style>
 </head>
@@ -312,6 +359,10 @@
     <span class="scenario">Scenario: <span id="scenarioName">As reported, July 2026</span></span>
     <span class="chip reported" id="matchChip">Matches the reported timeline</span>
     <span class="spacer"></span>
+    <div class="switch mode" role="group" aria-label="Mode">
+      <button id="btnStory" aria-pressed="false" title="A guided retelling, chapter by chapter">Story</button>
+      <button id="btnExplore" aria-pressed="true" title="Every control: scenarios, defenses, results and sources">Explore</button>
+    </div>
     <div class="switch" role="group" aria-label="Audience">
       <button id="btnGeneral" aria-pressed="true">General</button>
       <button id="btnDetailed" aria-pressed="false">Detailed</button>
@@ -389,6 +440,8 @@
     <div class="moment" id="moment" aria-live="polite"></div>
     <div class="caption" id="caption"><span class="when">May 7</span>The replay starts when the reinforcement-learning runs began.</div>
   </main>
+
+  <section class="storybox" id="story" aria-live="polite" aria-label="Story"></section>
 
   <section class="log">
     <div class="tabs" role="tablist">
@@ -489,5 +542,6 @@
 <script src="results.js"></script>
 <script src="facts-panel.js"></script>
 <script src="heartbeat.js"></script>
+<script src="story.js"></script>
 </body>
 </html>

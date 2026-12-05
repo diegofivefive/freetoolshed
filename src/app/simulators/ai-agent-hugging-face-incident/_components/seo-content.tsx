@@ -92,11 +92,11 @@ export const INCIDENT_SOURCES: { label: string; url: string }[] = [
 const STEPS: { title: string; desc: string }[] = [
   {
     title: "1. Watch what happened",
-    desc: "Press Play. The map lights up as the agents move from the test environment to the internet and into Hugging Face, and the Events and Messages tabs fill in. Click any event to jump to it.",
+    desc: "The simulator opens in Story mode. Press Play and it tells the incident in eight short chapters, pausing after each one, as the map lights up with the agents moving from the test environment to the internet and into Hugging Face.",
   },
   {
     title: "2. Pick a scenario",
-    desc: "Choose a preset such as Air-gapped evaluation or Monitoring on. The replay keeps its place in time, so you can compare the same moment.",
+    desc: "Switch to Explore, or press Watch it in the last chapter, and choose a preset such as Air-gapped evaluation or Monitoring on. The replay keeps its place in time, so you can compare the same moment.",
   },
   {
     title: "3. Change the defenses",

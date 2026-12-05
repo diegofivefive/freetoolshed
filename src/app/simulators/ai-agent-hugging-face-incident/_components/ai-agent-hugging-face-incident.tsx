@@ -6,9 +6,20 @@ import type { ToolGuideSection } from "@/components/shared/tool-guide";
 
 const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
-    title: "Getting Started",
+    title: "Story or Explore",
     content:
-      "The simulator opens on the incident as reported, starting May 7, 2026. Press Play to follow the agents day by day, or press the space bar.",
+      "The simulator opens in Story mode: the incident as reported, told in eight short chapters from May 7, 2026 to the investigation's end. Use the Story and Explore switch at the top to change mode at any time.",
+    steps: [
+      "In Story, press Play to watch a chapter. The map pauses at the end of each one; press Next to carry on, Back or Replay to see one again, or tap a dot to jump to any chapter. The left and right arrow keys work too.",
+      "Each chapter has the date, a short plain account, what to watch on the map, and links to its sources.",
+      "The last chapter asks what would have stopped this, with four scenarios and what happens in each. \"Watch it\" switches to Explore and plays that scenario.",
+      "Explore gives you every control and keeps the replay at the same moment. Pressing Story again always goes back to the incident as it happened.",
+    ],
+  },
+  {
+    title: "Getting Started in Explore",
+    content:
+      "In Explore, press Play to follow the agents day by day, or press the space bar.",
     steps: [
       "Press Play and watch the map: dashed amber means probed, red means taken over, green means contained.",
       "The dots are the agents. They gather around Artifactory, the shared repository, while their message board is up and peel off toward Hugging Face as they join the attack.",

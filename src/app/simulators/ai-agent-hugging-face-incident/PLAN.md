@@ -273,6 +273,13 @@ Built in Stage 7 (`_sim/src/facts-panel.js`, the "Facts" tab next to Results):
    eviction sweep, moment banners with camera focus and slow motion, and a
    heartbeat timeline with chapter buttons (`heartbeat.js`). Checked at 1400x860,
    1024x900 and 375x812.
+11. [DONE 2026-12-05] Story mode (at the user's request, approved from a private
+   preview): a Story | Explore switch, with Story as the default. Story hides the
+   controls and side panels and narrates the as-reported run in eight sourced
+   chapters (`story.js`), pausing at the end of each, then ends on "What would have
+   stopped this?" with four scenarios whose outcomes come from `ENGINE.run`. Old
+   links with `scenario=`, `t=` or `mode=` open in Explore. Checked at 1400x860,
+   1024x900 and 375x812.
 
 ## Open questions
 

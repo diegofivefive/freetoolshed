@@ -81,7 +81,8 @@ var OPSMAP = (function () {
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
     var aspect = W / H;
-    layoutName = aspect < 0.78 ? "rows" : aspect > 1.65 ? "wide" : "cols";
+    // Phones get the stacked rows: three columns are too narrow to read there.
+    layoutName = aspect < 0.78 || (W < 520 && aspect < 1.1) ? "rows" : aspect > 1.65 ? "wide" : "cols";
     layout();
     // Keep particles in place relative to the new size.
     if (oldW && oldH) parts.forEach(function (p) { p.x *= W / oldW; p.y *= H / oldH; p.trail.length = 0; });
@@ -197,7 +198,7 @@ var OPSMAP = (function () {
   function focus(id) {
     if (!camAuto || !nodes[id]) return;
     // Zoom in a little, and keep the node below the moment banner at the top.
-    camTarget = { x: nodes[id].x, y: nodes[id].y - H * 0.07, s: 1.35, until: time + 2.6 };
+    camTarget = { x: nodes[id].x, y: nodes[id].y - H * 0.07, s: W < 520 ? 1.15 : 1.35, until: time + 2.6 };
   }
   function cameraGoal() {
     if (!camAuto) return { x: W / 2, y: H / 2, s: 1 };
