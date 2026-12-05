@@ -84,7 +84,27 @@
 
   /* Map */
   main { grid-area: map; position: relative; min-height: 340px; overflow: hidden; }
-  main > svg { width: 100%; height: 100%; display: block; }
+  main > canvas { position: absolute; inset: 0; display: block; }
+  main .bubble { position: absolute; left: 0; top: 0; max-width: 240px; z-index: 2; pointer-events: none; }
+  .moment { position: absolute; left: 50%; top: 40px; transform: translate(-50%, -8px); z-index: 3; pointer-events: none;
+    max-width: min(560px, calc(100% - 24px)); background: rgba(14,18,28,.94); border: 1px solid #c2410c; border-left-width: 4px;
+    border-radius: 10px; padding: 8px 14px 9px; opacity: 0; transition: opacity .35s, transform .35s; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+  .moment.show { opacity: 1; transform: translate(-50%, 0); }
+  .moment.target { border-color: var(--target); }
+  .moment.k-response, .moment.k-evicted, .moment.k-stop, .moment.k-blocked { border-color: var(--ok); }
+  .moment.k-alert, .moment.k-alertNoStop { border-color: var(--lab); }
+  .moment.k-detour { border-color: var(--probe); }
+  .moment .top { display: flex; gap: 8px; align-items: baseline; }
+  .moment .tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #ffb38a; }
+  .moment.target .tag { color: #ff8a8d; }
+  .moment.k-response .tag, .moment.k-evicted .tag, .moment.k-stop .tag, .moment.k-blocked .tag { color: #7ee2a8; }
+  .moment.k-alert .tag, .moment.k-alertNoStop .tag { color: #8fb4ff; }
+  .moment .when { font-size: 11.5px; color: var(--muted); }
+  .moment .txt { font-size: 14px; margin-top: 2px; }
+  .dotkey { width: 8px !important; height: 8px !important; border-radius: 50% !important; border: 0 !important; }
+  .camtoggle { background: var(--panel2); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; font-size: 11px;
+    padding: 1px 8px; cursor: pointer; pointer-events: auto; }
+  .camtoggle[aria-pressed="true"] { color: var(--text); border-color: #3a4a6a; }
   .zone { fill: none; stroke-dasharray: 6 5; }
   .zone-label { font-size: 12px; fill: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
   .node rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
@@ -115,7 +135,7 @@
     font-size: 12px; line-height: 1.35; color: #e9e3ff; opacity: 0; transition: opacity .3s; }
   .bubble.show { opacity: 1; }
   .bubble .who { color: var(--board); font-weight: 600; margin-right: 4px; }
-  .legend { position: absolute; top: 8px; right: 12px; display: flex; gap: 10px; font-size: 11px; color: var(--muted); }
+  .legend { position: absolute; top: 6px; right: 12px; display: flex; gap: 10px; align-items: center; font-size: 11px; color: var(--muted); z-index: 2; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; border: 1.5px solid; }
 
   /* Right column: tabs */
@@ -238,19 +258,31 @@
   .src .cites { font-size: 11px; color: var(--muted); }
 
   /* Footer: playback */
-  footer { grid-area: time; border-top: 1px solid var(--line); padding: 8px 14px;
-    display: flex; align-items: center; gap: 10px; color: var(--muted); }
+  footer { grid-area: time; border-top: 1px solid var(--line); padding: 6px 14px 8px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--muted); }
+  .chapters { flex-basis: 100%; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .chapters::-webkit-scrollbar { display: none; }
+  .chap { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px 2px 3px; font-size: 11.5px;
+    color: var(--muted); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+  .chap b { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #1b2436; font-size: 10px; color: var(--muted); }
+  .chap span { color: #5f6b80; font-size: 10.5px; }
+  .chap.past { color: #c7cfdc; }
+  .chap.past b { background: #3a2a10; color: #f5c26b; }
+  .chap.on { color: var(--text); border-color: var(--accent); }
+  .chap.on b { background: var(--accent); color: #111; }
   footer button { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
   footer button.play { min-width: 76px; background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
   footer select { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
-  .track { position: relative; flex: 1; height: 30px; }
-  .track input { position: absolute; inset: 0; width: 100%; margin: 0; z-index: 2; background: transparent; }
-  .ticks { position: absolute; left: 8px; right: 8px; bottom: 0; height: 8px; z-index: 1; }
-  .ticks i { position: absolute; bottom: 0; width: 2px; height: 8px; background: var(--line); }
-  .ticks i.target { background: var(--target); }
-  .ticks i.lab { background: #c2410c; }
-  .ticks i.good { background: var(--ok); }
-  .ticks i.post { height: 4px; background: var(--board); }
+  .track { position: relative; flex: 1; height: 40px; min-width: 160px; }
+  .track canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; z-index: 2; background: transparent;
+    -webkit-appearance: none; appearance: none; cursor: pointer; }
+  .track input::-webkit-slider-runnable-track { background: transparent; height: 100%; }
+  .track input::-moz-range-track { background: transparent; }
+  .track input::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 40px; border-radius: 2px; background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(245,165,36,.25); }
+  .track input::-moz-range-thumb { width: 4px; height: 40px; border: 0; border-radius: 2px; background: var(--accent); }
+  .track input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(245,165,36,.6); }
   .clock { min-width: 150px; color: var(--text); font-variant-numeric: tabular-nums; font-size: 13px; }
 
   .detailed-only { display: none; }
@@ -265,7 +297,9 @@
     .log { border-top: 1px solid var(--line); }
   }
   @media (max-width: 700px) {
-    .app { grid-template: "top" auto "map" 360px "time" auto "log" 420px "ctl" auto / 1fr; height: auto; }
+    .app { grid-template: "top" auto "map" 520px "time" auto "log" 420px "ctl" auto / minmax(0, 1fr); height: auto; }
+    .app > * { min-width: 0; }
+    header { flex-wrap: wrap; row-gap: 4px; }
     footer { flex-wrap: wrap; }
     .legend { display: none; }
   }
@@ -342,33 +376,17 @@
   </aside>
 
   <main>
-    <div class="legend" aria-hidden="true">
+    <div class="legend">
       <span><i style="border-color:var(--probe)"></i>Probed</span>
       <span><i style="border-color:var(--target);background:#3a1418"></i>Taken over</span>
       <span><i style="border-color:var(--ok);background:#10291d"></i>Contained</span>
-      <span><i style="border-color:var(--board);border-radius:50%"></i>Agent</span>
+      <span><i class="dotkey" style="background:var(--board)"></i>Talking</span>
+      <span><i class="dotkey" style="background:#ff5a5f"></i>Attacking</span>
+      <button type="button" id="btnCam" class="camtoggle" aria-pressed="true" title="Let the view follow the action">Auto camera</button>
     </div>
-    <svg id="map" viewBox="0 0 900 470" role="img" aria-label="Map of the systems involved, with the agents shown as dots">
-      <defs>
-        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" fill="#243047"/>
-        </marker>
-        <marker id="arrowLit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" fill="#e5484d"/>
-        </marker>
-      </defs>
-      <rect class="zone" x="20" y="40" width="420" height="360" rx="14" stroke="#4f8cff"/>
-      <text class="zone-label" x="36" y="64">OpenAI</text>
-      <rect class="zone" x="480" y="40" width="400" height="360" rx="14" stroke="#e5484d"/>
-      <text class="zone-label" x="496" y="64">Hugging Face</text>
-      <g id="edges"></g>
-      <g id="pulses"></g>
-      <g id="dots"></g>
-      <g id="nodes"></g>
-      <foreignObject x="226" y="74" width="206" height="96">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="bubble" id="bubble"></div>
-      </foreignObject>
-    </svg>
+    <canvas id="ops" role="img" aria-label="Map of the systems at OpenAI and Hugging Face, with the agents shown as a moving swarm"></canvas>
+    <div class="bubble" id="bubble"></div>
+    <div class="moment" id="moment" aria-live="polite"></div>
     <div class="caption" id="caption"><span class="when">May 7</span>The replay starts when the reinforcement-learning runs began.</div>
   </main>
 
@@ -441,14 +459,15 @@
   </section>
 
   <footer>
+    <div class="chapters" id="chapters" aria-label="Chapters"></div>
     <button id="btnRestart" title="Back to the start" aria-label="Back to the start">⏮</button>
     <button id="btnPrev" title="Previous event" aria-label="Previous event">◀</button>
     <button id="btnPlay" class="play">▶ Play</button>
     <button id="btnNext" title="Next event" aria-label="Next event">▶|</button>
     <span class="clock" id="clock">Day 1 · May 7</span>
     <div class="track">
+      <canvas id="beat" aria-hidden="true"></canvas>
       <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Timeline">
-      <div class="ticks" id="ticks"></div>
     </div>
     <label>Speed
       <select id="speed">
@@ -464,9 +483,11 @@
 <script src="facts.js"></script>
 <script src="scenarios.js"></script>
 <script src="engine.js"></script>
+<script src="opsmap.js"></script>
 <script src="ui.js"></script>
 <script src="controls.js"></script>
 <script src="results.js"></script>
 <script src="facts-panel.js"></script>
+<script src="heartbeat.js"></script>
 </body>
 </html>

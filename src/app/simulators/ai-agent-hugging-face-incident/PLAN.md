@@ -267,6 +267,12 @@ Built in Stage 7 (`_sim/src/facts-panel.js`, the "Facts" tab next to Results):
    icon Bot, added to the house-ad icon map) feeds /simulators, the homepage section,
    the sitemap and house ads; noindex removed. Production build, tests and lint
    pass; live page, embed, /simulators card and sitemap checked after deploy.
+10. [DONE 2026-12-04] Operations view (graphics refresh, at the user's request): the
+   fixed SVG map became a canvas that fills its box (`opsmap.js`, three layouts by
+   aspect ratio), with a particle swarm, animated system states, counters, an
+   eviction sweep, moment banners with camera focus and slow motion, and a
+   heartbeat timeline with chapter buttons (`heartbeat.js`). Checked at 1400x860,
+   1024x900 and 375x812.
 
 ## Open questions
 

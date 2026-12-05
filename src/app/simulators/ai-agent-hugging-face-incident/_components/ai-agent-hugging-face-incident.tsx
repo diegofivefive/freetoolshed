@@ -12,7 +12,8 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     steps: [
       "Press Play and watch the map: dashed amber means probed, red means taken over, green means contained.",
       "The dots are the agents. They gather around Artifactory, the shared repository, while their message board is up and peel off toward Hugging Face as they join the attack.",
-      "Use the arrow buttons to step from one event to the next, or drag the timeline. Speed \"Auto\" gives each stretch between events about two seconds.",
+      "Use the arrow buttons to step from one event to the next, drag the timeline, or tap a chapter button such as Escape or Breach. The chart behind the timeline shows message traffic (purple) and agents attacking (red). Speed \"Auto\" gives each stretch between events about two seconds.",
+      "At big moments a banner appears and the camera moves in. Turn this off with the Auto camera button.",
     ],
   },
   {

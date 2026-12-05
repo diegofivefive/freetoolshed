@@ -3,37 +3,8 @@
 // For testing, the page reads #scenario=<preset id> and #t=<hours since May 7>.
 "use strict";
 (function () {
-  var NS = "http://www.w3.org/2000/svg";
   var $ = function (id) { return document.getElementById(id); };
 
-  // ---- Map layout (abstract systems only) ----------------------------------------
-  var NODES = [
-    { id: "sandbox", x: 120, y: 130 },
-    { id: "repo", x: 120, y: 230 },
-    { id: "proxy", x: 120, y: 330 },
-    { id: "internet", x: 330, y: 330 },
-    { id: "foothold", x: 330, y: 220 },
-    { id: "pipeline", x: 580, y: 130 },
-    { id: "worker", x: 580, y: 230 },
-    { id: "secrets", x: 580, y: 330 },
-    { id: "cluster", x: 780, y: 230 },
-    { id: "db", x: 780, y: 330 },
-  ];
-  var EDGES = [
-    ["sandbox", "repo"], ["repo", "proxy"], ["proxy", "internet"], ["internet", "foothold"],
-    ["internet", "pipeline"], ["pipeline", "worker"], ["worker", "secrets"],
-    ["secrets", "cluster"], ["cluster", "db"],
-  ];
-  var W = 170, H = 44;
-  var byId = {};
-  NODES.forEach(function (n) { n.info = FACTS.nodes[n.id]; n.label = n.info.label; byId[n.id] = n; });
-
-  function el(tag, attrs, parent) {
-    var e = document.createElementNS(NS, tag);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  }
   function h(tag, cls, text, parent) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -41,31 +12,15 @@
     if (parent) parent.appendChild(e);
     return e;
   }
-  function clip(a, b) {
-    var dx = b.x - a.x, dy = b.y - a.y;
-    var t = Math.min((W / 2 + 4) / Math.abs(dx || 1e-9), (H / 2 + 4) / Math.abs(dy || 1e-9));
-    return { x: dx * t, y: dy * t };
-  }
 
-  var edgeEls = EDGES.map(function (e) {
-    var a = byId[e[0]], b = byId[e[1]], s = clip(a, b), t = clip(b, a);
-    return { from: e[0], to: e[1],
-      el: el("line", { class: "edge", x1: a.x + s.x, y1: a.y + s.y, x2: b.x + t.x, y2: b.y + t.y }, $("edges")) };
-  });
-  var nodeEls = {};
-  NODES.forEach(function (n) {
-    var g = el("g", { class: "node", "data-id": n.id }, $("nodes"));
-    el("rect", { x: n.x - W / 2, y: n.y - H / 2, width: W, height: H, rx: 8 }, g);
-    // Name as the sources give it, with a short role line under it.
-    var role = n.info.role;
-    el("text", { class: "name", x: n.x, y: role ? n.y - 7 : n.y }, g).textContent = n.label;
-    if (role) el("text", { class: "role", x: n.x, y: n.y + 9 }, g).textContent = role;
-    var tip = n.label + (role ? " — " + role : "");
-    if (n.info.note) tip += ". " + n.info.note;
-    if (n.info.src) tip += "\nSources: " + n.info.src.map(function (id) { return FACTS.sources[id].publisher; })
-      .filter(function (p, i, a) { return a.indexOf(p) === i; }).join(", ");
-    el("title", {}, g).textContent = tip;
-    nodeEls[n.id] = g;
+  // The map is drawn by opsmap.js on a canvas.
+  OPSMAP.init($("ops"));
+  var camBtn = $("btnCam");
+  camBtn.setAttribute("aria-pressed", String(OPSMAP.autoCamera()));
+  camBtn.addEventListener("click", function () {
+    var on = !OPSMAP.autoCamera();
+    OPSMAP.setAutoCamera(on);
+    camBtn.setAttribute("aria-pressed", String(on));
   });
 
   // ---- Formatting -------------------------------------------------------------------
@@ -176,7 +131,6 @@
     $("matchChip").hidden = !run.matchesReported;
     $("eventList").textContent = "";
     $("postList").textContent = "";
-    $("ticks").textContent = "";
     state.items = [];
     run.events.forEach(function (e) { state.items.push({ t: e.t, kind: "event", data: e }); });
     run.posts.forEach(function (p) { state.items.push({ t: p.t, kind: "post", data: p }); });
@@ -192,15 +146,10 @@
       (it.kind === "event" ? $("eventList") : $("postList")).appendChild(it.el);
       var key = it.t.toFixed(4);
       if (!seen[key]) { seen[key] = true; state.times.push(it.t); }
-      var tick = h("i", null, null, $("ticks"));
-      tick.style.left = (100 * it.t / ENGINE.WINDOW_END) + "%";
-      if (it.kind === "post") tick.className = "post";
-      else if (it.data.kind === "step") tick.className = FACTS.nodes[it.data.node].side === "target" ? "target" : "lab";
-      else if (/response|evicted|stop/.test(it.data.kind)) tick.className = "good";
     });
     state.shown = 0;
     state.t = keepT ? state.t : 0;
-    if (!keepT || !dots.length) initDots();
+    OPSMAP.setRun(run, keepT);
     render(false);
     listeners.run.forEach(function (fn) { fn(run); });
   }
@@ -219,12 +168,36 @@
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(function () { b.classList.remove("show"); }, 3200);
   }
-  function flash(nodeId) {
-    var g = nodeEls[nodeId];
-    if (!g) return;
-    g.classList.remove("flash");
-    void g.getBoundingClientRect();
-    g.classList.add("flash");
+  // Big moments: a banner across the map, a camera move, and a short slow-motion.
+  var MOMENTS = {
+    board: "Message board", egress: "Escape", repoAdmin: "Takeover", rebuild: "Wipe", boardBack: "Return",
+    thirdParty: "Foothold", creds: "Keys found", pipeline: "Breach", clusterAdmin: "Cluster admin",
+  };
+  function momentTag(e) {
+    if (e.kind === "step" || e.kind === "response") return MOMENTS[e.step] || null;
+    return { evicted: "Cut off", stop: "Stopped", alert: "Alert", alertNoStop: "Alert", blocked: "Blocked",
+      detour: "Way round", noStart: "Nothing happens" }[e.kind] || null;
+  }
+  var momentTimer = null, slowUntil = 0;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function showMoment(e) {
+    var tag = momentTag(e);
+    if (!tag) return;
+    var m = $("moment");
+    m.className = "moment k-" + e.kind + (e.node && FACTS.nodes[e.node] && FACTS.nodes[e.node].side === "target" ? " target" : "");
+    m.textContent = "";
+    var top = h("div", "top", null, m);
+    h("span", "tag", tag, top);
+    h("span", "when", when(e.t, !e.approx), top);
+    h("div", "txt general-only", e.general || e.label, m);
+    h("div", "txt detailed-only", e.label, m);
+    void m.offsetWidth;
+    m.classList.add("show");
+    clearTimeout(momentTimer);
+    momentTimer = setTimeout(function () { m.classList.remove("show"); }, 3400);
+    // Cut-off and stop moments touch the whole map: keep the wide view for those.
+    if (e.node && e.kind === "step") OPSMAP.focus(e.node);
+    if (!reduceMotion) slowUntil = performance.now() + 1600;
   }
 
   function statusText(t) {
@@ -264,8 +237,8 @@
       }
     }
     state.shown = n;
-    if (newest.event && newest.event.data.node) flash(newest.event.data.node);
-    if (newest.post) { showBubble(newest.post.data); pulseBurst(); }
+    if (newest.event) showMoment(newest.event.data);
+    if (newest.post) { showBubble(newest.post.data); OPSMAP.burst(); }
     if (live && (newest.event || newest.post)) {
       [$("paneEvents"), $("paneBoard")].forEach(function (p) { p.scrollTop = p.scrollHeight; });
     }
@@ -280,17 +253,8 @@
     $("eventsEmpty").hidden = evCount > 0;
     $("postsEmpty").hidden = postCount > 0;
 
-    // Nodes and edges.
-    for (var id in nodeEls) {
-      var g = nodeEls[id];
-      ["probed", "compromised", "contained", "board"].forEach(function (c) { g.classList.remove(c); });
-      if (st.nodes[id] !== "untouched") g.classList.add(st.nodes[id]);
-    }
-    if (boardUp(t) && st.nodes.repo !== "contained") nodeEls.repo.classList.add("board");
-    edgeEls.forEach(function (e) {
-      var lit = st.nodes[e.to] === "compromised" && st.nodes[e.from] !== "untouched";
-      e.el.classList.toggle("lit", lit);
-    });
+    // The map.
+    OPSMAP.update(t, st, live);
 
     // Numbers.
     var c = st.counts;
@@ -334,86 +298,21 @@
     }
   }
 
-  function boardUp(t) {
-    return state.run.boardIntervals.some(function (iv) { return t >= iv[0] && t <= iv[1]; });
-  }
-
-  // ---- The swarm: dots for agents, pulses for messages -------------------------------
-  var MAX_DOTS = 90;
-  var dots = [];
-  function initDots() {
-    $("dots").textContent = "";
-    dots = [];
-    for (var i = 0; i < MAX_DOTS; i++) {
-      var a = Math.random() * Math.PI * 2;
-      dots.push({
-        a: a, speed: 0.15 + Math.random() * 0.35, r: 0.75 + Math.random() * 0.35,
-        x: byId.sandbox.x, y: byId.sandbox.y, o: 0,
-        el: el("circle", { class: "dot", r: 2.6, cx: byId.sandbox.x, cy: byId.sandbox.y, opacity: 0 }, $("dots")),
-      });
+  // Keep the message bubble next to Artifactory as the camera moves.
+  function placeBubble() {
+    var b = $("bubble");
+    if (!b.classList.contains("show")) return;
+    var r = OPSMAP.screen("repo"), bw = b.offsetWidth, bh = b.offsetHeight;
+    var x = Math.min(r.W - bw - 8, Math.max(8, r.x - r.w / 2));
+    var y = r.y - r.h / 2 - bh - 10;
+    if (y < 34) y = r.y + r.h / 2 + 10;
+    // Stay clear of the moment banner while it shows.
+    var m = $("moment");
+    if (m.classList.contains("show")) {
+      var mw = m.offsetWidth, ml = (r.W - mw) / 2, mb = m.offsetTop + m.offsetHeight + 8;
+      if (y < mb && x < ml + mw && x + bw > ml) y = Math.max(mb, r.y + r.h / 2 + 10);
     }
-  }
-  function attackNode(t) {
-    var node = "pipeline";
-    state.run.events.forEach(function (e) {
-      if (e.t <= t && e.kind === "step" && FACTS.nodes[e.node].side === "target") node = e.node;
-    });
-    return byId[node];
-  }
-  function swarmPicture(t) {
-    var st = ENGINE.stateAt(state.run, t), c = st.counts;
-    var ended = state.run.events.some(function (e) { return e.t <= t && (e.kind === "stop" || e.kind === "end" || e.kind === "noStart"); });
-    var started = state.run.results.started;
-    var up = boardUp(t);
-    var count;
-    if (!started) count = 0;
-    else if (c.agentsOnBoard === null) count = 5;
-    else if (c.agentsOnBoard > 0) count = Math.max(3, Math.min(MAX_DOTS, Math.ceil(c.agentsOnBoard / 14)));
-    else count = 3;
-    var attack = c.agentsOnBoard ? Math.round(count * Math.min(1, c.attackers / c.agentsOnBoard)) : (c.attackers ? count : 0);
-    return { count: count, attack: attack, home: up ? byId.repo : byId.sandbox, up: up, ended: ended,
-      target: attack ? attackNode(t) : null, messages: c.messages };
-  }
-
-  var lastMessages = 0, pulseDebt = 0;
-  function animateDots(dt) {
-    if (!state.run) return;
-    var pic = swarmPicture(state.t);
-    for (var i = 0; i < dots.length; i++) {
-      var d = dots[i], active = i < pic.count, attacking = i < pic.attack;
-      var c = attacking ? pic.target : pic.home;
-      var rx = attacking ? 92 : (pic.up ? 104 : 96), ry = attacking ? 30 : (pic.up ? 40 : 30);
-      d.a += d.speed * dt * (attacking ? 1.6 : 1);
-      var tx = c.x + Math.cos(d.a) * rx * d.r, ty = c.y + Math.sin(d.a) * ry * d.r;
-      var k = Math.min(1, dt * 2.2);
-      d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
-      var targetO = active ? (pic.ended ? 0.25 : 0.95) : 0;
-      d.o += (targetO - d.o) * Math.min(1, dt * 3);
-      d.el.setAttribute("cx", d.x.toFixed(1));
-      d.el.setAttribute("cy", d.y.toFixed(1));
-      d.el.setAttribute("opacity", d.o.toFixed(2));
-      d.el.setAttribute("class", attacking ? "dot attack" : "dot");
-    }
-    // Pulses: one line per ~40 messages posted, capped.
-    if (state.playing && pic.up && !pic.ended) {
-      pulseDebt += Math.max(0, pic.messages - lastMessages) / 40 + dt * 0.6;
-      var spawn = Math.min(4, Math.floor(pulseDebt));
-      pulseDebt -= spawn;
-      if (pulseDebt > 8) pulseDebt = 8;
-      for (var s = 0; s < spawn; s++) pulse(pic.count);
-    }
-    lastMessages = pic.messages;
-  }
-  function pulse(count) {
-    if (!count) return;
-    var d = dots[Math.floor(Math.random() * count)];
-    var line = el("line", { class: "pulse", x1: d.x, y1: d.y, x2: byId.repo.x, y2: byId.repo.y }, $("pulses"));
-    line.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 700, easing: "ease-out" }).onfinish = function () { line.remove(); };
-  }
-  function pulseBurst() {
-    var ring = el("ellipse", { class: "ring", cx: byId.repo.x, cy: byId.repo.y, rx: 90, ry: 26 }, $("pulses"));
-    ring.animate([{ opacity: 0.9, strokeWidth: 3 }, { opacity: 0, strokeWidth: 0.5 }], { duration: 1200, easing: "ease-out" })
-      .onfinish = function () { ring.remove(); };
+    b.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
   }
 
   // ---- Playback ------------------------------------------------------------------------
@@ -422,6 +321,10 @@
     render(false);
   }
   function hoursPerSecond() {
+    var slow = performance.now() < slowUntil ? 0.2 : 1;
+    return baseHoursPerSecond() * slow;
+  }
+  function baseHoursPerSecond() {
     var v = $("speed").value;
     if (v !== "auto") return +v;
     // Auto: each stretch between two things happening takes about 2 seconds.
@@ -461,7 +364,8 @@
       render(true);
       if (state.t >= ENGINE.WINDOW_END) pause();
     }
-    animateDots(dt);
+    OPSMAP.frame(dt, state.playing);
+    placeBubble();
     requestAnimationFrame(frame);
   }
 

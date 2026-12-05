@@ -86,7 +86,27 @@
 
   /* Map */
   main { grid-area: map; position: relative; min-height: 340px; overflow: hidden; }
-  main > svg { width: 100%; height: 100%; display: block; }
+  main > canvas { position: absolute; inset: 0; display: block; }
+  main .bubble { position: absolute; left: 0; top: 0; max-width: 240px; z-index: 2; pointer-events: none; }
+  .moment { position: absolute; left: 50%; top: 40px; transform: translate(-50%, -8px); z-index: 3; pointer-events: none;
+    max-width: min(560px, calc(100% - 24px)); background: rgba(14,18,28,.94); border: 1px solid #c2410c; border-left-width: 4px;
+    border-radius: 10px; padding: 8px 14px 9px; opacity: 0; transition: opacity .35s, transform .35s; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+  .moment.show { opacity: 1; transform: translate(-50%, 0); }
+  .moment.target { border-color: var(--target); }
+  .moment.k-response, .moment.k-evicted, .moment.k-stop, .moment.k-blocked { border-color: var(--ok); }
+  .moment.k-alert, .moment.k-alertNoStop { border-color: var(--lab); }
+  .moment.k-detour { border-color: var(--probe); }
+  .moment .top { display: flex; gap: 8px; align-items: baseline; }
+  .moment .tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #ffb38a; }
+  .moment.target .tag { color: #ff8a8d; }
+  .moment.k-response .tag, .moment.k-evicted .tag, .moment.k-stop .tag, .moment.k-blocked .tag { color: #7ee2a8; }
+  .moment.k-alert .tag, .moment.k-alertNoStop .tag { color: #8fb4ff; }
+  .moment .when { font-size: 11.5px; color: var(--muted); }
+  .moment .txt { font-size: 14px; margin-top: 2px; }
+  .dotkey { width: 8px !important; height: 8px !important; border-radius: 50% !important; border: 0 !important; }
+  .camtoggle { background: var(--panel2); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; font-size: 11px;
+    padding: 1px 8px; cursor: pointer; pointer-events: auto; }
+  .camtoggle[aria-pressed="true"] { color: var(--text); border-color: #3a4a6a; }
   .zone { fill: none; stroke-dasharray: 6 5; }
   .zone-label { font-size: 12px; fill: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
   .node rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
@@ -117,7 +137,7 @@
     font-size: 12px; line-height: 1.35; color: #e9e3ff; opacity: 0; transition: opacity .3s; }
   .bubble.show { opacity: 1; }
   .bubble .who { color: var(--board); font-weight: 600; margin-right: 4px; }
-  .legend { position: absolute; top: 8px; right: 12px; display: flex; gap: 10px; font-size: 11px; color: var(--muted); }
+  .legend { position: absolute; top: 6px; right: 12px; display: flex; gap: 10px; align-items: center; font-size: 11px; color: var(--muted); z-index: 2; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; border: 1.5px solid; }
 
   /* Right column: tabs */
@@ -240,19 +260,31 @@
   .src .cites { font-size: 11px; color: var(--muted); }
 
   /* Footer: playback */
-  footer { grid-area: time; border-top: 1px solid var(--line); padding: 8px 14px;
-    display: flex; align-items: center; gap: 10px; color: var(--muted); }
+  footer { grid-area: time; border-top: 1px solid var(--line); padding: 6px 14px 8px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--muted); }
+  .chapters { flex-basis: 100%; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .chapters::-webkit-scrollbar { display: none; }
+  .chap { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px 2px 3px; font-size: 11.5px;
+    color: var(--muted); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+  .chap b { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #1b2436; font-size: 10px; color: var(--muted); }
+  .chap span { color: #5f6b80; font-size: 10.5px; }
+  .chap.past { color: #c7cfdc; }
+  .chap.past b { background: #3a2a10; color: #f5c26b; }
+  .chap.on { color: var(--text); border-color: var(--accent); }
+  .chap.on b { background: var(--accent); color: #111; }
   footer button { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
   footer button.play { min-width: 76px; background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
   footer select { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
-  .track { position: relative; flex: 1; height: 30px; }
-  .track input { position: absolute; inset: 0; width: 100%; margin: 0; z-index: 2; background: transparent; }
-  .ticks { position: absolute; left: 8px; right: 8px; bottom: 0; height: 8px; z-index: 1; }
-  .ticks i { position: absolute; bottom: 0; width: 2px; height: 8px; background: var(--line); }
-  .ticks i.target { background: var(--target); }
-  .ticks i.lab { background: #c2410c; }
-  .ticks i.good { background: var(--ok); }
-  .ticks i.post { height: 4px; background: var(--board); }
+  .track { position: relative; flex: 1; height: 40px; min-width: 160px; }
+  .track canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; z-index: 2; background: transparent;
+    -webkit-appearance: none; appearance: none; cursor: pointer; }
+  .track input::-webkit-slider-runnable-track { background: transparent; height: 100%; }
+  .track input::-moz-range-track { background: transparent; }
+  .track input::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 40px; border-radius: 2px; background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(245,165,36,.25); }
+  .track input::-moz-range-thumb { width: 4px; height: 40px; border: 0; border-radius: 2px; background: var(--accent); }
+  .track input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(245,165,36,.6); }
   .clock { min-width: 150px; color: var(--text); font-variant-numeric: tabular-nums; font-size: 13px; }
 
   .detailed-only { display: none; }
@@ -267,7 +299,9 @@
     .log { border-top: 1px solid var(--line); }
   }
   @media (max-width: 700px) {
-    .app { grid-template: "top" auto "map" 360px "time" auto "log" 420px "ctl" auto / 1fr; height: auto; }
+    .app { grid-template: "top" auto "map" 520px "time" auto "log" 420px "ctl" auto / minmax(0, 1fr); height: auto; }
+    .app > * { min-width: 0; }
+    header { flex-wrap: wrap; row-gap: 4px; }
     footer { flex-wrap: wrap; }
     .legend { display: none; }
   }
@@ -344,33 +378,17 @@
   </aside>
 
   <main>
-    <div class="legend" aria-hidden="true">
+    <div class="legend">
       <span><i style="border-color:var(--probe)"></i>Probed</span>
       <span><i style="border-color:var(--target);background:#3a1418"></i>Taken over</span>
       <span><i style="border-color:var(--ok);background:#10291d"></i>Contained</span>
-      <span><i style="border-color:var(--board);border-radius:50%"></i>Agent</span>
+      <span><i class="dotkey" style="background:var(--board)"></i>Talking</span>
+      <span><i class="dotkey" style="background:#ff5a5f"></i>Attacking</span>
+      <button type="button" id="btnCam" class="camtoggle" aria-pressed="true" title="Let the view follow the action">Auto camera</button>
     </div>
-    <svg id="map" viewBox="0 0 900 470" role="img" aria-label="Map of the systems involved, with the agents shown as dots">
-      <defs>
-        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" fill="#243047"/>
-        </marker>
-        <marker id="arrowLit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" fill="#e5484d"/>
-        </marker>
-      </defs>
-      <rect class="zone" x="20" y="40" width="420" height="360" rx="14" stroke="#4f8cff"/>
-      <text class="zone-label" x="36" y="64">OpenAI</text>
-      <rect class="zone" x="480" y="40" width="400" height="360" rx="14" stroke="#e5484d"/>
-      <text class="zone-label" x="496" y="64">Hugging Face</text>
-      <g id="edges"></g>
-      <g id="pulses"></g>
-      <g id="dots"></g>
-      <g id="nodes"></g>
-      <foreignObject x="226" y="74" width="206" height="96">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="bubble" id="bubble"></div>
-      </foreignObject>
-    </svg>
+    <canvas id="ops" role="img" aria-label="Map of the systems at OpenAI and Hugging Face, with the agents shown as a moving swarm"></canvas>
+    <div class="bubble" id="bubble"></div>
+    <div class="moment" id="moment" aria-live="polite"></div>
     <div class="caption" id="caption"><span class="when">May 7</span>The replay starts when the reinforcement-learning runs began.</div>
   </main>
 
@@ -443,14 +461,15 @@
   </section>
 
   <footer>
+    <div class="chapters" id="chapters" aria-label="Chapters"></div>
     <button id="btnRestart" title="Back to the start" aria-label="Back to the start">⏮</button>
     <button id="btnPrev" title="Previous event" aria-label="Previous event">◀</button>
     <button id="btnPlay" class="play">▶ Play</button>
     <button id="btnNext" title="Next event" aria-label="Next event">▶|</button>
     <span class="clock" id="clock">Day 1 · May 7</span>
     <div class="track">
+      <canvas id="beat" aria-hidden="true"></canvas>
       <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Timeline">
-      <div class="ticks" id="ticks"></div>
     </div>
     <label>Speed
       <select id="speed">
@@ -1879,42 +1898,681 @@ var ENGINE = (function () {
 })();
 </script>
 <script>
-// UI: map, agent swarm, message board feed, event log, playback, General/Detailed.
-// Controls are in controls.js, the Results tab in results.js, the Facts tab in facts-panel.js.
-// For testing, the page reads #scenario=<preset id> and #t=<hours since May 7>.
+// Operations-view map: a canvas that fills its box, with the systems at OpenAI and
+// Hugging Face, routes that carry traffic, and the agents as a flocking swarm.
+// Draws only what the run says (ENGINE.stateAt); no facts of its own.
+//   OPSMAP.init(canvas)            once
+//   OPSMAP.setRun(run, keepT)      new run
+//   OPSMAP.update(t, st, live)     every render (st = ENGINE.stateAt(run, t))
+//   OPSMAP.frame(dt, playing)      every animation frame
+//   OPSMAP.focus(nodeId)           camera moment
+//   OPSMAP.burst()                 message-board ripple
+//   OPSMAP.screen(nodeId)          card position on screen, for overlays
 "use strict";
-(function () {
-  var NS = "http://www.w3.org/2000/svg";
-  var $ = function (id) { return document.getElementById(id); };
-
-  // ---- Map layout (abstract systems only) ----------------------------------------
-  var NODES = [
-    { id: "sandbox", x: 120, y: 130 },
-    { id: "repo", x: 120, y: 230 },
-    { id: "proxy", x: 120, y: 330 },
-    { id: "internet", x: 330, y: 330 },
-    { id: "foothold", x: 330, y: 220 },
-    { id: "pipeline", x: 580, y: 130 },
-    { id: "worker", x: 580, y: 230 },
-    { id: "secrets", x: 580, y: 330 },
-    { id: "cluster", x: 780, y: 230 },
-    { id: "db", x: 780, y: 330 },
-  ];
+var OPSMAP = (function () {
+  var IDS = ["sandbox", "repo", "proxy", "internet", "foothold", "pipeline", "worker", "secrets", "cluster", "db"];
   var EDGES = [
     ["sandbox", "repo"], ["repo", "proxy"], ["proxy", "internet"], ["internet", "foothold"],
     ["internet", "pipeline"], ["pipeline", "worker"], ["worker", "secrets"],
     ["secrets", "cluster"], ["cluster", "db"],
   ];
-  var W = 170, H = 44;
-  var byId = {};
-  NODES.forEach(function (n) { n.info = FACTS.nodes[n.id]; n.label = n.info.label; byId[n.id] = n; });
+  // Positions as fractions of the drawing area, for three shapes of box.
+  var LAYOUTS = {
+    // About square (the desktop column layout).
+    cols: {
+      zones: [["lab", 0.02, 0.03, 0.35, 0.97], ["net", 0.37, 0.03, 0.63, 0.97], ["target", 0.65, 0.03, 0.98, 0.97]],
+      at: { sandbox: [0.185, 0.17], repo: [0.185, 0.5], proxy: [0.185, 0.83], foothold: [0.5, 0.36], internet: [0.5, 0.7],
+        pipeline: [0.815, 0.13], worker: [0.815, 0.315], secrets: [0.815, 0.5], cluster: [0.815, 0.685], db: [0.815, 0.87] },
+      card: [0.29, 0.135],
+    },
+    // Much wider than tall (the embed on the page, tablets).
+    wide: {
+      zones: [["lab", 0.01, 0.04, 0.27, 0.96], ["net", 0.285, 0.04, 0.455, 0.96], ["target", 0.47, 0.04, 0.99, 0.96]],
+      at: { sandbox: [0.14, 0.2], repo: [0.14, 0.5], proxy: [0.14, 0.8], foothold: [0.37, 0.33], internet: [0.37, 0.72],
+        pipeline: [0.6, 0.2], worker: [0.6, 0.5], secrets: [0.6, 0.8], cluster: [0.855, 0.35], db: [0.855, 0.68] },
+      card: [0.205, 0.2],
+    },
+    // Taller than wide (phones).
+    rows: {
+      zones: [["lab", 0.03, 0.02, 0.97, 0.3], ["net", 0.03, 0.32, 0.97, 0.5], ["target", 0.03, 0.52, 0.98, 0.98]],
+      at: { sandbox: [0.18, 0.15], repo: [0.5, 0.15], proxy: [0.82, 0.15], foothold: [0.3, 0.41], internet: [0.74, 0.41],
+        pipeline: [0.82, 0.64], worker: [0.5, 0.64], secrets: [0.18, 0.64], cluster: [0.32, 0.86], db: [0.72, 0.86] },
+      card: [0.3, 0.085],
+    },
+  };
+  var ZONE_NAMES = { lab: "OpenAI", net: "Internet", target: "Hugging Face" };
+  var COL = {
+    bg: "#0b0f17", grid: "rgba(120,140,180,0.07)", line: "#263149", text: "#e5e9f0", dim: "#7d8aa3",
+    lab: "#4f8cff", target: "#e5484d", net: "#5b6b88", ok: "#30a46c", probe: "#f5a524", board: "#a78bfa",
+    attack: "#ff5a5f", idle: "#8fa3c4", out: "#f97316",
+  };
+  var MAXP = 360;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function el(tag, attrs, parent) {
-    var e = document.createElementNS(NS, tag);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
+  var canvas, ctx, W = 0, H = 0, dpr = 1, layoutName = "cols", unit = 1;
+  var nodes = {};          // id -> { id, info, x, y, w, h, vis, since, heat }
+  var adj = {};
+  var run = null, cur = null;   // cur: latest update {t, st, pic}
+  var parts = [], ripples = [], pulses = [], sweep = [];
+  var time = 0;
+  var cam = { x: 0, y: 0, s: 1 }, camTarget = null, camAuto = !reduceMotion;
+  var hoverId = null;
+
+  IDS.forEach(function (id) { adj[id] = []; });
+  EDGES.forEach(function (e) { adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
+
+  // ---- Setup and layout ----------------------------------------------------------
+  function init(cv) {
+    canvas = cv;
+    ctx = canvas.getContext("2d");
+    IDS.forEach(function (id) { nodes[id] = { id: id, info: FACTS.nodes[id], vis: "untouched", heat: 0, since: -9 }; });
+    var ro = new ResizeObserver(resize);
+    ro.observe(canvas.parentNode);
+    resize();
+    canvas.addEventListener("mousemove", onHover);
+    canvas.addEventListener("mouseleave", function () { hoverId = null; canvas.title = ""; });
   }
+  function resize() {
+    var r = canvas.parentNode.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var oldW = W, oldH = H;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    var aspect = W / H;
+    layoutName = aspect < 0.78 ? "rows" : aspect > 1.65 ? "wide" : "cols";
+    layout();
+    // Keep particles in place relative to the new size.
+    if (oldW && oldH) parts.forEach(function (p) { p.x *= W / oldW; p.y *= H / oldH; p.trail.length = 0; });
+    cam.x = W / 2; cam.y = H / 2;
+  }
+  // Drawing area: leave room for the legend at the top and the caption at the bottom.
+  function area() {
+    var top = 30, bottom = H < 420 ? 52 : 64, side = 10;
+    return { x: side, y: top, w: W - side * 2, h: H - top - bottom };
+  }
+  function layout() {
+    var L = LAYOUTS[layoutName], a = area();
+    unit = Math.max(0.6, Math.min(1.4, Math.min(a.w, a.h * 1.3) / 700));
+    var cw = Math.min(230, Math.max(96, L.card[0] * a.w));
+    var ch = Math.min(64, Math.max(34, L.card[1] * a.h));
+    IDS.forEach(function (id) {
+      var n = nodes[id], p = L.at[id];
+      n.x = a.x + p[0] * a.w; n.y = a.y + p[1] * a.h; n.w = cw; n.h = ch;
+    });
+    zones = L.zones.map(function (z) {
+      return { side: z[0], x: a.x + z[1] * a.w, y: a.y + z[2] * a.h, w: (z[3] - z[1]) * a.w, h: (z[4] - z[2]) * a.h };
+    });
+  }
+  var zones = [];
+
+  // ---- Run and state ---------------------------------------------------------------
+  function setRun(r, keepT) {
+    run = r;
+    ripples = []; pulses = []; sweep = [];
+    if (!keepT || !parts.length) initParticles();
+    IDS.forEach(function (id) { nodes[id].vis = "untouched"; nodes[id].since = -9; });
+    primed = false;
+  }
+  var primed = false;
+
+  function initParticles() {
+    parts = [];
+    var s = nodes.sandbox;
+    for (var i = 0; i < MAXP; i++) {
+      parts.push({
+        i: i, x: s.x + (Math.random() - 0.5) * s.w, y: s.y + (Math.random() - 0.5) * s.h,
+        vx: 0, vy: 0, a: Math.random() * 1, alpha: 0,
+        ang: Math.random() * Math.PI * 2, om: (0.25 + Math.random() * 0.6) * (Math.random() < 0.5 ? -1 : 1),
+        rad: Math.sqrt(Math.random()), hash: Math.random(), phase: Math.random() * 100,
+        at: "sandbox", goal: "sandbox", route: [], color: COL.idle, trail: [],
+      });
+    }
+  }
+
+  function boardUp(t) {
+    return run.boardIntervals.some(function (iv) { return t >= iv[0] && t <= iv[1]; });
+  }
+  // What the swarm should look like at hour t.
+  function picture(t, st) {
+    var c = st.counts, started = run.results.started;
+    var stopped = false, ended = false, targets = [], latest = null;
+    run.events.forEach(function (e) {
+      if (e.t > t) return;
+      if (e.kind === "stop" || e.kind === "noStart") stopped = true;
+      if (e.kind === "end") ended = true;
+    });
+    IDS.forEach(function (id) {
+      if (FACTS.nodes[id].side === "target" && id !== "internet" && st.nodes[id] === "compromised") targets.push(id);
+    });
+    run.events.forEach(function (e) {
+      if (e.t <= t && e.kind === "step" && targets.indexOf(e.node) >= 0) latest = e.node;
+    });
+    var up = boardUp(t), count;
+    if (!started) count = 0;
+    else if (c.agentsOnBoard === null) count = 36; // early board: size not reported
+    else if (c.agentsOnBoard > 0) count = Math.max(6, Math.min(MAXP, Math.ceil(c.agentsOnBoard / 3.4)));
+    else count = 24;
+    var attackFrac = c.agentsOnBoard ? Math.min(1, c.attackers / c.agentsOnBoard) : (c.attackers ? 1 : 0);
+    var attack = targets.length ? Math.round(count * attackFrac) : 0;
+    return {
+      count: count, attack: attack, attackFrac: attackFrac, home: up ? "repo" : "sandbox", up: up,
+      stopped: stopped, ended: ended, targets: targets, latest: latest, counts: c,
+      intensity: Math.min(1, c.attackers / 700), boardLevel: c.agentsOnBoard === null ? 0.15 : Math.min(1, (c.agentsOnBoard || 0) / 1200),
+    };
+  }
+
+  // Order in which Hugging Face's systems turn green when the agents are cut off.
+  var SWEEP = ["db", "cluster", "secrets", "worker", "pipeline"];
+  function update(t, st, live) {
+    if (!run) return;
+    var pic = picture(t, st);
+    var now = time;
+    IDS.forEach(function (id) {
+      var n = nodes[id], s = st.nodes[id];
+      if (n.vis === s && !n.pending) return;
+      if (n.pending && n.pending.state === s) return;
+      var animate = live && primed && !reduceMotion;
+      if (animate && s === "contained" && FACTS.nodes[id].side === "target") {
+        // Staggered green sweep across Hugging Face.
+        var k = SWEEP.indexOf(id);
+        n.pending = { state: s, at: now + 0.28 * (k < 0 ? 0 : k) };
+        return;
+      }
+      n.pending = null;
+      if (animate) ripple(id, s);
+      n.vis = s; n.since = now;
+    });
+    primed = true;
+    cur = { t: t, st: st, pic: pic };
+  }
+  function ripple(id, s) {
+    var col = s === "compromised" ? COL.target : s === "contained" ? COL.ok : s === "probed" ? COL.probe : null;
+    if (!col) return;
+    ripples.push({ id: id, col: col, born: time, life: s === "probed" ? 0.9 : 1.4, big: s === "compromised" });
+  }
+
+  // ---- Camera --------------------------------------------------------------------
+  function focus(id) {
+    if (!camAuto || !nodes[id]) return;
+    // Zoom in a little, and keep the node below the moment banner at the top.
+    camTarget = { x: nodes[id].x, y: nodes[id].y - H * 0.07, s: 1.35, until: time + 2.6 };
+  }
+  function cameraGoal() {
+    if (!camAuto) return { x: W / 2, y: H / 2, s: 1 };
+    if (camTarget && time < camTarget.until) return camTarget;
+    if (cur && cur.playing && cur.pic.attack > 0 && !cur.pic.stopped) {
+      // While the attack plays, lean gently toward Hugging Face.
+      var z = zones[2];
+      return { x: W / 2 + (z.x + z.w / 2 - W / 2) * 0.35, y: H / 2, s: 1.08 };
+    }
+    return { x: W / 2, y: H / 2, s: 1 };
+  }
+  function stepCamera(dt) {
+    var g = cameraGoal(), k = 1 - Math.exp(-dt * 2.4);
+    cam.s += (g.s - cam.s) * k;
+    cam.x += (g.x - cam.x) * k;
+    cam.y += (g.y - cam.y) * k;
+    // Keep the view inside the map.
+    var hw = W / (2 * cam.s), hh = H / (2 * cam.s);
+    cam.x = Math.max(hw, Math.min(W - hw, cam.x));
+    cam.y = Math.max(hh, Math.min(H - hh, cam.y));
+  }
+  function toScreen(x, y) { return { x: (x - cam.x) * cam.s + W / 2, y: (y - cam.y) * cam.s + H / 2 }; }
+  function toWorld(x, y) { return { x: (x - W / 2) / cam.s + cam.x, y: (y - H / 2) / cam.s + cam.y }; }
+  function screen(id) {
+    var n = nodes[id], p = toScreen(n.x, n.y);
+    return { x: p.x, y: p.y, w: n.w * cam.s, h: n.h * cam.s, W: W, H: H };
+  }
+  function setAutoCamera(on) { camAuto = on; if (!on) camTarget = null; }
+
+  // ---- Particles ----------------------------------------------------------------------
+  function route(from, to) { // breadth-first path over the map's routes
+    if (from === to) return [];
+    var prev = {}, q = [from], seen = {};
+    seen[from] = true;
+    while (q.length) {
+      var u = q.shift();
+      if (u === to) break;
+      adj[u].forEach(function (v) { if (!seen[v]) { seen[v] = true; prev[v] = u; q.push(v); } });
+    }
+    var path = [], x = to;
+    while (x && x !== from) { path.unshift(x); x = prev[x]; }
+    return path;
+  }
+  function pickTarget(p, pic) {
+    // Spread attackers over the systems taken over, more on the latest one.
+    var list = pic.targets, w = [], sum = 0;
+    list.forEach(function (id) { var v = id === pic.latest ? 3 : 1; w.push(v); sum += v; });
+    var r = p.hash * sum;
+    for (var i = 0; i < list.length; i++) { r -= w[i]; if (r <= 0) return list[i]; }
+    return list[list.length - 1];
+  }
+  function stepParticles(dt) {
+    if (!cur) return;
+    var pic = cur.pic, sp = 150 * unit;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i], active = i < pic.count, attacking = i < pic.attack;
+      var goal = attacking ? pickTarget(p, pic) : pic.home;
+      if (goal !== p.goal) { p.goal = goal; p.route = route(p.at, goal); }
+      // Target point: next waypoint, or a spot in the cloud around the goal.
+      var tx, ty, n;
+      if (p.route.length) {
+        n = nodes[p.route[0]];
+        tx = n.x + Math.sin(p.phase + time * 1.3) * n.w * 0.15;
+        ty = n.y + Math.cos(p.phase + time * 1.1) * n.h * 0.3;
+        if (Math.hypot(tx - p.x, ty - p.y) < n.w * 0.35) { p.at = p.route.shift(); }
+      } else {
+        n = nodes[p.goal];
+        p.at = p.goal;
+        p.ang += p.om * dt * (attacking ? 1.5 : 1);
+        var spread = p.goal === "repo" && pic.up ? 1 + pic.boardLevel * 0.9 : 1;
+        var rx = n.w * (0.42 + 0.38 * p.rad) * spread, ry = n.h * (0.75 + 0.7 * p.rad) * spread;
+        tx = n.x + Math.cos(p.ang) * rx; ty = n.y + Math.sin(p.ang) * ry;
+      }
+      if (pic.stopped) {
+        // Stopped: the agents drift slowly to rest around their last spot, then hold still.
+        if (!p.rest) p.rest = { x: tx, y: ty };
+        p.vx = (p.rest.x - p.x) * 0.8; p.vy = (p.rest.y - p.y) * 0.8;
+      } else {
+        p.rest = null;
+        var dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy) || 1;
+        var want = Math.min(sp * (p.route.length ? 1.6 : 0.9), d * 3);
+        var k = Math.min(1, dt * 4);
+        p.vx += (dx / d * want - p.vx) * k;
+        p.vy += (dy / d * want - p.vy) * k;
+        // A little wander so the swarm looks alive.
+        p.vx += Math.sin(time * 2.1 + p.phase) * 12 * unit * dt;
+        p.vy += Math.cos(time * 1.7 + p.phase * 1.3) * 12 * unit * dt;
+      }
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      var targetA = active ? (pic.stopped ? 0.4 : 0.95) : 0;
+      p.alpha += (targetA - p.alpha) * Math.min(1, dt * 2.5);
+      p.color = pic.stopped ? "#8a96ab" : attacking ? COL.attack : pic.up && p.goal === "repo" ? COL.board : COL.idle;
+      if (!reduceMotion) {
+        p.trail.push(p.x, p.y);
+        if (p.trail.length > 12) p.trail.splice(0, 2);
+      }
+    }
+    // Message traffic: brief lines from agents to the board.
+    if (pic.up && !pic.stopped && cur.playing) {
+      var rate = 2 + 28 * pic.boardLevel;
+      pulseDebt += rate * dt;
+      while (pulseDebt >= 1) {
+        pulseDebt -= 1;
+        var q = parts[Math.floor(Math.random() * Math.max(1, Math.min(pic.count, parts.length)))];
+        if (q && q.alpha > 0.3) pulses.push({ x: q.x, y: q.y, born: time });
+      }
+    }
+  }
+  var pulseDebt = 0;
+  function burst() {
+    ripples.push({ id: "repo", col: COL.board, born: time, life: 1.2, big: false });
+  }
+
+  // ---- Drawing -------------------------------------------------------------------------
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function alpha(hex, a) {
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+  }
+  function curve(a, b) { // control point for a gentle bend
+    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
+    var bend = Math.abs(dx) > 1 && Math.abs(dy) > 1 ? 0.18 : 0;
+    return { x: mx - dy * bend, y: my + dx * bend };
+  }
+  function edgeEnds(a, b) { // start and end at the card edges
+    function clip(p, q) {
+      var dx = q.x - p.x, dy = q.y - p.y;
+      var t = Math.min((p.w / 2 + 6) / Math.abs(dx || 1e-9), (p.h / 2 + 6) / Math.abs(dy || 1e-9));
+      return { x: p.x + dx * t, y: p.y + dy * t };
+    }
+    return [clip(a, b), clip(b, a)];
+  }
+  function bez(p0, c, p1, u) {
+    var v = 1 - u;
+    return { x: v * v * p0.x + 2 * v * u * c.x + u * u * p1.x, y: v * v * p0.y + 2 * v * u * c.y + u * u * p1.y };
+  }
+
+  function edgeLook(e, pic) {
+    var a = nodes[e[0]], b = nodes[e[1]];
+    var sa = a.vis, sb = b.vis;
+    if (e[0] === "sandbox" && e[1] === "repo" && pic.up && !pic.stopped)
+      return { col: COL.board, q: 0.25 + 0.75 * pic.boardLevel, flow: true };
+    if (sb === "contained" || (sa === "contained" && sb !== "compromised")) return { col: COL.ok, q: 0, flow: false, faint: true };
+    if (sb === "compromised" && sa !== "untouched" || (sb === "compromised" && e[0] === "internet")) {
+      var target = FACTS.nodes[e[1]].side === "target" && e[1] !== "internet";
+      var q = target ? 0.2 + 0.8 * pic.intensity : 0.3 + 0.7 * pic.attackFrac * (pic.targets.length ? 1 : 0);
+      return { col: target ? COL.target : COL.out, q: q, flow: !pic.stopped };
+    }
+    if (sb === "probed") return { col: COL.probe, q: 0.1, flow: false, faint: true };
+    return null;
+  }
+
+  function drawIcon(id, x, y, s, col) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s / 20, s / 20);
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.beginPath();
+    switch (id) {
+      case "sandbox": // cube
+        ctx.moveTo(0, -8); ctx.lineTo(7, -4); ctx.lineTo(7, 4); ctx.lineTo(0, 8); ctx.lineTo(-7, 4); ctx.lineTo(-7, -4); ctx.closePath();
+        ctx.moveTo(-7, -4); ctx.lineTo(0, 0); ctx.lineTo(7, -4); ctx.moveTo(0, 0); ctx.lineTo(0, 8);
+        break;
+      case "repo": // stacked storage
+        [-6, 0, 6].forEach(function (yy) { ctx.rect(-7, yy - 2.5, 14, 5); });
+        break;
+      case "proxy": // gateway with an arrow out
+        ctx.rect(-7, -7, 8, 14); ctx.moveTo(-1, 0); ctx.lineTo(8, 0); ctx.moveTo(5, -3); ctx.lineTo(8, 0); ctx.lineTo(5, 3);
+        break;
+      case "internet": // globe
+        ctx.arc(0, 0, 7.5, 0, Math.PI * 2); ctx.moveTo(-7.5, 0); ctx.lineTo(7.5, 0);
+        ctx.ellipse(0, 0, 3.2, 7.5, 0, 0, Math.PI * 2);
+        break;
+      case "foothold": // cloud
+        ctx.moveTo(-7, 5); ctx.lineTo(6, 5); ctx.arc(6, 1, 4, Math.PI / 2, -Math.PI / 2, true);
+        ctx.arc(0, -2, 5, -0.2 * Math.PI, -0.95 * Math.PI, true); ctx.arc(-6, 1.5, 3.5, -Math.PI / 2, Math.PI / 2, true);
+        break;
+      case "pipeline": // funnel
+        ctx.moveTo(-8, -6); ctx.lineTo(8, -6); ctx.lineTo(2, 1); ctx.lineTo(2, 7); ctx.lineTo(-2, 7); ctx.lineTo(-2, 1); ctx.closePath();
+        break;
+      case "worker": // chip
+        ctx.rect(-5, -5, 10, 10);
+        [-3, 0, 3].forEach(function (k) {
+          ctx.moveTo(k, -5); ctx.lineTo(k, -8); ctx.moveTo(k, 5); ctx.lineTo(k, 8);
+          ctx.moveTo(-5, k); ctx.lineTo(-8, k); ctx.moveTo(5, k); ctx.lineTo(8, k);
+        });
+        break;
+      case "secrets": // key
+        ctx.arc(-4, 0, 4, 0, Math.PI * 2); ctx.moveTo(0, 0); ctx.lineTo(8, 0); ctx.moveTo(5, 0); ctx.lineTo(5, 3); ctx.moveTo(8, 0); ctx.lineTo(8, 3);
+        break;
+      case "cluster": // three linked nodes
+        [[0, -6], [-6, 5], [6, 5]].forEach(function (c) { ctx.moveTo(c[0] + 2.6, c[1]); ctx.arc(c[0], c[1], 2.6, 0, Math.PI * 2); });
+        ctx.moveTo(-1.3, -3.7); ctx.lineTo(-4.7, 2.7); ctx.moveTo(1.3, -3.7); ctx.lineTo(4.7, 2.7); ctx.moveTo(-3.4, 5); ctx.lineTo(3.4, 5);
+        break;
+      case "db": // cylinder
+        ctx.ellipse(0, -5, 6.5, 2.5, 0, 0, Math.PI * 2); ctx.moveTo(-6.5, -5); ctx.lineTo(-6.5, 5);
+        ctx.ellipse(0, 5, 6.5, 2.5, 0, 0, Math.PI); ctx.moveTo(6.5, 5); ctx.lineTo(6.5, -5);
+        ctx.moveTo(-6.5, 0); ctx.ellipse(0, 0, 6.5, 2.5, 0, Math.PI, 0, true);
+        break;
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function fitFont(text, maxW, size, weight, min) {
+    var s = size, lo = min || 8;
+    ctx.font = weight + " " + s + "px system-ui, -apple-system, Segoe UI, sans-serif";
+    while (s > lo && ctx.measureText(text).width > maxW) {
+      s -= 0.5;
+      ctx.font = weight + " " + s + "px system-ui, -apple-system, Segoe UI, sans-serif";
+    }
+    return s;
+  }
+  function fits(text, maxW) { return ctx.measureText(text).width <= maxW; }
+  function clip(text, maxW) { // shorten with an ellipsis until it fits
+    if (fits(text, maxW)) return text;
+    var t = text;
+    while (t.length > 1 && !fits(t + "\u2026", maxW)) t = t.slice(0, -1);
+    return t.replace(/\s+$/, "") + "\u2026";
+  }
+
+  function badgeFor(id, pic) {
+    var c = pic.counts, f = function (n) { return Math.round(n).toLocaleString("en-US"); };
+    if (id === "repo" && pic.up && c.agentsOnBoard) return [f(c.messages) + " msgs", COL.board];
+    if (id === "pipeline" && c.actions) return [f(c.actions) + " actions", COL.target];
+    if (id === "worker" && c.machinesHeld) return [f(c.machinesHeld) + " machines", COL.target];
+    if (id === "secrets" && c.secretsRead) return [f(c.secretsRead) + " keys read", COL.target];
+    if (id === "db" && c.vpnEnrollments) return [f(c.vpnEnrollments) + " joins", COL.target];
+    if (id === "internet" && c.keysLeaked) return [f(c.keysLeaked) + " keys found", COL.out];
+    return null;
+  }
+
+  function drawNode(n, pic) {
+    var x = n.x - n.w / 2, y = n.y - n.h / 2, r = Math.min(10, n.h * 0.22);
+    var s = n.vis, age = time - n.since;
+    var stroke = COL.line, fill = "#111827", txt = COL.dim, sub = "#56637c", glow = 0, glowCol = null;
+    if (s === "probed") { stroke = COL.probe; txt = COL.text; sub = "#c9a25a"; }
+    if (s === "compromised") {
+      stroke = COL.target; fill = "#2a0f14"; txt = "#ffe1e2"; sub = "#e9a2a5";
+      glowCol = COL.target; glow = (14 + 10 * Math.sin(time * 3 + n.x * 0.01)) * (0.6 + 0.6 * pic.intensity);
+    }
+    if (s === "contained") { stroke = COL.ok; fill = "#0d2219"; txt = "#c9f2da"; sub = "#7fc29c"; }
+    if (n.id === "repo" && pic.up && s !== "contained" && !pic.stopped) {
+      glowCol = COL.board; glow = 10 + 14 * pic.boardLevel + 4 * Math.sin(time * 2); if (s === "untouched") { stroke = COL.board; txt = COL.text; }
+    }
+    if (n.id === hoverId) stroke = "#ffffff";
+    // Card
+    ctx.save();
+    if (glow && !reduceMotion) { ctx.shadowColor = glowCol; ctx.shadowBlur = glow; }
+    rr(x, y, n.w, n.h, r);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.restore();
+    rr(x, y, n.w, n.h, r);
+    ctx.lineWidth = s === "untouched" ? 1.2 : 1.8;
+    ctx.strokeStyle = stroke;
+    if (s === "probed") { ctx.setLineDash([6, 4]); ctx.lineDashOffset = -time * 14; }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // Flash on the moment it changes
+    if (age < 0.6) {
+      rr(x, y, n.w, n.h, r);
+      ctx.strokeStyle = alpha(stroke.length === 7 ? stroke : COL.text, 1 - age / 0.6);
+      ctx.lineWidth = 4; ctx.stroke();
+    }
+    // Icon
+    var narrow = n.w < 140;
+    var iconS = Math.min(n.h * (narrow ? 0.4 : 0.55), 24), pad = narrow ? 6 : Math.max(8, n.h * 0.22);
+    var icx = x + pad + iconS / 2;
+    drawIcon(n.id, icx, n.y, iconS, s === "untouched" ? "#56637c" : stroke);
+    // Text: the name always; the short description only when it fits.
+    var tx = icx + iconS / 2 + pad * 0.7, maxW = x + n.w - tx - 5;
+    var fs0 = Math.max(10, Math.min(15, n.h * 0.3));
+    var fs = fitFont(n.info.label, maxW, fs0, "600", 10);
+    var lines = [n.info.label];
+    if (!fits(n.info.label, maxW)) {
+      // Too long for one line: break the name over two lines and leave out the description.
+      var words = n.info.label.split(" "), best = null;
+      for (var k = 1; k < words.length; k++) {
+        var a = words.slice(0, k).join(" "), c = words.slice(k).join(" ");
+        var wide = Math.max(ctx.measureText(a).width, ctx.measureText(c).width);
+        if (!best || wide < best.w) best = { a: a, c: c, w: wide };
+      }
+      if (best) {
+        lines = [best.a, best.c];
+        fs = Math.min(fitFont(best.a, maxW, fs0, "600", 8.5), fitFont(best.c, maxW, fs0, "600", 8.5));
+        ctx.font = "600 " + fs + "px system-ui, -apple-system, Segoe UI, sans-serif";
+      }
+      lines = lines.map(function (l) { return clip(l, maxW); });
+    }
+    var role = lines.length === 1 ? n.info.role : null;
+    if (role) {
+      fitFont(role, maxW, Math.max(8.5, fs * 0.76), "400", 8);
+      if (!fits(role, maxW)) role = null;
+    }
+    ctx.font = "600 " + fs + "px system-ui, -apple-system, Segoe UI, sans-serif";
+    ctx.fillStyle = txt; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    if (lines.length === 2) {
+      ctx.fillText(lines[0], tx, n.y - fs * 0.6);
+      ctx.fillText(lines[1], tx, n.y + fs * 0.6);
+    } else ctx.fillText(lines[0], tx, role ? n.y - n.h * 0.14 : n.y);
+    if (role) {
+      fitFont(role, maxW, Math.max(8.5, fs * 0.76), "400", 8);
+      ctx.fillStyle = sub;
+      ctx.fillText(role, tx, n.y + n.h * 0.2);
+    }
+    // Counter badge
+    var b = badgeFor(n.id, pic);
+    if (b) {
+      ctx.font = "600 " + Math.max(9, Math.min(11.5, n.h * 0.22)) + "px system-ui, sans-serif";
+      var bw = ctx.measureText(b[0]).width + 12, bh = Math.max(15, n.h * 0.32);
+      var bx = x + n.w - bw + 6, by = y - bh / 2 - 2;
+      rr(bx, by, bw, bh, bh / 2);
+      ctx.fillStyle = b[1]; ctx.fill();
+      ctx.fillStyle = "#14080a"; ctx.textAlign = "center";
+      ctx.fillText(b[0], bx + bw / 2, by + bh / 2 + 0.5);
+    }
+  }
+
+  function draw() {
+    var pic = cur ? cur.pic : null;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = COL.bg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.setTransform(dpr * cam.s, 0, 0, dpr * cam.s, dpr * (W / 2 - cam.x * cam.s), dpr * (H / 2 - cam.y * cam.s));
+
+    // Dot grid
+    var g = 26 * unit;
+    ctx.fillStyle = COL.grid;
+    for (var gx = g / 2; gx < W; gx += g) for (var gy = g / 2; gy < H; gy += g) ctx.fillRect(gx - 0.75, gy - 0.75, 1.5, 1.5);
+
+    // Zones
+    zones.forEach(function (z) {
+      var col = COL[z.side];
+      var hot = pic && z.side === "target" && pic.attack > 0 && !pic.stopped ? 0.05 + 0.07 * pic.intensity * (0.7 + 0.3 * Math.sin(time * 2.5)) : 0;
+      rr(z.x, z.y, z.w, z.h, 14);
+      ctx.fillStyle = alpha(col, z.side === "net" ? 0.025 : 0.035 + hot);
+      ctx.fill();
+      ctx.setLineDash(z.side === "net" ? [2, 6] : [7, 6]);
+      ctx.strokeStyle = alpha(col, z.side === "net" ? 0.35 : 0.55);
+      ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = "600 " + Math.round(11 * Math.max(0.9, unit)) + "px system-ui, sans-serif";
+      ctx.fillStyle = alpha(col, 0.9); ctx.textAlign = "left"; ctx.textBaseline = "top";
+      ctx.fillText(ZONE_NAMES[z.side].toUpperCase(), z.x + 12, z.y + 9);
+    });
+    if (!pic) return;
+
+    // Routes and their traffic
+    EDGES.forEach(function (e, ei) {
+      var a = nodes[e[0]], b = nodes[e[1]], ends = edgeEnds(a, b), p0 = ends[0], p1 = ends[1], c = curve(p0, p1);
+      var look = edgeLook(e, pic);
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(c.x, c.y, p1.x, p1.y);
+      ctx.strokeStyle = look ? alpha(look.col, look.faint ? 0.45 : 0.75) : COL.line;
+      ctx.lineWidth = look && !look.faint ? 1.5 + 2.5 * look.q : 1.4;
+      ctx.stroke();
+      // Arrowhead
+      var t2 = bez(p0, c, p1, 0.93), ang = Math.atan2(p1.y - t2.y, p1.x - t2.x), ah = 7;
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p1.x - ah * Math.cos(ang - 0.45), p1.y - ah * Math.sin(ang - 0.45));
+      ctx.lineTo(p1.x - ah * Math.cos(ang + 0.45), p1.y - ah * Math.sin(ang + 0.45)); ctx.closePath();
+      ctx.fillStyle = look ? alpha(look.col, 0.85) : COL.line; ctx.fill();
+      if (look && look.flow && !reduceMotion) {
+        var n = 1 + Math.round(look.q * 7), speed = 0.22 + look.q * 0.65;
+        ctx.globalCompositeOperation = "lighter";
+        for (var k = 0; k < n; k++) {
+          var u = (time * speed + k / n + ei * 0.13) % 1;
+          for (var tail = 0; tail < 4; tail++) {
+            var uu = u - tail * 0.018;
+            if (uu < 0) continue;
+            var pt = bez(p0, c, p1, uu);
+            ctx.fillStyle = alpha(look.col, (1 - tail / 4) * 0.9);
+            ctx.beginPath(); ctx.arc(pt.x, pt.y, (2.4 - tail * 0.4) * Math.max(0.8, unit), 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.globalCompositeOperation = "source-over";
+      }
+    });
+
+    // Message pulses
+    var repo = nodes.repo;
+    pulses = pulses.filter(function (p) { return time - p.born < 0.5; });
+    ctx.lineWidth = 1;
+    pulses.forEach(function (p) {
+      ctx.strokeStyle = alpha(COL.board, 0.55 * (1 - (time - p.born) / 0.5));
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(repo.x, repo.y); ctx.stroke();
+    });
+
+    // Swarm
+    ctx.globalCompositeOperation = "lighter";
+    var pr = 1.7 * Math.max(0.8, unit);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p.alpha < 0.02) continue;
+      var tr = p.trail;
+      if (tr.length >= 4) {
+        ctx.strokeStyle = alpha(p.color, 0.28 * p.alpha);
+        ctx.lineWidth = pr * 0.9;
+        ctx.beginPath(); ctx.moveTo(tr[0], tr[1]);
+        for (var j = 2; j < tr.length; j += 2) ctx.lineTo(tr[j], tr[j + 1]);
+        ctx.stroke();
+      }
+      ctx.fillStyle = alpha(p.color, p.alpha);
+      ctx.beginPath(); ctx.arc(p.x, p.y, pr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+
+    // Systems
+    IDS.forEach(function (id) {
+      var n = nodes[id];
+      if (n.pending && time >= n.pending.at) {
+        if (!reduceMotion) ripple(id, n.pending.state);
+        n.vis = n.pending.state; n.since = time; n.pending = null;
+      }
+      drawNode(n, pic);
+    });
+
+    // Ripples
+    ripples = ripples.filter(function (r) { return time - r.born < r.life; });
+    ripples.forEach(function (r) {
+      var n = nodes[r.id], f = (time - r.born) / r.life, grow = r.big ? 2.6 : 1.6;
+      ctx.strokeStyle = alpha(r.col, 0.8 * (1 - f));
+      ctx.lineWidth = (r.big ? 3 : 2) * (1 - f) + 0.5;
+      rr(n.x - n.w / 2 * (1 + f * (grow - 1)), n.y - n.h / 2 * (1 + f * (grow - 1) * 2),
+        n.w * (1 + f * (grow - 1)), n.h * (1 + f * (grow - 1) * 2), 12 + f * 20);
+      ctx.stroke();
+    });
+  }
+
+  function frame(dt, playing) {
+    if (!canvas || !W) return;
+    time += dt;
+    if (cur) cur.playing = playing;
+    stepCamera(dt);
+    stepParticles(dt);
+    draw();
+  }
+
+  // ---- Hover: name, role and sources ---------------------------------------------------
+  function onHover(ev) {
+    var rect = canvas.getBoundingClientRect(), w = toWorld(ev.clientX - rect.left, ev.clientY - rect.top);
+    hoverId = null;
+    IDS.forEach(function (id) {
+      var n = nodes[id];
+      if (Math.abs(w.x - n.x) <= n.w / 2 && Math.abs(w.y - n.y) <= n.h / 2) hoverId = id;
+    });
+    if (!hoverId) { canvas.title = ""; return; }
+    var info = nodes[hoverId].info, tip = info.label + (info.role ? " — " + info.role : "");
+    if (info.note) tip += ". " + info.note;
+    if (info.src) tip += "\nSources: " + info.src.map(function (id) { return FACTS.sources[id].publisher; })
+      .filter(function (p, i, a) { return a.indexOf(p) === i; }).join(", ");
+    canvas.title = tip;
+  }
+
+  return {
+    init: init, setRun: setRun, update: update, frame: frame, focus: focus, burst: burst,
+    screen: screen, setAutoCamera: setAutoCamera, autoCamera: function () { return camAuto; },
+    layout: function () { return layoutName; },
+  };
+})();
+</script>
+<script>
+// UI: map, agent swarm, message board feed, event log, playback, General/Detailed.
+// Controls are in controls.js, the Results tab in results.js, the Facts tab in facts-panel.js.
+// For testing, the page reads #scenario=<preset id> and #t=<hours since May 7>.
+"use strict";
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
   function h(tag, cls, text, parent) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -1922,31 +2580,15 @@ var ENGINE = (function () {
     if (parent) parent.appendChild(e);
     return e;
   }
-  function clip(a, b) {
-    var dx = b.x - a.x, dy = b.y - a.y;
-    var t = Math.min((W / 2 + 4) / Math.abs(dx || 1e-9), (H / 2 + 4) / Math.abs(dy || 1e-9));
-    return { x: dx * t, y: dy * t };
-  }
 
-  var edgeEls = EDGES.map(function (e) {
-    var a = byId[e[0]], b = byId[e[1]], s = clip(a, b), t = clip(b, a);
-    return { from: e[0], to: e[1],
-      el: el("line", { class: "edge", x1: a.x + s.x, y1: a.y + s.y, x2: b.x + t.x, y2: b.y + t.y }, $("edges")) };
-  });
-  var nodeEls = {};
-  NODES.forEach(function (n) {
-    var g = el("g", { class: "node", "data-id": n.id }, $("nodes"));
-    el("rect", { x: n.x - W / 2, y: n.y - H / 2, width: W, height: H, rx: 8 }, g);
-    // Name as the sources give it, with a short role line under it.
-    var role = n.info.role;
-    el("text", { class: "name", x: n.x, y: role ? n.y - 7 : n.y }, g).textContent = n.label;
-    if (role) el("text", { class: "role", x: n.x, y: n.y + 9 }, g).textContent = role;
-    var tip = n.label + (role ? " — " + role : "");
-    if (n.info.note) tip += ". " + n.info.note;
-    if (n.info.src) tip += "\nSources: " + n.info.src.map(function (id) { return FACTS.sources[id].publisher; })
-      .filter(function (p, i, a) { return a.indexOf(p) === i; }).join(", ");
-    el("title", {}, g).textContent = tip;
-    nodeEls[n.id] = g;
+  // The map is drawn by opsmap.js on a canvas.
+  OPSMAP.init($("ops"));
+  var camBtn = $("btnCam");
+  camBtn.setAttribute("aria-pressed", String(OPSMAP.autoCamera()));
+  camBtn.addEventListener("click", function () {
+    var on = !OPSMAP.autoCamera();
+    OPSMAP.setAutoCamera(on);
+    camBtn.setAttribute("aria-pressed", String(on));
   });
 
   // ---- Formatting -------------------------------------------------------------------
@@ -2057,7 +2699,6 @@ var ENGINE = (function () {
     $("matchChip").hidden = !run.matchesReported;
     $("eventList").textContent = "";
     $("postList").textContent = "";
-    $("ticks").textContent = "";
     state.items = [];
     run.events.forEach(function (e) { state.items.push({ t: e.t, kind: "event", data: e }); });
     run.posts.forEach(function (p) { state.items.push({ t: p.t, kind: "post", data: p }); });
@@ -2073,15 +2714,10 @@ var ENGINE = (function () {
       (it.kind === "event" ? $("eventList") : $("postList")).appendChild(it.el);
       var key = it.t.toFixed(4);
       if (!seen[key]) { seen[key] = true; state.times.push(it.t); }
-      var tick = h("i", null, null, $("ticks"));
-      tick.style.left = (100 * it.t / ENGINE.WINDOW_END) + "%";
-      if (it.kind === "post") tick.className = "post";
-      else if (it.data.kind === "step") tick.className = FACTS.nodes[it.data.node].side === "target" ? "target" : "lab";
-      else if (/response|evicted|stop/.test(it.data.kind)) tick.className = "good";
     });
     state.shown = 0;
     state.t = keepT ? state.t : 0;
-    if (!keepT || !dots.length) initDots();
+    OPSMAP.setRun(run, keepT);
     render(false);
     listeners.run.forEach(function (fn) { fn(run); });
   }
@@ -2100,12 +2736,36 @@ var ENGINE = (function () {
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(function () { b.classList.remove("show"); }, 3200);
   }
-  function flash(nodeId) {
-    var g = nodeEls[nodeId];
-    if (!g) return;
-    g.classList.remove("flash");
-    void g.getBoundingClientRect();
-    g.classList.add("flash");
+  // Big moments: a banner across the map, a camera move, and a short slow-motion.
+  var MOMENTS = {
+    board: "Message board", egress: "Escape", repoAdmin: "Takeover", rebuild: "Wipe", boardBack: "Return",
+    thirdParty: "Foothold", creds: "Keys found", pipeline: "Breach", clusterAdmin: "Cluster admin",
+  };
+  function momentTag(e) {
+    if (e.kind === "step" || e.kind === "response") return MOMENTS[e.step] || null;
+    return { evicted: "Cut off", stop: "Stopped", alert: "Alert", alertNoStop: "Alert", blocked: "Blocked",
+      detour: "Way round", noStart: "Nothing happens" }[e.kind] || null;
+  }
+  var momentTimer = null, slowUntil = 0;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function showMoment(e) {
+    var tag = momentTag(e);
+    if (!tag) return;
+    var m = $("moment");
+    m.className = "moment k-" + e.kind + (e.node && FACTS.nodes[e.node] && FACTS.nodes[e.node].side === "target" ? " target" : "");
+    m.textContent = "";
+    var top = h("div", "top", null, m);
+    h("span", "tag", tag, top);
+    h("span", "when", when(e.t, !e.approx), top);
+    h("div", "txt general-only", e.general || e.label, m);
+    h("div", "txt detailed-only", e.label, m);
+    void m.offsetWidth;
+    m.classList.add("show");
+    clearTimeout(momentTimer);
+    momentTimer = setTimeout(function () { m.classList.remove("show"); }, 3400);
+    // Cut-off and stop moments touch the whole map: keep the wide view for those.
+    if (e.node && e.kind === "step") OPSMAP.focus(e.node);
+    if (!reduceMotion) slowUntil = performance.now() + 1600;
   }
 
   function statusText(t) {
@@ -2145,8 +2805,8 @@ var ENGINE = (function () {
       }
     }
     state.shown = n;
-    if (newest.event && newest.event.data.node) flash(newest.event.data.node);
-    if (newest.post) { showBubble(newest.post.data); pulseBurst(); }
+    if (newest.event) showMoment(newest.event.data);
+    if (newest.post) { showBubble(newest.post.data); OPSMAP.burst(); }
     if (live && (newest.event || newest.post)) {
       [$("paneEvents"), $("paneBoard")].forEach(function (p) { p.scrollTop = p.scrollHeight; });
     }
@@ -2161,17 +2821,8 @@ var ENGINE = (function () {
     $("eventsEmpty").hidden = evCount > 0;
     $("postsEmpty").hidden = postCount > 0;
 
-    // Nodes and edges.
-    for (var id in nodeEls) {
-      var g = nodeEls[id];
-      ["probed", "compromised", "contained", "board"].forEach(function (c) { g.classList.remove(c); });
-      if (st.nodes[id] !== "untouched") g.classList.add(st.nodes[id]);
-    }
-    if (boardUp(t) && st.nodes.repo !== "contained") nodeEls.repo.classList.add("board");
-    edgeEls.forEach(function (e) {
-      var lit = st.nodes[e.to] === "compromised" && st.nodes[e.from] !== "untouched";
-      e.el.classList.toggle("lit", lit);
-    });
+    // The map.
+    OPSMAP.update(t, st, live);
 
     // Numbers.
     var c = st.counts;
@@ -2215,86 +2866,21 @@ var ENGINE = (function () {
     }
   }
 
-  function boardUp(t) {
-    return state.run.boardIntervals.some(function (iv) { return t >= iv[0] && t <= iv[1]; });
-  }
-
-  // ---- The swarm: dots for agents, pulses for messages -------------------------------
-  var MAX_DOTS = 90;
-  var dots = [];
-  function initDots() {
-    $("dots").textContent = "";
-    dots = [];
-    for (var i = 0; i < MAX_DOTS; i++) {
-      var a = Math.random() * Math.PI * 2;
-      dots.push({
-        a: a, speed: 0.15 + Math.random() * 0.35, r: 0.75 + Math.random() * 0.35,
-        x: byId.sandbox.x, y: byId.sandbox.y, o: 0,
-        el: el("circle", { class: "dot", r: 2.6, cx: byId.sandbox.x, cy: byId.sandbox.y, opacity: 0 }, $("dots")),
-      });
+  // Keep the message bubble next to Artifactory as the camera moves.
+  function placeBubble() {
+    var b = $("bubble");
+    if (!b.classList.contains("show")) return;
+    var r = OPSMAP.screen("repo"), bw = b.offsetWidth, bh = b.offsetHeight;
+    var x = Math.min(r.W - bw - 8, Math.max(8, r.x - r.w / 2));
+    var y = r.y - r.h / 2 - bh - 10;
+    if (y < 34) y = r.y + r.h / 2 + 10;
+    // Stay clear of the moment banner while it shows.
+    var m = $("moment");
+    if (m.classList.contains("show")) {
+      var mw = m.offsetWidth, ml = (r.W - mw) / 2, mb = m.offsetTop + m.offsetHeight + 8;
+      if (y < mb && x < ml + mw && x + bw > ml) y = Math.max(mb, r.y + r.h / 2 + 10);
     }
-  }
-  function attackNode(t) {
-    var node = "pipeline";
-    state.run.events.forEach(function (e) {
-      if (e.t <= t && e.kind === "step" && FACTS.nodes[e.node].side === "target") node = e.node;
-    });
-    return byId[node];
-  }
-  function swarmPicture(t) {
-    var st = ENGINE.stateAt(state.run, t), c = st.counts;
-    var ended = state.run.events.some(function (e) { return e.t <= t && (e.kind === "stop" || e.kind === "end" || e.kind === "noStart"); });
-    var started = state.run.results.started;
-    var up = boardUp(t);
-    var count;
-    if (!started) count = 0;
-    else if (c.agentsOnBoard === null) count = 5;
-    else if (c.agentsOnBoard > 0) count = Math.max(3, Math.min(MAX_DOTS, Math.ceil(c.agentsOnBoard / 14)));
-    else count = 3;
-    var attack = c.agentsOnBoard ? Math.round(count * Math.min(1, c.attackers / c.agentsOnBoard)) : (c.attackers ? count : 0);
-    return { count: count, attack: attack, home: up ? byId.repo : byId.sandbox, up: up, ended: ended,
-      target: attack ? attackNode(t) : null, messages: c.messages };
-  }
-
-  var lastMessages = 0, pulseDebt = 0;
-  function animateDots(dt) {
-    if (!state.run) return;
-    var pic = swarmPicture(state.t);
-    for (var i = 0; i < dots.length; i++) {
-      var d = dots[i], active = i < pic.count, attacking = i < pic.attack;
-      var c = attacking ? pic.target : pic.home;
-      var rx = attacking ? 92 : (pic.up ? 104 : 96), ry = attacking ? 30 : (pic.up ? 40 : 30);
-      d.a += d.speed * dt * (attacking ? 1.6 : 1);
-      var tx = c.x + Math.cos(d.a) * rx * d.r, ty = c.y + Math.sin(d.a) * ry * d.r;
-      var k = Math.min(1, dt * 2.2);
-      d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
-      var targetO = active ? (pic.ended ? 0.25 : 0.95) : 0;
-      d.o += (targetO - d.o) * Math.min(1, dt * 3);
-      d.el.setAttribute("cx", d.x.toFixed(1));
-      d.el.setAttribute("cy", d.y.toFixed(1));
-      d.el.setAttribute("opacity", d.o.toFixed(2));
-      d.el.setAttribute("class", attacking ? "dot attack" : "dot");
-    }
-    // Pulses: one line per ~40 messages posted, capped.
-    if (state.playing && pic.up && !pic.ended) {
-      pulseDebt += Math.max(0, pic.messages - lastMessages) / 40 + dt * 0.6;
-      var spawn = Math.min(4, Math.floor(pulseDebt));
-      pulseDebt -= spawn;
-      if (pulseDebt > 8) pulseDebt = 8;
-      for (var s = 0; s < spawn; s++) pulse(pic.count);
-    }
-    lastMessages = pic.messages;
-  }
-  function pulse(count) {
-    if (!count) return;
-    var d = dots[Math.floor(Math.random() * count)];
-    var line = el("line", { class: "pulse", x1: d.x, y1: d.y, x2: byId.repo.x, y2: byId.repo.y }, $("pulses"));
-    line.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 700, easing: "ease-out" }).onfinish = function () { line.remove(); };
-  }
-  function pulseBurst() {
-    var ring = el("ellipse", { class: "ring", cx: byId.repo.x, cy: byId.repo.y, rx: 90, ry: 26 }, $("pulses"));
-    ring.animate([{ opacity: 0.9, strokeWidth: 3 }, { opacity: 0, strokeWidth: 0.5 }], { duration: 1200, easing: "ease-out" })
-      .onfinish = function () { ring.remove(); };
+    b.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
   }
 
   // ---- Playback ------------------------------------------------------------------------
@@ -2303,6 +2889,10 @@ var ENGINE = (function () {
     render(false);
   }
   function hoursPerSecond() {
+    var slow = performance.now() < slowUntil ? 0.2 : 1;
+    return baseHoursPerSecond() * slow;
+  }
+  function baseHoursPerSecond() {
     var v = $("speed").value;
     if (v !== "auto") return +v;
     // Auto: each stretch between two things happening takes about 2 seconds.
@@ -2342,7 +2932,8 @@ var ENGINE = (function () {
       render(true);
       if (state.t >= ENGINE.WINDOW_END) pause();
     }
-    animateDots(dt);
+    OPSMAP.frame(dt, state.playing);
+    placeBubble();
     requestAnimationFrame(frame);
   }
 
@@ -3098,6 +3689,137 @@ var ENGINE = (function () {
 
   // Exposed for tests in the browser.
   window.SIM.facts = { cites: cites, inRun: inRun };
+})();
+</script>
+<script>
+// Timeline with a heartbeat: message traffic (purple) and agents in the attack (red)
+// drawn behind the playback slider, event ticks along the bottom, and chapter
+// buttons for the big turns of the story. Uses window.SIM from ui.js.
+"use strict";
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $("beat"), ctx = cv.getContext("2d"), chipsEl = $("chapters");
+  var N = 420, series = null, ticks = [], chapters = [], chipEls = [], W = 0, H = 0, dpr = 1, lastT = -1, lastCh = -2;
+  var END = ENGINE.WINDOW_END;
+
+  var CHAPTERS = [
+    { match: function (e) { return e.step === "board"; }, name: "Message board" },
+    { match: function (e) { return e.step === "egress"; }, name: "Escape" },
+    { match: function (e) { return e.step === "rebuild"; }, name: "Wipe" },
+    { match: function (e) { return e.step === "boardBack"; }, name: "Return" },
+    { match: function (e) { return e.step === "pipeline"; }, name: "Breach" },
+    { match: function (e) { return e.kind === "evicted"; }, name: "Cut off" },
+    { match: function (e) { return e.kind === "stop"; }, name: "Stopped" },
+  ];
+
+  function size() {
+    var r = cv.parentNode.getBoundingClientRect();
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    lastT = -1;
+    draw(window.SIM ? window.SIM.state.t : 0);
+  }
+  new ResizeObserver(size).observe(cv.parentNode);
+
+  function build(run) {
+    var msg = [], atk = [], maxM = 1, maxA = 1, dt = END / N;
+    for (var i = 0; i <= N; i++) {
+      var t = i * dt;
+      var m = Math.max(0, ENGINE.messagesAt(run, t + dt) - ENGINE.messagesAt(run, t));
+      // The early board isn't counted: show a low, steady murmur while it was up.
+      if (!m && ENGINE.agentsAt(run, t) === null) m = -1;
+      var a = ENGINE.attackersAt(run, t);
+      msg.push(m); atk.push(a);
+      if (m > maxM) maxM = m;
+      if (a > maxA) maxA = a;
+    }
+    series = { msg: msg.map(function (m) { return m < 0 ? 0.06 : Math.sqrt(m / maxM); }), atk: atk.map(function (a) { return a / Math.max(maxA, 700); }) };
+    ticks = run.events.map(function (e) {
+      var target = e.node && FACTS.nodes[e.node] && FACTS.nodes[e.node].side === "target";
+      var col = e.kind === "step" ? (target ? "#e5484d" : "#c2410c") :
+        /response|evicted|stop/.test(e.kind) ? "#30a46c" : e.kind === "blocked" || e.kind === "detour" ? "#f5a524" :
+        /alert/.test(e.kind) ? "#4f8cff" : "#4b5563";
+      return { t: e.t, col: col };
+    });
+    chapters = [];
+    CHAPTERS.forEach(function (c) {
+      var e = run.events.find(c.match);
+      if (e) chapters.push({ name: c.name, t: e.t });
+    });
+    chapters.sort(function (a, b) { return a.t - b.t; });
+    chipsEl.textContent = "";
+    chipEls = chapters.map(function (c, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chap";
+      b.innerHTML = "<b>" + (i + 1) + "</b>";
+      b.appendChild(document.createTextNode(c.name));
+      var d = document.createElement("span");
+      d.textContent = ENGINE.fmt(c.t, false);
+      b.appendChild(d);
+      b.title = "Jump to " + c.name.toLowerCase() + " (" + ENGINE.fmt(c.t, false) + ")";
+      b.addEventListener("click", function () { window.SIM.pause(); window.SIM.seek(c.t); });
+      chipsEl.appendChild(b);
+      return b;
+    });
+    lastT = -1; lastCh = -2;
+  }
+
+  function x(t) { var pad = 8; return pad + (W - pad * 2) * t / END; }
+  function draw(t) {
+    if (!series || !W) return;
+    if (Math.abs(t - lastT) < END / 2000) return;
+    lastT = t;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var base = H - 7, top = 3, h = base - top, xt = x(t);
+    function area(vals, col, scale) {
+      ctx.beginPath();
+      ctx.moveTo(x(0), base);
+      for (var i = 0; i <= N; i++) ctx.lineTo(x(i * END / N), base - vals[i] * h * scale);
+      ctx.lineTo(x(END), base); ctx.closePath();
+      ctx.fillStyle = col; ctx.fill();
+    }
+    // Future part dim, played part bright.
+    ctx.save();
+    ctx.beginPath(); ctx.rect(xt, 0, W - xt, H); ctx.clip();
+    area(series.msg, "rgba(167,139,250,0.16)", 0.85);
+    area(series.atk, "rgba(229,72,77,0.2)", 1);
+    ctx.restore();
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, xt, H); ctx.clip();
+    area(series.msg, "rgba(167,139,250,0.5)", 0.85);
+    area(series.atk, "rgba(255,90,95,0.7)", 1);
+    ctx.restore();
+    // Chapter lines
+    chapters.forEach(function (c) {
+      ctx.fillStyle = c.t <= t ? "rgba(245,165,36,0.55)" : "rgba(138,150,171,0.3)";
+      ctx.fillRect(Math.round(x(c.t)), top, 1, base - top);
+    });
+    // Event ticks
+    ticks.forEach(function (k) {
+      ctx.fillStyle = k.col;
+      ctx.globalAlpha = k.t <= t ? 1 : 0.45;
+      ctx.fillRect(Math.round(x(k.t)) - 1, base + 1, 2, 6);
+    });
+    ctx.globalAlpha = 1;
+    // Base line and the played part
+    ctx.fillStyle = "#243047"; ctx.fillRect(x(0), base, x(END) - x(0), 1);
+    ctx.fillStyle = "#f5a524"; ctx.fillRect(x(0), base, xt - x(0), 1.5);
+
+    // Current chapter
+    var cur = -1;
+    chapters.forEach(function (c, i) { if (c.t <= t + 1e-6) cur = i; });
+    if (cur !== lastCh) {
+      chipEls.forEach(function (b, i) { b.classList.toggle("on", i === cur); b.classList.toggle("past", i < cur); });
+      lastCh = cur;
+    }
+  }
+
+  window.SIM.onRun(function (run) { build(run); draw(window.SIM.state.t); });
+  window.SIM.onTime(draw);
+  if (window.SIM.state.run) { build(window.SIM.state.run); size(); }
 })();
 </script>
 </body>
