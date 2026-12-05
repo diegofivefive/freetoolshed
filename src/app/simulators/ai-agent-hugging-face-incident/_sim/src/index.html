@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The AI Agent Hugging Face Incident — Simulator</title>
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #121826; --panel2: #171f30; --line: #243047; --text: #e5e9f0;
+    --muted: #8a96ab; --accent: #f5a524; --lab: #4f8cff; --target: #e5484d; --ok: #30a46c;
+    --probe: #f5a524; --board: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button, select { font: inherit; color: inherit; }
+  a { color: #8fb4ff; }
+  .app { display: grid; height: 100%;
+    grid-template: "top top top" auto "ctl map log" 1fr "time time time" auto / 280px 1fr 340px; }
+
+  /* Header */
+  header { grid-area: top; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header .scenario { color: var(--muted); }
+  .chip { display: inline-block; font-size: 11px; line-height: 1; padding: 3px 7px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); white-space: nowrap; vertical-align: middle; }
+  .chip.reported { color: #7ee2a8; border-color: #1f5a3a; }
+  .chip.expert { color: #8fb4ff; border-color: #2a4170; }
+  .chip.assumption { color: #f5c26b; border-color: #6b4a14; }
+  .spacer { flex: 1; }
+  .switch { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .switch button { background: none; border: 0; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--accent); color: #111; }
+
+  /* Panels */
+  aside, .log { background: var(--panel); overflow: auto; min-height: 0; }
+  aside { grid-area: ctl; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  .log { grid-area: log; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+  /* Controls */
+  .ctl-sec { margin-bottom: 16px; }
+  .ctl-sec > h2 { margin-bottom: 6px; }
+  .ctl-sec h3 { font-size: 12px; color: var(--text); margin: 10px 0 4px; font-weight: 600; }
+  .ctl select { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px; }
+  .desc { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .field { margin: 8px 0; font-size: 13px; }
+  .field .row { display: flex; justify-content: space-between; gap: 6px; }
+  .field .row b { font-variant-numeric: tabular-nums; }
+  .field input[type=range] { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+  .field .ref { font-size: 11px; color: var(--muted); }
+  .check { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; font-size: 13px; cursor: pointer; }
+  .check input { accent-color: var(--accent); margin: 2px 0 0; flex: none; }
+  .check .hint { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+  .def { border-bottom: 1px solid #1a2233; padding-bottom: 4px; }
+  .def.on .check > span > span:first-child { color: #ffd591; }
+  .eff { font-size: 11.5px; color: #b6c0d0; margin: 2px 0 4px 22px; }
+  .eff .what { color: var(--text); }
+  .asm { margin: 4px 0 8px 22px; font-size: 11.5px; }
+  .asm-group .asm { margin-left: 0; }
+  .asm .lbl { color: #c7cfdc; }
+  .asm .nums { display: flex; gap: 4px; align-items: center; margin: 3px 0; flex-wrap: wrap; }
+  .asm input { width: 50px; background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; font-size: 12px; color: var(--text); }
+  .asm input.bad { border-color: var(--target); }
+  .asm input.changed { border-color: var(--accent); }
+  .asm .unit { color: var(--muted); }
+  .asm .why { color: var(--muted); }
+  .btn { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 12px; }
+  .btn:hover { border-color: #3a4a6a; }
+  .seed { width: 80px; background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; color: var(--text); }
+
+  /* Live numbers */
+  .now-date { font-size: 18px; font-weight: 600; }
+  .now-day { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .stats { display: grid; gap: 2px; margin-bottom: 16px; }
+  .stat { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid #1a2233; font-size: 13px; }
+  .stat span:first-child { color: var(--muted); }
+  .stat b { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .stat b.zero { color: #4a5568; font-weight: 400; }
+  .stat.board b { color: var(--board); }
+  .stat.hit b { color: #ff8a8d; }
+  .status { font-size: 12px; padding: 6px 8px; border-radius: 6px; background: var(--panel2); margin-bottom: 14px; }
+
+  /* Map */
+  main { grid-area: map; position: relative; min-height: 340px; overflow: hidden; }
+  main > svg { width: 100%; height: 100%; display: block; }
+  .zone { fill: none; stroke-dasharray: 6 5; }
+  .zone-label { font-size: 12px; fill: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+  .node rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+  .node text { fill: #9aa6ba; font-size: 12px; text-anchor: middle; dominant-baseline: middle; transition: fill .4s; }
+  .node.probed rect { stroke: var(--probe); stroke-dasharray: 5 3; }
+  .node.probed text { fill: var(--text); }
+  .node.compromised rect { fill: #3a1418; stroke: var(--target); }
+  .node.compromised text { fill: #ffd5d6; }
+  .node.contained rect { fill: #10291d; stroke: var(--ok); }
+  .node.contained text { fill: #bdf0d2; }
+  .node.board rect { stroke: var(--board); }
+  .node.flash rect { animation: flash 1.2s ease-out; }
+  @keyframes flash { 0% { stroke-width: 6; } 100% { stroke-width: 1.5; } }
+  .edge { stroke: var(--line); stroke-width: 2; fill: none; marker-end: url(#arrow); transition: stroke .4s; }
+  .edge.lit { stroke: var(--target); marker-end: url(#arrowLit); stroke-dasharray: 6 4; animation: march 1s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -20; } }
+  .dot { fill: var(--board); }
+  .dot.attack { fill: #ff6b6f; }
+  .pulse { stroke: var(--board); stroke-width: 1; opacity: .8; }
+  .ring { fill: none; stroke: var(--board); }
+  .caption { position: absolute; left: 12px; right: 12px; bottom: 10px; background: rgba(18,24,38,.92);
+    border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+  .caption .when { color: var(--muted); font-size: 12px; margin-right: 6px; }
+  .bubble { background: #221d38; border: 1px solid #4b3d80; border-radius: 10px; padding: 6px 9px;
+    font-size: 12px; line-height: 1.35; color: #e9e3ff; opacity: 0; transition: opacity .3s; }
+  .bubble.show { opacity: 1; }
+  .bubble .who { color: var(--board); font-weight: 600; margin-right: 4px; }
+  .legend { position: absolute; top: 8px; right: 12px; display: flex; gap: 10px; font-size: 11px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; border: 1.5px solid; }
+
+  /* Right column: tabs */
+  .tabs { display: flex; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); z-index: 1; }
+  .tabs button { flex: 1; background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 6px; font-size: 13.5px; white-space: nowrap; color: var(--muted); cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+  .tabs .count { font-size: 11px; color: var(--muted); margin-left: 4px; }
+  .pane { padding: 10px 12px; flex: 1; overflow: auto; }
+  .pane[hidden] { display: none; }
+  .item { border-left: 3px solid var(--line); padding: 4px 0 6px 9px; margin-bottom: 8px; cursor: pointer; border-radius: 2px; }
+  .item:hover { background: #161e2e; }
+  .item[hidden] { display: none; }
+  .item.new { animation: newItem 1.6s ease-out; }
+  @keyframes newItem { from { background: #2a2440; } to { background: transparent; } }
+  .item .when { font-size: 11px; color: var(--muted); }
+  .item .txt { font-size: 13px; }
+  .item .more { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .item.k-step { border-left-color: #c2410c; }
+  .item.k-step.target { border-left-color: var(--target); }
+  .item.k-response, .item.k-evicted, .item.k-stop { border-left-color: var(--ok); }
+  .item.k-blocked, .item.k-detour { border-left-color: var(--probe); }
+  .item.k-alert, .item.k-alertNoStop, .item.k-stopOrdered { border-left-color: var(--lab); }
+  .item.k-end, .item.k-info, .item.k-noStart { border-left-color: var(--muted); }
+  .post { border-left-color: var(--board); }
+  .post .quote { font-size: 13px; color: #e9e3ff; }
+  .post .who { color: var(--board); font-weight: 600; font-size: 12px; }
+  .post.k-objection { border-left-color: #2dd4bf; }
+  .post.k-objection .who, .post.k-objection .kind { color: #5eead4; }
+  .post.k-pressure .kind { color: #fb923c; }
+  .post.k-system, .post.k-stat { border-left-color: #4b5563; }
+  .post .kind { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-left: 6px; }
+  .board-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .board-stats div { background: var(--panel2); border-radius: 8px; padding: 6px 8px; }
+  .board-stats b { display: block; font-size: 16px; color: var(--board); font-variant-numeric: tabular-nums; }
+  .board-stats span { font-size: 11px; color: var(--muted); }
+  details.themes { background: var(--panel2); border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; font-size: 13px; }
+  details.themes summary { cursor: pointer; color: var(--text); }
+  details.themes p { margin: 6px 0; color: #c7cfdc; }
+  details.themes p b { color: var(--text); }
+  .note { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+
+  /* Results */
+  .outcome { background: var(--panel2); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+  .outcome .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .outcome .big { font-size: 17px; font-weight: 600; margin: 2px 0 8px; }
+  .outcome .desc { margin-top: 8px; color: #c7cfdc; font-size: 12.5px; }
+  .ladder { display: flex; gap: 3px; }
+  .ladder i { flex: 1; height: 6px; border-radius: 3px; background: #243047; }
+  .ladder i.on { background: var(--target); }
+  .ladder i.on.lab { background: #c2410c; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 6px; }
+  table.cmp th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; padding: 4px 4px; }
+  table.cmp td { padding: 5px 4px; border-top: 1px solid #1a2233; vertical-align: top; font-variant-numeric: tabular-nums; }
+  table.cmp td:first-child { color: var(--muted); width: 42%; }
+  table.cmp td:nth-child(3) { color: #9aa6ba; }
+  table.cmp tr.detail { display: none; }
+  body.detailed table.cmp tr.detail { display: table-row; }
+  .better { color: #7ee2a8; }
+  .worse { color: #ff8a8d; }
+  .many-head { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+  .many-head h2 { margin: 0; }
+  h3.sub { font-size: 12px; margin: 12px 0 6px; font-weight: 600; }
+  .counts { display: grid; gap: 6px; margin-top: 8px; }
+  .count-row { font-size: 12.5px; }
+  .count-row .top { display: flex; justify-content: space-between; gap: 6px; }
+  .count-row .top b { font-variant-numeric: tabular-nums; }
+  .count-row .ref { color: var(--muted); font-size: 11px; }
+  .bar { height: 6px; background: #1b2436; border-radius: 3px; position: relative; overflow: hidden; margin-top: 3px; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--target); border-radius: 3px; }
+  .bar.good i { background: var(--ok); }
+  .bar u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #e5e9f0; opacity: .7; }
+  .levels { display: grid; gap: 3px; font-size: 12px; }
+  .lv { display: grid; grid-template-columns: 1fr 70px 26px; gap: 6px; align-items: center; }
+  .lv span:first-child { color: #c7cfdc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lv.cur span:first-child { color: var(--text); font-weight: 600; }
+  .lv b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--muted); }
+  .lv .bar { margin: 0; }
+  #manySpread { font-size: 12px; margin-top: 10px; }
+  #manySpread div { padding: 3px 0; border-top: 1px solid #1a2233; }
+  .empty { color: var(--muted); font-size: 13px; }
+
+  /* Facts */
+  h2.gap { margin-top: 20px; }
+  .gap-s { margin-top: 14px; }
+  .srcs { font-size: 11.5px; }
+  .srcs a { color: #8fb4ff; text-decoration: none; }
+  .srcs a:hover { text-decoration: underline; }
+  .tl { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 6px 4px 7px 0; border-top: 1px solid #1a2233; position: relative; }
+  .tl .when { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; padding-left: 14px; position: relative; }
+  .tl .when::before { content: ""; position: absolute; left: 1px; top: 5px; width: 7px; height: 7px; border-radius: 50%;
+    border: 1.5px solid #3a4a6a; }
+  .tl.in { cursor: pointer; }
+  .tl.in:hover { background: #161e2e; }
+  .tl.past .when::before { background: var(--accent); border-color: var(--accent); }
+  .tl.now { background: #1c1a12; }
+  .tl.now .when { color: var(--accent); }
+  .tl:not(.in) .when::before { border-style: dashed; }
+  .tl .txt { font-size: 13px; }
+  .tl .more { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .tl .more .detailed-only { margin-right: 4px; }
+  .inrun { font-size: 12px; margin-top: 3px; color: #c7cfdc; }
+  .inrun:empty { display: none; }
+  .inrun b { font-weight: 600; color: var(--muted); }
+  .inrun.better { color: #7ee2a8; }
+  .inrun.worse { color: #ff8a8d; }
+  .fnum { padding: 5px 0; border-top: 1px solid #1a2233; font-size: 12.5px; }
+  .fnum .top { display: flex; justify-content: space-between; gap: 8px; }
+  .fnum .top span { color: #c7cfdc; }
+  .fnum .top b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fnum .more { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .conflict { padding: 6px 0; border-top: 1px solid #1a2233; font-size: 12.5px; }
+  .conflict .topic { font-weight: 600; margin-bottom: 2px; }
+  .conflict ul { margin: 0; padding-left: 16px; color: #c7cfdc; }
+  .conflict li { margin: 2px 0; }
+  .legend-tags div { font-size: 12.5px; color: #c7cfdc; margin: 5px 0; }
+  .legend-tags .chip { margin-right: 4px; }
+  .src { padding: 5px 0; border-top: 1px solid #1a2233; font-size: 12.5px; }
+  .src .pub { font-size: 11.5px; color: var(--muted); }
+  .src a { color: #c7d7ff; }
+  .src .cites { font-size: 11px; color: var(--muted); }
+
+  /* Footer: playback */
+  footer { grid-area: time; border-top: 1px solid var(--line); padding: 8px 14px;
+    display: flex; align-items: center; gap: 10px; color: var(--muted); }
+  footer button { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  footer button.play { min-width: 76px; background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
+  footer select { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+  .track { position: relative; flex: 1; height: 30px; }
+  .track input { position: absolute; inset: 0; width: 100%; margin: 0; z-index: 2; background: transparent; }
+  .ticks { position: absolute; left: 8px; right: 8px; bottom: 0; height: 8px; z-index: 1; }
+  .ticks i { position: absolute; bottom: 0; width: 2px; height: 8px; background: var(--line); }
+  .ticks i.target { background: var(--target); }
+  .ticks i.lab { background: #c2410c; }
+  .ticks i.good { background: var(--ok); }
+  .ticks i.post { height: 4px; background: var(--board); }
+  .clock { min-width: 150px; color: var(--text); font-variant-numeric: tabular-nums; font-size: 13px; }
+
+  .detailed-only { display: none; }
+  body.detailed .detailed-only { display: block; }
+  body.detailed span.detailed-only, body.detailed a.detailed-only { display: inline; }
+  body.detailed .general-only { display: none; }
+
+  /* Medium widths (the embed on the page): map full width, numbers and log below. */
+  @media (max-width: 1279px) {
+    .app { grid-template: "top top" auto "map map" minmax(300px, 1fr) "time time" auto "ctl log" minmax(240px, 38%) / 280px 1fr; }
+    aside { border-top: 1px solid var(--line); }
+    .log { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 700px) {
+    .app { grid-template: "top" auto "map" 360px "time" auto "log" 420px "ctl" auto / 1fr; height: auto; }
+    footer { flex-wrap: wrap; }
+    .legend { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>The AI Agent Hugging Face Incident</h1>
+    <span class="scenario">Scenario: <span id="scenarioName">As reported, July 2026</span></span>
+    <span class="chip reported" id="matchChip">Matches the reported timeline</span>
+    <span class="spacer"></span>
+    <div class="switch" role="group" aria-label="Audience">
+      <button id="btnGeneral" aria-pressed="true">General</button>
+      <button id="btnDetailed" aria-pressed="false">Detailed</button>
+    </div>
+  </header>
+
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabScenario" aria-selected="true" aria-controls="paneScenario">Scenario</button>
+      <button role="tab" id="tabNow" aria-selected="false" aria-controls="paneNow">Right now</button>
+    </div>
+    <div class="pane ctl" id="paneScenario" role="tabpanel">
+      <div class="ctl-sec">
+        <h2>Scenario</h2>
+        <select id="preset" aria-label="Scenario"></select>
+        <p class="desc" id="presetDesc"></p>
+      </div>
+      <div class="ctl-sec">
+        <h2>Agents</h2>
+        <div class="field">
+          <div class="row"><span>Swarm size</span><b id="swarmVal">1,200</b></div>
+          <input type="range" id="swarm" min="0" max="100" step="1" aria-label="Swarm size">
+          <div class="ref">Reported: about 1,200 agents used the board</div>
+        </div>
+        <div class="field">
+          <div class="row"><span>Impossible tasks</span><b id="shareVal">35%</b></div>
+          <input type="range" id="share" min="0" max="60" step="1" aria-label="Share of impossible tasks">
+          <div class="ref">Reported: about 30–40% of tasks couldn't be solved</div>
+        </div>
+        <label class="check"><input type="checkbox" id="board"><span><span>Shared message board</span>
+          <span class="hint">Agents can leave notes for each other and build on each other's progress.</span></span></label>
+      </div>
+      <div class="ctl-sec">
+        <h2>Defenses at the lab</h2>
+        <div id="defLab"></div>
+      </div>
+      <div class="ctl-sec">
+        <h2>Defenses at the target</h2>
+        <div id="defTarget"></div>
+      </div>
+      <div class="ctl-sec">
+        <h2>Run</h2>
+        <label class="check"><input type="checkbox" id="random"><span><span>Random run</span>
+          <span class="hint">Off: every estimate takes its most likely value. On: estimates are drawn from their ranges, so each run differs.</span></span></label>
+        <div class="field" id="seedRow" hidden>
+          <div class="row"><span>Run number <input class="seed" id="seed" type="number" min="1" max="999999" aria-label="Run number"></span>
+          <button class="btn" id="reroll">New run</button></div>
+        </div>
+      </div>
+      <div class="ctl-sec detailed-only">
+        <h2>Model estimates</h2>
+        <p class="desc">Ranges the model draws from: low, most likely and high. Estimates tied to a defense are listed under it. <button class="btn" id="resetAsm">Reset all</button></p>
+        <div id="asmGeneral" class="asm-group"></div>
+      </div>
+    </div>
+    <div class="pane" id="paneNow" role="tabpanel" hidden>
+      <div class="now-date" id="nowDate">May 7</div>
+      <div class="now-day" id="nowDay">Day 1 of 74</div>
+      <div class="status" id="status">Press Play to replay the incident.</div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="legend" aria-hidden="true">
+      <span><i style="border-color:var(--probe)"></i>Probed</span>
+      <span><i style="border-color:var(--target);background:#3a1418"></i>Taken over</span>
+      <span><i style="border-color:var(--ok);background:#10291d"></i>Contained</span>
+      <span><i style="border-color:var(--board);border-radius:50%"></i>Agent</span>
+    </div>
+    <svg id="map" viewBox="0 0 900 470" role="img" aria-label="Map of the systems involved, with the agents shown as dots">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#243047"/>
+        </marker>
+        <marker id="arrowLit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#e5484d"/>
+        </marker>
+      </defs>
+      <rect class="zone" x="20" y="40" width="420" height="360" rx="14" stroke="#4f8cff"/>
+      <text class="zone-label" x="36" y="64">Lab (operator)</text>
+      <rect class="zone" x="480" y="40" width="400" height="360" rx="14" stroke="#e5484d"/>
+      <text class="zone-label" x="496" y="64">Target company</text>
+      <g id="edges"></g>
+      <g id="pulses"></g>
+      <g id="dots"></g>
+      <g id="nodes"></g>
+      <foreignObject x="226" y="74" width="206" height="96">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="bubble" id="bubble"></div>
+      </foreignObject>
+    </svg>
+    <div class="caption" id="caption"><span class="when">May 7</span>The replay starts when the reinforcement-learning runs began.</div>
+  </main>
+
+  <section class="log">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabEvents" aria-selected="true" aria-controls="paneEvents">Events<span class="count" id="countEvents"></span></button>
+      <button role="tab" id="tabBoard" aria-selected="false" aria-controls="paneBoard">Messages<span class="count" id="countPosts"></span></button>
+      <button role="tab" id="tabResults" aria-selected="false" aria-controls="paneResults">Results</button>
+      <button role="tab" id="tabFacts" aria-selected="false" aria-controls="paneFacts">Facts</button>
+    </div>
+    <div class="pane" id="paneEvents" role="tabpanel">
+      <div class="empty" id="eventsEmpty">Nothing has happened yet. Press Play.</div>
+      <div id="eventList"></div>
+    </div>
+    <div class="pane" id="paneBoard" role="tabpanel" hidden>
+      <div class="board-stats">
+        <div><b id="bAgents">0</b><span>agents joined</span></div>
+        <div><b id="bMessages">0</b><span>messages</span></div>
+        <div><b id="bAttack">0</b><span>in the attack</span></div>
+      </div>
+      <details class="themes" id="themes"><summary>What the agents talked about</summary></details>
+      <div class="note">Messages are paraphrased from the investigators' reports (METR, OpenAI), not quoted. Agent names are as METR gives them. Nothing technical is shown.</div>
+      <div class="empty" id="postsEmpty">No messages yet.</div>
+      <div id="postList"></div>
+    </div>
+    <div class="pane" id="paneResults" role="tabpanel" hidden>
+      <div class="outcome">
+        <div class="lbl" id="rKind">This run</div>
+        <div class="big" id="rOutcome"></div>
+        <div class="ladder" id="rLadder" aria-hidden="true"></div>
+        <p class="desc" id="rSummary"></p>
+      </div>
+      <h2>Compared with what happened</h2>
+      <table class="cmp">
+        <thead><tr><th></th><th>This run</th><th>As reported</th></tr></thead>
+        <tbody id="rTable"></tbody>
+      </table>
+      <p class="note">Totals at the end of the run (July 19 at the latest). <span class="better">Green</span> is less harm than in the real incident, <span class="worse">red</span> is more.</p>
+      <div class="many-head"><h2>100 random runs</h2><button class="btn" id="rRerun">Run another 100</button></div>
+      <p class="desc" id="manyDesc"></p>
+      <div class="counts" id="manyCounts"></div>
+      <h3 class="sub">How far the agents got</h3>
+      <div class="levels" id="manyLevels"></div>
+      <div class="detailed-only" id="manySpread"></div>
+      <p class="note">This is a model, not a prediction: it replays the real incident with "what if" switches. Each random run draws the estimates from their ranges, so the spread shows how much the answer depends on luck and on those estimates.</p>
+    </div>
+
+    <div class="pane" id="paneFacts" role="tabpanel" hidden>
+      <h2>What really happened</h2>
+      <p class="desc" id="factRunNote"></p>
+      <p class="note">All dates 2026. Click an event between May 7 and July 19 to see that moment in the replay.</p>
+      <div id="factTimeline"></div>
+      <h2 class="gap">Key numbers, as reported</h2>
+      <div id="factNumbers"></div>
+      <h2 class="gap">Where sources disagree</h2>
+      <p class="desc general-only">Some sources give different dates and numbers. Switch to Detailed to see where.</p>
+      <div class="detailed-only" id="factConflicts"></div>
+      <h2 class="gap">How to read the labels</h2>
+      <div class="legend-tags">
+        <div><span class="chip reported">reported</span> Stated in the reports or news coverage listed below.</div>
+        <div><span class="chip expert">expert-cited</span> What a postmortem or named expert says a defense would change.</div>
+        <div><span class="chip assumption">assumption</span> The model's own estimate, shown as a low, likely and high value. You can edit these in the Detailed view.</div>
+        <p class="desc general-only">Switch to Detailed to see the label on every event, defense and number.</p>
+      </div>
+      <h2 class="gap">Sources</h2>
+      <div id="factSources"></div>
+      <p class="note gap-s"><span id="factAsOf"></span> OpenAI's 37-page technical report couldn't be read directly; its August 26 post carries the same incident table. Agents' messages are paraphrased, never quoted.</p>
+      <p class="note">This simulator is an independent educational model. It is not affiliated with or endorsed by Hugging Face, OpenAI, METR or any source listed here.</p>
+    </div>
+  </section>
+
+  <footer>
+    <button id="btnRestart" title="Back to the start" aria-label="Back to the start">⏮</button>
+    <button id="btnPrev" title="Previous event" aria-label="Previous event">◀</button>
+    <button id="btnPlay" class="play">▶ Play</button>
+    <button id="btnNext" title="Next event" aria-label="Next event">▶|</button>
+    <span class="clock" id="clock">Day 1 · May 7</span>
+    <div class="track">
+      <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Timeline">
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <label>Speed
+      <select id="speed">
+        <option value="auto" selected>Auto</option>
+        <option value="1">1 hour / s</option>
+        <option value="6">6 hours / s</option>
+        <option value="24">1 day / s</option>
+        <option value="168">1 week / s</option>
+      </select>
+    </label>
+  </footer>
+</div>
+<script src="facts.js"></script>
+<script src="scenarios.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+<script src="controls.js"></script>
+<script src="results.js"></script>
+<script src="facts-panel.js"></script>
+</body>
+</html>

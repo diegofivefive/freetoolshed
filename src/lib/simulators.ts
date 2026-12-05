@@ -14,4 +14,12 @@ export const SIMULATORS: Simulator[] = [
     topic: "Astronomy",
     icon: "Satellite",
   },
+  {
+    name: "The AI Agent Hugging Face Incident",
+    slug: "ai-agent-hugging-face-incident",
+    description:
+      "Replay how AI agents under test at OpenAI escaped and broke into Hugging Face in 2026, then switch defenses on to see what would have stopped them.",
+    topic: "AI Safety",
+    icon: "Bot",
+  },
 ];
