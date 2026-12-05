@@ -26,7 +26,7 @@
   ];
   var W = 170, H = 44;
   var byId = {};
-  NODES.forEach(function (n) { n.label = FACTS.nodes[n.id].label; byId[n.id] = n; });
+  NODES.forEach(function (n) { n.info = FACTS.nodes[n.id]; n.label = n.info.label; byId[n.id] = n; });
 
   function el(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
@@ -56,7 +56,15 @@
   NODES.forEach(function (n) {
     var g = el("g", { class: "node", "data-id": n.id }, $("nodes"));
     el("rect", { x: n.x - W / 2, y: n.y - H / 2, width: W, height: H, rx: 8 }, g);
-    el("text", { x: n.x, y: n.y }, g).textContent = n.label;
+    // Name as the sources give it, with a short role line under it.
+    var role = n.info.role;
+    el("text", { class: "name", x: n.x, y: role ? n.y - 7 : n.y }, g).textContent = n.label;
+    if (role) el("text", { class: "role", x: n.x, y: n.y + 9 }, g).textContent = role;
+    var tip = n.label + (role ? " — " + role : "");
+    if (n.info.note) tip += ". " + n.info.note;
+    if (n.info.src) tip += "\nSources: " + n.info.src.map(function (id) { return FACTS.sources[id].publisher; })
+      .filter(function (p, i, a) { return a.indexOf(p) === i; }).join(", ");
+    el("title", {}, g).textContent = tip;
     nodeEls[n.id] = g;
   });
 
@@ -230,7 +238,7 @@
       if (e.step === "egress") s = "Agents can reach the internet.";
       if (e.step === "pipeline") s = "Agents are inside Hugging Face's systems.";
       if (e.kind === "evicted") s = "Hugging Face has cut the agents off.";
-      if (e.kind === "stop") s = "The lab has stopped the runs. The agents are stopped.";
+      if (e.kind === "stop") s = "OpenAI has stopped the runs. The agents are stopped.";
       if (e.kind === "end") s = "End of the modeled period: OpenAI's alert stopped the real runs.";
     });
     return s;

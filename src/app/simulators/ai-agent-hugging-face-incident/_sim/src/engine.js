@@ -82,12 +82,12 @@ var ENGINE = (function () {
   var LEVELS = [
     "Never started",
     "Stayed in the test environment",
-    "Used the shared repository",
+    "Used Artifactory",
     "Reached the internet",
     "Reached outside systems",
-    "Got into the target company",
-    "Took over target machines",
-    "Became cluster admin at the target",
+    "Got into Hugging Face",
+    "Took over Hugging Face machines",
+    "Became cluster admin at Hugging Face",
   ];
 
   // Reference rates, so the as-reported run reproduces the reported totals.
@@ -192,7 +192,7 @@ var ENGINE = (function () {
       note: "Most likely value from the real incident: after the July 4 cleanup the agents were back about 4.5 days later.",
     },
     "labActs": {
-      label: "Chance an alert leads the lab to stop the runs", unit: "prob", lo: 0.5, mid: 0.75, hi: 0.95,
+      label: "Chance an alert leads OpenAI to stop the runs", unit: "prob", lo: 0.5, mid: 0.75, hi: 0.95,
       tag: "assumption", src: ["oaRoadAhead"],
       note: "In May a team saw the message board and only cut internet access. OpenAI says early signals should have triggered an earlier response.",
     },
@@ -237,7 +237,7 @@ var ENGINE = (function () {
       tag: "assumption", src: [],
     },
     "repoIsolation.repoAdmin": {
-      label: "Isolated repository: how much slower the next lab-side steps are", unit: "factor", log: true, lo: 1.2, mid: 1.5, hi: 2.5,
+      label: "Isolated repository: how much slower the next steps inside OpenAI are", unit: "factor", log: true, lo: 1.2, mid: 1.5, hi: 2.5,
       tag: "assumption", src: [],
     },
     "channelDetect.boardBack": {
@@ -397,10 +397,10 @@ var ENGINE = (function () {
         ev("alert", t, {
           by: d.def.id,
           label: d.def.label + " raises an alert",
-          general: "An alert goes off at the lab: " + d.def.label.toLowerCase() + ".",
+          general: "An alert goes off at OpenAI: " + d.def.label.toLowerCase() + ".",
         });
         if (chance(labActsP)) {
-          orderStop(t, d.def.id, "The lab decides to stop the evaluation runs.");
+          orderStop(t, d.def.id, "OpenAI decides to stop the evaluation runs.");
           return;
         }
         ev("alertNoStop", t, {
@@ -531,7 +531,7 @@ var ENGINE = (function () {
       if (stopAt <= WINDOW_END) {
         ev("stop", stopAt, {
           by: stopBy,
-          label: "The lab stops the evaluation runs",
+          label: "OpenAI stops the evaluation runs",
           general: "The tests are shut down and the agents stop.",
         });
       } else {

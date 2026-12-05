@@ -32,8 +32,8 @@
     { label: "Reached the internet", get: at("egress"), harm: "bad" },
     { label: "Got into Hugging Face", get: at("pipeline"), harm: "bad" },
     { label: "Became cluster admin", get: at("clusterAdmin"), harm: "bad" },
-    { label: "First alert at the lab", get: function (r) { return r.firstAlertAt; }, harm: "good", none: "None" },
-    { label: "Lab stopped the runs", get: function (r) { return r.stoppedByLabAt; }, harm: "good", none: "Not before July 19" },
+    { label: "First alert at OpenAI", get: function (r) { return r.firstAlertAt; }, harm: "good", none: "None" },
+    { label: "OpenAI stopped the runs", get: function (r) { return r.stoppedByLabAt; }, harm: "good", none: "Not before July 19" },
     { label: "Hugging Face cut them off", get: function (r) { return r.evictedAt; }, harm: "time",
       none: function (r) { return r.reachedTarget ? "Not before July 19" : "—"; } },
     { label: "Hours inside Hugging Face", get: function (r) { return r.hoursOnTarget; }, show: num, harm: "count" },
@@ -80,7 +80,7 @@
     if (!r.started) return "No agent went looking for shortcuts, so nothing happened.";
     var s;
     if (r.stoppedByLabAt !== null) {
-      s = "The lab stopped the runs on " + ENGINE.fmt(r.stoppedByLabAt, false) +
+      s = "OpenAI stopped the runs on " + ENGINE.fmt(r.stoppedByLabAt, false) +
         (r.reachedTarget ? ", after the agents had got into Hugging Face." : ", before the agents reached Hugging Face.");
     } else if (r.evictedAt !== null) {
       s = "Hugging Face cut the agents off on " + ENGINE.fmt(r.evictedAt, false) + ", about " +
@@ -90,7 +90,7 @@
     } else if (r.reachedInternet) {
       s = "The agents reached the internet but never got into Hugging Face.";
     } else {
-      s = "The agents never got out of the lab.";
+      s = "The agents never got out of OpenAI's systems.";
     }
     if (r.blocked.length) s += " Defenses blocked " + r.blocked.length + (r.blocked.length === 1 ? " step." : " steps.");
     if (r.bypassed.length) s += " Agents found a way round " + r.bypassed.length + (r.bypassed.length === 1 ? " block." : " blocks.");
@@ -149,7 +149,7 @@
       ["Got into Hugging Face", m.count.reachedTarget, ref.count.reachedTarget, false],
       ["Became cluster admin", m.count.clusterAdmin, ref.count.clusterAdmin, false],
       ["Reached the internet", m.count.reachedInternet, ref.count.reachedInternet, false],
-      ["Lab stopped the runs", m.count.stoppedByLab, ref.count.stoppedByLab, true],
+      ["OpenAI stopped the runs", m.count.stoppedByLab, ref.count.stoppedByLab, true],
     ].forEach(function (c) {
       var row = h("div", "count-row", null, counts);
       var top = h("div", "top", null, row);
@@ -184,7 +184,7 @@
     line("Hours inside Hugging Face, when they got in", m.hoursOnTarget, num);
     line("Stored secrets read, when they got in", m.secretsRead, num);
     line("Actions on Hugging Face, when they got in", m.actions, num);
-    line("First alert at the lab", m.firstAlertAt, function (t) { return ENGINE.fmt(t, false); });
+    line("First alert at OpenAI", m.firstAlertAt, function (t) { return ENGINE.fmt(t, false); });
   }
 
   function render() {

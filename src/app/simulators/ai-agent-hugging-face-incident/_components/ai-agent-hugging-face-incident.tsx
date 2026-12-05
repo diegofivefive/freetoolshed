@@ -11,7 +11,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
       "The simulator opens on the incident as reported, starting May 7, 2026. Press Play to follow the agents day by day, or press the space bar.",
     steps: [
       "Press Play and watch the map: dashed amber means probed, red means taken over, green means contained.",
-      "The dots are the agents. They gather around the shared repository while their message board is up and peel off toward Hugging Face as they join the attack.",
+      "The dots are the agents. They gather around Artifactory, the shared repository, while their message board is up and peel off toward Hugging Face as they join the attack.",
       "Use the arrow buttons to step from one event to the next, or drag the timeline. Speed \"Auto\" gives each stretch between events about two seconds.",
     ],
   },
@@ -20,8 +20,8 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     content:
       "Pick a preset in the Scenario tab, or build your own. Any change re-runs the model straight away and keeps the replay at the same moment, so you can compare.",
     steps: [
-      "Choose a preset such as Air-gapped evaluation, Monitoring on or Hardened target.",
-      "Switch defenses on or off. There are eight at the lab and six at the target.",
+      "Choose a preset such as Air-gapped evaluation, Monitoring on or Hardened Hugging Face.",
+      "Switch defenses on or off. There are eight at OpenAI and six at Hugging Face.",
       "Change the swarm size (1 to 2,400 agents), the share of impossible tasks, or turn off the message board.",
     ],
   },

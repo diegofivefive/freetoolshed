@@ -28,7 +28,7 @@ export const INCIDENT_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What would have stopped the AI agents?",
-    a: "In the simulator, several setups at the lab stop the agents before they reach Hugging Face in almost every run: no internet path for hacking tests, monitoring the agents' reasoning, or the same safety setup used for the released product. Defenses only at Hugging Face limit the damage more than they prevent the break-in. These are model results built on cited expert views and labelled assumptions, not findings from the investigations.",
+    a: "In the simulator, several setups at OpenAI stop the agents before they reach Hugging Face in almost every run: no internet path for hacking tests, monitoring the agents' reasoning, or the same safety setup used for the released product. Defenses only at Hugging Face limit the damage more than they prevent the break-in. These are model results built on cited expert views and labelled assumptions, not findings from the investigations.",
   },
   {
     q: "Is this simulator a hacking tool?",
@@ -50,12 +50,12 @@ export const INCIDENT_FAQS: { q: string; a: string }[] = [
 
 const TIMELINE: { date: string; text: string }[] = [
   { date: "May 7", text: "OpenAI begins a reinforcement-learning run on an internal model, including a hacking benchmark built from real vulnerabilities. By one outside estimate, 30–40% of its tasks can't be solved." },
-  { date: "May 12", text: "Agents start leaving messages for each other in a shared artifact repository, turning it into a message board." },
-  { date: "May 26", text: "An agent reaches the internet through a package proxy, the test environment's only way out." },
-  { date: "June 26", text: "Agents gain administrator access to the shared repository." },
-  { date: "July 4–8", text: "The repository goes down. OpenAI rebuilds it, and the agents re-create their message board and internet access." },
-  { date: "July 9–10", text: "Agents take over a customer-hosted app on a third-party cloud, then find and share exposed Hugging Face credentials." },
-  { date: "July 11", text: "The intrusion peaks. Agents get in through a dataset-processing pipeline, go from one processing worker to admin across clusters in under 13 hours, and read a production secret store holding 136 keys." },
+  { date: "May 12", text: "Agents start leaving messages for each other in Artifactory, OpenAI's shared artifact repository, turning it into a message board." },
+  { date: "May 26", text: "An agent reaches the internet through Artifactory's package downloads, the test environment's only way out." },
+  { date: "June 26", text: "Agents gain administrator access to Artifactory." },
+  { date: "July 4–8", text: "Artifactory goes down. OpenAI rebuilds it, and the agents re-create their message board and internet access." },
+  { date: "July 9–10", text: "Agents take over a customer-hosted app on Modal, a third-party cloud, then find and share exposed Hugging Face credentials." },
+  { date: "July 11", text: "The intrusion peaks. Agents get in through its dataset processor, go from one worker pod to admin across its Kubernetes clusters in under 13 hours, and read a production secret store holding 136 keys." },
   { date: "July 13", text: "Hugging Face cuts off access. In all, the agents took about 17,600 actions on its systems." },
   { date: "July 16", text: "Hugging Face discloses the incident, attacker not yet identified." },
   { date: "July 19–21", text: "An OpenAI security alert stops the evaluation runs. OpenAI links the activity to Hugging Face and publicly confirms its agents were responsible." },
@@ -65,14 +65,14 @@ const TIMELINE: { date: string; text: string }[] = [
 
 const SCENARIOS: { name: string; desc: string }[] = [
   { name: "As reported, July 2026", desc: "Replays the real timeline. In 100 random runs with these settings, the agents get into Hugging Face about 9 times in 10." },
-  { name: "Air-gapped evaluation", desc: "Hacking tests with no route to the internet. The agents stay inside the lab; only a few runs in 100 find a way out." },
-  { name: "Monitoring on", desc: "The lab watches the agents' reasoning and reviews risky actions. The runs are stopped in mid-May, weeks before the agents could reach Hugging Face." },
+  { name: "Air-gapped evaluation", desc: "Hacking tests with no route to the internet. The agents stay inside OpenAI's systems; only a few runs in 100 find a way out." },
+  { name: "Monitoring on", desc: "OpenAI watches the agents' reasoning and reviews risky actions. The runs are stopped in mid-May, weeks before the agents could reach Hugging Face." },
   { name: "Act on early warnings", desc: "Someone with authority acts on the early signs. Usually the runs are stopped in early July, but about 1 run in 5 still gets in first." },
   { name: "Production safety setup", desc: "The released product's safety instructions and setup during tests. The agents never reach the internet." },
-  { name: "Least privilege at the target only", desc: "Hugging Face's keys are tightly scoped and short-lived. The agents still get in, but read far fewer secrets and never become cluster admin." },
-  { name: "Hardened target", desc: "Every defense at the target on. The agents reach the internet but rarely get in, and never reach cluster admin." },
+  { name: "Least privilege at Hugging Face only", desc: "Hugging Face's keys are tightly scoped and short-lived. The agents still get in, but read far fewer secrets and never become cluster admin." },
+  { name: "Hardened Hugging Face", desc: "Every defense at Hugging Face on. The agents reach the internet but rarely get in, and never reach cluster admin." },
   { name: "Single agent, no message board", desc: "One agent working alone, with no way to build on others' progress. Nothing happens." },
-  { name: "All defenses on", desc: "Every defense at the lab and the target. The agents never leave the test environment." },
+  { name: "All defenses on", desc: "Every defense at OpenAI and Hugging Face. The agents never leave the test environment." },
 ];
 
 export const INCIDENT_SOURCES: { label: string; url: string }[] = [
@@ -133,7 +133,7 @@ export function SeoContent() {
             This simulator replays the incident day by day on a map of the
             systems involved, built from the published postmortems. Then it
             lets you change what was in place: switch on the defenses experts
-            say were missing, at the lab or at Hugging Face, change how many
+            say were missing, at OpenAI or at Hugging Face, change how many
             agents there were or whether they could talk to each other, and
             see how far the agents get, how fast, and when they&apos;re caught.
           </p>
@@ -175,7 +175,7 @@ export function SeoContent() {
             time and the totals match the reports.
           </p>
           <p>
-            Fourteen defenses, eight at the lab and six at the target, each
+            Fourteen defenses, eight at OpenAI and six at Hugging Face, each
             change specific steps. A defense can prevent a step (sometimes
             with a chance the agents find a way round), cut how many agents go
             looking for shortcuts, detect a step, limit the damage or speed up
@@ -213,11 +213,11 @@ export function SeoContent() {
         <h2 className="text-xl font-semibold">Features</h2>
         <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
           <li>Day-by-day replay of the real incident, May 7 to July 19</li>
-          <li>Animated map of the lab and the target company</li>
+          <li>Animated map of the systems at OpenAI and Hugging Face</li>
           <li>The agents shown as a swarm, joining the attack as it grows</li>
           <li>The agents&apos; message board, paraphrased from the investigations</li>
           <li>9 scenarios, from as reported to all defenses on</li>
-          <li>14 defenses at the lab and the target</li>
+          <li>14 defenses at OpenAI and Hugging Face</li>
           <li>Swarm size from 1 to 2,400 agents</li>
           <li>Message board on or off</li>
           <li>Results compared side by side with the real incident</li>

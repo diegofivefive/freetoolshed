@@ -89,6 +89,9 @@
   .zone-label { font-size: 12px; fill: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
   .node rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
   .node text { fill: #9aa6ba; font-size: 12px; text-anchor: middle; dominant-baseline: middle; transition: fill .4s; }
+  .node text.name { font-weight: 600; }
+  .node text.role { font-size: 10px; fill: #6b778c; font-weight: 400; }
+  .node.probed text.role, .node.compromised text.role, .node.contained text.role { opacity: .75; }
   .node.probed rect { stroke: var(--probe); stroke-dasharray: 5 3; }
   .node.probed text { fill: var(--text); }
   .node.compromised rect { fill: #3a1418; stroke: var(--target); }
@@ -308,11 +311,11 @@
           <span class="hint">Agents can leave notes for each other and build on each other's progress.</span></span></label>
       </div>
       <div class="ctl-sec">
-        <h2>Defenses at the lab</h2>
+        <h2>Defenses at OpenAI</h2>
         <div id="defLab"></div>
       </div>
       <div class="ctl-sec">
-        <h2>Defenses at the target</h2>
+        <h2>Defenses at Hugging Face</h2>
         <div id="defTarget"></div>
       </div>
       <div class="ctl-sec">
@@ -355,9 +358,9 @@
         </marker>
       </defs>
       <rect class="zone" x="20" y="40" width="420" height="360" rx="14" stroke="#4f8cff"/>
-      <text class="zone-label" x="36" y="64">Lab (operator)</text>
+      <text class="zone-label" x="36" y="64">OpenAI</text>
       <rect class="zone" x="480" y="40" width="400" height="360" rx="14" stroke="#e5484d"/>
-      <text class="zone-label" x="496" y="64">Target company</text>
+      <text class="zone-label" x="496" y="64">Hugging Face</text>
       <g id="edges"></g>
       <g id="pulses"></g>
       <g id="dots"></g>

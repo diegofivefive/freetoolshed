@@ -94,7 +94,7 @@
     var r = run.results, real = realHours(e);
     var stoppedFirst = r.stoppedByLabAt !== null && real > r.stoppedByLabAt;
     if (e.step === "labStop") {
-      if (r.stoppedByLabAt !== null) return ["better", "The lab stopped the runs on " + ENGINE.fmt(r.stoppedByLabAt, false) + ", " + days(r.stoppedByLabAt - real) + "."];
+      if (r.stoppedByLabAt !== null) return ["better", "OpenAI stopped the runs on " + ENGINE.fmt(r.stoppedByLabAt, false) + ", " + days(r.stoppedByLabAt - real) + "."];
       return ["", "No earlier stop: the runs went on to July 19."];
     }
     if (e.step === "evicted") {
@@ -109,7 +109,7 @@
         "Happened on " + ENGINE.fmt(at, false) + ", " + d + "."];
     }
     if (r.blocked.indexOf(e.step) >= 0) return ["better", "Blocked by a defense."];
-    if (stoppedFirst) return ["better", "Didn't happen: the lab had already stopped the runs."];
+    if (stoppedFirst) return ["better", "Didn't happen: OpenAI had already stopped the runs."];
     var cause = blockedBefore(e.step, r);
     if (cause) return ["better", "Didn't happen: an earlier step was blocked (" + lower(STEP[cause].label) + ")."];
     if (!r.started) return ["better", "Didn't happen: no agent went looking for shortcuts."];

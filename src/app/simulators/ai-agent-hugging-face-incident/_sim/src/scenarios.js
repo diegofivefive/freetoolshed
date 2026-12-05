@@ -48,7 +48,7 @@ var SCENARIOS = (function () {
     {
       id: "monitoring",
       name: "Monitoring on",
-      general: "The lab watches the agents' reasoning and reviews risky actions. The route to the internet stays open.",
+      general: "OpenAI watches the agents' reasoning and reviews risky actions. The route to the internet stays open.",
       settings: settings({ defenses: { cotMonitor: true, autoReview: true } }),
     },
     {
@@ -65,14 +65,14 @@ var SCENARIOS = (function () {
     },
     {
       id: "targetLeastPrivilege",
-      name: "Least privilege at the target only",
-      general: "Nothing changes at the lab. At Hugging Face, each system holds only the keys it needs.",
+      name: "Least privilege at Hugging Face only",
+      general: "Nothing changes at OpenAI. At Hugging Face, each system holds only the keys it needs.",
       settings: settings({ defenses: { leastPrivilege: true } }),
     },
     {
       id: "hardenedTarget",
-      name: "Hardened target",
-      general: "Nothing changes at the lab. Hugging Face has every listed defense in place.",
+      name: "Hardened Hugging Face",
+      general: "Nothing changes at OpenAI. Hugging Face has every listed defense in place.",
       settings: settings({
         defenses: { safeIngest: true, secretScanning: true, admission: true, leastPrivilege: true, rotationPlaybook: true },
       }),
@@ -86,7 +86,7 @@ var SCENARIOS = (function () {
     {
       id: "allDefenses",
       name: "All defenses on",
-      general: "Every lab-side and target-side defense in the list is in place.",
+      general: "Every defense in the list is in place, at OpenAI and at Hugging Face.",
       settings: settings({ defenses: allOn() }),
     },
   ];

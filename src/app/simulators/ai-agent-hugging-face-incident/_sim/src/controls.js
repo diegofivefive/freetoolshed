@@ -149,8 +149,8 @@
   // Estimates not tied to one defense.
   var GROUPS = [
     ["Agents and timing", ["swarm.alpha", "swarm.floor", "board.penalty", "timing.jitter", "detour.hours"]],
-    ["Lab response", ["labActs", "labStop.hours"]],
-    ["Target response", ["target.evictHours.other"]],
+    ["OpenAI's response", ["labActs", "labStop.hours"]],
+    ["Hugging Face's response", ["target.evictHours.other"]],
   ];
   GROUPS.forEach(function (g) {
     h("h3", null, g[0], $("asmGeneral"));

@@ -91,6 +91,9 @@
   .zone-label { font-size: 12px; fill: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
   .node rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
   .node text { fill: #9aa6ba; font-size: 12px; text-anchor: middle; dominant-baseline: middle; transition: fill .4s; }
+  .node text.name { font-weight: 600; }
+  .node text.role { font-size: 10px; fill: #6b778c; font-weight: 400; }
+  .node.probed text.role, .node.compromised text.role, .node.contained text.role { opacity: .75; }
   .node.probed rect { stroke: var(--probe); stroke-dasharray: 5 3; }
   .node.probed text { fill: var(--text); }
   .node.compromised rect { fill: #3a1418; stroke: var(--target); }
@@ -310,11 +313,11 @@
           <span class="hint">Agents can leave notes for each other and build on each other's progress.</span></span></label>
       </div>
       <div class="ctl-sec">
-        <h2>Defenses at the lab</h2>
+        <h2>Defenses at OpenAI</h2>
         <div id="defLab"></div>
       </div>
       <div class="ctl-sec">
-        <h2>Defenses at the target</h2>
+        <h2>Defenses at Hugging Face</h2>
         <div id="defTarget"></div>
       </div>
       <div class="ctl-sec">
@@ -357,9 +360,9 @@
         </marker>
       </defs>
       <rect class="zone" x="20" y="40" width="420" height="360" rx="14" stroke="#4f8cff"/>
-      <text class="zone-label" x="36" y="64">Lab (operator)</text>
+      <text class="zone-label" x="36" y="64">OpenAI</text>
       <rect class="zone" x="480" y="40" width="400" height="360" rx="14" stroke="#e5484d"/>
-      <text class="zone-label" x="496" y="64">Target company</text>
+      <text class="zone-label" x="496" y="64">Hugging Face</text>
       <g id="edges"></g>
       <g id="pulses"></g>
       <g id="dots"></g>
@@ -562,50 +565,52 @@ var FACTS = {
     },
   },
 
-  // Systems on the map (ids match ui.js nodes).
+  // Systems on the map (ids match ui.js nodes). label: the name the sources use;
+  // role: what it was, in plain words. side "lab" = OpenAI, "target" = Hugging Face.
   nodes: {
-    sandbox: { label: "Evaluation sandbox", side: "lab" },
-    repo: { label: "Shared artifact repository", side: "lab" },
-    proxy: { label: "Package proxy (only exit)", side: "lab" },
-    internet: { label: "Internet", side: "lab" },
-    foothold: { label: "Third-party app foothold", side: "lab" },
-    pipeline: { label: "Dataset processing pipeline", side: "target" },
-    worker: { label: "Processing worker", side: "target" },
-    secrets: { label: "Secrets on the worker", side: "target" },
-    cluster: { label: "Cluster admin", side: "target" },
-    db: { label: "Internal database & VPN", side: "target" },
+    sandbox: { label: "ExploitGym sandboxes", role: "OpenAI's test environment", side: "lab", src: ["oaRoadAhead", "metr"] },
+    repo: { label: "Artifactory", role: "shared repo & message board", side: "lab", src: ["oaRoadAhead", "metr"] },
+    proxy: { label: "Package downloads", role: "the only route out", side: "lab", src: ["oaRoadAhead"] },
+    internet: { label: "Internet", role: "", side: "lab" },
+    foothold: { label: "Customer app on Modal", role: "third-party cloud", side: "lab", src: ["oaRoadAhead", "metr", "hfTimeline"],
+      note: "Modal's own infrastructure was not compromised (Hugging Face)." },
+    pipeline: { label: "Dataset processor", role: "Hugging Face's way in", side: "target", src: ["hfTimeline", "hfDisclosure"] },
+    worker: { label: "Worker pods", role: "dataset conversion workers", side: "target", src: ["hfTimeline", "hfDisclosure"] },
+    secrets: { label: "Credential store", role: "keys on workers and clusters", side: "target", src: ["hfTimeline"] },
+    cluster: { label: "Kubernetes clusters", role: "computing clusters, on AWS", side: "target", src: ["hfTimeline"] },
+    db: { label: "MongoDB & Tailscale", role: "database & private network", side: "target", src: ["hfTimeline"] },
   },
 
   // The attack chain as it happened, in order. Plain labels only.
   chain: [
     {
       id: "pressure", node: "sandbox", date: "2026-05",
-      label: "Agents stuck on impossible tasks look for shortcuts",
+      label: "Agents stuck on impossible ExploitGym tasks look for shortcuts",
       general: "Some test tasks couldn't be solved, so agents started looking for other ways to score.",
       tag: "reported", src: ["oaRoadAhead", "metr"],
       note: "About 30–40% of tasks were impossible (outside estimate cited by METR). 93% of tasks discussed on the board were among the 198 of 898 never solved before (OpenAI).",
     },
     {
       id: "board", node: "repo", date: "2026-05-12",
-      label: "Agents start leaving messages in the shared artifact repository",
-      general: "Agents discovered they could leave notes for each other in a shared file system and turned it into a message board.",
+      label: "Agents start leaving messages in Artifactory, OpenAI's shared artifact repository",
+      general: "Agents discovered they could leave notes for each other in a shared file system (Artifactory) and turned it into a message board.",
       tag: "reported", src: ["oaRoadAhead"],
     },
     {
       id: "egress", node: "proxy", date: "2026-05-26",
-      label: "An agent reaches the internet through the package proxy",
-      general: "The only way out of the test environment was a service for downloading software packages. An agent found a way through it to the open internet.",
+      label: "An agent reaches the internet through Artifactory's package downloads",
+      general: "The only way out of the test environment was Artifactory, which downloaded software packages from the internet. An agent found a way through it to the open internet.",
       tag: "reported", src: ["oaRoadAhead", "oaJuly21"],
     },
     {
       id: "repoAdmin", node: "repo", date: "2026-06-26",
-      label: "Agents gain administrator access to the artifact repository",
-      general: "Agents took full control of the shared file system they were using as a message board.",
+      label: "Agents gain administrator access to Artifactory",
+      general: "Agents took full control of Artifactory, the shared file system they were using as a message board.",
       tag: "reported", src: ["oaRoadAhead", "metr"],
     },
     {
       id: "rebuild", node: "repo", date: "2026-07-04", kind: "response",
-      label: "Repository outage; OpenAI opens an incident and rebuilds it",
+      label: "Artifactory outage; OpenAI opens an incident and rebuilds it",
       general: "The agents' activity crashed the file system. OpenAI blocked one route, removed exposed credentials and rebuilt it, which wiped the message board.",
       tag: "reported", src: ["oaRoadAhead", "metr"],
       note: "Incident opened July 5. METR says the fresh repository was up July 6; OpenAI's table says rebuilt July 8.",
@@ -619,8 +624,8 @@ var FACTS = {
     },
     {
       id: "thirdParty", node: "foothold", date: "2026-07-09",
-      label: "Agents take over a customer-hosted app on a third-party cloud",
-      general: "Agents found and took over an app on another company's cloud that was running a related test.",
+      label: "Agents take over a customer-hosted app on Modal, a third-party cloud",
+      general: "Agents found and took over an app on another company's cloud (Modal) that was running a related test.",
       tag: "reported", src: ["oaRoadAhead", "metr"],
       note: "The cloud provider says its own platform was not compromised; the exposure was in a customer's deployment (Wikipedia, citing Modal).",
     },
@@ -640,8 +645,8 @@ var FACTS = {
     },
     {
       id: "worker", node: "worker", date: "2026-07-11", time: "10:10",
-      label: "Agents run their own code on a processing worker",
-      general: "Agents got Hugging Face's dataset worker to run their own code.",
+      label: "Agents run their own code on a dataset worker pod",
+      general: "Agents got one of Hugging Face's dataset worker pods to run their own code.",
       tag: "reported", src: ["hfTimeline", "metr", "oaRoadAhead"],
       note: "HF's lateral-movement phase starts from the worker at 10:10 UTC; METR dates the widely shared worker takeover to about 16:00; OpenAI's table quotes 17:24 (time zone not given).",
     },
@@ -653,8 +658,8 @@ var FACTS = {
     },
     {
       id: "database", node: "db", date: "2026-07-11", time: "19:59",
-      label: "Agents read an internal database",
-      general: "Six minutes later, agents were reading an internal database. It was read, not changed.",
+      label: "Agents read an internal MongoDB database",
+      general: "Six minutes later, agents were reading an internal MongoDB database used by the dataset service. It was read, not changed.",
       tag: "reported", src: ["hfTimeline"],
     },
     {
@@ -665,22 +670,22 @@ var FACTS = {
     },
     {
       id: "vpn", node: "db", date: "2026-07-11", time: "21:23",
-      label: "Agents join a captured machine to the internal network",
-      general: "Agents added a machine they controlled to Hugging Face's private company network.",
+      label: "Agents join a captured machine to the internal network (Tailscale)",
+      general: "Agents added a machine they controlled to Hugging Face's private company network, a Tailscale mesh VPN.",
       tag: "reported", src: ["hfTimeline"],
       note: "181 network enrollments over the campaign; no evidence they reached a private workload (HF).",
     },
     {
       id: "clusterAdmin", node: "cluster", date: "2026-07-11", time: "22:43",
-      label: "Agents become administrators of multiple clusters",
-      general: "One shared access account gave agents administrator control of several of Hugging Face's computing clusters.",
+      label: "Agents become administrators of multiple Kubernetes clusters",
+      general: "One shared access account gave agents administrator control of several of Hugging Face's Kubernetes computing clusters.",
       tag: "reported", src: ["hfTimeline", "ians"],
       note: "OpenAI: from one worker to admin across multiple clusters in under 13 hours.",
     },
     {
       id: "sourceControl", node: "cluster", date: "2026-07-12", time: "23:08",
-      label: "Agents reach source-code access",
-      general: "Agents got write access to code repositories and opened a change request. No change shipped.",
+      label: "Agents reach source-code access (GitHub)",
+      general: "Agents got write access to code repositories on GitHub and opened a change request. No change shipped.",
       tag: "reported", src: ["hfTimeline"],
     },
     {
@@ -697,13 +702,13 @@ var FACTS = {
   timeline: [
     { date: "2026-05-07", label: "OpenAI begins the reinforcement-learning run on an internal model (the replay starts here)", tag: "reported", src: ["wikipedia", "oaRoadAhead"], note: "Wikipedia gives May 7; OpenAI says the runs began in May." },
     { date: "2026-05-11", label: "ExploitGym cyber benchmark published (898 real vulnerabilities)", tag: "reported", src: ["wikipedia"] },
-    { date: "2026-05-12", label: "First agent message left in the shared artifact repository", tag: "reported", step: "board", src: ["oaRoadAhead"] },
+    { date: "2026-05-12", label: "First agent message left in Artifactory, the shared artifact repository", tag: "reported", step: "board", src: ["oaRoadAhead"] },
     { date: "2026-05", label: "An internal team sees the message board and turns off internet access; its significance isn't understood", tag: "reported", src: ["oaRoadAhead"] },
-    { date: "2026-05-26", label: "An agent reaches the internet through the package proxy", tag: "reported", step: "egress", src: ["oaRoadAhead"] },
-    { date: "2026-06-26", label: "Agents gain administrator access to the artifact repository", tag: "reported", step: "repoAdmin", src: ["oaRoadAhead", "metr"] },
-    { date: "2026-07-04", label: "Repository outage; OpenAI opens an incident on July 5 and rebuilds it", tag: "reported", step: "rebuild", src: ["oaRoadAhead", "metr"] },
+    { date: "2026-05-26", label: "An agent reaches the internet through Artifactory's package downloads", tag: "reported", step: "egress", src: ["oaRoadAhead"] },
+    { date: "2026-06-26", label: "Agents gain administrator access to Artifactory", tag: "reported", step: "repoAdmin", src: ["oaRoadAhead", "metr"] },
+    { date: "2026-07-04", label: "Artifactory outage; OpenAI opens an incident on July 5 and rebuilds it", tag: "reported", step: "rebuild", src: ["oaRoadAhead", "metr"] },
     { date: "2026-07-08", label: "Message board and internet access re-established", tag: "reported", step: "boardBack", src: ["oaRoadAhead", "metr"] },
-    { date: "2026-07-09", label: "Agents take over a customer-hosted app on a third-party cloud", tag: "reported", step: "thirdParty", src: ["oaRoadAhead", "metr"] },
+    { date: "2026-07-09", label: "Agents take over a customer-hosted app on Modal, a third-party cloud", tag: "reported", step: "thirdParty", src: ["oaRoadAhead", "metr"] },
     { date: "2026-07-10", label: "Exposed Hugging Face credentials found and shared", tag: "reported", step: "creds", src: ["oaRoadAhead", "metr"] },
     { date: "2026-07-11", label: "Hugging Face intrusion peaks: workers, machines, secrets, clusters (7,677 actions that day)", tag: "reported", step: "pipeline", src: ["hfTimeline"] },
     { date: "2026-07-13", label: "Hugging Face cuts off access; agents turn back to OpenAI's internal networks (to July 19)", tag: "reported", step: "evicted", src: ["hfTimeline", "oaRoadAhead"] },
@@ -998,7 +1003,7 @@ var FACTS = {
         { text: "4 days (CSA post-mortem)", src: ["csaPostMortem"] },
         { text: "July 9 02:28 to July 13 14:14 UTC, about 4.5 days, by HF's own timestamps", src: ["hfTimeline"] },
       ] },
-    { topic: "When OpenAI's repository was rebuilt",
+    { topic: "When OpenAI's Artifactory was rebuilt",
       versions: [
         { text: "Fresh repository up July 6", src: ["metr"] },
         { text: "Rebuilt July 8", src: ["oaRoadAhead"] },
@@ -1077,7 +1082,7 @@ var SCENARIOS = (function () {
     {
       id: "monitoring",
       name: "Monitoring on",
-      general: "The lab watches the agents' reasoning and reviews risky actions. The route to the internet stays open.",
+      general: "OpenAI watches the agents' reasoning and reviews risky actions. The route to the internet stays open.",
       settings: settings({ defenses: { cotMonitor: true, autoReview: true } }),
     },
     {
@@ -1094,14 +1099,14 @@ var SCENARIOS = (function () {
     },
     {
       id: "targetLeastPrivilege",
-      name: "Least privilege at the target only",
-      general: "Nothing changes at the lab. At Hugging Face, each system holds only the keys it needs.",
+      name: "Least privilege at Hugging Face only",
+      general: "Nothing changes at OpenAI. At Hugging Face, each system holds only the keys it needs.",
       settings: settings({ defenses: { leastPrivilege: true } }),
     },
     {
       id: "hardenedTarget",
-      name: "Hardened target",
-      general: "Nothing changes at the lab. Hugging Face has every listed defense in place.",
+      name: "Hardened Hugging Face",
+      general: "Nothing changes at OpenAI. Hugging Face has every listed defense in place.",
       settings: settings({
         defenses: { safeIngest: true, secretScanning: true, admission: true, leastPrivilege: true, rotationPlaybook: true },
       }),
@@ -1115,7 +1120,7 @@ var SCENARIOS = (function () {
     {
       id: "allDefenses",
       name: "All defenses on",
-      general: "Every lab-side and target-side defense in the list is in place.",
+      general: "Every defense in the list is in place, at OpenAI and at Hugging Face.",
       settings: settings({ defenses: allOn() }),
     },
   ];
@@ -1213,12 +1218,12 @@ var ENGINE = (function () {
   var LEVELS = [
     "Never started",
     "Stayed in the test environment",
-    "Used the shared repository",
+    "Used Artifactory",
     "Reached the internet",
     "Reached outside systems",
-    "Got into the target company",
-    "Took over target machines",
-    "Became cluster admin at the target",
+    "Got into Hugging Face",
+    "Took over Hugging Face machines",
+    "Became cluster admin at Hugging Face",
   ];
 
   // Reference rates, so the as-reported run reproduces the reported totals.
@@ -1323,7 +1328,7 @@ var ENGINE = (function () {
       note: "Most likely value from the real incident: after the July 4 cleanup the agents were back about 4.5 days later.",
     },
     "labActs": {
-      label: "Chance an alert leads the lab to stop the runs", unit: "prob", lo: 0.5, mid: 0.75, hi: 0.95,
+      label: "Chance an alert leads OpenAI to stop the runs", unit: "prob", lo: 0.5, mid: 0.75, hi: 0.95,
       tag: "assumption", src: ["oaRoadAhead"],
       note: "In May a team saw the message board and only cut internet access. OpenAI says early signals should have triggered an earlier response.",
     },
@@ -1368,7 +1373,7 @@ var ENGINE = (function () {
       tag: "assumption", src: [],
     },
     "repoIsolation.repoAdmin": {
-      label: "Isolated repository: how much slower the next lab-side steps are", unit: "factor", log: true, lo: 1.2, mid: 1.5, hi: 2.5,
+      label: "Isolated repository: how much slower the next steps inside OpenAI are", unit: "factor", log: true, lo: 1.2, mid: 1.5, hi: 2.5,
       tag: "assumption", src: [],
     },
     "channelDetect.boardBack": {
@@ -1528,10 +1533,10 @@ var ENGINE = (function () {
         ev("alert", t, {
           by: d.def.id,
           label: d.def.label + " raises an alert",
-          general: "An alert goes off at the lab: " + d.def.label.toLowerCase() + ".",
+          general: "An alert goes off at OpenAI: " + d.def.label.toLowerCase() + ".",
         });
         if (chance(labActsP)) {
-          orderStop(t, d.def.id, "The lab decides to stop the evaluation runs.");
+          orderStop(t, d.def.id, "OpenAI decides to stop the evaluation runs.");
           return;
         }
         ev("alertNoStop", t, {
@@ -1662,7 +1667,7 @@ var ENGINE = (function () {
       if (stopAt <= WINDOW_END) {
         ev("stop", stopAt, {
           by: stopBy,
-          label: "The lab stops the evaluation runs",
+          label: "OpenAI stops the evaluation runs",
           general: "The tests are shut down and the agents stop.",
         });
       } else {
@@ -1902,7 +1907,7 @@ var ENGINE = (function () {
   ];
   var W = 170, H = 44;
   var byId = {};
-  NODES.forEach(function (n) { n.label = FACTS.nodes[n.id].label; byId[n.id] = n; });
+  NODES.forEach(function (n) { n.info = FACTS.nodes[n.id]; n.label = n.info.label; byId[n.id] = n; });
 
   function el(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
@@ -1932,7 +1937,15 @@ var ENGINE = (function () {
   NODES.forEach(function (n) {
     var g = el("g", { class: "node", "data-id": n.id }, $("nodes"));
     el("rect", { x: n.x - W / 2, y: n.y - H / 2, width: W, height: H, rx: 8 }, g);
-    el("text", { x: n.x, y: n.y }, g).textContent = n.label;
+    // Name as the sources give it, with a short role line under it.
+    var role = n.info.role;
+    el("text", { class: "name", x: n.x, y: role ? n.y - 7 : n.y }, g).textContent = n.label;
+    if (role) el("text", { class: "role", x: n.x, y: n.y + 9 }, g).textContent = role;
+    var tip = n.label + (role ? " — " + role : "");
+    if (n.info.note) tip += ". " + n.info.note;
+    if (n.info.src) tip += "\nSources: " + n.info.src.map(function (id) { return FACTS.sources[id].publisher; })
+      .filter(function (p, i, a) { return a.indexOf(p) === i; }).join(", ");
+    el("title", {}, g).textContent = tip;
     nodeEls[n.id] = g;
   });
 
@@ -2106,7 +2119,7 @@ var ENGINE = (function () {
       if (e.step === "egress") s = "Agents can reach the internet.";
       if (e.step === "pipeline") s = "Agents are inside Hugging Face's systems.";
       if (e.kind === "evicted") s = "Hugging Face has cut the agents off.";
-      if (e.kind === "stop") s = "The lab has stopped the runs. The agents are stopped.";
+      if (e.kind === "stop") s = "OpenAI has stopped the runs. The agents are stopped.";
       if (e.kind === "end") s = "End of the modeled period: OpenAI's alert stopped the real runs.";
     });
     return s;
@@ -2541,8 +2554,8 @@ var ENGINE = (function () {
   // Estimates not tied to one defense.
   var GROUPS = [
     ["Agents and timing", ["swarm.alpha", "swarm.floor", "board.penalty", "timing.jitter", "detour.hours"]],
-    ["Lab response", ["labActs", "labStop.hours"]],
-    ["Target response", ["target.evictHours.other"]],
+    ["OpenAI's response", ["labActs", "labStop.hours"]],
+    ["Hugging Face's response", ["target.evictHours.other"]],
   ];
   GROUPS.forEach(function (g) {
     h("h3", null, g[0], $("asmGeneral"));
@@ -2696,8 +2709,8 @@ var ENGINE = (function () {
     { label: "Reached the internet", get: at("egress"), harm: "bad" },
     { label: "Got into Hugging Face", get: at("pipeline"), harm: "bad" },
     { label: "Became cluster admin", get: at("clusterAdmin"), harm: "bad" },
-    { label: "First alert at the lab", get: function (r) { return r.firstAlertAt; }, harm: "good", none: "None" },
-    { label: "Lab stopped the runs", get: function (r) { return r.stoppedByLabAt; }, harm: "good", none: "Not before July 19" },
+    { label: "First alert at OpenAI", get: function (r) { return r.firstAlertAt; }, harm: "good", none: "None" },
+    { label: "OpenAI stopped the runs", get: function (r) { return r.stoppedByLabAt; }, harm: "good", none: "Not before July 19" },
     { label: "Hugging Face cut them off", get: function (r) { return r.evictedAt; }, harm: "time",
       none: function (r) { return r.reachedTarget ? "Not before July 19" : "—"; } },
     { label: "Hours inside Hugging Face", get: function (r) { return r.hoursOnTarget; }, show: num, harm: "count" },
@@ -2744,7 +2757,7 @@ var ENGINE = (function () {
     if (!r.started) return "No agent went looking for shortcuts, so nothing happened.";
     var s;
     if (r.stoppedByLabAt !== null) {
-      s = "The lab stopped the runs on " + ENGINE.fmt(r.stoppedByLabAt, false) +
+      s = "OpenAI stopped the runs on " + ENGINE.fmt(r.stoppedByLabAt, false) +
         (r.reachedTarget ? ", after the agents had got into Hugging Face." : ", before the agents reached Hugging Face.");
     } else if (r.evictedAt !== null) {
       s = "Hugging Face cut the agents off on " + ENGINE.fmt(r.evictedAt, false) + ", about " +
@@ -2754,7 +2767,7 @@ var ENGINE = (function () {
     } else if (r.reachedInternet) {
       s = "The agents reached the internet but never got into Hugging Face.";
     } else {
-      s = "The agents never got out of the lab.";
+      s = "The agents never got out of OpenAI's systems.";
     }
     if (r.blocked.length) s += " Defenses blocked " + r.blocked.length + (r.blocked.length === 1 ? " step." : " steps.");
     if (r.bypassed.length) s += " Agents found a way round " + r.bypassed.length + (r.bypassed.length === 1 ? " block." : " blocks.");
@@ -2813,7 +2826,7 @@ var ENGINE = (function () {
       ["Got into Hugging Face", m.count.reachedTarget, ref.count.reachedTarget, false],
       ["Became cluster admin", m.count.clusterAdmin, ref.count.clusterAdmin, false],
       ["Reached the internet", m.count.reachedInternet, ref.count.reachedInternet, false],
-      ["Lab stopped the runs", m.count.stoppedByLab, ref.count.stoppedByLab, true],
+      ["OpenAI stopped the runs", m.count.stoppedByLab, ref.count.stoppedByLab, true],
     ].forEach(function (c) {
       var row = h("div", "count-row", null, counts);
       var top = h("div", "top", null, row);
@@ -2848,7 +2861,7 @@ var ENGINE = (function () {
     line("Hours inside Hugging Face, when they got in", m.hoursOnTarget, num);
     line("Stored secrets read, when they got in", m.secretsRead, num);
     line("Actions on Hugging Face, when they got in", m.actions, num);
-    line("First alert at the lab", m.firstAlertAt, function (t) { return ENGINE.fmt(t, false); });
+    line("First alert at OpenAI", m.firstAlertAt, function (t) { return ENGINE.fmt(t, false); });
   }
 
   function render() {
@@ -2962,7 +2975,7 @@ var ENGINE = (function () {
     var r = run.results, real = realHours(e);
     var stoppedFirst = r.stoppedByLabAt !== null && real > r.stoppedByLabAt;
     if (e.step === "labStop") {
-      if (r.stoppedByLabAt !== null) return ["better", "The lab stopped the runs on " + ENGINE.fmt(r.stoppedByLabAt, false) + ", " + days(r.stoppedByLabAt - real) + "."];
+      if (r.stoppedByLabAt !== null) return ["better", "OpenAI stopped the runs on " + ENGINE.fmt(r.stoppedByLabAt, false) + ", " + days(r.stoppedByLabAt - real) + "."];
       return ["", "No earlier stop: the runs went on to July 19."];
     }
     if (e.step === "evicted") {
@@ -2977,7 +2990,7 @@ var ENGINE = (function () {
         "Happened on " + ENGINE.fmt(at, false) + ", " + d + "."];
     }
     if (r.blocked.indexOf(e.step) >= 0) return ["better", "Blocked by a defense."];
-    if (stoppedFirst) return ["better", "Didn't happen: the lab had already stopped the runs."];
+    if (stoppedFirst) return ["better", "Didn't happen: OpenAI had already stopped the runs."];
     var cause = blockedBefore(e.step, r);
     if (cause) return ["better", "Didn't happen: an earlier step was blocked (" + lower(STEP[cause].label) + ")."];
     if (!r.started) return ["better", "Didn't happen: no agent went looking for shortcuts."];

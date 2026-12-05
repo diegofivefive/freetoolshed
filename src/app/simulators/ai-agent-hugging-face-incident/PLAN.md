@@ -1,6 +1,6 @@
 # The AI Agent Hugging Face Incident — Simulator Plan (draft for approval)
 
-Status: built (Stages 0–9). Live once committed and pushed to main.
+Status: live since 2026-12-04 (commit 2c65399).
 
 ## Decisions so far (2026-12-04)
 
@@ -33,6 +33,12 @@ security teams, students and curious readers.
 - No real exploit details, payloads, CVE mechanics or evasion methods.
 - No Hugging Face or OpenAI logos, colors or styling. Named factually, with
   sources, like any news-based explainer.
+- Names (2026-12-04, at the user's request): the map and text use the real names,
+  like any news article: OpenAI and Hugging Face for the two zones, and the system
+  names the sources use (ExploitGym, Artifactory, Modal, dataset processor, worker
+  pods, Kubernetes on AWS, MongoDB, Tailscale, GitHub). Names only, from the
+  postmortems; never how anything was done. Where a source doesn't name a system
+  (the route out), a plain description stays ("Package downloads").
 - Facts in the timeline come from published reports and are cited; model
   numbers (probabilities, timings) are labelled as assumptions.
 
@@ -257,10 +263,10 @@ Built in Stage 7 (`_sim/src/facts-panel.js`, the "Facts" tab next to Results):
    Page stays noindex until Stage 9. Scenario outcome wording in seo-content.tsx
    comes from the engine (typical run + 100 runs, seed 1): re-check it if the
    engine or presets change.
-9. [CODE DONE 2026-12-04, not pushed] Go live: SIMULATORS entry (topic "AI Safety",
+9. [DONE 2026-12-04, live in 2c65399] Go live: SIMULATORS entry (topic "AI Safety",
    icon Bot, added to the house-ad icon map) feeds /simulators, the homepage section,
    the sitemap and house ads; noindex removed. Production build, tests and lint
-   pass; checked locally. Live check after the push to main.
+   pass; live page, embed, /simulators card and sitemap checked after deploy.
 
 ## Open questions
 
