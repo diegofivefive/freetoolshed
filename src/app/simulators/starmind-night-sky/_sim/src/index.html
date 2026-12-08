@@ -76,7 +76,8 @@ table.shells td.n{font-family:var(--mono);text-align:right;color:#c6d2e6}
 .tlhead{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim)}
 .tlhead b{color:#fff;font-family:var(--mono);font-weight:600}
 #clock{font:600 18px var(--mono);color:#fff;letter-spacing:.02em}
-.timebar{width:250px}
+.timebar{width:310px}
+#date{min-width:112px}
 #playBtn{width:34px;font-size:14px;padding:4px 0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:center;justify-content:center}
 .modal.open{display:flex}
@@ -90,7 +91,21 @@ table.shells td.n{font-family:var(--mono);text-align:right;color:#c6d2e6}
 .about td{padding:3px 10px 3px 0;vertical-align:top;font-size:12.5px;border-top:1px solid var(--line)}
 .kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px}
 #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:50;padding:30px;text-align:center}
-@media (max-width:900px){#hud{width:280px}#panel{width:280px}.timebar{width:170px}}
+/* Narrower screens: the deployment timeline moves to its own row under the clock and date. */
+@media (max-width:900px){#hud{width:280px}#panel{width:280px;bottom:196px}#bottom{height:auto;flex-wrap:wrap;row-gap:8px}.timebar{width:auto;flex:1 1 280px}#bottom .tl{flex-basis:100%;min-width:0}#tlc{height:40px}}
+/* Phones: the info card leaves room for the Controls button, the controls panel
+   spans the width, and the bottom bar stacks into three rows (clock and speed,
+   date and time of night, deployment timeline). */
+@media (max-width:640px){
+#hud,#pick{left:10px;top:10px;right:118px;width:auto;padding:10px 12px}
+#panelToggle{right:10px;top:10px}
+#panel{left:10px;right:10px;top:50px;bottom:250px;width:auto}
+#bottom{left:10px;right:10px;bottom:10px;height:auto;flex-wrap:wrap;gap:8px 12px;padding:10px 12px}
+#bottom .col:first-child{flex-direction:row;align-items:center;justify-content:space-between;flex-basis:100%}
+.timebar{width:auto;flex-basis:100%}
+#bottom .tl{flex-basis:100%;min-width:0}
+#tlFlights{display:none}
+}
 </style>
 </head>
 <body>
