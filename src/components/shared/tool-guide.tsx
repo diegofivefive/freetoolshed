@@ -11,6 +11,11 @@ export interface ToolGuideSection {
 
 interface ToolGuideProps {
   sections: ToolGuideSection[];
+  /**
+   * Render in place as a grid of cards instead of in the sidebar portal.
+   * Used by the simulator pages, which have no sidebar.
+   */
+  inline?: boolean;
 }
 
 function GuideSections({ sections }: { sections: ToolGuideSection[] }) {
@@ -35,8 +40,31 @@ function GuideSections({ sections }: { sections: ToolGuideSection[] }) {
   );
 }
 
+/** Guide shown in place as a grid of cards, for pages without a sidebar. */
+function InlineGuide({ sections }: { sections: ToolGuideSection[] }) {
+  return (
+    <section className="mt-8" aria-labelledby="guide-heading">
+      <h2 id="guide-heading" className="text-xl font-semibold">
+        Guide
+      </h2>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {sections.map((section) => (
+          <div key={section.title} className="rounded-lg border border-border bg-card p-4">
+            <GuideSections sections={[section]} />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /** Original ToolGuide — backward compatible, used by all other tools. */
-export function ToolGuide({ sections }: ToolGuideProps) {
+export function ToolGuide({ sections, inline = false }: ToolGuideProps) {
+  return inline ? <InlineGuide sections={sections} /> : <SidebarGuide sections={sections} />;
+}
+
+/** Guide rendered into the sidebar's #tool-guide-portal. */
+function SidebarGuide({ sections }: { sections: ToolGuideSection[] }) {
   const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
 
   useEffect(() => {

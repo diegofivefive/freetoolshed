@@ -59,7 +59,7 @@ export function StarmindSkySimulator() {
         title="Starmind night sky simulator"
         note="Runs entirely in your browser (WebGL 2). Best on a desktop."
       />
-      <ToolGuide sections={TOOL_GUIDE_SECTIONS} />
+      <ToolGuide sections={TOOL_GUIDE_SECTIONS} inline />
     </>
   );
 }

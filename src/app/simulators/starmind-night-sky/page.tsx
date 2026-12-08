@@ -3,7 +3,6 @@ import { ToolByline } from "@/components/shared/tool-byline";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { SeoContent, STARMIND_FAQS } from "./_components/seo-content";
 import { StarmindSkySimulatorLoader } from "./_components/starmind-sky-simulator-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const simConfig = {
   name: "Starmind Night Sky Simulator",
@@ -56,7 +55,11 @@ export default function StarmindSkySimulatorPage() {
 
       <ToolByline />
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6">
+        <StarmindSkySimulatorLoader />
+      </div>
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-lg border border-border bg-card p-4">
           <h2 className="text-sm font-semibold">0 to 1,000,000 Satellites</h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -88,14 +91,6 @@ export default function StarmindSkySimulatorPage() {
             moment.
           </p>
         </div>
-      </div>
-
-      <div className="mt-8">
-        <StarmindSkySimulatorLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
       </div>
 
       <SeoContent />

@@ -22,4 +22,12 @@ export const SIMULATORS: Simulator[] = [
     topic: "AI Safety",
     icon: "Bot",
   },
+  {
+    name: "Orbit Solar System Simulator",
+    slug: "orbit-solar-system",
+    description:
+      "Fly through a true-scale 3D solar system with real planet and moon positions for any date, 44 moons, spacecraft, asteroid belts and 9,096 real stars.",
+    topic: "Astronomy",
+    icon: "Orbit",
+  },
 ];

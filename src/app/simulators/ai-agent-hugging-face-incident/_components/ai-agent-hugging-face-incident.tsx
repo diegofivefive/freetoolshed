@@ -72,7 +72,7 @@ export function AiAgentIncident() {
         title="AI agent Hugging Face incident simulator"
         note="Runs entirely in your browser. Best on a desktop or tablet."
       />
-      <ToolGuide sections={TOOL_GUIDE_SECTIONS} />
+      <ToolGuide sections={TOOL_GUIDE_SECTIONS} inline />
     </>
   );
 }

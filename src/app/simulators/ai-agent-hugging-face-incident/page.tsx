@@ -1,7 +1,6 @@
 import { generateSimulatorMetadata, generateSimulatorJsonLd } from "@/lib/seo";
 import { ToolByline } from "@/components/shared/tool-byline";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { AdSlot } from "@/components/layout/ad-slot";
 import { SeoContent, INCIDENT_FAQS, INCIDENT_SOURCES } from "./_components/seo-content";
 import { AiAgentIncidentLoader } from "./_components/ai-agent-hugging-face-incident-loader";
 
@@ -66,7 +65,11 @@ export default function AiAgentIncidentPage() {
 
       <ToolByline />
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6">
+        <AiAgentIncidentLoader />
+      </div>
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-lg border border-border bg-card p-4">
           <h2 className="text-sm font-semibold">Replay the Real Incident</h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -95,14 +98,6 @@ export default function AiAgentIncidentPage() {
             security teams with every control and assumption exposed.
           </p>
         </div>
-      </div>
-
-      <div className="mt-8">
-        <AiAgentIncidentLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
       </div>
 
       <SeoContent />
