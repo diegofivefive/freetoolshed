@@ -56,8 +56,7 @@ export function SeoContent() {
         </h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">
           Explore every element in the periodic table with an interactive,
-          feature-rich tool that rivals paid apps like Merck PTE and Periodic
-          Table Pro — completely free and without signing up. Free Tool
+          feature-rich simulator, completely free and without signing up. Free Tool
           Shed&apos;s periodic table runs entirely in your browser with no
           downloads or accounts required. Search by name, symbol, or atomic
           number. Visualize property trends with heatmaps. Watch phase
@@ -103,7 +102,7 @@ export function SeoContent() {
             "Dark and light mode with automatic theme detection",
             "Settings persistence — your view mode and temperature are remembered",
             "Responsive layout — works on desktop and tablet",
-            "No sign-up, no download, no ads inside the tool workspace",
+            "No sign-up, no download, no ads",
             "Completely client-side — your data never leaves your browser",
             "Print-ready PDF export with branded header and 118-element data table",
           ].map((feature) => (
@@ -137,59 +136,6 @@ export function SeoContent() {
         </ol>
       </section>
 
-      {/* Comparison Table */}
-      <section>
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Free Ptable &amp; Merck PTE Alternative
-        </h2>
-        <div className="mt-4 max-w-3xl overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border">
-                <th className="pb-2 pr-6 text-left font-medium text-muted-foreground">
-                  Feature
-                </th>
-                <th className="pb-2 pr-6 text-left font-medium text-brand">
-                  Free Tool Shed
-                </th>
-                <th className="pb-2 pr-6 text-left font-medium text-muted-foreground">
-                  Merck PTE ($2.99)
-                </th>
-                <th className="pb-2 text-left font-medium text-muted-foreground">
-                  PTable.com
-                </th>
-              </tr>
-            </thead>
-            <tbody className="text-muted-foreground">
-              {[
-                ["Price", "Free", "$2.99", "Free (ads)"],
-                ["All 118 elements", "Yes", "Yes", "Yes"],
-                ["Temperature slider", "0–6000 K", "No", "Limited"],
-                ["Property heatmaps", "8 properties", "No", "Some"],
-                ["Molar mass calculator", "Yes", "No", "Yes"],
-                ["Electron config builder", "Interactive", "No", "No"],
-                ["Element comparison", "Up to 4", "Yes", "No"],
-                ["Data export (CSV/JSON/PDF)", "Yes", "No", "No"],
-                ["Dark mode", "Yes", "No", "No"],
-                ["Sign-up required", "No", "App Store", "No"],
-                ["Works offline", "Yes (cached)", "Yes", "No"],
-                ["Bohr model visualization", "Animated SVG", "Static", "No"],
-                ["Open in browser", "Yes", "iOS/Android only", "Yes"],
-              ].map(([feature, fts, merck, ptable]) => (
-                <tr key={feature} className="border-b border-border/50">
-                  <td className="py-2 pr-6 font-medium text-foreground">
-                    {feature}
-                  </td>
-                  <td className="py-2 pr-6 font-medium text-brand">{fts}</td>
-                  <td className="py-2 pr-6">{merck}</td>
-                  <td className="py-2">{ptable}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
       <ToolInsights tips={TIPS} mistakes={MISTAKES} takeaways={TAKEAWAYS} />
 
       {/* FAQ */}
@@ -201,7 +147,7 @@ export function SeoContent() {
           {[
             {
               q: "Is the periodic table completely free to use?",
-              a: "Yes. Free Tool Shed's interactive periodic table is 100% free with no sign-up, no download, and no usage limits. The tool is supported by non-intrusive ads displayed outside the workspace.",
+              a: "Yes. Free Tool Shed's interactive periodic table is 100% free with no sign-up, no download, and no usage limits. There are no ads.",
             },
             {
               q: "How accurate is the element data?",

@@ -407,7 +407,7 @@ export function PeriodicTable() {
         />
       )}
 
-      <ToolGuide sections={TOOL_GUIDE_SECTIONS} />
+      <ToolGuide sections={TOOL_GUIDE_SECTIONS} inline />
     </div>
   );
 }

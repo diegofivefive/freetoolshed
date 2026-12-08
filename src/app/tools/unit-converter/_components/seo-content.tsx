@@ -40,7 +40,7 @@ export function SeoContent() {
             free graphing calculator
           </Link>{" "}
           for equations and the{" "}
-          <Link href="/tools/periodic-table">
+          <Link href="/simulators/periodic-table">
             free interactive periodic table
           </Link>{" "}
           for molar mass, electron configurations, and element properties.

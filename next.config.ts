@@ -44,6 +44,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // The periodic table moved from Tools into the Simulators section.
+        source: "/tools/periodic-table",
+        destination: "/simulators/periodic-table",
+        permanent: true,
+      },
+      {
         source: "/embeds/starmind-sky-simulator.html",
         destination: "/embeds/starmind-night-sky.html",
         permanent: true,

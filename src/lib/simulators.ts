@@ -30,4 +30,12 @@ export const SIMULATORS: Simulator[] = [
     topic: "Astronomy",
     icon: "Orbit",
   },
+  {
+    name: "Interactive Periodic Table",
+    slug: "periodic-table",
+    description:
+      "Explore all 118 elements with temperature phase changes, property heatmaps, a molar mass calculator, and data export.",
+    topic: "Chemistry",
+    icon: "Atom",
+  },
 ];

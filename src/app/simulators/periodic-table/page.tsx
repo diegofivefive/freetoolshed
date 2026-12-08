@@ -1,28 +1,20 @@
-import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
+import { generateSimulatorMetadata, generateSimulatorJsonLd } from "@/lib/seo";
 import { ToolByline } from "@/components/shared/tool-byline";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { ToolTldr } from "@/components/shared/tool-tldr";
-import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
+import { SeoContent } from "./_components/seo-content";
 import { PeriodicTableLoader } from "./_components/periodic-table-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
-const toolConfig = {
+const simConfig = {
   name: "Interactive Periodic Table",
   description:
     "Explore all 118 elements with interactive visualizations, temperature phase changes, property heatmaps, and a molar mass calculator.",
   slug: "periodic-table",
-  paidAlternative: "Merck PTE",
 };
 
-export const metadata = generateToolMetadata(toolConfig);
+export const metadata = generateSimulatorMetadata(simConfig);
 
-export default function PeriodicTablePage() {
-  const jsonLd = generateToolJsonLd(toolConfig);
-  const howToJsonLd = generateHowToJsonLd({
-    name: "How to Use the Interactive Periodic Table",
-    slug: toolConfig.slug,
-    steps: HOW_TO_STEPS,
-  });
+export default function PeriodicTableSimulatorPage() {
+  const jsonLd = generateSimulatorJsonLd(simConfig);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -32,7 +24,7 @@ export default function PeriodicTablePage() {
         name: "Is this periodic table tool really free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No hidden fees, no premium tiers, and no sign-up required. The tool is ad-supported so it can remain free for everyone.",
+          text: "Yes, completely free. No hidden fees, no premium tiers, no ads and no sign-up required.",
         },
       },
       {
@@ -91,14 +83,6 @@ export default function PeriodicTablePage() {
           text: "The tool is optimized for desktop use (1024px+ screens) for the best experience with the full periodic table layout. It works on tablets and larger phones but desktop provides the richest interaction.",
         },
       },
-      {
-        "@type": "Question",
-        name: "Is this a good alternative to paid periodic table apps?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. This tool replaces paid apps like Merck PTE ($2.99) and Periodic Table Pro (subscription) with a free, browser-based alternative that includes interactive features like temperature visualization and property heatmaps.",
-        },
-      },
     ],
   };
 
@@ -112,40 +96,31 @@ export default function PeriodicTablePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
 
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
-          { label: "Periodic Table" },
+          { label: "Simulators", href: "/simulators" },
+          { label: "Interactive Periodic Table" },
         ]}
       />
 
       <h1 className="text-3xl font-bold tracking-tight">
-        Free Interactive Periodic Table
+        Interactive Periodic Table
       </h1>
       <p className="mt-2 text-lg text-muted-foreground">
         Explore all 118 elements with real-time temperature phase changes,
-        property heatmaps, and a molar mass calculator — a free alternative to
-        Merck PTE and Periodic Table Pro. No sign-up required.
+        property heatmaps, and a molar mass calculator. Free, runs in your
+        browser, no sign-up required.
       </p>
-
-      <ToolTldr>
-        Explore all 118 elements with property heatmaps, temperature-driven
-        phase-change animations, electron configuration breakdowns, and a built-in
-        molar mass calculator that parses chemical formulas like H2SO4 or
-        Ca(OH)2. Filter by category — alkali metal, halogen, lanthanide — and
-        export element data as CSV or JSON. A free interactive reference for
-        chemistry students, science teachers, and anyone who needs a cleaner
-        Ptable or Merck PTE replacement.
-      </ToolTldr>
 
       <ToolByline />
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6">
+        <PeriodicTableLoader />
+      </div>
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-lg border border-border bg-card p-4">
           <h2 className="text-sm font-semibold">
             Temperature Phase Visualization
@@ -182,14 +157,6 @@ export default function PeriodicTablePage() {
             free.
           </p>
         </div>
-      </div>
-
-      <div className="mt-8">
-        <PeriodicTableLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
       </div>
 
       <SeoContent />

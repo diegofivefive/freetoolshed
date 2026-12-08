@@ -77,7 +77,7 @@ export function SeoContent() {
           covers 800+ units across 23 categories. Working on a chemistry
           assignment? The{" "}
           <Link
-            href="/tools/periodic-table"
+            href="/simulators/periodic-table"
             className="text-brand underline-offset-4 hover:underline"
           >
             free interactive periodic table
