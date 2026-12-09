@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Population Simulator</title>
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #121826; --panel2: #171f30; --line: #243047; --text: #e5e9f0;
+    --muted: #8a96ab; --accent: #f5a524; --un: #9fb3d1; --scen: #f5a524; --men: #5b9bd5; --women: #e07b91;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button, select, input { font: inherit; color: inherit; }
+  a { color: #8fb4ff; }
+  .app { display: grid; height: 100%;
+    grid-template: "top top" auto "map side" 1fr "time side" auto / minmax(0, 1fr) 360px; }
+
+  /* Header */
+  header { grid-area: top; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap;
+    padding: 9px 14px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  .spacer { flex: 1; }
+  .switch { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .switch button { background: none; border: 0; color: var(--muted); padding: 5px 11px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--accent); color: #111; }
+  label.inline { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+  select { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px; }
+
+  /* Map */
+  .mapwrap { grid-area: map; position: relative; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .mapbox { position: relative; flex: 1; min-height: 0; touch-action: none; }
+  .mapwrap canvas { display: block; cursor: pointer; }
+  .legend { position: absolute; left: 12px; bottom: 10px; background: rgba(18,24,38,.88); border: 1px solid var(--line);
+    border-radius: 8px; padding: 7px 9px; font-size: 11.5px; max-width: calc(100% - 24px); pointer-events: none; }
+  .legend .title { color: var(--text); margin-bottom: 4px; }
+  .legend .scale { display: inline-block; }
+  .legend .bar { display: flex; }
+  .legend .bar span { width: 40px; height: 10px; }
+  .legend .ticks { position: relative; height: 14px; margin-top: 2px; }
+  .legend .ticks span { position: absolute; transform: translateX(-50%); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .legend .note { color: var(--muted); margin-top: 3px; }
+  .zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .zoom button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+  .tip { position: absolute; pointer-events: none; background: rgba(13,18,29,.95); border: 1px solid var(--line);
+    border-radius: 8px; padding: 7px 9px; font-size: 12.5px; min-width: 150px; z-index: 5; }
+  .tip b { display: block; font-size: 13px; }
+  .tip .v { font-variant-numeric: tabular-nums; }
+  .tip .m { color: var(--muted); font-size: 11.5px; }
+  .tip .tag { color: var(--accent); font-size: 11px; }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+
+  /* Timeline */
+  .time { grid-area: time; border-top: 1px solid var(--line); padding: 8px 14px 10px; display: grid;
+    grid-template-columns: auto auto 1fr; gap: 4px 12px; align-items: center; }
+  .time .play { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel2); cursor: pointer; font-size: 13px; }
+  .time .year { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 56px; }
+  .time input[type=range] { width: 100%; accent-color: var(--accent); }
+  .time .world { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; }
+  .time .world b { color: var(--text); font-weight: 600; }
+  .time .world .scen { color: var(--scen); }
+  .marks { position: relative; height: 12px; margin-top: -4px; font-size: 10.5px; color: var(--muted); }
+  .marks span { position: absolute; transform: translateX(-50%); }
+  .marks .now { color: var(--text); }
+
+  /* Side panel */
+  aside { grid-area: side; background: var(--panel); border-left: 1px solid var(--line); overflow: auto; min-height: 0; padding: 12px 14px 20px; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 16px 0 8px; font-weight: 600; }
+  .crumbs { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 4px; }
+  .crumbs button { background: none; border: 0; padding: 0; color: #8fb4ff; cursor: pointer; }
+  .crumbs span.sep { color: #4a5670; }
+  .find { margin-top: 8px; position: relative; }
+  .find input { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  .find ul { position: absolute; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 4px 0; list-style: none; background: var(--panel2);
+    border: 1px solid var(--line); border-radius: 6px; max-height: 260px; overflow: auto; z-index: 10; }
+  .find li { padding: 5px 9px; cursor: pointer; }
+  .find li small { color: var(--muted); }
+  .find li[aria-selected="true"], .find li:hover { background: #22304a; }
+  .place { font-size: 20px; font-weight: 650; margin: 8px 0 0; line-height: 1.2; }
+  .kind { font-size: 12px; color: var(--muted); }
+  .big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .big .pop { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .big .gr { font-variant-numeric: tabular-nums; }
+  .up { color: #6baed6; } .down { color: #f0a04b; }
+  .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .scenline { font-size: 12.5px; color: var(--scen); margin-top: 2px; }
+  .chart { width: 100%; height: 150px; display: block; }
+  .pyr { width: 100%; height: 190px; display: block; }
+  .key { display: flex; gap: 12px; font-size: 11.5px; color: var(--muted); margin-top: 4px; flex-wrap: wrap; }
+  .key i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
+  .stat .l { font-size: 11.5px; color: var(--muted); line-height: 1.25; }
+  .stat .n { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat .h { font-size: 11px; color: var(--muted); }
+
+  /* Controls */
+  .scope { font-size: 12.5px; color: var(--muted); margin: -2px 0 8px; }
+  .scope b { color: var(--text); font-weight: 600; }
+  .field { margin: 10px 0 12px; }
+  .field .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .field .row b { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .field .lab { font-weight: 600; font-size: 13px; }
+  .field .hint { font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+  .field input[type=range] { width: 100%; accent-color: var(--accent); margin: 6px 0 0; }
+  .field select { width: 100%; margin-top: 4px; }
+  .field .inh { font-size: 11px; color: #c7a76a; }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; cursor: pointer; margin-top: 6px; }
+  .check input { accent-color: var(--accent); margin: 3px 0 0; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .btn { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+  .btn:hover { border-color: #3a4a68; }
+  .btn.main { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
+  .btn[disabled] { opacity: .45; cursor: default; }
+  details.more { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+  details.more summary { cursor: pointer; color: #c8d2e2; font-size: 13px; padding: 4px 0; }
+  .changes { font-size: 12px; margin-top: 8px; }
+  .changes .chip { display: inline-flex; gap: 6px; align-items: center; border: 1px solid #6b4a14; color: #f5c26b; border-radius: 999px; padding: 2px 4px 2px 8px; margin: 0 4px 4px 0; }
+  .changes .chip button { background: none; border: 0; color: inherit; cursor: pointer; padding: 0 4px; }
+  .note { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .src { font-size: 11px; color: var(--muted); margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; line-height: 1.45; }
+
+  /* Religion view */
+  .rbars { display: grid; gap: 6px; }
+  .rbar { display: grid; grid-template-columns: 38px 1fr; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+  .rbar .stack { display: flex; height: 18px; border-radius: 4px; overflow: hidden; background: var(--panel2); }
+  .rbar .stack span { height: 100%; }
+  .rbar.now b { color: var(--text); }
+  .rkey { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+  .rkey i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .rtab { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .rtab th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11.5px; padding: 4px 4px; border-bottom: 1px solid var(--line); }
+  .rtab td { padding: 5px 4px; border-bottom: 1px solid #1a2233; font-variant-numeric: tabular-nums; vertical-align: top; }
+  .rtab td.num, .rtab th.num { text-align: right; white-space: nowrap; }
+  .rtab.whatif td { font-size: 12px; }
+  .rwhy p { margin: 0 0 8px; }
+  .rwhy b { color: var(--text); }
+
+  @media (max-width: 1100px) {
+    .app { grid-template: "top top" auto "map side" 1fr "time side" auto / minmax(0, 1fr) 320px; }
+  }
+  @media (max-width: 767px) {
+    .app { grid-template: "top" auto "map" auto "time" auto "side" auto / minmax(0, 1fr); height: auto; }
+    .mapbox { flex: none; height: 250px; }
+    .legend { position: static; margin: 0 10px 8px; max-width: none; }
+    .app > * { min-width: 0; }
+    aside { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+    .legend .bar span { width: 30px; }
+    .legend { font-size: 10.5px; padding: 5px 7px; }
+    header h1 { width: 100%; }
+    .zoom button { width: 34px; height: 34px; }
+  }
+  /* Touch screens: a vertical swipe scrolls the page; sideways drags move the
+     map or turn the globe; zoom with the + and − buttons. */
+  @media (pointer: coarse) { .mapbox { touch-action: pan-y; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>World Population Simulator</h1>
+    <div class="switch" role="group" aria-label="What to explore">
+      <button id="vPop" aria-pressed="true">Population</button>
+      <button id="vRel" aria-pressed="false">Religion</button>
+    </div>
+    <label class="inline">Map shows
+      <select id="measure" aria-label="What the map shows">
+        <option value="growth">Growth or decline</option>
+        <option value="tfr">Children per woman</option>
+        <option value="migRate">Net migration</option>
+        <option value="e0">Life expectancy</option>
+        <option value="median">Median age</option>
+        <option value="workers">Workers per retiree</option>
+      </select>
+    </label>
+    <span class="spacer"></span>
+    <div class="switch" role="group" aria-label="Map view">
+      <button id="vFlat" aria-pressed="true">Flat map</button>
+      <button id="vGlobe" aria-pressed="false">Globe</button>
+    </div>
+  </header>
+
+  <div class="mapwrap" id="mapwrap">
+    <div class="mapbox"><canvas id="map" aria-label="World map colored by the chosen measure. Click a country to select it."></canvas></div>
+    <div class="loading" id="loading">Loading the map…</div>
+    <div class="legend" id="legend"></div>
+    <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+
+  <div class="time">
+    <button class="play" id="play" aria-label="Play">▶</button>
+    <div class="year" id="yearLabel">2024</div>
+    <div>
+      <input type="range" id="year" min="1950" max="2100" step="1" value="2024" aria-label="Year">
+      <div class="marks" id="marks"></div>
+    </div>
+    <div class="world" id="worldLine"></div>
+  </div>
+
+  <aside id="side">
+    <div class="crumbs" id="crumbs"></div>
+    <div class="find">
+      <input id="findInput" type="search" placeholder="Find a country or region…" autocomplete="off" aria-label="Find a country or region" role="combobox" aria-expanded="false" aria-controls="findList">
+      <ul id="findList" role="listbox" hidden></ul>
+    </div>
+    <div class="place" id="placeName">World</div>
+    <div class="kind" id="placeKind"></div>
+    <div id="popPanel">
+    <div class="big"><span class="pop" id="pPop"></span><span class="gr" id="pGrowth"></span></div>
+    <div class="sub" id="pSub"></div>
+    <div class="scenline" id="pScen"></div>
+
+    <h2>Population, 1950–2100</h2>
+    <canvas class="chart" id="popChart" aria-label="Population over time"></canvas>
+    <div class="key">
+      <span><i style="background:var(--un)"></i>UN projection</span>
+      <span><i style="background:rgba(159,179,209,.3);height:8px"></i>UN 95% range</span>
+      <span id="keyScen" hidden><i style="background:var(--scen)"></i>Your scenario</span>
+    </div>
+
+    <h2 id="pyrTitle">People by age</h2>
+    <canvas class="pyr" id="pyr" aria-label="Population pyramid"></canvas>
+    <div class="key">
+      <span><i style="background:var(--men)"></i>Men</span>
+      <span><i style="background:var(--women)"></i>Women</span>
+      <span id="keyPyrScen" hidden><i style="background:none;border:1px solid var(--un);height:8px"></i>UN projection</span>
+    </div>
+
+    <h2 id="statsTitle">Numbers</h2>
+    <div class="stats" id="stats"></div>
+
+    <h2>What if…</h2>
+    <div class="scope" id="scope"></div>
+
+    <div class="field">
+      <div class="row"><span class="lab">Children per woman</span><b id="fertVal"></b></div>
+      <select id="fertMode" aria-label="Future children per woman">
+        <option value="un">Follow the UN projection</option>
+        <option value="hold">Stay at today's level</option>
+        <option value="replacement">Exactly replacement (no growth long-term)</option>
+        <option value="target">Reach a number I choose by 2050</option>
+      </select>
+      <input type="range" id="fertDelta" min="-1.5" max="1.5" step="0.1" value="0" aria-label="Children per woman compared with the UN">
+      <input type="range" id="fertTarget" min="0.5" max="6" step="0.1" value="1.6" aria-label="Children per woman by 2050" hidden>
+      <div class="hint" id="fertHint">About 2.1 children per woman keeps a population the same size in the long run, without migration. Higher where more children die young.</div>
+      <div class="inh" id="fertInh"></div>
+    </div>
+
+    <div class="field">
+      <div class="row"><span class="lab">Life expectancy</span><b id="lifeVal"></b></div>
+      <input type="range" id="lifeDelta" min="-10" max="10" step="1" value="0" aria-label="Years of life expectancy compared with the UN, by 2050">
+      <label class="check"><input type="checkbox" id="lifeHold"><span>Freeze at today's level (no more gains)</span></label>
+      <div class="hint">Years added to (or taken from) the UN's path by 2050. Longer lives mean more older people alive at once.</div>
+      <div class="inh" id="lifeInh"></div>
+    </div>
+
+    <div class="field">
+      <div class="row"><span class="lab">Migration</span><b id="migVal"></b></div>
+      <input type="range" id="mig" min="0" max="2" step="0.1" value="1" aria-label="Share of the UN's expected net migration">
+      <div class="btns"><button class="btn" id="migOff">Closed borders</button><button class="btn" id="migUn">UN level</button></div>
+      <div class="hint">Net migration is people arriving minus people leaving. 0% means closed borders; 200% means twice the UN's expected flow (in or out).</div>
+      <div class="inh" id="migInh"></div>
+    </div>
+
+    <div class="field">
+      <div class="lab">Population momentum</div>
+      <div class="hint">Set children per woman to exactly replacement from 2024, with no migration and no more gains in life expectancy. Young countries keep growing for decades anyway, because so many future parents are already born.</div>
+      <div class="btns"><button class="btn" id="momentum">Show momentum</button></div>
+    </div>
+
+    <details class="more" id="more">
+      <summary>More variables</summary>
+      <div class="field">
+        <div class="row"><span class="lab">Mothers have children later</span><b id="macVal"></b></div>
+        <input type="range" id="mac" min="0" max="5" step="0.5" value="0" aria-label="Years later that mothers have children, by 2050">
+        <div class="hint">Same number of children, but later in life. Slows growth, because generations are further apart.</div>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="srbNatural"><span>Natural boys-to-girls ratio at birth (105 boys per 100 girls)</span></label>
+        <div class="hint">Where families favor sons (for example China and India), more girls would mean more mothers a generation later.</div>
+      </div>
+      <div class="field">
+        <div class="lab">One-off event</div>
+        <select id="shockType" aria-label="One-off event">
+          <option value="">None</option>
+          <option value="pandemic">Pandemic (extra deaths, mostly older people)</option>
+          <option value="boom">Baby boom (5 years)</option>
+          <option value="bust">Baby bust (5 years)</option>
+        </select>
+        <div id="shockRow" hidden>
+          <div class="row" style="margin-top:8px"><span>Year</span><b id="shockYearVal"></b></div>
+          <input type="range" id="shockYear" min="2024" max="2090" step="1" value="2030" aria-label="Year of the event">
+          <div class="row" style="margin-top:6px"><span id="shockSizeLab">Size</span><b id="shockSizeVal"></b></div>
+          <input type="range" id="shockSize" min="0" max="20" step="1" value="5" aria-label="Size of the event">
+          <div class="hint">Watch the pyramid: an event leaves a dent or a bulge that moves up through the ages for a lifetime.</div>
+        </div>
+      </div>
+    </details>
+
+    <div class="btns" style="margin-top:12px">
+      <button class="btn" id="resetPlace">Reset this place</button>
+      <button class="btn main" id="resetAll">Reset to UN projection</button>
+    </div>
+    <div class="changes" id="changes"></div>
+    </div>
+
+    <div id="relPanel" hidden>
+      <div class="sub" id="rSub"></div>
+      <h2 id="rTitle">Religious makeup</h2>
+      <div class="rbars" id="rBars"></div>
+      <div class="rkey" id="rKey"></div>
+      <h2>Change, 2020 to 2070</h2>
+      <table class="rtab" id="rTab"></table>
+
+      <h2>Why the shares change</h2>
+      <div class="note rwhy">
+        <p><b>Age and births.</b> Groups that are younger, with more women in their childbearing years and more children per woman, grow faster. This is the biggest driver worldwide. Pew finds it mostly reflects <i>where</i> groups live: within each country, giving every group the same fertility changes the world picture only a little.</p>
+        <p><b>Switching.</b> People leave or join a religion during their lives. Worldwide, Christians lose more than they gain and the unaffiliated gain.</p>
+        <p><b>Migration.</b> Moves between countries shift shares in the countries people leave and arrive in.</p>
+      </div>
+
+      <h2>Pew's what-if comparisons</h2>
+      <div class="note">Pew isolated each driver by turning it off. Its published results, for 2070:</div>
+      <table class="rtab whatif">
+        <tr><th>If…</th><th>Then in 2070</th><th>Main projection</th></tr>
+        <tr><td>no one switched religion after 2020</td><td>Christians 31% of the world; unaffiliated 15%</td><td>29%; about 17%</td></tr>
+        <tr><td>every group had its country's average fertility</td><td>Muslims outnumber Christians worldwide by 2040</td><td>by 2035</td></tr>
+        <tr><td>no one migrated between countries</td><td>Muslims 9% of Europe; 2% of North America</td><td>13%; 5%</td></tr>
+        <tr><td>no one migrated between countries</td><td>Christians 2.0% of the Middle East and North Africa</td><td>2.3%</td></tr>
+      </table>
+      <div class="note" style="margin-top:8px">These are thought experiments to show how much each driver matters, not forecasts. Pew notes none of them is realistic.</div>
+
+      <div class="src">
+        Religion data: Pew Research Center, <a href="https://www.pewresearch.org/religion/" target="_blank" rel="noopener">“The Future of World Religions: Population Growth Projections, 2020-2070”</a>
+        (November 2026), Appendix B. Pew publishes 2020 and 2070; years in between are straight-line estimates by this simulator, and regions
+        are added up from Pew's country figures. Pew's regions differ from the UN regions used here. Pew Research Center bears no responsibility
+        for the analyses or interpretations of the data presented here, and this simulator isn't affiliated with or endorsed by Pew.
+        Religion is about what people identify with, and shares can change; no group is "replacing" another.
+      </div>
+    </div>
+
+    <div class="src">
+      Data: United Nations, <a href="https://population.un.org/wpp/" target="_blank" rel="noopener">World Population Prospects 2024</a>
+      (medium projection and 95% range), CC BY 3.0 IGO. Borders: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>
+      (public domain); borders are approximate and don't imply any position on disputed territory.
+      Your scenarios are this simulator's own projections, not the UN's: a simplified version of the UN's method, checked against the UN's own
+      what-if projections to within about 2%.
+    </div>
+  </aside>
+</div>
+
+<script src="vendor-d3.js"></script>
+<script src="data-map.js"></script>
+<script src="data-population.js"></script>
+<script src="data-religion.js"></script>
+<script src="engine.js"></script>
+<script src="model.js"></script>
+<script src="religion.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

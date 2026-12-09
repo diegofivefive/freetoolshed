@@ -31,6 +31,14 @@ export const SIMULATORS: Simulator[] = [
     icon: "Orbit",
   },
   {
+    name: "World Population Simulator",
+    slug: "world-population",
+    description:
+      "Explore world population from 1950 to 2100 on a map of every country, then change fertility, life expectancy and migration to see growth, decline and the replacement rate.",
+    topic: "Demographics",
+    icon: "Globe",
+  },
+  {
     name: "Interactive Periodic Table",
     slug: "periodic-table",
     description:
