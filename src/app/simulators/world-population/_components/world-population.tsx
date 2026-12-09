@@ -8,7 +8,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
     title: "The Map and Timeline",
     content:
-      "The map opens on growth or decline in 2024: blue countries are growing, orange ones are shrinking. Pick another measure from \"Map shows\" at the top.",
+      "The map opens on growth or decline in 2024: blue countries are growing, orange ones are shrinking. Pick another measure from \"Map shows\" at the top, or another subject from the tabs: Population, Religion, and Race & ethnicity.",
     steps: [
       "Press Play, or drag the timeline, to move from 1950 to 2100. Years after 2023 are the UN's projection.",
       "Hover over (or tap) a country to see its numbers, and click it to open it in the panel.",
@@ -41,9 +41,22 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     ],
   },
   {
-    title: "Religion View",
+    title: "Religion Tab",
     content:
       "Press Religion at the top to see Pew Research Center's projection of each country's religious makeup from 2020 to 2070. Color the map by the largest group or by one group's share, and select a country or region to see how its makeup changes and why: age and births, people switching religion, and migration. Pew's own what-if comparisons show how much each of these matters.",
+  },
+  {
+    title: "Race and Ethnicity Tab",
+    content:
+      "Press Race & ethnicity at the top. Countries count race and ethnicity in different ways, or not at all, so the map shows measures that compare across countries, and each country's own groups appear in its panel.",
+    steps: [
+      "Map shows: the largest group's share (each country's newest census up to the year on the timeline, 1990–2024), a diversity score (1945–2013), the share born in another country (1990–2024), Afro-descendant and Indigenous shares in Latin America, or where each country's data comes from. Press play to watch them change.",
+      "Select a country to see its census groups in its own words, how they changed between censuses, and notes where a change in the question explains part of a jump.",
+      "The United States, Canada and New Zealand have an Over time slider in the panel: drag it or press play to move from recent estimates into the official projection, switch between the agency's own scenarios (such as high or no immigration), and watch the age pyramid by group change.",
+      "Bubbles, next to Flat map and Globe, plots every country by its diversity score and its share born abroad, sized by population, from 1990 to 2013. Press play to watch them move, and pick a country to see its path.",
+      "Where there's no census count, the panel shows research estimates of the main groups (Ethnic Power Relations), marked as estimates.",
+      "Select a region or the world for diversity and born-abroad figures and a table of its countries.",
+    ],
   },
 ];
 

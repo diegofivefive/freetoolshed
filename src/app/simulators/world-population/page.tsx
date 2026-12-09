@@ -91,10 +91,10 @@ export default function WorldPopulationPage() {
           </p>
         </div>
         <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Religion View</h2>
+          <h2 className="text-sm font-semibold">Religion, Race and Ethnicity</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Pew Research Center&apos;s projection of each country&apos;s
-            religious makeup to 2070, and what drives the changes.
+            Tabs for Pew&apos;s religion projections to 2070 and for each
+            country&apos;s census groups, diversity and people born abroad.
           </p>
         </div>
       </div>

@@ -2,9 +2,11 @@ import { Separator } from "@/components/ui/separator";
 
 // Numbers here come from the simulator's data (UN World Population Prospects
 // 2024, medium projection and 95% range; Pew Research Center, The Future of
-// World Religions, November 2026). Re-check them if the data is updated.
-// Wording: neutral ("growing", "shrinking"); no "crisis", "collapse" or
-// "replacement" framing about religious or ethnic groups.
+// World Religions, November 2026; race and ethnicity sources listed in
+// POPULATION_SOURCES). Re-check them if the data is updated.
+// Wording: neutral ("growing", "shrinking"); no "crisis", "collapse",
+// "takeover" or "replacement" framing about religious or ethnic groups, and
+// no "majority-minority" headlines.
 
 export const POPULATION_FAQS: { q: string; a: string }[] = [
   {
@@ -40,8 +42,16 @@ export const POPULATION_FAQS: { q: string; a: string }[] = [
     a: "Mainly because of age and births: groups with more young people and more children per woman grow faster. Pew finds this mostly reflects where groups live, since fertility differs much more between countries than between religions within a country. People also switch religion during their lives (worldwide, Christians lose more than they gain and the religiously unaffiliated gain), and migration shifts shares between countries. The religion view shows Pew's own what-if comparisons for each driver.",
   },
   {
-    q: "Why isn't race or ethnicity included?",
-    a: "There's no worldwide data. Only some countries record race or ethnicity in their census, and their categories don't match from one country to the next, so a world map or comparison would be misleading.",
+    q: "Where does the race and ethnicity data come from?",
+    a: "From each country's own census where it counts race or ethnicity (collected by the UN Statistics Division, about 110 countries and areas), Latin American censuses' Afro-descendant and Indigenous questions (Inter-American Development Bank), and yearly estimates and official projections, with their alternative scenarios, from the US Census Bureau, Statistics Canada and Stats NZ. Where there's no census count, research datasets fill in: Ethnic Power Relations (ETH Zurich) lists the main groups in about 170 countries, and the Historical Index of Ethnic Fractionalization gives a diversity score for about 150. The share born in another country comes from the UN's International Migrant Stock 2024.",
+  },
+  {
+    q: "Can I compare racial or ethnic groups between countries?",
+    a: "Not group by group. Countries ask different questions (race in the United States, Brazil and South Africa; ethnicity or nationality in most of Europe and Asia; ancestry in Canada and Australia) and use their own categories, and some, such as France and Germany, don't ask at all. So the map uses measures that do compare: the largest group's share, a diversity score, the share born in another country, and Afro-descendant and Indigenous shares where censuses ask. Each country's own groups appear in its panel, in its own words.",
+  },
+  {
+    q: "What is the diversity score?",
+    a: "The chance that two people picked at random in a country belong to different ethnic groups, from 0 (everyone in one group) to 1. It comes from the Historical Index of Ethnic Fractionalization, which covers 1945 to 2013. In 2013, averaged by population, the world's countries scored about 0.45.",
   },
   {
     q: "Is it free? Do I need an account?",
@@ -52,6 +62,16 @@ export const POPULATION_FAQS: { q: string; a: string }[] = [
 export const POPULATION_SOURCES: { label: string; url: string }[] = [
   { label: "United Nations, Department of Economic and Social Affairs, Population Division, World Population Prospects 2024 (CC BY 3.0 IGO)", url: "https://population.un.org/wpp/" },
   { label: "Pew Research Center, “The Future of World Religions: Population Growth Projections, 2020-2070” (November 2026)", url: "https://www.pewresearch.org/religion/" },
+  { label: "UN Statistics Division, Demographic Yearbook: population by national and/or ethnic group (UNdata)", url: "https://data.un.org/Data.aspx?d=POP&f=tableCode:26" },
+  { label: "Inter-American Development Bank, Social Indicators of Latin America and the Caribbean (CC BY 4.0)", url: "https://data.iadb.org/dataset/social-indicators-of-latin-america-and-the-caribbean" },
+  { label: "Vogt, Bormann, Rüegger, Cederman, Hunziker and Girardin, Ethnic Power Relations Core 2021, ETH Zurich (CC BY-NC-SA 4.0)", url: "https://icr.ethz.ch/data/epr/core/" },
+  { label: "Drazanová, L., Historical Index of Ethnic Fractionalization dataset (CC0)", url: "https://doi.org/10.7910/DVN/4JQRCL" },
+  { label: "UN DESA, International Migrant Stock 2024", url: "https://www.un.org/development/desa/pd/content/international-migrant-stock" },
+  { label: "US Census Bureau, 2023 National Population Projections", url: "https://www.census.gov/data/datasets/2023/demo/popproj/2023-popproj.html" },
+  { label: "US Census Bureau, national population estimates by age, sex, race and Hispanic origin (vintages 2019 and 2024)", url: "https://www.census.gov/programs-surveys/popest.html" },
+  { label: "Statistics Canada, table 17-10-0146-01, projected population by racialized group (Statistics Canada Open Licence)", url: "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014601" },
+  { label: "Stats NZ, national ethnic population projections 2023(base)–2048 (CC BY 4.0)", url: "https://www.stats.govt.nz/information-releases/national-ethnic-population-projections-2023base-2048/" },
+  { label: "Gulf Labour Markets, Migration and Population (GLMM) programme, Gulf Research Center", url: "https://gulfmigration.grc.net/" },
   { label: "Natural Earth, Admin 0 – Countries, 1:110m (public domain)", url: "https://www.naturalearthdata.com/" },
   { label: "d3-geo map projections, by Mike Bostock (ISC license)", url: "https://d3js.org/d3-geo" },
 ];
@@ -100,10 +120,15 @@ export function SeoContent() {
             uncertainty range.
           </p>
           <p>
-            A religion view adds Pew Research Center&apos;s projection of each
-            country&apos;s religious makeup from 2020 to 2070, with what drives
-            the changes: age and births, people switching religion, and
-            migration.
+            Two more tabs cover other subjects. Religion shows Pew Research
+            Center&apos;s projection of each country&apos;s religious makeup
+            from 2020 to 2070, with what drives the changes: age and births,
+            people switching religion, and migration. Race and ethnicity shows
+            each country&apos;s groups as its own census counts them, with
+            official projections for the United States, Canada and New
+            Zealand, and maps the measures that compare across countries: the
+            largest group&apos;s share, a diversity score and the share of
+            people born in another country.
           </p>
         </div>
       </section>
@@ -179,7 +204,10 @@ export function SeoContent() {
           <li>One-click population momentum demo</li>
           <li>Later motherhood, boys-to-girls ratio, pandemics and baby booms</li>
           <li>Different settings for different countries and regions at once</li>
-          <li>Religion view from Pew Research Center, 2020 to 2070</li>
+          <li>Religion tab from Pew Research Center, 2020 to 2070</li>
+          <li>Race and ethnicity tab: census groups, diversity and people born abroad</li>
+          <li>Estimates and official projections by group for the US, Canada and New Zealand, with scenarios and age pyramids</li>
+          <li>Moving bubble chart of diversity and people born abroad, 1990 to 2013</li>
           <li>Runs in your browser, no sign-up</li>
         </ul>
       </section>
@@ -198,8 +226,9 @@ export function SeoContent() {
             people anywhere else.
           </li>
           <li>
-            Race and ethnicity, for which there&apos;s no comparable worldwide
-            data.
+            Race and ethnicity projections for most countries. Only a few
+            countries publish official ones, so the tab shows past censuses
+            elsewhere and doesn&apos;t invent forecasts.
           </li>
           <li>
             Disputed borders. The map uses Natural Earth&apos;s borders, which
@@ -227,7 +256,9 @@ export function SeoContent() {
         </ul>
         <p className="mt-3 max-w-3xl text-xs text-muted-foreground">
           Pew Research Center bears no responsibility for the analyses or
-          interpretations of the data presented here.
+          interpretations of the data presented here. Values derived from
+          Ethnic Power Relations are shared under the same CC BY-NC-SA 4.0
+          license. None of the organizations listed endorses this simulator.
         </p>
       </section>
 

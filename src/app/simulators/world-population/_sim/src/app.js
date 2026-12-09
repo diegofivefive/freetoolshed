@@ -5,12 +5,18 @@
 (function () {
   var M = MODEL, D = WPS_DATA;
   var $ = function (id) { return document.getElementById(id); };
-  var R = RELIGION;
-  // view: "pop" (population) or "rel" (religion). rel: "largest" or a group.
-  var state = { view: "pop", measure: "growth", rel: "largest", year: 2024, popYear: 2024, key: "W", playing: false };
+  var R = RELIGION, E = ETHNICITY;
+  // view: "pop" (population), "rel" (religion) or "eth" (race and ethnicity).
+  // rel: "largest" or a group. eth: a key of ETHNICITY.MEASURES.
+  var state = { view: "pop", measure: "growth", rel: "largest", eth: "largest", bubbles: false, year: 2024, popYear: 2024, key: "W", playing: false };
   var REL_BREAKS = [1, 5, 10, 25, 50, 75, 90];
   var REL_SEQ = ["#f7fbff", "#d2e3f3", "#a6cbe3", "#6aaed6", "#3787c0", "#1764ab", "#0a4a90", "#08306b"];
-  function bounds() { return state.view === "rel" ? [R.FIRST, R.LAST] : [M.FIRST, M.LAST]; }
+  /** Timeline range for the current view and measure, or null when the measure doesn't change over time. */
+  function bounds() {
+    if (state.view === "rel") return [R.FIRST, R.LAST];
+    if (state.view === "eth") return state.bubbles ? BUB_YEARS : E.MEASURES[state.eth].years || null;
+    return [M.FIRST, M.LAST];
+  }
   var ready = false; // UN-path engine runs warmed up (needed for regional pyramids)
 
   // ---- Formatting ----------------------------------------------------------
@@ -43,11 +49,14 @@
   function colorMap() {
     var cache = {};
     MAP.setColors(function (iso) {
-      if (!(iso in cache)) cache[iso] = state.view === "rel" ? relColor(iso) : MAP.colorFor(state.measure, valueAt(iso));
+      if (!(iso in cache)) cache[iso] = state.view === "rel" ? relColor(iso) :
+        state.view === "eth" ? (E.colorFor(state.eth, E.value(iso, state.eth, state.year)) || MAP.NO_DATA) :
+        MAP.colorFor(state.measure, valueAt(iso));
       return cache[iso];
     });
   }
   function renderLegend() {
+    if (state.view === "eth") { $("legend").innerHTML = state.bubbles ? bubLegend() : ethLegend(); return; }
     if (state.view === "rel") {
       var h;
       if (state.rel === "largest") {
@@ -83,6 +92,7 @@
     var tip = $("tip");
     var c = iso && M.byIso[iso];
     if (!c || !e) { tip.hidden = true; return; }
+    if (state.view === "eth") { placeTip(tip, ethTip(iso), e); return; }
     if (state.view === "rel") {
       var rc = R.country(iso, state.year), rh = "<b>" + M.places["C:" + iso].name + "</b>";
       if (!rc) rh += '<div class="m">No Pew data</div>';
@@ -131,15 +141,20 @@
 
   function renderMarks() {
     var html = "", b = bounds();
-    var marks = state.view === "rel" ? [2020, 2030, 2040, 2050, 2060, 2070] : [1950, 2000, 2024, 2050, 2100];
+    if (!b) { $("marks").innerHTML = ""; return; }
+    var marks = state.view === "rel" ? [2020, 2030, 2040, 2050, 2060, 2070] :
+      state.view === "eth" ? (state.bubbles ? [1990, 2000, 2013] : state.eth === "diversity" ? [1950, 1970, 1990, 2013] : [1990, 2000, 2010, 2024]) :
+      [1950, 2000, 2024, 2050, 2100];
     marks.forEach(function (y) {
       var pct = ((y - b[0]) / (b[1] - b[0])) * 100;
-      html += '<span style="left:calc(' + pct + "% + " + (8 - pct * 0.16).toFixed(1) + 'px)"' + (y === 2024 ? ' class="now"' : "") + ">" + (y === 2024 ? "today" : y) + "</span>";
+      var today = y === 2024 && state.view === "pop";
+      html += '<span style="left:calc(' + pct + "% + " + (8 - pct * 0.16).toFixed(1) + 'px)"' + (today ? ' class="now"' : "") + ">" + (today ? "today" : y) + "</span>";
     });
     $("marks").innerHTML = html;
   }
   function setYear(y) {
     var b = bounds();
+    if (!b) { redraw(); return; }
     y = Math.max(b[0], Math.min(b[1], y));
     state.year = y;
     $("year").value = y;
@@ -152,13 +167,14 @@
     $("play").textContent = state.playing ? "❚❚" : "▶";
     $("play").setAttribute("aria-label", state.playing ? "Pause" : "Play");
     clearInterval(playTimer);
-    if (!state.playing) return;
     var b = bounds();
+    if (!b) state.playing = false;
+    if (!state.playing) return;
     if (state.year >= b[1]) setYear(b[0]);
     playTimer = setInterval(function () {
       if (state.year >= bounds()[1]) { togglePlay(false); return; }
       setYear(state.year + 1);
-    }, state.view === "rel" ? 160 : 90);
+    }, state.view === "pop" ? 90 : 160);
   }
 
   var seriesCache = {};
@@ -176,6 +192,7 @@
     return { pop: best, year: at };
   }
   function renderWorld() {
+    if (state.view === "eth") { $("worldLine").innerHTML = ethWorldLine(); return; }
     if (state.view === "rel") {
       var w = R.place(M.places.W, state.year);
       var top = R.GROUPS.map(function (g, k) { return k; }).sort(function (a, b) { return w.shares[b] - w.shares[a]; }).slice(0, 4);
@@ -220,9 +237,11 @@
     renderCrumbs();
     $("placeName").textContent = P.name;
     $("placeKind").textContent = kindText(P);
-    $("popPanel").hidden = state.view === "rel";
+    $("popPanel").hidden = state.view !== "pop";
     $("relPanel").hidden = state.view !== "rel";
+    $("ethPanel").hidden = state.view !== "eth";
     if (state.view === "rel") { renderReligion(P, y); return; }
+    if (state.view === "eth") { renderEthnicity(P, y); return; }
     var s = series(state.key);
     var cur = s.scen || s.un;
     // With a scenario, the headline is the scenario and the UN is the comparison.
@@ -318,6 +337,616 @@
         return '<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:' + R.COLORS[R.GROUPS[k]] + '"></i>' +
           R.NAMES[R.GROUPS[k]] + '</td><td class="num">' + fmtShare(a.shares[k]) + '</td><td class="num">' + fmtShare(b.shares[k]) + '</td><td class="num">' + ch + "</td></tr>";
       }).join("");
+  }
+
+  // ---- Race and ethnicity view ---------------------------------------------
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; });
+  }
+  function popAt(iso, y) {
+    var c = M.byIso[iso];
+    return c ? M.countryValue(c, "pop", Math.max(M.FIRST, Math.min(M.LAST, y))) : 0;
+  }
+  function ethYearText() {
+    var m = E.MEASURES[state.eth];
+    return m.years ? " · " + state.year : "";
+  }
+  function fmtEth(measure, v) {
+    if (v == null) return "no data";
+    if (measure === "diversity") return v.toFixed(2);
+    if (measure === "source") return E.SOURCES[v].label;
+    return (v < 0.1 ? "<0.1" : v < 10 ? v.toFixed(1) : Math.round(v)) + "%";
+  }
+
+  function ethLegend() {
+    var m = E.MEASURES[state.eth], h = '<div class="title">' + m.label + ethYearText() + "</div>";
+    if (state.eth === "source") {
+      h += '<div class="cats">' + Object.keys(E.SOURCES).map(function (k) {
+        return '<span><i style="background:' + E.SOURCES[k].color + '"></i>' + E.SOURCES[k].label + "</span>";
+      }).join("") + "</div>";
+      h += '<div class="note">Gray: no data. Research estimates: Ethnic Power Relations and the Historical Index of Ethnic Fractionalization.</div>';
+      return h;
+    }
+    var n = E.SEQ.length;
+    h += '<div class="scale"><div class="bar">';
+    for (var k = 0; k < n; k++) h += '<span style="background:' + (state.eth === "largest" ? E.SEQ[n - 1 - k] : E.SEQ[k]) + '"></span>';
+    h += '</div><div class="ticks">';
+    m.breaks.forEach(function (b, k) { h += '<span style="left:' + (((k + 1) / n) * 100).toFixed(2) + '%">' + b + "</span>"; });
+    h += '</div></div><div class="note">' + m.note + " Gray: no data.</div>";
+    return h;
+  }
+
+  function ethTip(iso) {
+    var c = E.country(iso) || {}, v = E.value(iso, state.eth, state.year);
+    var h = "<b>" + esc(M.places["C:" + iso].name) + "</b>";
+    h += '<div class="v">' + fmtEth(state.eth, v) + (state.eth !== "source" && v != null ? ' <span class="m">' + E.MEASURES[state.eth].short + "</span>" : "") + "</div>";
+    var lg = state.eth === "largest" && E.largestAt(iso, state.year);
+    if (lg) h += '<div class="m">' + esc(lg[0]) + " · " + (lg[2] === "EPR 2021" ? "research estimate" : lg[2]) + "</div>";
+    else if ((state.eth === "afro" || state.eth === "indig") && v != null) h += '<div class="m">census ' + E.latestOf(c.latam[state.eth]).year + "</div>";
+    else if (E.MEASURES[state.eth].years && v != null) h += '<div class="m">' + state.year + "</div>";
+    return h;
+  }
+
+  function ethWorldLine() {
+    var y = state.year, s = E.summary(M.places.W, y, function (iso) { return popAt(iso, y); });
+    var dy = Math.min(y, E.HIEF_LAST), fy = Math.max(E.MIG_YEARS[0], Math.min(E.MIG_YEARS[E.MIG_YEARS.length - 1], y));
+    return "World: diversity score <b>" + s.diversity.toFixed(2) + "</b> (" + dy + ", people-weighted average of countries) · born in another country <b>" +
+      s.foreign.toFixed(1) + "%</b> (" + fy + ", UN)";
+  }
+
+  var CONCEPT_TEXT = {
+    ethnicity: "The census asks about ethnicity (sometimes called nationality, meaning ethnic group).",
+    race: "The census asks about race.",
+    ancestry: "The census asks about ancestry. People can give more than one answer, so the groups add up to more than 100%.",
+    citizenship: "This table counts citizenship or country of origin, not ethnicity.",
+    indigenous: "The census asks whether people belong to an Indigenous or Afro-descendant group; everyone else is counted together.",
+  };
+  function groupColor(cen, k) {
+    var g = cen.groups[k];
+    if (g === "All other groups") return E.OTHER_COLOR;
+    if (g === "Not stated") return E.UNSTATED_COLOR;
+    return E.GROUP_COLORS[k % E.GROUP_COLORS.length];
+  }
+  function pct(v) { return v == null ? "–" : v < 0.1 ? "<0.1%" : v.toFixed(1) + "%"; }
+
+  var ethCharts = []; // charts to draw after the panel HTML is in place
+
+  function censusSection(cen) {
+    var years = cen.years, last = years[years.length - 1], h = "<h2>In the census" + (years.length === 1 ? ", " + last : "") + "</h2>";
+    h += '<div class="note">' + CONCEPT_TEXT[cen.concept] + "</div>";
+    if (cen.multi) {
+      if (cen.concept !== "ancestry") h += '<div class="note">People can give more than one answer, so the groups add up to more than 100%.</div>';
+      h += '<div class="glist" style="margin-top:8px">' + cen.groups.map(function (g, k) {
+        var v = cen.values[last][k];
+        return '<div class="grow"><span class="gname" title="' + esc(g) + '">' + esc(g) + '</span><span class="gbar"><span style="width:' + Math.min(100, v || 0) + '%"></span></span><span class="gv">' + pct(v) + "</span></div>";
+      }).join("") + '</div><div class="note" style="margin-top:4px">Share of people giving each answer, ' + last + ".</div>";
+      return h;
+    }
+    if (cen.overlap) h += '<div class="note">Some people are counted in more than one group, so the shares add up to a little more than 100%.</div>';
+    var show = years.slice(-4);
+    h += '<div class="rbars" style="margin-top:8px">' + show.map(function (y) {
+      var row = cen.values[y];
+      return '<div class="rbar' + (y === last ? " now" : "") + '"><b>' + y + '</b><div class="stack">' + cen.groups.map(function (g, k) {
+        var v = row[k] || 0;
+        return v > 0 ? '<span style="width:' + v.toFixed(2) + "%;background:" + groupColor(cen, k) + '" title="' + esc(g) + " " + pct(v) + '"></span>' : "";
+      }).join("") + "</div></div>";
+    }).join("") + "</div>";
+    var first = show[0], multi = show.length > 1;
+    h += '<table class="rtab" style="margin-top:10px"><tr><th>Group</th>' + (multi ? '<th class="num">' + first + "</th>" : "") + '<th class="num">' + last + "</th>" + (multi ? '<th class="num">Change</th>' : "") + "</tr>";
+    cen.groups.forEach(function (g, k) {
+      var a = cen.values[first][k], b = cen.values[last][k];
+      if (!b && !a) return;
+      var d = a != null && b != null ? b - a : null;
+      var ch = d == null ? "–" : Math.abs(d) < 0.1 ? "–" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " pts";
+      h += '<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:' + groupColor(cen, k) + '"></i>' + esc(g) + "</td>" +
+        (multi ? '<td class="num">' + pct(a) + "</td>" : "") + '<td class="num">' + pct(b) + "</td>" + (multi ? '<td class="num">' + ch + "</td>" : "") + "</tr>";
+    });
+    return h + "</table>";
+  }
+
+  function latamSection(l) {
+    var ys = {};
+    ["afro", "indig"].forEach(function (k) { Object.keys(l[k] || {}).forEach(function (y) { ys[y] = 1; }); });
+    var years = Object.keys(ys).map(Number).sort(function (a, b) { return a - b; });
+    var h = "<h2>Afro-descendant and Indigenous people</h2>";
+    h += '<table class="rtab"><tr><th>Census</th><th class="num">Afro-descendant</th><th class="num">Indigenous</th></tr>' + years.map(function (y) {
+      return '<tr><td>' + y + '</td><td class="num">' + pct(l.afro && l.afro[y]) + '</td><td class="num">' + pct(l.indig && l.indig[y]) + "</td></tr>";
+    }).join("") + "</table>";
+    return h + '<div class="note" style="margin-top:4px">People who identify as Afro-descendant or Indigenous in the census, by each country\'s own categories (IDB).</div>';
+  }
+
+  function eprSection(e) {
+    var h = "<h2>Politically relevant groups, 2021</h2>";
+    h += '<div class="glist">' + e.groups.map(function (g) {
+      return '<div class="grow"><span class="gname" title="' + esc(g[0]) + '">' + esc(g[0]) + '</span><span class="gbar"><span style="width:' + Math.min(100, g[1]) + '%"></span></span><span class="gv">' + pct(g[1]) + "</span></div>";
+    }).join("") + "</div>";
+    h += '<div class="note" style="margin-top:4px">Research estimate from Ethnic Power Relations: groups that matter in national politics, which can be defined by language, religion or caste as well as origin. Together they cover ' +
+      Math.min(100, e.cover).toFixed(0) + "% of people" + (e.more ? "; " + e.more + " smaller groups not shown" : "") + ".</div>";
+    return h;
+  }
+
+  function seriesSection(title, id, xs, vals, fmt, cur, note) {
+    var h = "<h2>" + title + "</h2>";
+    h += '<div class="big"><span class="pop">' + cur + "</span></div>";
+    h += '<canvas class="spark" id="' + id + '"></canvas><div class="note">' + note + "</div>";
+    ethCharts.push(function () { lineChart($(id), xs, [{ v: vals, color: "#c9a3e8" }], { fmt: fmt, marker: state.year }); });
+    return h;
+  }
+
+  // ---- Over time: estimates, then the official projection (US, Canada, New Zealand) ----------
+
+  // The panel's own year, scenario and play state, reset when another country is selected.
+  var ser = { iso: null, year: null, scen: 0, timer: null };
+  var SCEN_NOTES = {
+    USA: "The immigration scenarios change how many people move to the United States each year; births and deaths follow the main series.",
+    CAN: "Low and high immigration change only immigration. Low and high growth also change births and life expectancy.",
+  };
+  var AGE_MIX_COLORS = ["#9ecae1", "#4292c6", "#2171b5", "#08306b"];
+
+  function serIndex(p) { return Math.max(0, p.years.indexOf(ser.year)); }
+  function isEstimate(p, y) { return p.histEnd != null && y <= p.histEnd; }
+  function fmtThousands(v) { return v == null ? "–" : v >= 1000 ? (v / 1000).toFixed(2) + "M" : Math.round(v) + "K"; }
+
+  function overTimeSection(iso, p) {
+    if (ser.iso !== iso) {
+      togglePanelPlay(false);
+      ser.iso = iso;
+      ser.scen = 0;
+      ser.year = Math.max(p.years[0], Math.min(p.years[p.years.length - 1], 2024)); // start at today
+    }
+    var y0 = p.years[0], y1 = p.years[p.years.length - 1];
+    var h = "<h2>Over time, " + y0 + "–" + y1 + "</h2>";
+    h += '<div class="sctl"><button class="play" id="ePlay" aria-label="Play">▶</button><b id="eYear"></b><span class="ptag" id="eTag"></span>';
+    if (p.scen.length > 1) {
+      h += '<label class="inline">Scenario <select id="eScen">' + p.scen.map(function (s, k) {
+        return '<option value="' + k + '"' + (k === ser.scen ? " selected" : "") + ">" + esc(s.name) + "</option>";
+      }).join("") + "</select></label>";
+    }
+    h += '</div><input type="range" class="pslide" id="eSlide" min="' + y0 + '" max="' + y1 + '" step="1" value="' + ser.year + '" aria-label="Year">';
+    h += '<canvas class="chart" id="eProj" aria-label="Groups over time"></canvas>';
+    h += '<div class="note" id="eChartNote"></div>';
+    h += '<table class="rtab" id="eTab" style="margin-top:8px"></table>';
+    if (p.ages) h += "<h2>Ages, by group</h2><canvas class=\"pyr\" id=\"ePyr\" aria-label=\"Population by age, sex and group\"></canvas><div class=\"note\" id=\"ePyrNote\"></div>";
+    if (p.ageMix) h += "<h2>Ages, by group</h2><div id=\"eMix\"></div>";
+    var note = esc(p.src) + ". ";
+    if (p.histEnd != null) note += "Solid lines are estimates of the past; dashed lines are the projection. ";
+    note += p.unit === "thousands" ? "Number of people. People can identify with more than one group, so the groups add up to more than the population. " : "";
+    note += "A projection shows where today's trends lead, not a prediction.";
+    if (SCEN_NOTES[iso]) note += " " + SCEN_NOTES[iso];
+    h += '<div class="note" style="margin-top:6px">' + note + "</div>";
+    if (iso === "USA") h += '<div class="note" style="margin-top:4px">The estimates start a new series in 2020, based on the 2020 census, and the projection was made in 2023 from earlier estimates, so the lines can step slightly at 2020 and 2025.</div>';
+    ethCharts.push(function () { bindSeries(p); updateSeries(p); });
+    return h;
+  }
+
+  function bindSeries(p) {
+    $("eSlide").addEventListener("input", function (e) { togglePanelPlay(false); ser.year = +e.target.value; updateSeries(p); });
+    $("ePlay").addEventListener("click", function () { togglePanelPlay(!ser.timer, p); });
+    if ($("eScen")) $("eScen").addEventListener("change", function (e) { ser.scen = +e.target.value; updateSeries(p); });
+  }
+
+  function togglePanelPlay(on, p) {
+    if (ser.timer) { clearInterval(ser.timer); ser.timer = null; }
+    if ($("ePlay")) { $("ePlay").textContent = on ? "❚❚" : "▶"; $("ePlay").setAttribute("aria-label", on ? "Pause" : "Play"); }
+    if (!on || !p) return;
+    if (ser.year >= p.years[p.years.length - 1]) ser.year = p.years[0];
+    ser.timer = setInterval(function () {
+      if (!$("eSlide") || state.view !== "eth" || ser.iso !== state.key.slice(2)) { togglePanelPlay(false); return; }
+      if (ser.year >= p.years[p.years.length - 1]) { togglePanelPlay(false); return; }
+      ser.year++;
+      $("eSlide").value = ser.year;
+      updateSeries(p);
+    }, 140);
+  }
+
+  function updateSeries(p) {
+    var i = serIndex(p), y = ser.year, s = p.scen[ser.scen], est = isEstimate(p, y);
+    $("eYear").textContent = y;
+    $("eTag").textContent = est ? "estimate" : "projection" + (p.scen.length > 1 ? ", " + s.name.toLowerCase() : "");
+    $("eTag").className = "ptag" + (est ? "" : " proj");
+    // Table: each group in the chosen year, and its change since the first year.
+    var thousands = p.unit === "thousands";
+    var h = "<tr><th>Group</th><th class=\"num\">" + p.years[0] + '</th><th class="num">' + y + '</th><th class="num">Change</th></tr>';
+    p.groups.forEach(function (g, k) {
+      var a = s.values[k][0], b = s.values[k][i];
+      var d = a != null && b != null ? b - a : null;
+      var ch = d == null ? "–" : thousands ? (d >= 0 ? "+" : "−") + fmtThousands(Math.abs(d)) :
+        Math.abs(d) < 0.1 ? "–" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " pts";
+      h += '<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:' + E.GROUP_COLORS[k % E.GROUP_COLORS.length] + '"></i>' + esc(g) + "</td>" +
+        '<td class="num">' + (thousands ? fmtThousands(a) : pct(a)) + '</td><td class="num">' + (thousands ? fmtThousands(b) : pct(b)) + '</td><td class="num">' + ch + "</td></tr>";
+    });
+    $("eTab").innerHTML = h;
+    drawSeriesChart($("eProj"), p, y);
+    $("eChartNote").textContent = thousands ? "Number of people in each group." : "Share of the population in each group.";
+    if (p.ages) drawPyramid($("ePyr"), p, i);
+    if (p.ageMix) renderAgeMix(p, i);
+  }
+
+  /** Lines per group: estimates solid, projection dashed, other scenarios faint, the chosen year marked. */
+  function drawSeriesChart(cv, p, year) {
+    var g = setupCanvas(cv), ctx = g.ctx, xs = p.years;
+    var L = 38, Rm = 8, T = 6, B = 16, W = g.w - L - Rm, H = g.h - T - B;
+    var max = 0;
+    p.scen.forEach(function (s) { s.values.forEach(function (v) { v.forEach(function (x) { if (x != null) max = Math.max(max, x); }); }); });
+    var stepV = niceStep(max / 3);
+    max = Math.ceil((max * 1.02) / stepV) * stepV;
+    var x0 = xs[0], x1 = xs[xs.length - 1];
+    var X = function (x) { return L + ((x - x0) / (x1 - x0 || 1)) * W; };
+    var Y = function (v) { return T + H - (v / max) * H; };
+    var split = p.histEnd != null ? p.histEnd : null;
+    if (split != null && split < x1) {
+      ctx.fillStyle = "rgba(140,160,200,.06)";
+      ctx.fillRect(X(split), T, X(x1) - X(split), H);
+    }
+    ctx.font = "10px system-ui, sans-serif";
+    ctx.fillStyle = "#8a96ab";
+    ctx.strokeStyle = "rgba(140,160,200,.12)";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    var fmt = p.unit === "thousands" ? function (v) { return v === 0 ? "0" : fmtThousands(v); } : function (v) { return Math.round(v) + "%"; };
+    for (var t = 0; t * stepV <= max + 1e-9; t++) {
+      var yy = Math.round(Y(t * stepV)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(L + W, yy); ctx.stroke();
+      ctx.fillText(fmt(t * stepV), L - 5, yy);
+    }
+    ctx.textBaseline = "top";
+    ctx.textAlign = "left"; ctx.fillText(x0, X(x0), T + H + 3);
+    ctx.textAlign = "right"; ctx.fillText(x1, X(x1), T + H + 3);
+    if (split != null && split < x1 && split > x0) {
+      ctx.textAlign = "left"; ctx.fillText("projection →", X(split) + 4, T + 2);
+    }
+    function line(vals, color, width, alpha, from, to, dash) {
+      ctx.beginPath();
+      var on = false;
+      for (var k = 0; k < xs.length; k++) {
+        if (xs[k] < from || xs[k] > to || vals[k] == null) { on = false; continue; }
+        if (!on) { ctx.moveTo(X(xs[k]), Y(vals[k])); on = true; } else ctx.lineTo(X(xs[k]), Y(vals[k]));
+      }
+      ctx.setLineDash(dash ? [5, 3] : []);
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.setLineDash([]);
+    }
+    var hs = split != null ? split : x0 - 1;
+    // Other scenarios first, faint, so the chosen one sits on top.
+    p.scen.forEach(function (s, si) {
+      if (si === ser.scen) return;
+      s.values.forEach(function (v, k) { line(v, E.GROUP_COLORS[k % E.GROUP_COLORS.length], 1, 0.28, hs, x1, true); });
+    });
+    p.scen[ser.scen].values.forEach(function (v, k) {
+      var col = E.GROUP_COLORS[k % E.GROUP_COLORS.length];
+      if (split != null) line(v, col, 1.9, 1, x0, split, false);
+      line(v, col, 1.9, 1, hs, x1, split != null);
+    });
+    if (year >= x0 && year <= x1) {
+      var xm = Math.round(X(year)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(xm, T); ctx.lineTo(xm, T + H);
+      ctx.strokeStyle = "rgba(229,233,240,.55)"; ctx.lineWidth = 1; ctx.stroke();
+    }
+  }
+
+  /** Men on the left, women on the right, each age band stacked by group. Per 5 years of age. */
+  function drawPyramid(cv, p, i) {
+    var A = p.ages, g = setupCanvas(cv), ctx = g.ctx;
+    var nB = A.bands.length, L = 40, Rm = 6, T = 16, B = 16, W = g.w - L - Rm, H = g.h - T - B, cx = L + W / 2;
+    // One scale for every year, so bars grow and shrink as the slider moves.
+    if (!A.max) {
+      A.max = 0;
+      A.data.forEach(function (yr) {
+        yr.forEach(function (sex) { sex.forEach(function (band, b) {
+          var s = band.reduce(function (a, v) { return a + v; }, 0) * 5 / A.widths[b];
+          A.max = Math.max(A.max, s);
+        }); });
+      });
+    }
+    var sc = (W / 2 - 4) / A.max, bh = H / nB;
+    ctx.font = "10px system-ui, sans-serif";
+    ctx.fillStyle = "#8a96ab";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left"; ctx.fillText("Men", L, 6);
+    ctx.textAlign = "right"; ctx.fillText("Women", L + W, 6);
+    var yr = A.data[i];
+    for (var b = 0; b < nB; b++) {
+      var yTop = T + H - (b + 1) * bh, k2 = 5 / A.widths[b];
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#8a96ab";
+      if (nB < 12 || b % 2 === 0) ctx.fillText(A.bands[b], L - 4, yTop + bh / 2);
+      [0, 1].forEach(function (sx) {
+        var x = cx;
+        yr[sx][b].forEach(function (v, k) {
+          var w = v * k2 * sc;
+          if (w <= 0) return;
+          ctx.fillStyle = E.GROUP_COLORS[k % E.GROUP_COLORS.length];
+          if (sx === 0) ctx.fillRect(x - w, yTop + 0.5, w, bh - 1); else ctx.fillRect(x, yTop + 0.5, w, bh - 1);
+          x += sx === 0 ? -w : w;
+        });
+      });
+    }
+    ctx.fillStyle = "#8a96ab";
+    ctx.textBaseline = "top";
+    var tick = niceStep(A.max / 2);
+    [-1, 1].forEach(function (side) {
+      ctx.textAlign = "center";
+      ctx.fillText(tick >= 1000 ? +(tick / 1000).toFixed(1) + "M" : Math.round(tick) + "K", cx + side * tick * sc, T + H + 3);
+    });
+    ctx.fillText("0", cx, T + H + 3);
+    $("ePyrNote").textContent = "People per 5 years of age, " + p.years[i] + (isEstimate(p, p.years[i]) ? " (estimate)" : " (projection" + (p.scen.length > 1 ? ", " + p.scen[0].name.toLowerCase() : "") + ")") +
+      ". Groups with more young people grow even when families are the same size.";
+  }
+
+  function renderAgeMix(p, i) {
+    var M2 = p.ageMix, row = M2.data[i];
+    var h = '<div class="rkey" style="margin:2px 0 6px">' + M2.bands.map(function (b, k) { return '<span><i style="background:' + AGE_MIX_COLORS[k] + '"></i>' + b + "</span>"; }).join("") + "</div>";
+    h += '<div class="rbars">' + p.groups.map(function (g, k) {
+      var r = row[k] || [];
+      return '<div class="rbar mix"><b title="' + esc(g) + '">' + esc(g) + '</b><div class="stack">' + r.map(function (v, b) {
+        return v ? '<span style="width:' + v + "%;background:" + AGE_MIX_COLORS[b] + '" title="' + M2.bands[b] + " " + v + '%"></span>' : "";
+      }).join("") + '</div><span class="u15">' + (r[0] != null ? Math.round(r[0]) + "% under 15" : "") + "</span></div>";
+    }).join("") + "</div>";
+    h += '<div class="note" style="margin-top:4px">Share of each group in each age band, ' + p.years[i] + ". Groups with more young people grow even when families are the same size. Stats NZ publishes ages by group in broad bands only.</div>";
+    $("eMix").innerHTML = h;
+  }
+
+  function ethCountry(P, y) {
+    var c = E.country(P.iso) || {}, h = "";
+    var sub = c.largest ? "Largest group: " + esc(c.largest[0]) + " (" + pct(c.largest[1]) + ", " + (c.largest[2] === "EPR 2021" ? "research estimate" : c.largest[2]) + ")." :
+      c.census ? "" : "No census counts of ethnicity or race are available for " + esc(P.name) + ".";
+    $("eSub").innerHTML = sub;
+    if (c.census) h += censusSection(c.census);
+    if (c.notes) h += '<div class="flag">' + c.notes.map(function (n) { return "<p>" + esc(n) + "</p>"; }).join("") + "</div>";
+    if (c.proj) h += overTimeSection(P.iso, c.proj);
+    if (c.latam) h += latamSection(c.latam);
+    if (c.gulf) h += "<h2>Citizens and foreign residents</h2><div class=\"note\">Citizens are about <b style=\"color:var(--text)\">" + c.gulf.nationals +
+      "%</b> of residents (" + c.gulf.year + ", GLMM estimate). Most other residents are workers from abroad.</div>";
+    if (c.epr) h += eprSection(c.epr);
+    if (c.hief) {
+      var hy = [], hv = [];
+      for (var k = 1; k < c.hief.length; k++) { hy.push(c.hief[0] + k - 1); hv.push(c.hief[k]); }
+      var dy = Math.min(y, E.HIEF_LAST), dv = E.diversity(P.iso, dy);
+      h += seriesSection("Diversity score", "eDiv", hy, hv, function (v) { return v.toFixed(1); },
+        dv != null ? dv.toFixed(2) + ' <span class="sub">in ' + dy + "</span>" : "–",
+        "Chance that two people picked at random belong to different groups (0 = everyone in one group). Historical Index of Ethnic Fractionalization, " + c.hief[0] + "–" + E.HIEF_LAST + ".");
+    }
+    if (c.mig) {
+      var fy = Math.max(E.MIG_YEARS[0], Math.min(E.MIG_YEARS[E.MIG_YEARS.length - 1], y)), fv = E.foreign(P.iso, fy);
+      h += seriesSection("Born in another country", "eMig", E.MIG_YEARS, c.mig.v, function (v) { return Math.round(v) + "%"; },
+        fv != null ? fv.toFixed(1) + '% <span class="sub">in ' + fy + "</span>" : "–",
+        (c.mig.basis === "citizenship" ? "Counts foreign citizens, because the country doesn't record birthplace. " : "") + "UN International Migrant Stock 2024.");
+    }
+    if (!h) h = '<div class="note" style="margin-top:10px">No data for this place yet.</div>';
+    return h;
+  }
+
+  function ethRegion(P, y) {
+    var s = E.summary(P, y, function (iso) { return popAt(iso, y); });
+    var n = P.members.length, recent = s.counts.census;
+    $("eSub").innerHTML = "Groups can't be added up across countries, because each country defines them differently. These measures do compare.";
+    var dy = Math.min(y, E.HIEF_LAST), fy = Math.max(E.MIG_YEARS[0], Math.min(E.MIG_YEARS[E.MIG_YEARS.length - 1], y));
+    var h = '<h2>Across ' + (P.type === "world" ? "the world" : esc(P.name)) + '</h2><div class="stats">' +
+      '<div class="stat"><div class="l">Diversity score</div><div class="n">' + (s.diversity != null ? s.diversity.toFixed(2) : "–") + '</div><div class="h">' + dy + ", average weighted by people</div></div>" +
+      '<div class="stat"><div class="l">Born in another country</div><div class="n">' + (s.foreign != null ? s.foreign.toFixed(1) + "%" : "–") + '</div><div class="h">' + fy + ", UN</div></div>" +
+      '<div class="stat"><div class="l">Census since 2010</div><div class="n">' + recent + " of " + n + '</div><div class="h">countries and areas</div></div>' +
+      '<div class="stat"><div class="l">Research estimates only</div><div class="n">' + s.counts.research + '</div><div class="h">no census count</div></div></div>';
+    var list = P.members.slice().sort(function (a, b) { return popAt(b.iso, 2024) - popAt(a.iso, 2024); });
+    var limit = P.type === "world" ? 25 : list.length;
+    h += "<h2>" + (P.type === "world" ? "Largest countries" : "Countries") + "</h2>";
+    h += '<table class="rtab"><tr><th>Country</th><th>Largest group</th><th class="num">Diversity</th><th class="num">Born abroad</th></tr>' +
+      list.slice(0, limit).map(function (m) {
+        var c = E.country(m.iso) || {}, d = E.diversity(m.iso, dy), f = E.foreign(m.iso, fy);
+        return '<tr data-key="C:' + m.iso + '"><td>' + esc(M.places["C:" + m.iso].name) + '</td><td class="gcell" title="' + (c.largest ? esc(c.largest[0]) : "") + '">' +
+          (c.largest ? esc(c.largest[0]) + " " + Math.round(c.largest[1]) + "%" : "–") + '</td><td class="num">' + (d != null ? d.toFixed(2) : "–") +
+          '</td><td class="num">' + (f != null ? f.toFixed(1) + "%" : "–") + "</td></tr>";
+      }).join("") + "</table>";
+    if (P.type === "world") h += '<div class="note" style="margin-top:4px">Pick a region on the map or in the search box to see all its countries.</div>';
+    return h;
+  }
+
+  function renderEthnicity(P, y) {
+    ethCharts = [];
+    $("eBody").innerHTML = P.type === "country" ? ethCountry(P, y) : ethRegion(P, y);
+    ethCharts.forEach(function (f) { f(); });
+  }
+
+  // ---- Bubble chart: diversity score against the share born abroad, 1990–2013 ------------------
+
+  var BUB_YEARS = [1990, 2013];
+  var REGION_COLORS = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#b07aa1", "#edc948", "#76b7b2"];
+  var bubPts = []; // drawn bubbles, for hover and click
+  function regionKeys() { return Object.keys(M.places).filter(function (k) { return M.places[k].type === "region"; }); }
+  function regionColor(iso) {
+    var c = M.byIso[iso], keys = regionKeys(), k = c && c.reg ? keys.indexOf("R:" + c.reg) : -1;
+    return k < 0 ? "#8a96ab" : REGION_COLORS[k % REGION_COLORS.length];
+  }
+  function bubLayout(g) {
+    var L = 46, Rm = 18, T = 14, B = 34;
+    return { L: L, T: T, W: g.w - L - Rm, H: g.h - T - B };
+  }
+  // Born abroad on a log scale (0.1% to 100%), diversity 0 to 1.
+  function bubX(lay, v) { return lay.L + ((Math.log10(Math.max(0.1, v)) + 1) / 3) * lay.W; }
+  function bubY(lay, v) { return lay.T + lay.H - v * lay.H; }
+
+  function drawBubbles() {
+    var cv = $("bub");
+    if (!cv || $("bubwrap").hidden) return;
+    var g = setupCanvas(cv), ctx = g.ctx, lay = bubLayout(g), y = state.year;
+    var P = M.places[state.key], sel = {};
+    if (state.key !== "W") P.members.forEach(function (m) { sel[m.iso] = 1; });
+    // Axes and grid.
+    ctx.font = "11px system-ui, sans-serif";
+    ctx.strokeStyle = "rgba(140,160,200,.13)";
+    ctx.fillStyle = "#8a96ab";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    [0.1, 0.3, 1, 3, 10, 30, 100].forEach(function (v) {
+      var x = Math.round(bubX(lay, v)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(x, lay.T); ctx.lineTo(x, lay.T + lay.H); ctx.stroke();
+      ctx.fillText(v + "%", x, lay.T + lay.H + 4);
+    });
+    ctx.fillText("Born in another country (log scale)", lay.L + lay.W / 2, lay.T + lay.H + 18);
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (var d = 0; d <= 1.0001; d += 0.2) {
+      var yy = Math.round(bubY(lay, d)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(lay.L, yy); ctx.lineTo(lay.L + lay.W, yy); ctx.stroke();
+      ctx.fillText(d.toFixed(1), lay.L - 6, yy);
+    }
+    ctx.save();
+    ctx.translate(12, lay.T + lay.H / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center";
+    ctx.fillText("Diversity score", 0, 0);
+    ctx.restore();
+    // Big year in the background, like a slide.
+    ctx.font = "600 " + Math.round(Math.min(96, lay.H / 3)) + "px system-ui, sans-serif";
+    ctx.fillStyle = "rgba(229,233,240,.06)";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "bottom";
+    ctx.fillText(y, lay.L + lay.W - 6, lay.T + lay.H - 4);
+    // Bubbles, largest first so small ones stay visible on top.
+    var maxR = Math.max(16, Math.min(46, lay.W / 18)), maxPop = popAt("CHN", y) || 1;
+    bubPts = [];
+    M.places.W.members.forEach(function (m) {
+      var dv = E.diversity(m.iso, y), fv = E.foreign(m.iso, y);
+      if (dv == null || fv == null) return;
+      var pop = popAt(m.iso, y);
+      bubPts.push({ iso: m.iso, x: bubX(lay, fv), y: bubY(lay, dv), r: Math.max(2.5, maxR * Math.sqrt(pop / maxPop)), d: dv, f: fv, pop: pop });
+    });
+    bubPts.sort(function (a, b) { return b.r - a.r; });
+    var any = state.key !== "W";
+    // Trail for a selected country.
+    if (P.type === "country") {
+      ctx.beginPath();
+      var on = false;
+      for (var t = BUB_YEARS[0]; t <= y; t++) {
+        var tdv = E.diversity(P.iso, t), tfv = E.foreign(P.iso, t);
+        if (tdv == null || tfv == null) continue;
+        if (!on) { ctx.moveTo(bubX(lay, tfv), bubY(lay, tdv)); on = true; } else ctx.lineTo(bubX(lay, tfv), bubY(lay, tdv));
+      }
+      ctx.strokeStyle = "rgba(229,233,240,.55)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    bubPts.forEach(function (b) {
+      var dim = any && !sel[b.iso];
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.globalAlpha = dim ? 0.12 : 0.75;
+      ctx.fillStyle = regionColor(b.iso);
+      ctx.fill();
+      ctx.globalAlpha = dim ? 0.2 : 1;
+      ctx.strokeStyle = sel[b.iso] && P.type === "country" ? "#fff" : "rgba(11,15,23,.8)";
+      ctx.lineWidth = sel[b.iso] && P.type === "country" ? 2 : 1;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+    // Label the biggest countries (and the selected ones) so the chart reads without hovering.
+    ctx.font = "11px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    bubPts.forEach(function (b) {
+      if (!(b.r > maxR * 0.42 && !any) && !(sel[b.iso] && (P.type === "country" || P.members.length <= 12))) return;
+      ctx.fillStyle = "#e5e9f0";
+      ctx.fillText(M.places["C:" + b.iso].name, b.x, b.y - b.r - 7);
+    });
+  }
+
+  function bubAt(x, y) {
+    var hit = null;
+    bubPts.forEach(function (b) {
+      var d = Math.hypot(b.x - x, b.y - y);
+      if (d <= Math.max(b.r, 6) && (!hit || b.r < hit.r)) hit = b;
+    });
+    return hit;
+  }
+  function bubTip(b) {
+    return "<b>" + esc(M.places["C:" + b.iso].name) + "</b>" +
+      '<div class="v">' + b.d.toFixed(2) + ' <span class="m">diversity score</span></div>' +
+      '<div class="v">' + b.f.toFixed(1) + '% <span class="m">born in another country</span></div>' +
+      '<div class="m">' + fmtPop(b.pop) + " people · " + state.year + "</div>";
+  }
+  function bindBubbles() {
+    var cv = $("bub");
+    cv.addEventListener("pointermove", function (e) {
+      var b = bubAt(e.offsetX, e.offsetY);
+      cv.style.cursor = b ? "pointer" : "default";
+      if (b) placeTip($("tip"), bubTip(b), e); else $("tip").hidden = true;
+    });
+    cv.addEventListener("pointerleave", function () { $("tip").hidden = true; });
+    cv.addEventListener("click", function (e) {
+      var b = bubAt(e.offsetX, e.offsetY);
+      select(b ? "C:" + b.iso : "W");
+      if (b && e.pointerType === "touch") placeTip($("tip"), bubTip(b), e); else $("tip").hidden = true;
+    });
+  }
+  function bubLegend() {
+    var h = '<div class="title">Diversity and people born abroad · ' + state.year + '</div><div class="cats">' +
+      regionKeys().map(function (k, i) { return '<span><i style="background:' + REGION_COLORS[i % REGION_COLORS.length] + '"></i>' + esc(M.places[k].name) + "</span>"; }).join("") + "</div>";
+    return h + '<div class="note">Bubble size: population. 1990–2013, the years both measures cover. Countries missing either number, such as India and France, are left out. Pick a country to see its path.</div>';
+  }
+
+  /** Switch the map area to the bubble chart and back. `quiet`: leave the timeline alone. */
+  function setBubbles(on, quiet) {
+    if (on === state.bubbles) return;
+    state.bubbles = on;
+    $("vBub").setAttribute("aria-pressed", on);
+    $("vFlat").setAttribute("aria-pressed", !on && MAP_VIEW === "flat");
+    $("vGlobe").setAttribute("aria-pressed", !on && MAP_VIEW === "globe");
+    $("bubwrap").hidden = !on;
+    $("mapwrap").classList.toggle("bub", on);
+    document.querySelector(".mapbox").hidden = on;
+    document.querySelector(".zoom").hidden = on;
+    $("measureLabel").hidden = on;
+    $("tip").hidden = true;
+    if (!quiet) applyBounds(state.year);
+    if (!on) MAP.setView(MAP_VIEW); // redraw the map at its size
+  }
+
+  /** A small line chart: xs are years, each series has values v (nulls skipped). */
+  function lineChart(cv, xs, series, opts) {
+    if (!cv) return;
+    var g = setupCanvas(cv), ctx = g.ctx;
+    var L = 36, Rm = 8, T = 6, B = 16, W = g.w - L - Rm, H = g.h - T - B;
+    var max = 0;
+    series.forEach(function (s) { s.v.forEach(function (v) { if (v != null) max = Math.max(max, v); }); });
+    if (!max) return;
+    var stepV = niceStep(max / 3);
+    max = Math.ceil((max * 1.02) / stepV) * stepV;
+    var x0 = xs[0], x1 = xs[xs.length - 1];
+    var X = function (x) { return L + ((x - x0) / (x1 - x0 || 1)) * W; };
+    var Y = function (v) { return T + H - (v / max) * H; };
+    ctx.font = "10px system-ui, sans-serif";
+    ctx.fillStyle = "#8a96ab";
+    ctx.strokeStyle = "rgba(140,160,200,.12)";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (var t = 0; t * stepV <= max + 1e-9; t++) {
+      var yy = Math.round(Y(t * stepV)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(L + W, yy); ctx.stroke();
+      ctx.fillText(opts.fmt(t * stepV), L - 5, yy);
+    }
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    [x0, x1].forEach(function (x, k) { ctx.textAlign = k ? "right" : "left"; ctx.fillText(x, X(x), T + H + 3); });
+    series.forEach(function (s) {
+      ctx.beginPath();
+      var on = false;
+      for (var i = 0; i < xs.length; i++) {
+        if (s.v[i] == null) { on = false; continue; }
+        if (!on) { ctx.moveTo(X(xs[i]), Y(s.v[i])); on = true; } else ctx.lineTo(X(xs[i]), Y(s.v[i]));
+      }
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+    });
+    if (opts.marker != null && opts.marker >= x0 && opts.marker <= x1) {
+      var xm = Math.round(X(opts.marker)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(xm, T); ctx.lineTo(xm, T + H);
+      ctx.strokeStyle = "rgba(229,233,240,.35)"; ctx.lineWidth = 1; ctx.stroke();
+    }
   }
 
   // ---- Charts --------------------------------------------------------------
@@ -558,6 +1187,7 @@
     requestAnimationFrame(function () { pending = false; redraw(); });
   }
   function redraw() {
+    if (state.bubbles) drawBubbles();
     colorMap();
     renderLegend();
     renderWorld();
@@ -598,13 +1228,21 @@
 
   function bind() {
     $("measure").addEventListener("change", function (e) {
-      if (state.view === "rel") state.rel = e.target.value; else state.measure = e.target.value;
-      redraw();
+      if (state.view === "rel") { state.rel = e.target.value; redraw(); }
+      else if (state.view === "eth") { state.eth = e.target.value; applyBounds(state.year); }
+      else { state.measure = e.target.value; redraw(); }
     });
     $("vPop").addEventListener("click", function () { setDataView("pop"); });
     $("vRel").addEventListener("click", function () { setDataView("rel"); });
-    $("vFlat").addEventListener("click", function () { setView("flat"); });
-    $("vGlobe").addEventListener("click", function () { setView("globe"); });
+    $("vEth").addEventListener("click", function () { setDataView("eth"); });
+    $("vBub").addEventListener("click", function () { setBubbles(true); });
+    bindBubbles();
+    $("eBody").addEventListener("click", function (e) {
+      var tr = e.target.closest("tr[data-key]");
+      if (tr) select(tr.getAttribute("data-key"));
+    });
+    $("vFlat").addEventListener("click", function () { setBubbles(false); setView("flat"); });
+    $("vGlobe").addEventListener("click", function () { setBubbles(false); setView("globe"); });
     $("zIn").addEventListener("click", function () { MAP.zoomBy(1.5); });
     $("zOut").addEventListener("click", function () { MAP.zoomBy(1 / 1.5); });
     $("year").addEventListener("input", function (e) { togglePlay(false); setYear(+e.target.value); });
@@ -669,18 +1307,29 @@
       if (f === "shockType") { M.set(k, "shockYear", M.DEFAULTS.shockYear); M.set(k, "shockSize", M.DEFAULTS.shockSize); }
       scheduleRedraw();
     });
-    window.addEventListener("resize", function () { renderPanel(); });
+    window.addEventListener("resize", function () { renderPanel(); if (state.bubbles) drawBubbles(); });
   }
 
   var POP_OPTIONS = $("measure").innerHTML;
   function setDataView(v) {
     if (v === state.view) return;
     togglePlay(false);
-    if (v === "rel") state.popYear = state.year;
+    if (v !== "eth" && state.bubbles) setBubbles(false, true);
+    $("vBub").hidden = v !== "eth";
+    if (state.view === "pop") state.popYear = state.year;
     state.view = v;
-    $("vPop").setAttribute("aria-pressed", v === "pop");
-    $("vRel").setAttribute("aria-pressed", v === "rel");
+    $("vPop").setAttribute("aria-selected", v === "pop");
+    $("vRel").setAttribute("aria-selected", v === "rel");
+    $("vEth").setAttribute("aria-selected", v === "eth");
     var sel = $("measure");
+    if (v === "eth") {
+      sel.innerHTML = Object.keys(E.MEASURES).map(function (k) {
+        return '<option value="' + k + '">' + E.MEASURES[k].label + "</option>";
+      }).join("");
+      sel.value = state.eth;
+      applyBounds(state.year);
+      return;
+    }
     if (v === "rel") {
       sel.innerHTML = '<option value="largest">Largest group</option>' + R.GROUPS.map(function (g) {
         return '<option value="' + g + '">Share ' + (g === "unaffiliated" ? "religiously unaffiliated" : g === "other" ? "other religions" : R.NAMES[g]) + "</option>";
@@ -690,14 +1339,23 @@
       sel.innerHTML = POP_OPTIONS;
       sel.value = state.measure;
     }
+    applyBounds(v === "rel" ? state.year : state.popYear);
+  }
+
+  /** Set up the timeline for the current view and measure, then go to `year` (clamped). */
+  function applyBounds(year) {
     var b = bounds();
+    $("timebar").classList.toggle("static", !b);
+    if (!b) { togglePlay(false); renderMarks(); redraw(); return; }
     $("year").min = b[0];
     $("year").max = b[1];
     renderMarks();
-    setYear(v === "rel" ? Math.max(R.FIRST, Math.min(R.LAST, state.year)) : state.popYear);
+    setYear(year);
   }
 
+  var MAP_VIEW = "flat";
   function setView(v) {
+    MAP_VIEW = v;
     $("vFlat").setAttribute("aria-pressed", v === "flat");
     $("vGlobe").setAttribute("aria-pressed", v === "globe");
     MAP.setView(v);

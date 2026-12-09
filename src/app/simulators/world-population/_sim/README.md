@@ -11,15 +11,19 @@ in the repo's CLAUDE.md for how simulators are organized and built, and
 | `src/data-map.js` | Generated: country borders (`WPS_MAP`), Natural Earth 1:110m, matched to UN ISO3 codes |
 | `src/data-population.js` | Generated: UN data for 237 countries and areas plus regions (`WPS_DATA`) |
 | `src/data-religion.js` | Generated: Pew religion shares for 200 countries, 2020 and 2070 (`WPS_RELIGION`) |
+| `src/data-ethnicity.js` | Generated: census groups, Latin America shares, diversity score, EPR groups, born-abroad share and official projections (`WPS_ETHNICITY`) |
 | `src/engine.js` | Cohort-component projection, no DOM code (`POPENGINE.project`, `calibrate`, life tables, replacement level) |
 | `src/model.js` | Places (world, regions, subregions, countries), per-place scenario settings, every number shown (`MODEL`) |
 | `src/religion.js` | Religion view data: interpolation and regional totals (`RELIGION`) |
+| `src/ethnicity.js` | Race and ethnicity tab: map measures, colors and regional summaries (`ETHNICITY`) |
 | `src/map.js` | Canvas map, flat or globe; color classes, hover picking, zoom and pan (`MAP`) |
-| `src/app.js` | Wires the map, timeline, place panel, what-if controls and religion view |
+| `src/app.js` | Wires the map, timeline, place panel, what-if controls and the subject tabs |
 | `scripts/prep-data.mjs` | Builds `data-population.js`, `data-map.js` and `validation/un-variants.json` from `raw-data/` (about 80 s) |
 | `scripts/prep-religion.mjs` | Builds `data-religion.js` from Pew's Appendix B text |
+| `scripts/prep-ethnicity.mjs` | Builds `data-ethnicity.js` from `raw-data/ethnicity/` and `raw-data/migrant-stock/` |
 | `validation/un-variants.json` | Generated: the UN's what-if projections (zero migration, constant fertility, …) for 2050 and 2100, for the tests |
 | `engine.test.ts` | Vitest tests: life expectancy fit, the UN projection, calibration, the UN's what-if projections, scenario sanity |
+| `ethnicity.test.ts` | Vitest tests: race and ethnicity data ranges, codes and the `ETHNICITY` helpers |
 
 ## Data
 
@@ -32,12 +36,16 @@ in the repo's CLAUDE.md for how simulators are organized and built, and
 - `naturalearth/ne_110m_admin_0_countries.geojson` from https://www.naturalearthdata.com/
 - `pew/future-of-world-religions-2026.pdf` from Pew Research Center, then extract
   Appendix B to `pew/appendix-b.txt` (command in `scripts/prep-religion.mjs`)
+- `ethnicity/` and `migrant-stock/` for the race and ethnicity tab: sources, files and
+  licenses are listed in `docs/ethnicity-data-check.md` and at the top of
+  `scripts/prep-ethnicity.mjs`
 
 Then, from the repo root:
 
 ```
 node src/app/simulators/world-population/_sim/scripts/prep-data.mjs
 node src/app/simulators/world-population/_sim/scripts/prep-religion.mjs
+node src/app/simulators/world-population/_sim/scripts/prep-ethnicity.mjs
 pnpm build:sims
 ```
 
@@ -58,4 +66,8 @@ Open `src/index.html` directly in a browser while editing, then run
 
 Wording: neutral ("growing", "shrinking"). Religion: show switching and migration
 as well as births, cite Pew, no "replacement" or "takeover" framing. Race and
-ethnicity are left out (no comparable worldwide data).
+ethnicity: show each country's own categories in its own words, never merge them
+onto one global scale, flag census-question changes, no "majority-minority"
+headlines. Ethnic Power Relations is CC BY-NC-SA 4.0: credit ETH Zurich and share
+values derived from it under the same license; revisit if the site's ads ever
+earn outside revenue.

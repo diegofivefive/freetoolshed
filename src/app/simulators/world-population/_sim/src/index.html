@@ -26,6 +26,11 @@
   .switch { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .switch button { background: none; border: 0; color: var(--muted); padding: 5px 11px; cursor: pointer; }
   .switch button[aria-pressed="true"] { background: var(--accent); color: #111; }
+  .tabs { display: inline-flex; gap: 2px; border-bottom: 1px solid var(--line); }
+  .tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 5px 10px 6px;
+    cursor: pointer; margin-bottom: -1px; font-weight: 500; }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
   label.inline { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
   select { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px; }
 
@@ -64,6 +69,8 @@
   .marks { position: relative; height: 12px; margin-top: -4px; font-size: 10.5px; color: var(--muted); }
   .marks span { position: absolute; transform: translateX(-50%); }
   .marks .now { color: var(--text); }
+  .time.static { grid-template-columns: 1fr; }
+  .time.static .play, .time.static .year, .time.static .slider { display: none; }
 
   /* Side panel */
   aside { grid-area: side; background: var(--panel); border-left: 1px solid var(--line); overflow: auto; min-height: 0; padding: 12px 14px 20px; }
@@ -138,12 +145,43 @@
   .rwhy p { margin: 0 0 8px; }
   .rwhy b { color: var(--text); }
 
+  /* Race and ethnicity view */
+  .flag { font-size: 12px; color: #e9cf9a; background: rgba(245,165,36,.08); border: 1px solid rgba(245,165,36,.25);
+    border-radius: 8px; padding: 7px 9px; margin-top: 8px; line-height: 1.4; }
+  .flag p { margin: 0 0 5px; } .flag p:last-child { margin: 0; }
+  .glist { display: grid; gap: 5px; margin-top: 4px; }
+  .grow { display: grid; grid-template-columns: minmax(0, 1fr) 90px 44px; gap: 8px; align-items: center; font-size: 12.5px; }
+  .grow .gname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .grow .gbar { height: 8px; background: var(--panel2); border-radius: 3px; overflow: hidden; }
+  .grow .gbar span { display: block; height: 100%; background: #8e7cc3; }
+  .grow .gv { text-align: right; font-variant-numeric: tabular-nums; }
+  .spark { width: 100%; height: 90px; display: block; }
+  .rtab tr[data-key] { cursor: pointer; }
+  .rtab tr[data-key]:hover td { background: #1a2335; }
+  .rtab td.gcell { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bubwrap { position: relative; flex: 1; min-height: 0; }
+  .bubwrap canvas { width: 100%; height: 100%; cursor: default; }
+  .mapwrap.bub .legend { position: static; margin: 0 10px 8px; max-width: none; }
+  .sctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 4px; }
+  .sctl .play { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel2); cursor: pointer; font-size: 12px; }
+  .sctl b { font-size: 18px; font-variant-numeric: tabular-nums; }
+  .ptag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 1px 7px; }
+  .ptag.proj { color: var(--accent); border-color: rgba(245,165,36,.45); }
+  .pslide { width: 100%; accent-color: var(--accent); margin: 2px 0 6px; }
+  .pyr { width: 100%; height: 230px; display: block; }
+  .rbar.mix { grid-template-columns: minmax(0, 120px) 1fr 74px; }
+  .rbar.mix b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+  .rbar.mix .u15 { font-size: 11px; text-align: right; }
+  .legend .cats { display: flex; flex-wrap: wrap; gap: 3px 10px; }
+  .legend .cats i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
   @media (max-width: 1100px) {
     .app { grid-template: "top top" auto "map side" 1fr "time side" auto / minmax(0, 1fr) 320px; }
   }
   @media (max-width: 767px) {
     .app { grid-template: "top" auto "map" auto "time" auto "side" auto / minmax(0, 1fr); height: auto; }
     .mapbox { flex: none; height: 250px; }
+    .bubwrap { flex: none; height: 320px; }
     .legend { position: static; margin: 0 10px 8px; max-width: none; }
     .app > * { min-width: 0; }
     aside { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
@@ -162,11 +200,12 @@
 <div class="app">
   <header>
     <h1>World Population Simulator</h1>
-    <div class="switch" role="group" aria-label="What to explore">
-      <button id="vPop" aria-pressed="true">Population</button>
-      <button id="vRel" aria-pressed="false">Religion</button>
+    <div class="tabs" role="tablist" aria-label="Subject">
+      <button id="vPop" role="tab" aria-selected="true">Population</button>
+      <button id="vRel" role="tab" aria-selected="false">Religion</button>
+      <button id="vEth" role="tab" aria-selected="false">Race &amp; ethnicity</button>
     </div>
-    <label class="inline">Map shows
+    <label class="inline" id="measureLabel">Map shows
       <select id="measure" aria-label="What the map shows">
         <option value="growth">Growth or decline</option>
         <option value="tfr">Children per woman</option>
@@ -180,21 +219,23 @@
     <div class="switch" role="group" aria-label="Map view">
       <button id="vFlat" aria-pressed="true">Flat map</button>
       <button id="vGlobe" aria-pressed="false">Globe</button>
+      <button id="vBub" aria-pressed="false" hidden>Bubbles</button>
     </div>
   </header>
 
   <div class="mapwrap" id="mapwrap">
     <div class="mapbox"><canvas id="map" aria-label="World map colored by the chosen measure. Click a country to select it."></canvas></div>
+    <div class="bubwrap" id="bubwrap" hidden><canvas id="bub" aria-label="Bubble chart: each country by its diversity score and share born in another country. Click a bubble to select the country."></canvas></div>
     <div class="loading" id="loading">Loading the map…</div>
     <div class="legend" id="legend"></div>
     <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div>
     <div class="tip" id="tip" hidden></div>
   </div>
 
-  <div class="time">
+  <div class="time" id="timebar">
     <button class="play" id="play" aria-label="Play">▶</button>
     <div class="year" id="yearLabel">2024</div>
-    <div>
+    <div class="slider">
       <input type="range" id="year" min="1950" max="2100" step="1" value="2024" aria-label="Year">
       <div class="marks" id="marks"></div>
     </div>
@@ -343,6 +384,28 @@
       </div>
     </div>
 
+    <div id="ethPanel" hidden>
+      <div class="sub" id="eSub"></div>
+      <div id="eBody"></div>
+      <h2>Reading these numbers</h2>
+      <div class="note rwhy">
+        <p>Groups are shown as each country defines them and as people describe themselves. Countries ask different questions (race, ethnicity, ancestry or nationality), so compare a country with itself over time, not group names across countries.</p>
+        <p>Shares change when people are born, die and move, and also when people choose to identify differently or a census changes its question. No group is "replacing" another.</p>
+      </div>
+      <div class="src">
+        Census tables: UN Statistics Division, <a href="https://data.un.org/Data.aspx?d=POP&amp;f=tableCode:26" target="_blank" rel="noopener">Demographic Yearbook, population by national and/or ethnic group</a> (UNdata).
+        Afro-descendant and Indigenous shares: Inter-American Development Bank, <a href="https://data.iadb.org/dataset/social-indicators-of-latin-america-and-the-caribbean" target="_blank" rel="noopener">Social Indicators of Latin America and the Caribbean</a> (CC BY 4.0).
+        Diversity score: Drazanová, L., <a href="https://doi.org/10.7910/DVN/4JQRCL" target="_blank" rel="noopener">Historical Index of Ethnic Fractionalization</a> (CC0).
+        Politically relevant groups: Vogt, Bormann, Rüegger, Cederman, Hunziker and Girardin, <a href="https://icr.ethz.ch/data/epr/core/" target="_blank" rel="noopener">Ethnic Power Relations Core 2021</a>, ETH Zurich (CC BY-NC-SA 4.0; the values derived from it here are shared under the same license).
+        Born in another country: UN DESA, <a href="https://www.un.org/development/desa/pd/content/international-migrant-stock" target="_blank" rel="noopener">International Migrant Stock 2024</a>.
+        Estimates and projections: US Census Bureau <a href="https://www.census.gov/programs-surveys/popest.html" target="_blank" rel="noopener">population estimates</a> and <a href="https://www.census.gov/data/datasets/2023/demo/popproj/2023-popproj.html" target="_blank" rel="noopener">2023 projections</a>;
+        Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014601" target="_blank" rel="noopener">table 17-10-0146-01</a> (Statistics Canada Open Licence);
+        Stats NZ, <a href="https://www.stats.govt.nz/information-releases/national-ethnic-population-projections-2023base-2048/" target="_blank" rel="noopener">national ethnic population projections 2023(base)–2048</a> (CC BY 4.0).
+        Gulf citizens: <a href="https://gulfmigration.grc.net/" target="_blank" rel="noopener">Gulf Labour Markets, Migration and Population programme</a> (GLMM) estimates.
+        None of these organizations endorses this simulator.
+      </div>
+    </div>
+
     <div class="src">
       Data: United Nations, <a href="https://population.un.org/wpp/" target="_blank" rel="noopener">World Population Prospects 2024</a>
       (medium projection and 95% range), CC BY 3.0 IGO. Borders: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>
@@ -357,9 +420,11 @@
 <script src="data-map.js"></script>
 <script src="data-population.js"></script>
 <script src="data-religion.js"></script>
+<script src="data-ethnicity.js"></script>
 <script src="engine.js"></script>
 <script src="model.js"></script>
 <script src="religion.js"></script>
+<script src="ethnicity.js"></script>
 <script src="map.js"></script>
 <script src="app.js"></script>
 </body>
