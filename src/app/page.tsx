@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { TOOLS } from "@/lib/tools";
 import { SIMULATORS } from "@/lib/simulators";
+import { ADVENTURES } from "@/lib/adventures";
 
 export default function HomePage() {
   return (
@@ -89,6 +90,41 @@ export default function HomePage() {
                       </Badge>
                     </div>
                     <CardDescription>{sim.description}</CardDescription>
+                  </CardHeader>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {ADVENTURES.length > 0 && (
+        <section className="mt-12">
+          <div className="mb-4 flex items-baseline justify-between gap-4">
+            <h2 className="text-xl font-semibold">Adventures</h2>
+            <Link
+              href="/adventures"
+              className="text-sm text-muted-foreground hover:text-foreground"
+            >
+              All adventures →
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ADVENTURES.map((trip) => (
+              <Link
+                key={trip.slug}
+                href={`/adventures/${trip.slug}`}
+                rel={trip.badge ? "nofollow" : undefined}
+              >
+                <Card className="h-full transition-colors hover:border-brand/50 hover:bg-muted/50">
+                  <CardHeader>
+                    <div className="flex items-center justify-between gap-2">
+                      <CardTitle className="text-base">{trip.name}</CardTitle>
+                      <Badge variant="secondary" className="text-xs">
+                        {trip.badge ?? trip.kind}
+                      </Badge>
+                    </div>
+                    <CardDescription>{trip.description}</CardDescription>
                   </CardHeader>
                 </Card>
               </Link>

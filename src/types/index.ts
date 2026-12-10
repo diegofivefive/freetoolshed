@@ -25,3 +25,15 @@ export interface Simulator {
   icon: string;
   badge?: string;
 }
+
+/** A planned route or trip in the /adventures section (map, day-by-day plan, downloads). */
+export interface Adventure {
+  name: string;
+  slug: string;
+  description: string;
+  /** Short label shown on cards, e.g. "Motorcycle · USA". */
+  kind: string;
+  /** Lucide icon name. */
+  icon: string;
+  badge?: string;
+}

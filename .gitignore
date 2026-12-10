@@ -46,3 +46,4 @@ next-env.d.ts
 # Raw downloads for standalone simulators (re-downloadable; packed into _sim/src)
 /src/app/tools/*/_sim/raw-data/
 /src/app/simulators/*/_sim/raw-data/
+/src/app/adventures/*/_sim/raw-data/

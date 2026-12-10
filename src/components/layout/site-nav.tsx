@@ -11,13 +11,19 @@ export function SiteNav() {
           <span>Free Tool Shed</span>
         </Link>
 
-        {/* About and Contact are also in the footer, so phones show only Simulators. */}
+        {/* About and Contact are also in the footer, so phones show only Simulators and Adventures. */}
         <div className="flex items-center gap-1">
           <Link
             href="/simulators"
             className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             Simulators
+          </Link>
+          <Link
+            href="/adventures"
+            className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Adventures
           </Link>
           <Link
             href="/about"

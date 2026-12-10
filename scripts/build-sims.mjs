@@ -1,8 +1,9 @@
 // Builds every standalone HTML simulator into public/embeds/.
 //
-// A simulator lives next to its page, in the Simulators section or in Tools:
+// A simulator lives next to its page, in the Simulators, Tools or Adventures section:
 //   src/app/simulators/<slug>/_sim/src/index.html   (plus the .js/.css files it links)
 //   src/app/tools/<slug>/_sim/src/index.html
+//   src/app/adventures/<slug>/_sim/src/index.html
 // and is built to:
 //   public/embeds/<slug>.html
 //
@@ -18,7 +19,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SECTIONS = ["simulators", "tools"];
+const SECTIONS = ["simulators", "tools", "adventures"];
 const outDir = join(root, "public/embeds");
 const SITE = "https://freetoolshed.com";
 

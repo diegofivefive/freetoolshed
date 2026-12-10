@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SIMULATORS } from "@/lib/simulators";
+import { ADVENTURES } from "@/lib/adventures";
 
 const BASE_URL = "https://freetoolshed.com";
 
@@ -144,5 +145,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticPages, ...toolPages, ...simulatorPages];
+  const adventurePages: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE_URL}/adventures`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    ...ADVENTURES.filter((trip) => !trip.badge).map((trip) => ({
+      url: `${BASE_URL}/adventures/${trip.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
+
+  return [...staticPages, ...toolPages, ...simulatorPages, ...adventurePages];
 }

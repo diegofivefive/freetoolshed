@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>48-State Motorcycle Loop — Route Map</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>48-State Motorcycle Loop</h1>
+    <ul class="figs" aria-label="Trip totals">
+      <li><b id="f-mi">15,403</b> mi</li>
+      <li><b id="f-days">46</b> riding days</li>
+      <li><b id="f-h">~325</b> h moving</li>
+      <li><b id="f-int">4.5%</b> interstate</li>
+    </ul>
+  </header>
+
+  <section class="mapcol" aria-label="Route map">
+    <div class="chips" id="chips" role="toolbar" aria-label="Show part of the loop"></div>
+    <div class="mapbox">
+      <svg id="map" role="img" aria-labelledby="map-title" preserveAspectRatio="xMidYMid meet">
+        <title id="map-title">Map of the 48-state motorcycle loop</title>
+      </svg>
+    </div>
+    <div class="dayinfo" id="dayinfo" aria-live="polite">Pick a day in the list, or click the route on the map.</div>
+    <div class="legend"><span><i class="sw sw-route"></i>Route</span><span><i class="sw sw-sel"></i>Selected day</span><span><i class="dot"></i>Overnight</span><span><i class="home"></i>Start and finish</span><span class="credit">Route data © OpenStreetMap contributors</span></div>
+  </section>
+
+  <aside class="panel" aria-label="Day by day">
+    <div class="panel-head">
+      <h2>Day by day</h2>
+      <p>Moving time only. Allow 1.5–2 h a day more for fuel, food and photos.</p>
+    </div>
+    <ol class="days" id="days"></ol>
+  </aside>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

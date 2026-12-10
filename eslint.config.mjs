@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     // Standalone HTML simulators; built into public/embeds by scripts/build-sims.mjs.
     "src/app/tools/*/_sim/**",
     "src/app/simulators/*/_sim/**",
+    "src/app/adventures/*/_sim/**",
   ]),
 ]);
 
