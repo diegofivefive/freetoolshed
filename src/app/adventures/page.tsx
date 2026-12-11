@@ -6,9 +6,9 @@ import { generatePageMetadata } from "@/lib/seo";
 import { ADVENTURES } from "@/lib/adventures";
 
 export const metadata = generatePageMetadata({
-  title: "Adventures — Free Route Maps and Trip Plans",
+  title: "Adventures — Trip Plans, Maps and Routes",
   description:
-    "Planned motorcycle and road-trip routes with interactive maps, day-by-day plans and free GPX downloads for Garmin and phone navigation apps.",
+    "Planned adventures of every kind (rides, hikes, climbs and road trips) with interactive maps, day-by-day plans and free downloads.",
   path: "/adventures",
 });
 
@@ -19,9 +19,9 @@ export default function AdventuresPage() {
 
       <h1 className="text-3xl font-bold tracking-tight">Adventures</h1>
       <p className="mt-2 max-w-3xl text-lg text-muted-foreground">
-        Long routes planned properly: the best roads in each region, linked in
-        the most efficient order, split into realistic days, and checked for
-        gravel. Every route has an interactive map and free GPX files.
+        Trips worth planning properly, from long motorcycle rides to hikes,
+        climbs and road trips. Each one comes with an interactive map, a
+        day-by-day plan and free files to take with you.
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">

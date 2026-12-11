@@ -2,7 +2,7 @@ import { generateAdventureMetadata, generateAdventureJsonLd } from "@/lib/seo";
 import { ToolByline } from "@/components/shared/tool-byline";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { AdSlot } from "@/components/layout/ad-slot";
-import { SeoContent, LOOP_FAQS } from "./_components/seo-content";
+import { SeoContent } from "./_components/seo-content";
 import { ROUTE_TOTALS, SIGNATURE_ROADS } from "./_components/route-data";
 import { Usa48LoopLoader } from "./_components/usa-48-loop-loader";
 
@@ -21,15 +21,6 @@ export default function Usa48StateMotorcycleLoopPage() {
     touristType: "Motorcycle touring",
     itinerary: SIGNATURE_ROADS.map((r) => ({ name: `${r.name}, ${r.state}`, description: r.note })),
   });
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: LOOP_FAQS.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a },
-    })),
-  };
   const interstateShare = ((100 * ROUTE_TOTALS.interstateMiles) / ROUTE_TOTALS.miles).toFixed(1);
 
   return (
@@ -37,10 +28,6 @@ export default function Usa48StateMotorcycleLoopPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       <Breadcrumbs

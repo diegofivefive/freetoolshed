@@ -61,41 +61,6 @@ const SEASON: { when: string; what: string }[] = [
   },
 ];
 
-export const LOOP_FAQS: { q: string; a: string }[] = [
-  {
-    q: "How long does it take to ride all 48 states on a motorcycle?",
-    a: `This loop is ${ROUTE_TOTALS.miles.toLocaleString("en-US")} miles in ${ROUTE_TOTALS.ridingDays} riding days of 300–390 miles, plus ${ROUTE_TOTALS.restDays} rest or weather days: about seven and a half weeks. That's about ${ROUTE_TOTALS.hours} hours of moving time, roughly 7 hours a day on back roads, before stops.`,
-  },
-  {
-    q: "What's the best time of year to ride all 48 states?",
-    a: "No single loop gets the weather right everywhere: the northern Rockies and New England want summer, while the desert and the Gulf want spring or fall. Riding counter-clockwise from early May puts the South before the worst heat, reaches the Beartooth Highway after it opens, and finishes the Black Hills before Sturgis. Las Vegas and Death Valley in mid-June is the weak spot. Splitting it into a southern loop in spring and a northern loop in summer gets better weather everywhere.",
-  },
-  {
-    q: "How much of the route is on interstates?",
-    a: `About ${ROUTE_TOTALS.interstateMiles} miles, ${((100 * ROUTE_TOTALS.interstateMiles) / ROUTE_TOTALS.miles).toFixed(1)}% of the loop. The routing avoids highways unless they clearly save time, and leans toward curvy roads, more strongly on each state's signature road than on the connecting stretches.`,
-  },
-  {
-    q: "Is the route paved?",
-    a: "Every leg was scanned against OpenStreetMap's road-surface data, and points that pulled the route onto gravel were moved, leaving about 0.1 mile flagged in the whole loop. Maps can't know about a road that was re-graveled last week, so treat a surprise gravel stretch as possible.",
-  },
-  {
-    q: "Does the route go through Canada?",
-    a: "No. The shortest way from Michigan to Pennsylvania runs through Ontario, so that leg goes along Ohio's Lake Erie shore instead, and the whole loop was checked to stay inside the United States. You won't need a passport.",
-  },
-  {
-    q: "How do I load the route onto a Garmin zūmo XT?",
-    a: "Unzip the zūmo XT download and copy its Garmin folder to the root of a microSD card (or the GPX files into the zūmo's own GPX folder over USB). On the zūmo, go to Apps › Trip Planner, open the menu (three lines) and choose Import. If it says no trips were found, the zūmo can't read the card: format the card in the zūmo itself and copy the files again.",
-  },
-  {
-    q: "Will the zūmo reroute me if I miss a turn?",
-    a: "That depends on Settings › Navigation › Off-Route Recalculation. Off keeps the planned line on screen and lets you rejoin it yourself, which is the most predictable. Prompted asks first, and saying yes can send you back to a point you skipped. Automatic recalculates without asking and is the setting most likely to throw away the planned roads.",
-  },
-  {
-    q: "Can I use it offline on a phone?",
-    a: "Yes. Load the daily tracks file into OsmAnd with the state maps downloaded over Wi-Fi beforehand. OsmAnd follows a GPX track fully offline and routes you back to the track after a wrong turn. Current OsmAnd needs Android 7 or newer.",
-  },
-];
-
 export function SeoContent() {
   return (
     <div className="mt-12 space-y-10">
@@ -264,17 +229,6 @@ export function SeoContent() {
         </div>
       </section>
 
-      <section>
-        <h2 className="text-xl font-semibold">Frequently Asked Questions</h2>
-        <dl className="mt-4 max-w-3xl space-y-5">
-          {LOOP_FAQS.map((f) => (
-            <div key={f.q}>
-              <dt className="font-medium">{f.q}</dt>
-              <dd className="mt-1 text-muted-foreground">{f.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
     </div>
   );
 }
