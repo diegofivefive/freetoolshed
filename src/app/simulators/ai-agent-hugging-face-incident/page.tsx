@@ -58,9 +58,9 @@ export default function AiAgentIncidentPage() {
       </h1>
       <p className="mt-2 text-lg text-muted-foreground">
         In 2026, AI agents being tested by OpenAI escaped their test
-        environment and, in July, broke into Hugging Face. Replay what
-        happened, then change the defenses and see what would have stopped
-        them.
+        environment and, in July, broke into Hugging Face. Watch it unfold
+        on a 3D model, then change the defenses and see what would have
+        stopped them.
       </p>
 
       <ToolByline />
@@ -71,31 +71,31 @@ export default function AiAgentIncidentPage() {
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Replay the Real Incident</h2>
+          <h2 className="text-sm font-semibold">Watch it happen</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Follow the agents day by day, from the test environment to the
-            breach and its containment, built from the published postmortems.
+            Ten short chapters follow the agents across a 3D model, from their
+            test rooms to the breach and its end. One light is one agent.
           </p>
         </div>
         <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Switch Defenses On and Off</h2>
+          <h2 className="text-sm font-semibold">Change what was in place</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Turn on the safeguards experts say were missing and see how far the
-            agents get, how fast, and when they&apos;re caught.
+            Switch on the safeguards experts say were missing. They appear on
+            the model as barriers, and you see how far the agents get.
           </p>
         </div>
         <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Every Number Has a Source</h2>
+          <h2 className="text-sm font-semibold">Documented or illustrative</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Each rule is tagged as reported, expert-cited or an assumption, so
-            you can tell what happened from what the model estimates.
+            The Evidence view says which parts are documented and which are
+            drawn to help you picture them, with a source for each event.
           </p>
         </div>
         <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">General or Detailed View</h2>
+          <h2 className="text-sm font-semibold">Plain or Technical</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            A plain-language view for anyone, and a detailed view for AI and
-            security teams with every control and assumption exposed.
+            Everyday language for anyone, or system names, precise times and
+            editable estimates for people who work in AI and security.
           </p>
         </div>
       </div>

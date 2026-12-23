@@ -232,3 +232,44 @@ describe("real timeline and sources (Facts tab)", () => {
     for (const c of FACTS.conflicts) for (const v of c.versions) expect(v.src.length, c.topic).toBeGreaterThan(0);
   });
 });
+
+describe("story and model data", () => {
+  const ctx = vm.createContext({});
+  for (const f of ["facts.js", "scenarios.js", "engine.js", "story.js"]) {
+    vm.runInContext(readFileSync(path.join(SRC, f), "utf8"), ctx, { filename: f });
+  }
+  const STORY: any = vm.runInContext("STORY", ctx);
+  const model = readFileSync(path.join(SRC, "model.js"), "utf8");
+  const defenseIds = FACTS.defenses.map((d: any) => d.id);
+
+  it("has every chapter in both levels, sourced and in order", () => {
+    let last = -1;
+    for (const c of STORY.chapters) {
+      expect(c.plain && c.tech && c.look, c.id).toBeTruthy();
+      expect(c.src.length, c.id).toBeGreaterThan(0);
+      for (const id of c.src) expect(FACTS.sources[id], id).toBeDefined();
+      for (const id of c.labels) expect(model, c.id).toContain(`    ${id}: { at:`);
+      const h = c.from ? ENGINE.REPORTED[c.from].h : 0;
+      expect(h, c.id).toBeGreaterThan(last);
+      last = h;
+      if (c.decide) expect(STORY.decisions[c.decide], c.decide).toBeDefined();
+    }
+  });
+
+  it("offers only choices the engine knows, and names every defense", () => {
+    for (const d of Object.values<any>(STORY.decisions)) {
+      for (const o of d.options) {
+        expect(o.plain && o.tech).toBeTruthy();
+        for (const id of o.defenses) expect(defenseIds).toContain(id);
+      }
+    }
+    for (const id of defenseIds) expect(STORY.defenseNames[id], id).toBeTruthy();
+  });
+
+  it("splits the reported action total by day", () => {
+    const sum = FACTS.actionsByDay.days.reduce((a: number, b: number) => a + b, 0);
+    // The daily counts add to 17,613; the reports round the total to about 17,600.
+    expect(sum).toBe(17613);
+    expect(Math.abs(sum - FACTS.numbers.actionsOnTarget.value)).toBeLessThan(50);
+  });
+});

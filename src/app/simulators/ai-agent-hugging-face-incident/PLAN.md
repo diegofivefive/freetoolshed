@@ -2,6 +2,23 @@
 
 Status: live since 2026-12-04 (commit 2c65399).
 
+## Redesign (2026-12-23)
+
+Diego asked for a complete visual redesign, keeping two levels of explanation and
+the interactivity. It replaces the map, tabs and panels described below; the
+engine, scenarios and fact sheet were kept. `_sim/README.md` lists the current files.
+
+- The incident now plays on a 3D scale model (WebGL2, no library): OpenAI in stone
+  and steel, Hugging Face in walnut and brass, the internet between them.
+- One light is one agent. Counts that can be checked are literal.
+- Three views: Story (ten chapters, with choices that lead into What if), What if
+  and Evidence. Levels are now called Plain and Technical.
+- Facts re-read against the primary sources on 2026-12-23. Changed: the 533 agents
+  and "over 90%" are METR's figures; 14:14 UTC on July 13 is the last logged event,
+  not a published cut-off time; admin was on two clusters; agents turned back to
+  OpenAI's internal networks after July 13; METR's own API spend was removed as a
+  cost of the incident; the lawsuit is dated by the November 17 news report.
+
 ## Decisions so far (2026-12-04)
 
 - Name: "The AI Agent Hugging Face Incident". URL `/simulators/ai-agent-hugging-face-incident`.

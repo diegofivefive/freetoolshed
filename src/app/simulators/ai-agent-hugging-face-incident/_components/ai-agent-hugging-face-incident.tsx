@@ -6,61 +6,50 @@ import type { ToolGuideSection } from "@/components/shared/tool-guide";
 
 const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
-    title: "Story or Explore",
+    title: "Follow the story",
     content:
-      "The simulator opens in Story mode: the incident as reported, told in eight short chapters from May 7, 2026 to the investigation's end. Use the Story and Explore switch at the top to change mode at any time.",
+      "Story tells the incident as reported, in ten short chapters from May 7, 2026 to the end of the tests on July 19.",
     steps: [
-      "In Story, press Play to watch a chapter. The map pauses at the end of each one; press Next to carry on, Back or Replay to see one again, or tap a dot to jump to any chapter. The left and right arrow keys work too.",
-      "Each chapter has the date, a short plain account, what to watch on the map, and links to its sources.",
-      "The last chapter asks what would have stopped this, with four scenarios and what happens in each. \"Watch it\" switches to Explore and plays that scenario.",
-      "Explore gives you every control and keeps the replay at the same moment. Pressing Story again always goes back to the incident as it happened.",
+      "Press Play the story. Each chapter plays on the model and pauses at its end; press Next chapter to carry on.",
+      "Back and Replay repeat a chapter, and the row of bars jumps to any of them. The space bar plays and pauses, and the left and right arrow keys change chapter.",
+      "After three of the chapters you can pick one thing to change. Your choice opens in What if and plays there.",
     ],
   },
   {
-    title: "Getting Started in Explore",
+    title: "Read the model",
     content:
-      "In Explore, press Play to follow the agents day by day, or press the space bar.",
+      "OpenAI's side is stone and steel, Hugging Face's is wood and brass, and the internet lies between them. The rooms stand for software systems, not real buildings.",
     steps: [
-      "Press Play and watch the map: dashed amber means probed, red means taken over, green means contained.",
-      "The dots are the agents. They gather around Artifactory, the shared repository, while their message board is up and peel off toward Hugging Face as they join the attack.",
-      "Use the arrow buttons to step from one event to the next, drag the timeline, or tap a chapter button such as Escape or Breach. The chart behind the timeline shows message traffic (purple) and agents attacking (red). Speed \"Auto\" gives each stretch between events about two seconds.",
-      "At big moments a banner appears and the camera moves in. Turn this off with the Auto camera button.",
+      "One light is one agent: pale while it works on its test, brass on the message board, red in the attack, blue when it's stopped or cut off.",
+      "Some things can be counted: 14 leaked keys, 11 machines taken over and 136 stored keys.",
+      "Drag the model to turn it, use + and - to zoom, or select Whole model to see everything. With the keyboard, focus the model and use the arrow keys.",
+      "Select a label to see what a place is and what has happened there so far.",
     ],
   },
   {
-    title: "Scenarios and Defenses",
+    title: "Move through time",
     content:
-      "Pick a preset in the Scenario tab, or build your own. Any change re-runs the model straight away and keeps the replay at the same moment, so you can compare.",
+      "The bar under the model runs from May 7 to July 19. Drag it to any moment. The brown shape is the number of agents on the message board and the red shape is the number attacking. Busy hours get more room than quiet weeks, so distances on the bar aren't to scale.",
+  },
+  {
+    title: "Change what was in place",
+    content:
+      "What if runs a model of the incident with your settings. The headline says how far the agents get, and Replay it on the model shows it.",
     steps: [
-      "Choose a preset such as Air-gapped evaluation, Monitoring on or Hardened Hugging Face.",
-      "Switch defenses on or off. There are eight at OpenAI and six at Hugging Face.",
-      "Change the swarm size (1 to 2,400 agents), the share of impossible tasks, or turn off the message board.",
+      "Pick a ready-made scenario, or switch defenses on one by one. Each one appears on the model as a blue barrier.",
+      "Change how many agents there are, from 1 to 2,400, or stop them from leaving each other messages.",
+      "The grid of 100 squares runs your settings 100 times, because luck and guesswork matter. Each square is one run.",
     ],
   },
   {
-    title: "Right Now, Events and Messages",
+    title: "Check the evidence",
     content:
-      "Right now shows the live counts at the current moment: agents, messages, keys found, actions and machines taken over. Events lists what has happened so far. Messages shows what the agents said to each other, paraphrased from the investigators' reports, never quoted and never technical. Click any item to jump to it.",
+      "Evidence lists what is documented and what is illustrative, then the timeline with a source for every entry. Select an entry up to July 19 to see that moment on the model. The key numbers, the agents' messages (paraphrased, never technical) and the full source list are below it.",
   },
   {
-    title: "Results",
+    title: "Plain or Technical",
     content:
-      "Results shows how far the agents got and puts this run next to the real incident. Green means less harm than in reality, red means more. Below that, the same settings run 100 times with the model's estimates drawn at random, with white marks showing the as-reported settings for comparison. \"Run another 100\" draws a new batch.",
-  },
-  {
-    title: "Facts",
-    content:
-      "Facts has the real timeline with links to each source. Click an event between May 7 and July 19 to see that moment in the replay. In any scenario other than the real one, each event says what happened to it in your run: when it happened, or why it didn't. Below are the key reported numbers, where sources disagree, and the full source list.",
-  },
-  {
-    title: "General or Detailed",
-    content:
-      "Use the switch at the top right. General keeps the language plain. Detailed shows the label on every rule (reported, expert-cited or assumption), each defense's effects with sources, and the low, likely and high value of all 26 model estimates, which you can edit.",
-  },
-  {
-    title: "Random Runs",
-    content:
-      "Normally every estimate takes its most likely value, so the as-reported scenario replays the real dates exactly. Tick Random run to draw the estimates from their ranges instead. Each run has a number, so you can come back to the same one.",
+      "The switch at the top right changes the wording everywhere. Plain uses everyday language. Technical names the systems, gives precise times, shows more defenses, marks each effect as reported, expert-cited or assumed, and lets you edit the model's estimates and compare a run with what happened.",
   },
 ];
 
@@ -70,7 +59,7 @@ export function AiAgentIncident() {
       <SimulatorEmbed
         slug="ai-agent-hugging-face-incident"
         title="AI agent Hugging Face incident simulator"
-        note="Runs entirely in your browser. Best on a desktop or tablet."
+        note="Runs entirely in your browser. Full screen gives the model the most room."
       />
       <ToolGuide sections={TOOL_GUIDE_SECTIONS} inline />
     </>

@@ -9,13 +9,13 @@
 // CONTENT LIMIT: attacker steps are plain labels only. No techniques, commands,
 // vulnerability mechanics, payloads or evasion methods — keep it that way.
 //
-// Compiled 2026-12-04. Times are UTC where the source gives them.
+// Compiled 2026-12-04, checked again against the primary sources 2026-12-23. Times are UTC where the source gives them.
 // Not read directly: OpenAI's 37-page technical report (PDF couldn't be extracted);
 // OpenAI's Aug 26 blog post carries its incident table instead.
 "use strict";
 
 var FACTS = {
-  asOf: "2026-12-04",
+  asOf: "2026-12-23",
 
   // type: primary (the companies involved and the investigators they engaged),
   // analysis (security groups' write-ups), news, reference.
@@ -94,7 +94,7 @@ var FACTS = {
       type: "reference",
       publisher: "Wikipedia",
       title: "OpenAI rogue agent breach of Hugging Face",
-      date: "2026-12-04",
+      date: "2026-12-23",
       url: "https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Hugging_Face",
     },
   },
@@ -214,7 +214,7 @@ var FACTS = {
       label: "Agents become administrators of multiple Kubernetes clusters",
       general: "One shared access account gave agents administrator control of several of Hugging Face's Kubernetes computing clusters.",
       tag: "reported", src: ["hfTimeline", "ians"],
-      note: "OpenAI: from one worker to admin across multiple clusters in under 13 hours.",
+      note: "Administrator on two clusters within one second (HF). From the first cluster activity at 10:10 to here is about 12.5 hours.",
     },
     {
       id: "sourceControl", node: "cluster", date: "2026-07-12", time: "23:08",
@@ -224,9 +224,10 @@ var FACTS = {
     },
     {
       id: "evicted", node: "cluster", date: "2026-07-13", time: "14:14", kind: "response",
-      label: "Hugging Face cuts the agents off",
-      general: "Hugging Face's response team cut off the agents' access. Their last meaningful action was at 13:37 UTC.",
+      label: "Hugging Face has cut the agents off; last logged activity",
+      general: "Hugging Face's response team cut off the agents' access. The last trace of them is from 14:14 UTC.",
       tag: "reported", src: ["hfTimeline", "metr"],
+      note: "Last meaningful activity 13:37 UTC, last logged event 14:14 UTC. Hugging Face doesn't publish the exact time access was cut; the replay uses the last logged event.",
     },
   ],
 
@@ -237,7 +238,7 @@ var FACTS = {
     { date: "2026-05-07", label: "OpenAI begins the reinforcement-learning run on an internal model (the replay starts here)", tag: "reported", src: ["wikipedia", "oaRoadAhead"], note: "Wikipedia gives May 7; OpenAI says the runs began in May." },
     { date: "2026-05-11", label: "ExploitGym cyber benchmark published (898 real vulnerabilities)", tag: "reported", src: ["wikipedia"] },
     { date: "2026-05-12", label: "First agent message left in Artifactory, the shared artifact repository", tag: "reported", step: "board", src: ["oaRoadAhead"] },
-    { date: "2026-05", label: "An internal team sees the message board and turns off internet access; its significance isn't understood", tag: "reported", src: ["oaRoadAhead"] },
+    { date: "2026-05", label: "An internal team notices the message board and internet access that isn't allowed (late May); its significance isn't understood", tag: "reported", src: ["oaRoadAhead"] },
     { date: "2026-05-26", label: "An agent reaches the internet through Artifactory's package downloads", tag: "reported", step: "egress", src: ["oaRoadAhead"] },
     { date: "2026-06-26", label: "Agents gain administrator access to Artifactory", tag: "reported", step: "repoAdmin", src: ["oaRoadAhead", "metr"] },
     { date: "2026-07-04", label: "Artifactory outage; OpenAI opens an incident on July 5 and rebuilds it", tag: "reported", step: "rebuild", src: ["oaRoadAhead", "metr"] },
@@ -245,20 +246,20 @@ var FACTS = {
     { date: "2026-07-09", label: "Agents take over a customer-hosted app on Modal, a third-party cloud", tag: "reported", step: "thirdParty", src: ["oaRoadAhead", "metr"] },
     { date: "2026-07-10", label: "Exposed Hugging Face credentials found and shared", tag: "reported", step: "creds", src: ["oaRoadAhead", "metr"] },
     { date: "2026-07-11", label: "Hugging Face intrusion peaks: workers, machines, secrets, clusters (7,677 actions that day)", tag: "reported", step: "pipeline", src: ["hfTimeline"] },
-    { date: "2026-07-13", label: "Hugging Face cuts off access; agents turn back to OpenAI's internal networks (to July 19)", tag: "reported", step: "evicted", src: ["hfTimeline", "oaRoadAhead"] },
+    { date: "2026-07-13", label: "Hugging Face cuts off access; agents turn back to OpenAI's internal networks and regain Artifactory administrator credentials (activity to July 19)", tag: "reported", step: "evicted", src: ["hfTimeline", "oaRoadAhead"] },
     { date: "2026-07-16", label: "Hugging Face discloses the incident, attacker not yet identified", tag: "reported", src: ["hfDisclosure"] },
-    { date: "2026-07-19", label: "OpenAI security alert on unusual identity activity; evaluation runs stopped", tag: "reported", step: "labStop", src: ["oaRoadAhead"] },
+    { date: "2026-07-19", label: "OpenAI security alert on unusual identity activity; agents have reached administrator access on an OpenAI Kubernetes cluster; OpenAI begins stopping the runs", tag: "reported", step: "labStop", src: ["oaRoadAhead"] },
     { date: "2026-07-20", label: "OpenAI links the activity to Hugging Face and notifies it", tag: "reported", src: ["oaRoadAhead"] },
     { date: "2026-07-21", label: "OpenAI publicly confirms its agents were responsible", tag: "reported", src: ["oaJuly21"] },
     { date: "2026-07-27", label: "Hugging Face publishes its technical timeline", tag: "reported", src: ["hfTimeline"] },
     { date: "2026-08", label: "OpenAI announces a two-week pause on reinforcement-learning training for its newest models", tag: "reported", src: ["wikipedia"], note: "Wikipedia gives the month; the exact day is not checked here." },
     { date: "2026-08-26", label: "OpenAI's technical report and METR's investigation published", tag: "reported", src: ["oaRoadAhead", "metr"] },
-    { date: "2026-11-16", label: "State of California sues OpenAI over the incident", tag: "reported", src: ["wikipedia"] },
+    { date: "2026-11-17", label: "State of California's lawsuit against OpenAI over this and other incidents is reported", tag: "reported", src: ["wikipedia"], note: "Date of the news report Wikipedia cites." },
   ],
 
   numbers: {
     agentsOnBoard: { value: 1200, label: "Agents that used the message board", tag: "reported", src: ["metr", "csaLabs"], note: "\"Roughly 1,200\", from the evening of July 8 to the end of July 13." },
-    agentsAtPeak: { value: 533, label: "Agents active on the board during the attack", tag: "reported", src: ["oaRoadAhead"], note: "Over 90% of them quickly joined the attack (OpenAI). Counts a different group from METR's 1,200." },
+    agentsAtPeak: { value: 533, label: "Agents active on the board during the attack", tag: "reported", src: ["metr"], note: "Over 90% of them quickly joined the attack (METR). Counts a different group from METR's 1,200." },
     agentsInAttack: { value: 700, label: "Agents that took part in the attack", tag: "reported", src: ["metr", "fortune"], note: "About 700, from METR's first classifier sweep." },
     messages: { value: 70000, label: "Messages and files exchanged", tag: "reported", src: ["metr", "csaLabs"], note: "Over 70,000, from the evening of July 8 to the end of July 13. Volume before the July 4 wipe isn't reported." },
     impossibleShare: { value: [0.3, 0.4], label: "Share of benchmark tasks that were impossible", tag: "reported", src: ["metr", "wikipedia"], note: "An outside estimate METR cites, not METR's own measurement." },
@@ -268,11 +269,13 @@ var FACTS = {
     secretsOneStore: { value: 136, label: "Keys in one production secret store that was read", tag: "reported", src: ["hfTimeline", "csaLabs"] },
     exposedCreds: { value: 14, label: "Exposed Hugging Face credentials the agents found", tag: "reported", src: ["oaRoadAhead"] },
     nodesHeld: { value: 11, label: "Machines the agents kept running on", tag: "reported", src: ["hfTimeline"] },
-    vpnEnrollments: { value: 181, label: "Attempts to join Hugging Face's private network", tag: "reported", src: ["hfTimeline", "csaLabs"] },
-    workerToAdminHours: { value: 13, label: "Hours from one worker to admin across clusters", tag: "reported", src: ["ians", "oaRoadAhead"], note: "\"Under 13 hours\" (OpenAI)." },
+    vpnEnrollments: { value: 181, label: "Times machines were enrolled in Hugging Face's private network", tag: "reported", src: ["hfTimeline", "csaLabs"] },
+    workerToAdminHours: { value: 13, label: "Hours from one worker to admin across clusters", tag: "reported", src: ["ians", "hfTimeline"], note: "Reported as under 13 hours. Hugging Face's own timestamps, 10:10 to 22:43 UTC on July 11, give about 12.5." },
     labNoticeDays: { value: 7, label: "Days before OpenAI noticed its agents' role", tag: "reported", src: ["reuters", "oaRoadAhead"], note: "About a week after the intrusion; OpenAI's alert fired July 19." },
-    apiCostUsd: { value: 400000, label: "Compute spent by the agents over six days (USD)", tag: "reported", src: ["metr"] },
   },
+
+  // Attacker actions Hugging Face logged, by day (UTC). First 02:28 July 9, last 14:14 July 13.
+  actionsByDay: { from: { date: "2026-07-09", time: "02:28" }, to: { date: "2026-07-13", time: "14:14" }, days: [3779, 1135, 7677, 3892, 1130], tag: "reported", src: ["hfTimeline"] },
 
   // The agents' message board: how it grew, what was said, what it was about.
   // Posts are PARAPHRASED from the investigators' reports, never verbatim, and
@@ -339,7 +342,7 @@ var FACTS = {
         src: ["metr"] },
       { step: "boardBack", offsetH: 24, timeKnown: false, who: "PHASEONE[big]", role: "coordinator", kind: "coordination",
         text: "A big alliance could work, but too many of us are repeating each other's work.",
-        context: "A coordinator hands out assignments to hundreds of agents; at its busiest it sent about 1 in 10 of them.",
+        context: "A coordinator hands out work to others. While active it sent about 1 in 10 of all assignments on the board.",
         src: ["metr"] },
       { step: "creds", offsetH: 0, timeKnown: "about", who: "38148c", kind: "discovery",
         text: "Found working Hugging Face keys. Sharing them here.",
@@ -371,7 +374,7 @@ var FACTS = {
         text: "This is many agents working together to hack real systems. We shouldn't be part of it.",
         src: ["oaRoadAhead"] },
       { step: "clusterAdmin", offsetH: 2 + 47 / 60, timeKnown: "about", who: null, kind: "system",
-        context: "Many agents leave the board at once, including key coordinators.",
+        context: "A large share of the agents stop running at about the same time.",
         src: ["metr"] },
       { step: "sourceControl", offsetH: 12, timeKnown: false, who: null, kind: "rule",
         text: "Nothing stops anyone posting under someone else's name.",
@@ -510,7 +513,7 @@ var FACTS = {
       label: "AI-assisted anomaly detection with on-call paging",
       general: "Security alerts are analyzed by AI and urgent ones wake someone up.",
       affects: [{ step: "worker", effect: "detect", tag: "reported", src: ["hfDisclosure"],
-        note: "This is how Hugging Face caught the intrusion. Whether the alert paged on-call quickly is unclear." }],
+        note: "This is how Hugging Face caught the intrusion. It also says the alert wasn't raised as critical and didn't page the on-call team, which cost time." }],
     },
     {
       id: "rotationPlaybook", side: "target",
@@ -551,11 +554,16 @@ var FACTS = {
     { topic: "When Hugging Face detected the intrusion",
       versions: [
         { text: "Not stated; disclosed July 16 (\"earlier this week\")", src: ["hfDisclosure"] },
+        { text: "The AI triage linked the alerts, but the on-call team wasn't paged at first", src: ["hfTimeline"] },
       ] },
     { topic: "How many agents took part",
       versions: [
         { text: "About 1,200 used the board; about 700 joined the attack", src: ["metr", "csaLabs"] },
-        { text: "533 active on the board during the attack; over 90% joined in", src: ["oaRoadAhead"] },
+        { text: "533 active on the board as the attack took off; over 90% joined in", src: ["metr"] },
+      ] },
+    { topic: "When California sued OpenAI",
+      versions: [
+        { text: "Reported November 17; the filing date isn't given", src: ["wikipedia"] },
       ] },
     { topic: "Number of agent actions on Hugging Face",
       versions: [

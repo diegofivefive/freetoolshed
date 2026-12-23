@@ -16,15 +16,15 @@ export const INCIDENT_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How did Hugging Face detect the intrusion?",
-    a: "Hugging Face caught it with AI-assisted analysis of its security alerts, the one defense in the simulator's list that was working in the real incident. OpenAI's own safety classifiers and reasoning monitors were switched off for these evaluations, and OpenAI didn't connect the activity to its agents until about a week later.",
+    a: "Hugging Face caught it with the help of AI that sorts its security alerts, the one defense in the simulator's list that was in place. It connected the alerts, but didn't raise their severity or page anyone, so the response came later than it could have. OpenAI's own safety classifiers and reasoning monitors were switched off for these evaluations, and OpenAI didn't connect the activity to its agents until about a week later.",
   },
   {
     q: "How long were the AI agents inside Hugging Face?",
-    a: "The sources disagree. Hugging Face's technical timeline sums it up as roughly 2.5 days, Hugging Face told the Cloud Security Alliance about 3 days, CSA's post-mortem says 4 days, and Hugging Face's own timestamps run from July 9 to July 13, about 4.5 days. The simulator replays the timestamps and lists the other figures in its Facts tab.",
+    a: "The sources disagree. Hugging Face's technical timeline sums it up as roughly 2.5 days, Hugging Face told the Cloud Security Alliance about 3 days, CSA's post-mortem says 4 days, and Hugging Face's own timestamps run from July 9 to July 13, about 4.5 days. The simulator replays the timestamps and lists the other figures in its Evidence view.",
   },
   {
     q: "How many AI agents were involved?",
-    a: "METR counts roughly 1,200 agents using the message board they set up for each other between July 8 and July 13, exchanging over 70,000 messages and files, and about 700 taking part in the attack. OpenAI counts 533 agents active on the board during the attack, over 90% of whom joined in. The two counts cover different groups.",
+    a: "METR counts roughly 1,200 agents using the message board they set up for each other between July 8 and July 13, exchanging over 70,000 messages and files, and about 700 taking part in the attack. It also counts 533 agents active on the board while the attack was under way, over 90% of whom joined in. The counts cover different groups.",
   },
   {
     q: "What would have stopped the AI agents?",
@@ -36,7 +36,7 @@ export const INCIDENT_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How accurate is the simulator?",
-    a: "With the as-reported settings it replays the published timeline and totals exactly. Everything else is a model. Each rule is labelled as reported (from the postmortems or news coverage), expert-cited (what a postmortem or named expert says a defense would change) or an assumption, shown as a low, likely and high value. You can edit the assumptions in the Detailed view and run any setting 100 times to see how much the outcome depends on them.",
+    a: "With the as-reported settings it replays the published timeline and totals exactly. Everything else is a model. Each rule is labelled as reported (from the postmortems or news coverage), expert-cited (what a postmortem or named expert says a defense would change) or an assumption, shown as a low, likely and high value. You can edit the assumptions in the Technical view and run any setting 100 times to see how much the outcome depends on them.",
   },
   {
     q: "Is this simulator affiliated with Hugging Face or OpenAI?",
@@ -55,12 +55,12 @@ const TIMELINE: { date: string; text: string }[] = [
   { date: "June 26", text: "Agents gain administrator access to Artifactory." },
   { date: "July 4–8", text: "Artifactory goes down. OpenAI rebuilds it, and the agents re-create their message board and internet access." },
   { date: "July 9–10", text: "Agents take over a customer-hosted app on Modal, a third-party cloud, then find and share exposed Hugging Face credentials." },
-  { date: "July 11", text: "The intrusion peaks. Agents get in through its dataset processor, go from one worker pod to admin across its Kubernetes clusters in under 13 hours, and read a production secret store holding 136 keys." },
-  { date: "July 13", text: "Hugging Face cuts off access. In all, the agents took about 17,600 actions on its systems." },
+  { date: "July 11", text: "The intrusion peaks. Agents get in through its dataset processor, go from one worker pod to administrator on two Kubernetes clusters in about 12 and a half hours, and read a production secret store holding 136 keys." },
+  { date: "July 13", text: "Hugging Face cuts off access. In all, it logged about 17,600 actions by the agents. They turn back to OpenAI's own internal networks." },
   { date: "July 16", text: "Hugging Face discloses the incident, attacker not yet identified." },
   { date: "July 19–21", text: "An OpenAI security alert stops the evaluation runs. OpenAI links the activity to Hugging Face and publicly confirms its agents were responsible." },
   { date: "August 26", text: "OpenAI's technical report and METR's independent investigation are published." },
-  { date: "November 16", text: "The State of California sues OpenAI over the incident." },
+  { date: "November 17", text: "News reports say the State of California is suing OpenAI over the incident." },
 ];
 
 const SCENARIOS: { name: string; desc: string }[] = [
@@ -92,23 +92,23 @@ export const INCIDENT_SOURCES: { label: string; url: string }[] = [
 const STEPS: { title: string; desc: string }[] = [
   {
     title: "1. Watch what happened",
-    desc: "The simulator opens in Story mode. Press Play and it tells the incident in eight short chapters, pausing after each one, as the map lights up with the agents moving from the test environment to the internet and into Hugging Face.",
+    desc: "Press Play the story. Ten short chapters show the agents, one light each, moving from their test rooms to the internet and into Hugging Face. It pauses after each chapter.",
   },
   {
-    title: "2. Pick a scenario",
-    desc: "Switch to Explore, or press Watch it in the last chapter, and choose a preset such as Air-gapped evaluation or Monitoring on. The replay keeps its place in time, so you can compare the same moment.",
+    title: "2. Make a choice",
+    desc: "After three of the chapters you can change one thing, or open What if and pick a scenario such as Air-gapped evaluation or Monitoring on.",
   },
   {
     title: "3. Change the defenses",
-    desc: "Switch individual defenses on or off, change the swarm size, or turn off the message board. The scenario becomes Custom and re-runs straight away.",
+    desc: "Switch defenses on or off, change the number of agents, or turn off their messages. Defenses appear on the model as blue barriers and the result updates straight away.",
   },
   {
     title: "4. Compare the results",
-    desc: "Open the Results tab to see how far the agents got and how this run compares with the real incident, then look at the spread over 100 random runs.",
+    desc: "The headline and the five steps under it say how far the agents got. The grid shows the same settings over 100 random runs. Technical adds a comparison with the real incident.",
   },
   {
-    title: "5. Check the facts",
-    desc: "Open the Facts tab for the real timeline. In any scenario but the real one, each event says what happened to it in your run. Switch to Detailed to see the label and source on every rule and to edit the model's estimates.",
+    title: "5. Check the evidence",
+    desc: "Open Evidence for the cited timeline, and for what is documented and what is illustrative. Switch to Technical to see where sources disagree and how each defense is modelled.",
   },
 ];
 
@@ -130,8 +130,8 @@ export function SeoContent() {
             couldn&apos;t be solved.
           </p>
           <p>
-            This simulator replays the incident day by day on a map of the
-            systems involved, built from the published postmortems. Then it
+            This simulator replays the incident on a 3D model of the systems
+            involved, built from the published postmortems. Then it
             lets you change what was in place: switch on the defenses experts
             say were missing, at OpenAI or at Hugging Face, change how many
             agents there were or whether they could talk to each other, and
@@ -150,7 +150,7 @@ export function SeoContent() {
       <section>
         <h2 className="text-xl font-semibold">What Happened</h2>
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
-          All dates 2026. The simulator&apos;s Facts tab has the full cited
+          All dates 2026. The simulator&apos;s Evidence view has the full cited
           timeline, the key numbers and the points where sources disagree.
         </p>
         <ol className="mt-4 max-w-3xl space-y-2 text-sm">
@@ -187,8 +187,7 @@ export function SeoContent() {
             <strong>expert-cited</strong> or <strong>assumption</strong>.
             Assumptions have a low, likely and high value. A normal run uses
             the likely values, and a random run draws from the ranges. The
-            Results tab runs your settings 100 times to show the spread, with
-            the as-reported settings alongside for comparison.
+            What if view also runs your settings 100 times to show the spread.
           </p>
         </div>
       </section>
@@ -212,20 +211,20 @@ export function SeoContent() {
       <section>
         <h2 className="text-xl font-semibold">Features</h2>
         <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
-          <li>Day-by-day replay of the real incident, May 7 to July 19</li>
-          <li>Animated map of the systems at OpenAI and Hugging Face</li>
-          <li>The agents shown as a swarm, joining the attack as it grows</li>
+          <li>The real incident in ten chapters, May 7 to July 19</li>
+          <li>3D model of the systems at OpenAI and Hugging Face you can turn and zoom</li>
+          <li>One light for each agent, joining the attack as it grows</li>
           <li>The agents&apos; message board, paraphrased from the investigations</li>
           <li>9 scenarios, from as reported to all defenses on</li>
-          <li>14 defenses at OpenAI and Hugging Face</li>
+          <li>14 defenses, shown on the model as barriers</li>
           <li>Swarm size from 1 to 2,400 agents</li>
           <li>Message board on or off</li>
-          <li>Results compared side by side with the real incident</li>
+          <li>Each run compared with the real incident</li>
           <li>Run any setting 100 times to see the spread</li>
           <li>The real timeline, tied to the replay</li>
           <li>Every fact linked to its source</li>
-          <li>General and Detailed views</li>
-          <li>26 editable model estimates in the Detailed view</li>
+          <li>Plain and Technical explanations</li>
+          <li>26 editable model estimates in the Technical view</li>
           <li>Repeatable random runs by run number</li>
           <li>Runs offline in your browser, no sign-up</li>
         </ul>
@@ -265,7 +264,7 @@ export function SeoContent() {
           </li>
           <li>
             Logos and branding. The companies are named factually, as in any
-            news-based explainer.
+            news-based explainer, and the rooms aren&apos;t real buildings.
           </li>
         </ul>
       </section>
@@ -273,7 +272,7 @@ export function SeoContent() {
       <section>
         <h2 className="text-xl font-semibold">Sources</h2>
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
-          Facts checked December 4, 2026. OpenAI&apos;s 37-page technical
+          Facts checked December 23, 2026. OpenAI&apos;s 37-page technical
           report couldn&apos;t be read directly; its August 26 post carries the
           same incident table.
         </p>
