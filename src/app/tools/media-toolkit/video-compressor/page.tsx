@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { ToolTldr } from "@/components/shared/tool-tldr";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
 import { VideoCompressorLoader } from "./_components/video-compressor-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "Video Compressor",
@@ -32,7 +29,7 @@ export default function VideoCompressorPage() {
         name: "Is this video compressor really free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No watermarks, no file size limits, no sign-up required. The tool is ad-supported to stay free for everyone.",
+          text: "Yes, completely free. No watermarks, no file size limits, no sign-up required. There are no ads either.",
         },
       },
       {
@@ -79,87 +76,77 @@ export default function VideoCompressorPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Media Toolkit", href: "/tools/media-toolkit" },
-          { label: "Video Compressor" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Video Compressor — Reduce File Size Online
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Compress videos with H.264 encoding right in your browser — a free
-        alternative to HandBrake. No sign-up, no uploads.
-      </p>
-
-      <ToolTldr>
-        Shrink video file size with quality presets — small, medium, large, or
-        custom CRF — while preserving visible quality. Works on MP4, MOV, MKV,
-        WebM, and AVI inputs, all in your browser via ffmpeg.wasm. No upload, no
-        account, no watermark. A free alternative to HandBrake when you
-        don&apos;t want a desktop install, and to Adobe Media Encoder for casual
-        compression.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Quality Presets</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Choose Small File, Balanced, or High Quality — or set a custom CRF
-            value for precise control over the quality/size trade-off.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Resolution Control</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Optionally downscale to 1080p, 720p, 480p, or 360p while
-            maintaining aspect ratio. Great for cutting file size further.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">H.264 + AAC Output</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Output is MP4 with H.264 video and AAC audio — the most
-            universally compatible format for web, mobile, and social media.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">100% Private</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            All processing happens in your browser using WebAssembly. Your
-            video never leaves your device — no uploads, no servers.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <VideoCompressorLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="media-toolkit/video-compressor"
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Tools", href: "/tools" },
+        { label: "Media Toolkit", href: "/tools/media-toolkit" },
+        { label: "Video Compressor" },
+      ]}
+      jsonLd={[jsonLd, faqJsonLd, howToJsonLd]}
+      title={
+        <>
+          Free Video Compressor — Reduce File Size Online
+        </>
+      }
+      intro={
+        <>
+          Compress videos with H.264 encoding right in your browser — a free
+          alternative to HandBrake. No sign-up, no uploads.
+        </>
+      }
+      tool={<VideoCompressorLoader />}
+      summary={
+        <>
+          Shrink video file size with quality presets — small, medium, large, or
+          custom CRF — while preserving visible quality. Works on MP4, MOV, MKV,
+          WebM, and AVI inputs, all in your browser via ffmpeg.wasm. No upload, no
+          account, no watermark. A free alternative to HandBrake when you
+          don&apos;t want a desktop install, and to Adobe Media Encoder for casual
+          compression.
+        </>
+      }
+      features={[
+        {
+          title: <>Quality Presets</>,
+          body: (
+            <>
+              Choose Small File, Balanced, or High Quality — or set a custom CRF
+              value for precise control over the quality/size trade-off.
+            </>
+          ),
+        },
+        {
+          title: <>Resolution Control</>,
+          body: (
+            <>
+              Optionally downscale to 1080p, 720p, 480p, or 360p while
+              maintaining aspect ratio. Great for cutting file size further.
+            </>
+          ),
+        },
+        {
+          title: <>H.264 + AAC Output</>,
+          body: (
+            <>
+              Output is MP4 with H.264 video and AAC audio — the most
+              universally compatible format for web, mobile, and social media.
+            </>
+          ),
+        },
+        {
+          title: <>100% Private</>,
+          body: (
+            <>
+              All processing happens in your browser using WebAssembly. Your
+              video never leaves your device — no uploads, no servers.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }

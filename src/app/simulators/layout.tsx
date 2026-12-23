@@ -1,5 +1,5 @@
 /**
- * Simulators get the whole width: no ad slots or sidebar, so the simulator
+ * Simulators get the whole width: no sidebar, so the simulator
  * has as much screen as possible. Each page shows its guide below the
  * simulator (ToolGuide with `inline`).
  */

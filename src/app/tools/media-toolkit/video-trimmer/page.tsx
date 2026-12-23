@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { ToolTldr } from "@/components/shared/tool-tldr";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
 import { VideoTrimmerLoader } from "./_components/video-trimmer-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "Video Trimmer",
@@ -32,7 +29,7 @@ export default function VideoTrimmerPage() {
         name: "Is this video trimmer free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No watermarks, no sign-up, no file limits. The tool is ad-supported to stay free for everyone.",
+          text: "Yes, completely free. No watermarks, no sign-up, no file limits. There are no ads either.",
         },
       },
       {
@@ -79,86 +76,76 @@ export default function VideoTrimmerPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Media Toolkit", href: "/tools/media-toolkit" },
-          { label: "Video Trimmer" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Video Trimmer — Cut & Split Video Files
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Trim videos to a time range or split into segments — a free alternative
-        to Adobe Premiere Pro. No sign-up, no re-encoding, no watermarks.
-      </p>
-
-      <ToolTldr>
-        Trim a video to a specific range — drag the in/out handles on a
-        thumbnail timeline and export. Works on MP4, MOV, MKV, WebM, and AVI
-        inputs, all in your browser via ffmpeg.wasm. A free alternative to Adobe
-        Premiere&apos;s bin-and-trim workflow for quick one-off cuts without a
-        timeline-editor learning curve.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Instant Stream Copy</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            No re-encoding means near-instant trimming with zero quality loss.
-            Cut a 2-hour movie in seconds, not minutes.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Trim or Split</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Trim mode extracts a single clip. Split mode cuts at multiple time
-            markers, producing separate files for each segment.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Video Preview</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Preview your video and scrub to the exact timestamp before cutting.
-            Verify start and end points visually.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">100% Private</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            All processing happens in your browser using WebAssembly. Your
-            files never leave your device.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <VideoTrimmerLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="media-toolkit/video-trimmer"
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Tools", href: "/tools" },
+        { label: "Media Toolkit", href: "/tools/media-toolkit" },
+        { label: "Video Trimmer" },
+      ]}
+      jsonLd={[jsonLd, faqJsonLd, howToJsonLd]}
+      title={
+        <>
+          Free Video Trimmer — Cut & Split Video Files
+        </>
+      }
+      intro={
+        <>
+          Trim videos to a time range or split into segments — a free alternative
+          to Adobe Premiere Pro. No sign-up, no re-encoding, no watermarks.
+        </>
+      }
+      tool={<VideoTrimmerLoader />}
+      summary={
+        <>
+          Trim a video to a specific range — drag the in/out handles on a
+          thumbnail timeline and export. Works on MP4, MOV, MKV, WebM, and AVI
+          inputs, all in your browser via ffmpeg.wasm. A free alternative to Adobe
+          Premiere&apos;s bin-and-trim workflow for quick one-off cuts without a
+          timeline-editor learning curve.
+        </>
+      }
+      features={[
+        {
+          title: <>Instant Stream Copy</>,
+          body: (
+            <>
+              No re-encoding means near-instant trimming with zero quality loss.
+              Cut a 2-hour movie in seconds, not minutes.
+            </>
+          ),
+        },
+        {
+          title: <>Trim or Split</>,
+          body: (
+            <>
+              Trim mode extracts a single clip. Split mode cuts at multiple time
+              markers, producing separate files for each segment.
+            </>
+          ),
+        },
+        {
+          title: <>Video Preview</>,
+          body: (
+            <>
+              Preview your video and scrub to the exact timestamp before cutting.
+              Verify start and end points visually.
+            </>
+          ),
+        },
+        {
+          title: <>100% Private</>,
+          body: (
+            <>
+              All processing happens in your browser using WebAssembly. Your
+              files never leave your device.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }

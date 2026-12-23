@@ -1,5 +1,5 @@
 /**
- * Adventures get the whole width, like simulators: no sidebar ad, so the map
+ * Adventures get the whole width, like simulators: no sidebar, so the map
  * has as much screen as possible.
  */
 export default function AdventuresLayout({

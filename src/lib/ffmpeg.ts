@@ -1,6 +1,6 @@
 /**
  * Shared ffmpeg.wasm loader — lazy-loads a single-threaded UMD build that
- * does not require COOP/COEP headers (compatible with AdSense).
+ * does not require COOP/COEP headers (none are set on this site).
  *
  * Module-level singleton: the first call triggers the JS chunk download AND
  * the wasm load; subsequent calls wait on / share the same instance.

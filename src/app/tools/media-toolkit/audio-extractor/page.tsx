@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { ToolTldr } from "@/components/shared/tool-tldr";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
 import { AudioExtractorLoader } from "./_components/audio-extractor-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "Audio Extractor",
@@ -32,7 +29,7 @@ export default function AudioExtractorPage() {
         name: "Is this audio extractor free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No watermarks, no sign-up, no file limits. The tool is ad-supported to stay free for everyone.",
+          text: "Yes, completely free. No watermarks, no sign-up, no file limits. There are no ads either.",
         },
       },
       {
@@ -71,86 +68,76 @@ export default function AudioExtractorPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Media Toolkit", href: "/tools/media-toolkit" },
-          { label: "Audio Extractor" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Audio Extractor — Rip Audio from Video
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Extract audio tracks from any video file — a free alternative to Adobe
-        Premiere Pro. No sign-up, no watermarks, no limits.
-      </p>
-
-      <ToolTldr>
-        Extract the audio track from any video file — MP4, MOV, MKV, WebM, AVI
-        — and save it as MP3, M4A, WAV, OGG, or FLAC. Runs entirely in your
-        browser via ffmpeg.wasm with no upload, no account, and no length limit
-        beyond browser memory. A free alternative to VLC&apos;s convert/save and
-        Adobe Audition&apos;s import-from-video for ripping audio out of a video.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Multiple Output Formats</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Extract to MP3, M4A, WAV, OGG, or FLAC. Or keep the original
-            codec with zero-loss stream copy.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Instant Stream Copy</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Original mode copies the audio track without re-encoding —
-            near-instant extraction with zero quality loss.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Quality Control</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Choose bitrate from 64 kbps to 320 kbps for lossy formats.
-            Lossless formats (WAV, FLAC) preserve full quality.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">100% Private</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            All processing happens in your browser using WebAssembly. Your
-            files never leave your device.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <AudioExtractorLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="media-toolkit/audio-extractor"
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Tools", href: "/tools" },
+        { label: "Media Toolkit", href: "/tools/media-toolkit" },
+        { label: "Audio Extractor" },
+      ]}
+      jsonLd={[jsonLd, faqJsonLd, howToJsonLd]}
+      title={
+        <>
+          Free Audio Extractor — Rip Audio from Video
+        </>
+      }
+      intro={
+        <>
+          Extract audio tracks from any video file — a free alternative to Adobe
+          Premiere Pro. No sign-up, no watermarks, no limits.
+        </>
+      }
+      tool={<AudioExtractorLoader />}
+      summary={
+        <>
+          Extract the audio track from any video file — MP4, MOV, MKV, WebM, AVI
+          — and save it as MP3, M4A, WAV, OGG, or FLAC. Runs entirely in your
+          browser via ffmpeg.wasm with no upload, no account, and no length limit
+          beyond browser memory. A free alternative to VLC&apos;s convert/save and
+          Adobe Audition&apos;s import-from-video for ripping audio out of a video.
+        </>
+      }
+      features={[
+        {
+          title: <>Multiple Output Formats</>,
+          body: (
+            <>
+              Extract to MP3, M4A, WAV, OGG, or FLAC. Or keep the original
+              codec with zero-loss stream copy.
+            </>
+          ),
+        },
+        {
+          title: <>Instant Stream Copy</>,
+          body: (
+            <>
+              Original mode copies the audio track without re-encoding —
+              near-instant extraction with zero quality loss.
+            </>
+          ),
+        },
+        {
+          title: <>Quality Control</>,
+          body: (
+            <>
+              Choose bitrate from 64 kbps to 320 kbps for lossy formats.
+              Lossless formats (WAV, FLAC) preserve full quality.
+            </>
+          ),
+        },
+        {
+          title: <>100% Private</>,
+          body: (
+            <>
+              All processing happens in your browser using WebAssembly. Your
+              files never leave your device.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }

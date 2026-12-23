@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { ToolTldr } from "@/components/shared/tool-tldr";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
 import { VideoConverterLoader } from "./_components/video-converter-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "Video Converter",
@@ -32,7 +29,7 @@ export default function VideoConverterPage() {
         name: "Is this video converter really free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No watermarks, no file size limits, no sign-up required. The tool is ad-supported to stay free for everyone.",
+          text: "Yes, completely free. No watermarks, no file size limits, no sign-up required. There are no ads either.",
         },
       },
       {
@@ -79,86 +76,76 @@ export default function VideoConverterPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Media Toolkit", href: "/tools/media-toolkit" },
-          { label: "Video Converter" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Video Converter — MP4, WebM, AVI, GIF
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Convert videos between formats right in your browser — a free
-        alternative to Adobe Media Encoder. No sign-up, no uploads.
-      </p>
-
-      <ToolTldr>
-        Convert video between MP4, WebM, MOV, AVI, MKV, and GIF — with
-        configurable container, codec, and quality. Runs entirely in your
-        browser via ffmpeg.wasm with no upload, no account, no time cap. A free
-        alternative to HandBrake and CloudConvert for format conversion without
-        a desktop install or third-party server.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">4 Output Formats</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Convert to MP4 (H.264), WebM (VP8), AVI (MPEG-4), or GIF.
-            Each format uses its optimal codec automatically.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Video to GIF</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Convert video clips to optimized GIFs with palette generation.
-            Capped at 12 fps and 720p for reasonable file sizes.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Batch Conversion</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Add multiple videos and convert them all to the same format.
-            Each file converts independently with its own download.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">100% Private</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            All processing happens in your browser using WebAssembly. Your
-            videos never leave your device — no uploads, no servers.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <VideoConverterLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="media-toolkit/video-converter"
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Tools", href: "/tools" },
+        { label: "Media Toolkit", href: "/tools/media-toolkit" },
+        { label: "Video Converter" },
+      ]}
+      jsonLd={[jsonLd, faqJsonLd, howToJsonLd]}
+      title={
+        <>
+          Free Video Converter — MP4, WebM, AVI, GIF
+        </>
+      }
+      intro={
+        <>
+          Convert videos between formats right in your browser — a free
+          alternative to Adobe Media Encoder. No sign-up, no uploads.
+        </>
+      }
+      tool={<VideoConverterLoader />}
+      summary={
+        <>
+          Convert video between MP4, WebM, MOV, AVI, MKV, and GIF — with
+          configurable container, codec, and quality. Runs entirely in your
+          browser via ffmpeg.wasm with no upload, no account, no time cap. A free
+          alternative to HandBrake and CloudConvert for format conversion without
+          a desktop install or third-party server.
+        </>
+      }
+      features={[
+        {
+          title: <>4 Output Formats</>,
+          body: (
+            <>
+              Convert to MP4 (H.264), WebM (VP8), AVI (MPEG-4), or GIF.
+              Each format uses its optimal codec automatically.
+            </>
+          ),
+        },
+        {
+          title: <>Video to GIF</>,
+          body: (
+            <>
+              Convert video clips to optimized GIFs with palette generation.
+              Capped at 12 fps and 720p for reasonable file sizes.
+            </>
+          ),
+        },
+        {
+          title: <>Batch Conversion</>,
+          body: (
+            <>
+              Add multiple videos and convert them all to the same format.
+              Each file converts independently with its own download.
+            </>
+          ),
+        },
+        {
+          title: <>100% Private</>,
+          body: (
+            <>
+              All processing happens in your browser using WebAssembly. Your
+              videos never leave your device — no uploads, no servers.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }

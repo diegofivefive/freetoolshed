@@ -2,7 +2,7 @@ import type { Simulator } from "@/types";
 
 /**
  * Canonical list of simulators in the /simulators section. Shared by the
- * /simulators index, the homepage, the sitemap and the house-ad inventory.
+ * /simulators index, the homepage, site search and the sitemap.
  * A simulator's page lives at src/app/simulators/<slug>/.
  */
 export const SIMULATORS: Simulator[] = [

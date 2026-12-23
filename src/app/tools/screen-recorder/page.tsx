@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { ToolTldr } from "@/components/shared/tool-tldr";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
 import { ScreenRecorderLoader } from "./_components/screen-recorder-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "Screen Recorder",
@@ -32,7 +29,7 @@ export default function ScreenRecorderPage() {
         name: "Is this screen recorder really free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No hidden fees, no premium tiers, no watermarks, and no sign-up required. The tool is ad-supported, which is how it stays free for everyone. Ads only appear outside the recording workspace itself.",
+          text: "Yes, completely free. No hidden fees, no premium tiers, no watermarks, and no sign-up required. There are no ads either.",
         },
       },
       {
@@ -127,87 +124,72 @@ export default function ScreenRecorderPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Screen Recorder" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Screen Recorder — No Install, No Sign Up
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Record your screen, window, or tab with webcam overlay and microphone —
-        a free alternative to Loom. Everything runs in your browser.
-      </p>
-
-      <ToolTldr>
-        Record your screen, a single window, or a browser tab — with optional
-        webcam picture-in-picture and microphone audio — entirely in the browser
-        via the MediaRecorder API. Trim before export, then save as WebM, MP4,
-        or animated GIF. No install, no watermark, no time limit, no account. A
-        free alternative to Loom for quick walkthroughs, bug repros, and async
-        demos that don&apos;t need a teammate dashboard or cloud sharing layer.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">No Time Limits</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Loom&apos;s free plan caps you at 5 minutes per video. Here there
-            are no caps, no watermarks, and no upload queue — record as long
-            as your browser has memory.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Webcam Picture-in-Picture</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Drop your webcam into any corner as a circle or square bubble.
-            The overlay is baked into the final video, ready to share.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Trim & Export</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Trim the start or end with draggable handles, then download as
-            WebM (instant) or convert to MP4 / GIF in-browser. No uploads.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Your Video Stays Private</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            The recording is held in your browser tab&apos;s memory and never
-            uploaded. Close the tab to wipe it — no servers, no accounts.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <ScreenRecorderLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="screen-recorder"
+      jsonLd={[jsonLd, faqJsonLd, howToJsonLd]}
+      title={
+        <>
+          Free Screen Recorder — No Install, No Sign Up
+        </>
+      }
+      intro={
+        <>
+          Record your screen, window, or tab with webcam overlay and microphone —
+          a free alternative to Loom. Everything runs in your browser.
+        </>
+      }
+      tool={<ScreenRecorderLoader />}
+      summary={
+        <>
+          Record your screen, a single window, or a browser tab — with optional
+          webcam picture-in-picture and microphone audio — entirely in the browser
+          via the MediaRecorder API. Trim before export, then save as WebM, MP4,
+          or animated GIF. No install, no watermark, no time limit, no account. A
+          free alternative to Loom for quick walkthroughs, bug repros, and async
+          demos that don&apos;t need a teammate dashboard or cloud sharing layer.
+        </>
+      }
+      features={[
+        {
+          title: <>No Time Limits</>,
+          body: (
+            <>
+              Loom&apos;s free plan caps you at 5 minutes per video. Here there
+              are no caps, no watermarks, and no upload queue — record as long
+              as your browser has memory.
+            </>
+          ),
+        },
+        {
+          title: <>Webcam Picture-in-Picture</>,
+          body: (
+            <>
+              Drop your webcam into any corner as a circle or square bubble.
+              The overlay is baked into the final video, ready to share.
+            </>
+          ),
+        },
+        {
+          title: <>Trim & Export</>,
+          body: (
+            <>
+              Trim the start or end with draggable handles, then download as
+              WebM (instant) or convert to MP4 / GIF in-browser. No uploads.
+            </>
+          ),
+        },
+        {
+          title: <>Your Video Stays Private</>,
+          body: (
+            <>
+              The recording is held in your browser tab&apos;s memory and never
+              uploaded. Close the tab to wipe it — no servers, no accounts.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }

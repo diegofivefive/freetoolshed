@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { ToolTldr } from "@/components/shared/tool-tldr";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
 import { MetadataEditorLoader } from "./_components/metadata-editor-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "Metadata Editor",
@@ -32,7 +29,7 @@ export default function MetadataEditorPage() {
         name: "Is this metadata editor free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No sign-up, no file limits. The tool is ad-supported to stay free for everyone.",
+          text: "Yes, completely free. No sign-up, no file limits. There are no ads either.",
         },
       },
       {
@@ -79,86 +76,76 @@ export default function MetadataEditorPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Media Toolkit", href: "/tools/media-toolkit" },
-          { label: "Metadata Editor" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Metadata Editor — View & Edit Media Tags
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        View, edit, and strip metadata from audio and video files — a free
-        alternative to Mp3tag. No sign-up, no re-encoding.
-      </p>
-
-      <ToolTldr>
-        Edit ID3 tags on MP3 files and metadata on M4A, FLAC, OGG, and WAV —
-        title, artist, album, year, genre, track number, embedded cover art —
-        all in your browser. No upload, no account, no per-file fee. A free
-        alternative to Mp3tag and MusicBrainz Picard for one-off metadata
-        cleanup without installing a desktop tagger.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">View File Info</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            See format, duration, bitrate, streams, and all metadata tags at
-            a glance. Works with audio and video files.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Edit Tags</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Edit title, artist, album, year, genre, and more. Add custom
-            metadata fields. Stream copy preserves quality.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Strip Metadata</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Remove all metadata tags in one click. Great for privacy — strip
-            personal info, location data, or software tags.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">100% Private</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            All processing happens in your browser using WebAssembly. Your
-            files never leave your device.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <MetadataEditorLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="media-toolkit/metadata-editor"
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Tools", href: "/tools" },
+        { label: "Media Toolkit", href: "/tools/media-toolkit" },
+        { label: "Metadata Editor" },
+      ]}
+      jsonLd={[jsonLd, faqJsonLd, howToJsonLd]}
+      title={
+        <>
+          Free Metadata Editor — View & Edit Media Tags
+        </>
+      }
+      intro={
+        <>
+          View, edit, and strip metadata from audio and video files — a free
+          alternative to Mp3tag. No sign-up, no re-encoding.
+        </>
+      }
+      tool={<MetadataEditorLoader />}
+      summary={
+        <>
+          Edit ID3 tags on MP3 files and metadata on M4A, FLAC, OGG, and WAV —
+          title, artist, album, year, genre, track number, embedded cover art —
+          all in your browser. No upload, no account, no per-file fee. A free
+          alternative to Mp3tag and MusicBrainz Picard for one-off metadata
+          cleanup without installing a desktop tagger.
+        </>
+      }
+      features={[
+        {
+          title: <>View File Info</>,
+          body: (
+            <>
+              See format, duration, bitrate, streams, and all metadata tags at
+              a glance. Works with audio and video files.
+            </>
+          ),
+        },
+        {
+          title: <>Edit Tags</>,
+          body: (
+            <>
+              Edit title, artist, album, year, genre, and more. Add custom
+              metadata fields. Stream copy preserves quality.
+            </>
+          ),
+        },
+        {
+          title: <>Strip Metadata</>,
+          body: (
+            <>
+              Remove all metadata tags in one click. Great for privacy — strip
+              personal info, location data, or software tags.
+            </>
+          ),
+        },
+        {
+          title: <>100% Private</>,
+          body: (
+            <>
+              All processing happens in your browser using WebAssembly. Your
+              files never leave your device.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }

@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 export const metadata: Metadata = generatePageMetadata({
   title: "Terms of Service",
   description:
-    "Plain-English terms for using Free Tool Shed: free for personal and commercial use, no warranty, ad-supported, no fraudulent use of generated documents.",
+    "Plain-English terms for using Free Tool Shed: free for personal and commercial use, no warranty, no ads, no fraudulent use of generated documents.",
   path: "/terms",
 });
 
@@ -21,7 +21,7 @@ export default function TermsPage() {
 
       <h1 className="text-3xl font-bold tracking-tight">Terms of Service</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        Last updated: 2026-05-18
+        Last updated: 2026-12-23
       </p>
 
       <div className="mt-8 space-y-8 text-muted-foreground">
@@ -97,7 +97,7 @@ export default function TermsPage() {
             We don&apos;t guarantee uptime, accuracy, or availability of any
             tool. Tools may be added, changed, removed, or temporarily offline
             without notice. The site is hosted on Cloudflare Pages and depends
-            on third-party services (advertising networks, CDN) that have their
+            on third-party services (content delivery networks) that have their
             own availability characteristics.
           </p>
         </section>
@@ -156,19 +156,6 @@ export default function TermsPage() {
             copy, reproduce, or redistribute the site itself, scrape its
             content for republication, or use the &quot;Free Tool Shed&quot;
             name and branding to represent your own offering.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="mb-2 text-xl font-semibold text-foreground">
-            Advertising
-          </h2>
-          <p>
-            The site is supported by third-party advertising (Google AdSense
-            and a fallback network). By using the site you agree to the display
-            of these ads. Ad blocking is permitted and won&apos;t break tool
-            functionality, though it does reduce the revenue that keeps the
-            tools free.
           </p>
         </section>
 

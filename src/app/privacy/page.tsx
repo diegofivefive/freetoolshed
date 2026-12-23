@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 export const metadata: Metadata = generatePageMetadata({
   title: "Privacy Policy",
   description:
-    "How Free Tool Shed handles your data: nothing is uploaded, your files stay in your browser, advertising is third-party. Plain-English privacy policy.",
+    "How Free Tool Shed handles your data: nothing is uploaded, your files stay in your browser, there are no ads or trackers. Plain-English privacy policy.",
   path: "/privacy",
 });
 
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
 
       <h1 className="text-3xl font-bold tracking-tight">Privacy Policy</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        Last updated: 2026-05-18
+        Last updated: 2026-12-23
       </p>
 
       <div className="mt-8 space-y-8 text-muted-foreground">
@@ -32,11 +32,9 @@ export default function PrivacyPage() {
           <p>
             Files you process with our tools never leave your browser. We
             don&apos;t require an account, we don&apos;t collect personal
-            information, and we don&apos;t sell or share data. The only
-            third-party services on the site are advertising networks (Google
-            AdSense) and a basic ad-network fallback, both of which set their
-            own cookies. The rest of this policy explains what that means in
-            detail.
+            information, and we don&apos;t sell or share data. There
+            are no ads and no advertising cookies. The rest of this policy
+            explains the details.
           </p>
         </section>
 
@@ -77,38 +75,16 @@ export default function PrivacyPage() {
 
         <section>
           <h2 className="mb-2 text-xl font-semibold text-foreground">
-            Advertising
+            Third-Party Downloads
           </h2>
           <p>
-            The site is supported by third-party advertising. We use{" "}
-            <span className="text-foreground">Google AdSense</span> and a
-            secondary ad network as a fallback. These networks may use cookies
-            and similar technologies to serve personalized ads based on your
-            browsing history across the web — that&apos;s how the ad-supported
-            model works.
-          </p>
-          <p className="mt-3">
-            You can opt out of personalized advertising directly with the ad
-            providers:{" "}
-            <a
-              href="https://adssettings.google.com"
-              className="text-brand underline underline-offset-4"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Google Ad Settings
-            </a>
-            , the{" "}
-            <a
-              href="https://optout.aboutads.info/"
-              className="text-brand underline underline-offset-4"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Digital Advertising Alliance opt-out
-            </a>
-            , or your browser&apos;s privacy settings (or an ad blocker, which
-            we don&apos;t actively work around).
+            There are no advertising or analytics networks on this site. A few
+            tools need a large open-source engine that your browser downloads
+            the first time you use them: the video and audio converters fetch
+            FFmpeg from unpkg.com, and the OCR scanner fetches its engine and
+            language files from cdn.jsdelivr.net. Those services see an ordinary
+            download request, including your IP address. They never receive your
+            files.
           </p>
         </section>
 
@@ -118,10 +94,9 @@ export default function PrivacyPage() {
           </h2>
           <p>
             We don&apos;t set first-party tracking cookies. The only cookies
-            associated with the site are those set by the advertising networks
-            described above, and those used by Cloudflare for basic site
-            security and bot detection (these are essential to keep the site
-            online and don&apos;t track you across the web).
+            you may see are those Cloudflare uses for basic site security and
+            bot detection. They keep the site online and don&apos;t track you
+            across the web.
           </p>
         </section>
 
@@ -155,10 +130,7 @@ export default function PrivacyPage() {
             >
               hello@freetoolshed.com
             </a>{" "}
-            and we&apos;ll respond within a reasonable time. For requests
-            regarding the advertising networks, you&apos;ll need to contact
-            them directly using the links above — they are independent data
-            controllers.
+            and we&apos;ll respond within a reasonable time.
           </p>
         </section>
 

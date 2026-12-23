@@ -1,7 +1,6 @@
 import { generateAdventureMetadata, generateAdventureJsonLd } from "@/lib/seo";
 import { ToolByline } from "@/components/shared/tool-byline";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { AdSlot } from "@/components/layout/ad-slot";
 import { SeoContent } from "./_components/seo-content";
 import { ROUTE_TOTALS, SIGNATURE_ROADS } from "./_components/route-data";
 import { Usa48LoopLoader } from "./_components/usa-48-loop-loader";
@@ -81,10 +80,6 @@ export default function Usa48StateMotorcycleLoopPage() {
             zūmo XT with silent shaping points.
           </p>
         </div>
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
       </div>
 
       <SeoContent />

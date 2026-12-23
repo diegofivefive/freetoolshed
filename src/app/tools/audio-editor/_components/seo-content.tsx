@@ -205,7 +205,7 @@ export function SeoContent() {
             },
             {
               q: "Is this audio editor really free?",
-              a: "Yes, completely free. No hidden fees, no premium tiers, and no sign-up required. The tool is ad-supported so it can remain free for everyone.",
+              a: "Yes, completely free. No hidden fees, no premium tiers, and no sign-up required. There are no ads either.",
             },
             {
               q: "Do I need to install anything?",

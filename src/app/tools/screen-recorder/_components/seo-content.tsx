@@ -73,7 +73,7 @@ export function SeoContent() {
           — there are no servers, no accounts, and no upload queues. Export
           as WebM instantly, or convert to MP4 or GIF with an in-browser
           ffmpeg.wasm transcode. The whole thing is free, open, and
-          ad-supported so it can stay that way.
+          has no ads.
         </p>
         <p className="mt-3 max-w-3xl text-muted-foreground">
           Once you&apos;ve captured your recording, the built-in trimmer covers
@@ -256,7 +256,7 @@ export function SeoContent() {
           {[
             {
               q: "Is this screen recorder really free?",
-              a: "Yes, completely free. No hidden fees, no premium tiers, no watermarks, and no sign-up required. The tool is ad-supported, which is how it stays free for everyone. Ads only appear outside the recording workspace itself.",
+              a: "Yes, completely free. No hidden fees, no premium tiers, no watermarks, and no sign-up required. There are no ads either.",
             },
             {
               q: "Do I need to install anything?",

@@ -1,222 +1,110 @@
 import Link from "next/link";
-import { Wrench, Shield, Zap, DollarSign } from "lucide-react";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { TOOLS } from "@/lib/tools";
+import { Button } from "@/components/ui/button";
+import { ToolIcon } from "@/components/shared/tool-icon";
+import { Pegboard } from "@/app/_components/pegboard-hero";
+import { ToolDirectory } from "@/app/_components/tool-directory";
 import { SIMULATORS } from "@/lib/simulators";
 import { ADVENTURES } from "@/lib/adventures";
 
+const PROMISES = [
+  {
+    title: "It really is free",
+    body: "No trial, no paid tier, no watermark and no ads. The tools run on your computer, so they cost us almost nothing to offer.",
+  },
+  {
+    title: "Your files stay with you",
+    body: "Documents, photos, audio and video are opened and processed in the browser tab. They are never uploaded to us or anyone else.",
+  },
+  {
+    title: "Open it and start",
+    body: "No account and no email address. Tools that keep drafts save them in your own browser, ready for next time.",
+  },
+];
+
 export default function HomePage() {
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
-      <section className="mb-12 text-center">
-        <h1 className="text-4xl font-bold tracking-tight">
-          Free Tools That Replace Paid Software
-        </h1>
-        <p className="mt-4 text-lg text-muted-foreground">
-          No sign up, no downloads — just open and use. Every tool is free, forever.
-        </p>
+    <main className="flex-1">
+      <section className="mx-auto grid w-full max-w-[88rem] items-center gap-10 px-4 pt-8 pb-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16 lg:px-8 lg:pt-14">
+        <div>
+          <h1 className="max-w-[13ch] text-5xl leading-[0.98] font-extrabold tracking-tight sm:text-6xl xl:text-7xl">
+            Borrow any tool. Keep your files.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            Free Tool Shed does the everyday jobs people pay software
+            subscriptions for: invoices, resumes, PDFs, audio, video and more. It
+            all runs in your browser, with no sign-up and no ads.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button size="lg" className="h-11 px-5 text-base" render={<Link href="#tools" />} nativeButton={false}>
+              Browse the tools
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="h-11 px-5 text-base"
+              render={<Link href="/simulators" />}
+              nativeButton={false}
+            >
+              Try a simulator
+            </Button>
+          </div>
+        </div>
+        <Pegboard />
       </section>
 
-      {TOOLS.length > 0 ? (
-        <section>
-          <h2 className="mb-4 text-xl font-semibold">All Tools</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {TOOLS.map((tool) => (
-              <Link
-                key={tool.slug}
-                href={`/tools/${tool.slug}`}
-                rel={tool.badge === "Under Construction" ? "nofollow" : undefined}
-              >
-                <Card className="relative h-full overflow-hidden transition-colors hover:border-brand/50 hover:bg-muted/50">
-                  {tool.badge && (
-                    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-                      <span className="-rotate-12 rounded-md border-2 border-brand/60 px-4 py-1.5 text-lg font-bold uppercase tracking-wider text-brand/60">
-                        {tool.badge}
-                      </span>
-                    </div>
-                  )}
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <CardTitle className="text-base">{tool.name}</CardTitle>
-                      {tool.paidAlternative && (
-                        <Badge variant="secondary" className="text-xs">
-                          Replaces {tool.paidAlternative}
-                        </Badge>
-                      )}
-                    </div>
-                    <CardDescription>{tool.description}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : (
-        <section className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border py-20 text-center">
-          <Wrench className="mb-4 size-10 text-muted-foreground" />
-          <h2 className="text-xl font-semibold">Tools Coming Soon!</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            We&apos;re building free alternatives to expensive software. Check back soon.
-          </p>
-        </section>
-      )}
-
-      {SIMULATORS.length > 0 && (
-        <section className="mt-12">
-          <div className="mb-4 flex items-baseline justify-between gap-4">
-            <h2 className="text-xl font-semibold">Simulators</h2>
-            <Link
-              href="/simulators"
-              className="text-sm text-muted-foreground hover:text-foreground"
-            >
-              All simulators →
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SIMULATORS.map((sim) => (
-              <Link
-                key={sim.slug}
-                href={`/simulators/${sim.slug}`}
-                rel={sim.badge ? "nofollow" : undefined}
-              >
-                <Card className="h-full transition-colors hover:border-brand/50 hover:bg-muted/50">
-                  <CardHeader>
-                    <div className="flex items-center justify-between gap-2">
-                      <CardTitle className="text-base">{sim.name}</CardTitle>
-                      <Badge variant="secondary" className="text-xs">
-                        {sim.badge ?? sim.topic}
-                      </Badge>
-                    </div>
-                    <CardDescription>{sim.description}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {ADVENTURES.length > 0 && (
-        <section className="mt-12">
-          <div className="mb-4 flex items-baseline justify-between gap-4">
-            <h2 className="text-xl font-semibold">Adventures</h2>
-            <Link
-              href="/adventures"
-              className="text-sm text-muted-foreground hover:text-foreground"
-            >
-              All adventures →
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {ADVENTURES.map((trip) => (
-              <Link
-                key={trip.slug}
-                href={`/adventures/${trip.slug}`}
-                rel={trip.badge ? "nofollow" : undefined}
-              >
-                <Card className="h-full transition-colors hover:border-brand/50 hover:bg-muted/50">
-                  <CardHeader>
-                    <div className="flex items-center justify-between gap-2">
-                      <CardTitle className="text-base">{trip.name}</CardTitle>
-                      <Badge variant="secondary" className="text-xs">
-                        {trip.badge ?? trip.kind}
-                      </Badge>
-                    </div>
-                    <CardDescription>{trip.description}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <Separator className="my-12" />
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Why Free Tool Shed?
-        </h2>
-        <p className="mt-4 text-muted-foreground">
-          Too many essential tools hide behind paywalls, subscriptions, and mandatory
-          sign-ups. Need to generate an invoice? That&apos;ll be $15/month. Want to build
-          a resume? Hand over your email first. We think that&apos;s wrong.
-        </p>
-        <p className="mt-3 text-muted-foreground">
-          Free Tool Shed is a growing collection of browser-based tools that do the same
-          job as paid software — completely free, with no account required. Each tool is
-          built to be fast, private, and production-quality, so you never have to
-          compromise just because you&apos;re not paying.
-        </p>
-
-        <div className="mt-8 grid gap-6 sm:grid-cols-3">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-2 text-brand">
-              <DollarSign className="size-5" />
-              <h3 className="font-semibold">100% Free, No Catch</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              No subscriptions, no freemium limits, no &quot;free trial&quot; that expires
-              in 7 days. Our tools are ad-supported so they stay free for everyone.
-            </p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-2 text-brand">
-              <Shield className="size-5" />
-              <h3 className="font-semibold">Private by Design</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Everything runs in your browser. Your files, data, and documents never
-              leave your device — we can&apos;t see them, and neither can anyone else.
-            </p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-2 text-brand">
-              <Zap className="size-5" />
-              <h3 className="font-semibold">No Sign Up Required</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Just open a tool and start using it. No account creation, no email
-              verification, no onboarding flow. Your time matters.
-            </p>
-          </div>
+      <section id="tools" className="scroll-mt-14 border-y border-border bg-card">
+        <div className="mx-auto w-full max-w-[88rem] px-4 pt-12 pb-6 sm:px-6 lg:px-8">
+          <h2 className="mb-5 text-3xl font-bold tracking-tight">Everything in the shed</h2>
+          <ToolDirectory />
         </div>
       </section>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          How It Works
-        </h2>
-        <p className="mt-4 text-muted-foreground">
-          Every tool on Free Tool Shed is a standalone web application that runs entirely
-          in your browser. When you create an invoice, build a resume, or use any of our
-          tools, the processing happens on your machine using modern web technologies
-          like WebAssembly and the Web Audio API. There are no servers storing your data
-          and no cloud accounts to manage.
+      <section className="mx-auto w-full max-w-[88rem] px-4 pt-16 sm:px-6 lg:px-8">
+        <h2 className="text-3xl font-bold tracking-tight">Simulators and adventures</h2>
+        <p className="mt-2 max-w-2xl text-muted-foreground">
+          Not everything here is for work. Fly through the solar system, change
+          the future of the world&apos;s population, or plan a ride through 48
+          states.
         </p>
-        <p className="mt-3 text-muted-foreground">
-          Your work is automatically saved to your browser&apos;s local storage so you
-          can pick up where you left off. When you&apos;re ready, export your finished
-          work as a PDF or other standard format — the file goes straight to your
-          device.
-        </p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ...SIMULATORS.map((sim) => ({ ...sim, href: `/simulators/${sim.slug}` })),
+            ...ADVENTURES.map((trip) => ({ ...trip, href: `/adventures/${trip.slug}` })),
+          ].map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="flex h-full gap-4 rounded-2xl border border-border bg-card p-4 outline-none transition-colors hover:border-brand focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <ToolIcon icon={item.icon} />
+                <span>
+                  <span className="block font-semibold">{item.name}</span>
+                  <span className="mt-1 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="mb-4">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          More Tools on the Way
-        </h2>
-        <p className="mt-4 text-muted-foreground">
-          We&apos;re actively building new tools and adding them regularly. From document
-          editors and image converters to calculators and data formatters — if there&apos;s a
-          paid tool that should be free, we&apos;re working on it. Bookmark this page and
-          check back soon, or{" "}
-          <Link href="/contact" className="text-brand underline underline-offset-4">
-            let us know
-          </Link>{" "}
-          which tool you&apos;d like to see next.
+      <section className="mx-auto w-full max-w-[88rem] px-4 pt-16 sm:px-6 lg:px-8">
+        <h2 className="text-3xl font-bold tracking-tight">How it stays simple</h2>
+        <div className="mt-6 grid gap-8 md:grid-cols-3">
+          {PROMISES.map((promise) => (
+            <div key={promise.title} className="border-t-4 border-marigold pt-4">
+              <h3 className="font-heading text-xl font-semibold">{promise.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">{promise.body}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-10 max-w-2xl text-muted-foreground">
+          Missing something you&apos;d otherwise pay for?{" "}
+          <Link href="/contact" className="font-medium text-brand underline underline-offset-4">
+            Tell us which tool to build next
+          </Link>
+          .
         </p>
       </section>
     </main>

@@ -39,7 +39,7 @@ export function generateOrganizationJsonLd() {
     logo: `${SITE_URL}/og-image.png`,
     founder: { "@id": AUTHOR_ID },
     description:
-      "Free browser-based tools that replace paid software. Ad-supported, no sign-up required.",
+      "Free browser-based tools that replace paid software. No ads, no sign-up required.",
   };
 }
 

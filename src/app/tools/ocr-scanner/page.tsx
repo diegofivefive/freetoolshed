@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { ToolTldr } from "@/components/shared/tool-tldr";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
 import { OcrScannerLoader } from "./_components/ocr-scanner-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "OCR Scanner",
@@ -32,7 +29,7 @@ export default function OcrScannerPage() {
         name: "Is this OCR tool really free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No hidden fees, no premium tiers, and no sign-up required. The tool is ad-supported so it can remain free for everyone.",
+          text: "Yes, completely free. No hidden fees, no premium tiers, and no sign-up required. There are no ads either.",
         },
       },
       {
@@ -95,88 +92,71 @@ export default function OcrScannerPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "OCR Scanner" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free OCR Scanner — Image &amp; PDF to Text
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Extract text from images and scanned PDFs instantly — a free alternative
-        to Adobe Acrobat OCR and ABBYY FineReader. No sign-up required.
-      </p>
-
-      <ToolTldr>
-        Extract text from images and scanned PDFs directly in your browser using
-        Tesseract.js — no upload, no server processing. Drop in a PNG, JPG, or
-        PDF and download the result as plain .txt, editable .docx, or a
-        searchable PDF where the original page layout is preserved with an
-        invisible text layer on top. A free alternative to Adobe Acrobat OCR and
-        ABBYY FineReader for one-off document conversions.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Instant Text Extraction</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Drop an image or scanned PDF, get editable text in seconds. Powered
-            by tesseract.js OCR running entirely in your browser.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">15+ Languages Supported</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            English, Spanish, French, German, Chinese, Japanese, Arabic, and
-            more. Switch languages with one click.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Multiple Export Formats</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Copy text, download as .txt or .docx, or create a searchable PDF
-            with an invisible text layer over your original scan.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">
-            100% Private, No Upload
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            All OCR processing happens in your browser using WebAssembly. Your
-            files never leave your device.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <OcrScannerLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="ocr-scanner"
+      jsonLd={[jsonLd, faqJsonLd, howToJsonLd]}
+      title={
+        <>
+          Free OCR Scanner — Image &amp; PDF to Text
+        </>
+      }
+      intro={
+        <>
+          Extract text from images and scanned PDFs instantly — a free alternative
+          to Adobe Acrobat OCR and ABBYY FineReader. No sign-up required.
+        </>
+      }
+      tool={<OcrScannerLoader />}
+      summary={
+        <>
+          Extract text from images and scanned PDFs directly in your browser using
+          Tesseract.js — no upload, no server processing. Drop in a PNG, JPG, or
+          PDF and download the result as plain .txt, editable .docx, or a
+          searchable PDF where the original page layout is preserved with an
+          invisible text layer on top. A free alternative to Adobe Acrobat OCR and
+          ABBYY FineReader for one-off document conversions.
+        </>
+      }
+      features={[
+        {
+          title: <>Instant Text Extraction</>,
+          body: (
+            <>
+              Drop an image or scanned PDF, get editable text in seconds. Powered
+              by tesseract.js OCR running entirely in your browser.
+            </>
+          ),
+        },
+        {
+          title: <>15+ Languages Supported</>,
+          body: (
+            <>
+              English, Spanish, French, German, Chinese, Japanese, Arabic, and
+              more. Switch languages with one click.
+            </>
+          ),
+        },
+        {
+          title: <>Multiple Export Formats</>,
+          body: (
+            <>
+              Copy text, download as .txt or .docx, or create a searchable PDF
+              with an invisible text layer over your original scan.
+            </>
+          ),
+        },
+        {
+          title: <>100% Private, No Upload</>,
+          body: (
+            <>
+              All OCR processing happens in your browser using WebAssembly. Your
+              files never leave your device.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }

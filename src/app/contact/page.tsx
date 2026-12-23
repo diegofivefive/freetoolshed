@@ -109,7 +109,7 @@ export default function ContactPage() {
           <div>
             <h3 className="text-sm font-semibold">Business Inquiries</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Partnership opportunities, advertising questions, or press
+              Partnership opportunities, questions about the site, or press
               inquiries — reach out and we&apos;ll point you in the right direction.
             </p>
           </div>

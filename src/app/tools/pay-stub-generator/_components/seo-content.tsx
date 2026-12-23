@@ -201,7 +201,7 @@ export function SeoContent() {
           {[
             {
               q: "Is this pay stub generator really free?",
-              a: "Yes, completely free with no hidden fees, no premium tiers, and no per-stub charges. The tool is ad-supported so it can remain free for everyone.",
+              a: "Yes, completely free with no hidden fees, no premium tiers, and no per-stub charges. There are no ads either.",
             },
             {
               q: "Do I need to create an account?",

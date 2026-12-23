@@ -1,29 +1,9 @@
-import Link from "next/link";
 import { generatePageMetadata } from "@/lib/seo";
-import { TOOLKIT_TOOLS } from "@/lib/media-toolkit/constants";
-import { AdSlot } from "@/components/layout/ad-slot";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Combine,
-  ArrowLeftRight,
-  Minimize2,
-  Film,
-  Scissors,
-  Image,
-  ScissorsLineDashed,
-  Tags,
-  Music,
-  Subtitles,
-} from "lucide-react";
+import { TOOLS } from "@/lib/tools";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { ToolByline } from "@/components/shared/tool-byline";
-import { ToolTldr } from "@/components/shared/tool-tldr";
+import { ToolIcon } from "@/components/shared/tool-icon";
+import { ToolList } from "@/components/shared/tool-list";
 import { SeoContent } from "./_components/seo-content";
 
 export const metadata = generatePageMetadata({
@@ -33,20 +13,8 @@ export const metadata = generatePageMetadata({
   path: "/tools/media-toolkit",
 });
 
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  Combine,
-  ArrowLeftRight,
-  Minimize2,
-  Film,
-  Scissors,
-  Image,
-  ScissorsLineDashed,
-  Tags,
-  Music,
-  Subtitles,
-};
-
 export default function MediaToolkitPage() {
+  const tools = TOOLS.filter((tool) => tool.slug.startsWith("media-toolkit/"));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -62,82 +30,27 @@ export default function MediaToolkitPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
+          { label: "Tools", href: "/tools" },
           { label: "Media Toolkit" },
         ]}
       />
+      <header className="flex items-start gap-4">
+        <ToolIcon icon="Clapperboard" category="media" size="lg" className="hidden sm:inline-flex" />
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Free Media Toolkit</h1>
+          <p className="mt-1 max-w-3xl text-muted-foreground">
+            Merge, convert, compress, and trim audio and video files — a free
+            alternative to Adobe Media Encoder. Your files are processed in the
+            browser tab and never uploaded.
+          </p>
+        </div>
+      </header>
 
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Media Toolkit
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Merge, convert, compress, and trim audio and video files — a free
-        alternative to Adobe Media Encoder. Everything runs in your browser.
-      </p>
-
-      <ToolTldr>
-        A collection of browser-based tools for audio and video work: merge
-        audiobook chapters into a single M4A, convert between formats, compress
-        video, trim clips, extract audio from video, edit metadata, pull
-        subtitles. Every tool runs on ffmpeg.wasm in your browser tab — no
-        upload, no install, no account. A free alternative to Adobe Media
-        Encoder, HandBrake, and similar paid or install-heavy desktop suites.
-      </ToolTldr>
-
+      <ToolList tools={tools} className="mt-6 rounded-2xl border border-border bg-card p-3" />
       <ToolByline />
-
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {TOOLKIT_TOOLS.map((tool) => {
-          const Icon = ICON_MAP[tool.icon];
-          const isLive = tool.status === "live";
-
-          const card = (
-            <Card
-              className={`relative h-full transition-colors ${
-                isLive
-                  ? "hover:border-brand/50 hover:bg-muted/50"
-                  : "opacity-60"
-              }`}
-            >
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    {Icon && <Icon className="size-4 text-brand" />}
-                    <CardTitle className="text-base">{tool.name}</CardTitle>
-                  </div>
-                  {!isLive && (
-                    <Badge variant="secondary" className="text-xs">
-                      Coming Soon
-                    </Badge>
-                  )}
-                </div>
-                <CardDescription>{tool.description}</CardDescription>
-              </CardHeader>
-            </Card>
-          );
-
-          if (isLive) {
-            return (
-              <Link
-                key={tool.slug}
-                href={`/tools/media-toolkit/${tool.slug}`}
-              >
-                {card}
-              </Link>
-            );
-          }
-
-          return <div key={tool.slug}>{card}</div>;
-        })}
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
       <SeoContent />
     </>
   );

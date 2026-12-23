@@ -1,17 +1,31 @@
+export type ToolCategoryId =
+  | "pdf"
+  | "business"
+  | "image"
+  | "media"
+  | "calculator"
+  | "text";
+
 export interface Tool {
   name: string;
+  /** Path below /tools/, e.g. "unit-converter" or "media-toolkit/audio-merger". */
   slug: string;
+  /** One or two sentences: used on the tool page metadata. */
   description: string;
-  category: string;
+  /** A few words for directory rows and search results. */
+  short: string;
+  category: ToolCategoryId;
+  /** Lucide icon name, resolved in components/shared/tool-icon.tsx. */
   icon: string;
   paidAlternative?: string;
-  badge?: string;
+  /** Extra words people might search for. */
+  keywords?: string[];
 }
 
 export interface ToolCategory {
+  id: ToolCategoryId;
   name: string;
-  slug: string;
-  tools: Tool[];
+  blurb: string;
 }
 
 /** An interactive simulator in the /simulators section (no paid-alternative framing). */
@@ -21,7 +35,7 @@ export interface Simulator {
   description: string;
   /** Short topic label shown on cards, e.g. "Astronomy". */
   topic: string;
-  /** Lucide icon name (resolved in house-ad.tsx). */
+  /** Lucide icon name (resolved in components/shared/tool-icon.tsx). */
   icon: string;
   badge?: string;
 }

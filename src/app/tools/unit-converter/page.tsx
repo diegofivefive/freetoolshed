@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { ToolTldr } from "@/components/shared/tool-tldr";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent } from "./_components/seo-content";
 import { UnitConverterLoader } from "./_components/unit-converter-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "Unit Converter",
@@ -27,7 +24,7 @@ export default function UnitConverterPage() {
         name: "Is this unit converter really free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free with no sign-up, no downloads, and no hidden fees. It's ad-supported so it can remain free for everyone.",
+          text: "Yes, completely free with no sign-up, no downloads, and no hidden fees. There are no ads either.",
         },
       },
       {
@@ -90,94 +87,77 @@ export default function UnitConverterPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Unit Converter" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Unit Converter
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Convert 800+ units across 23 categories with animated visualizations and
-        formula display — a free alternative to Wolfram Alpha. No sign-up
-        required.
-      </p>
-
-      <ToolTldr>
-        Convert between 800+ units across 23 categories — length, weight,
-        temperature, time, plus engineering and scientific units like viscosity,
-        thermal conductivity, and torque. Features animated scale
-        visualizations, the underlying conversion formula displayed inline,
-        batch conversion of multiple values, and a keyboard-first command
-        palette. A free alternative to Wolfram Alpha and ConvertWorld for
-        everyday and specialist conversions.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">
-            Engineering &amp; Scientific Units
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Go beyond kg-to-lbs — convert viscosity, thermal conductivity,
-            torque, pressure, flow rate, and 18 more categories used by
-            engineers and scientists daily.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">
-            Animated Scale Visualizations
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            See your conversions come alive — thermometers for temperature,
-            balance scales for mass, speedometer gauges for speed, and
-            proportional bars for everything else.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Keyboard-First Workflow</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Press Ctrl+K to type natural language like &quot;5 miles to km&quot;.
-            Tab through fields, swap units with a keystroke, and batch-convert
-            lists of values.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">
-            Instant Formula Display
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Every conversion shows the underlying math with syntax-highlighted
-            formulas and animated variable substitution — perfect for students
-            and engineers.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <UnitConverterLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="unit-converter"
+      jsonLd={[jsonLd, faqJsonLd]}
+      title={
+        <>
+          Free Unit Converter
+        </>
+      }
+      intro={
+        <>
+          Convert 800+ units across 23 categories with animated visualizations and
+          formula display — a free alternative to Wolfram Alpha. No sign-up
+          required.
+        </>
+      }
+      tool={<UnitConverterLoader />}
+      summary={
+        <>
+          Convert between 800+ units across 23 categories — length, weight,
+          temperature, time, plus engineering and scientific units like viscosity,
+          thermal conductivity, and torque. Features animated scale
+          visualizations, the underlying conversion formula displayed inline,
+          batch conversion of multiple values, and a keyboard-first command
+          palette. A free alternative to Wolfram Alpha and ConvertWorld for
+          everyday and specialist conversions.
+        </>
+      }
+      features={[
+        {
+          title: <>Engineering &amp; Scientific Units</>,
+          body: (
+            <>
+              Go beyond kg-to-lbs — convert viscosity, thermal conductivity,
+              torque, pressure, flow rate, and 18 more categories used by
+              engineers and scientists daily.
+            </>
+          ),
+        },
+        {
+          title: <>Animated Scale Visualizations</>,
+          body: (
+            <>
+              See your conversions come alive — thermometers for temperature,
+              balance scales for mass, speedometer gauges for speed, and
+              proportional bars for everything else.
+            </>
+          ),
+        },
+        {
+          title: <>Keyboard-First Workflow</>,
+          body: (
+            <>
+              Press Ctrl+K to type natural language like &quot;5 miles to km&quot;.
+              Tab through fields, swap units with a keystroke, and batch-convert
+              lists of values.
+            </>
+          ),
+        },
+        {
+          title: <>Instant Formula Display</>,
+          body: (
+            <>
+              Every conversion shows the underlying math with syntax-highlighted
+              formulas and animated variable substitution — perfect for students
+              and engineers.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }

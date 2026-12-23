@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { ToolTldr } from "@/components/shared/tool-tldr";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
 import { AudioConverterLoader } from "./_components/audio-converter-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "Audio Converter",
@@ -32,7 +29,7 @@ export default function AudioConverterPage() {
         name: "Is this audio converter really free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No hidden fees, no watermarks, no file size limits, and no sign-up required. The tool is ad-supported to stay free for everyone.",
+          text: "Yes, completely free. No hidden fees, no watermarks, no file size limits, and no sign-up required. There are no ads either.",
         },
       },
       {
@@ -79,86 +76,76 @@ export default function AudioConverterPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Media Toolkit", href: "/tools/media-toolkit" },
-          { label: "Audio Converter" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Audio Converter — MP3, M4A, WAV, OGG, FLAC
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Convert audio files between formats — a free alternative to Adobe
-        Audition. No sign-up required.
-      </p>
-
-      <ToolTldr>
-        Convert audio files between MP3, M4A, WAV, OGG, FLAC, and AAC formats
-        with configurable quality and bitrate — single file or batch, all in
-        your browser via ffmpeg.wasm. No upload, no account, no per-file fee. A
-        free alternative to dBpoweramp and Fre:ac for format conversion without
-        installing a desktop transcoder.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">5 Output Formats</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Convert to MP3, M4A (AAC), WAV, OGG (Vorbis), or FLAC with
-            configurable bitrate from 64 to 320 kbps.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Batch Conversion</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Add multiple files and convert them all to the same format. Each
-            file converts independently with its own progress and download.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Lossy & Lossless</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Choose lossy (MP3, M4A, OGG) for smaller files or lossless (WAV,
-            FLAC) for perfect quality. FLAC compresses without losing data.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">100% Private</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            All processing happens in your browser using WebAssembly. Your
-            files never leave your device — no uploads, no servers.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <AudioConverterLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="media-toolkit/audio-converter"
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Tools", href: "/tools" },
+        { label: "Media Toolkit", href: "/tools/media-toolkit" },
+        { label: "Audio Converter" },
+      ]}
+      jsonLd={[jsonLd, faqJsonLd, howToJsonLd]}
+      title={
+        <>
+          Free Audio Converter — MP3, M4A, WAV, OGG, FLAC
+        </>
+      }
+      intro={
+        <>
+          Convert audio files between formats — a free alternative to Adobe
+          Audition. No sign-up required.
+        </>
+      }
+      tool={<AudioConverterLoader />}
+      summary={
+        <>
+          Convert audio files between MP3, M4A, WAV, OGG, FLAC, and AAC formats
+          with configurable quality and bitrate — single file or batch, all in
+          your browser via ffmpeg.wasm. No upload, no account, no per-file fee. A
+          free alternative to dBpoweramp and Fre:ac for format conversion without
+          installing a desktop transcoder.
+        </>
+      }
+      features={[
+        {
+          title: <>5 Output Formats</>,
+          body: (
+            <>
+              Convert to MP3, M4A (AAC), WAV, OGG (Vorbis), or FLAC with
+              configurable bitrate from 64 to 320 kbps.
+            </>
+          ),
+        },
+        {
+          title: <>Batch Conversion</>,
+          body: (
+            <>
+              Add multiple files and convert them all to the same format. Each
+              file converts independently with its own progress and download.
+            </>
+          ),
+        },
+        {
+          title: <>Lossy & Lossless</>,
+          body: (
+            <>
+              Choose lossy (MP3, M4A, OGG) for smaller files or lossless (WAV,
+              FLAC) for perfect quality. FLAC compresses without losing data.
+            </>
+          ),
+        },
+        {
+          title: <>100% Private</>,
+          body: (
+            <>
+              All processing happens in your browser using WebAssembly. Your
+              files never leave your device — no uploads, no servers.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }

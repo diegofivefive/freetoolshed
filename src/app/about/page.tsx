@@ -59,11 +59,10 @@ export default function AboutPage() {
           an account and hand over an email to do it.
         </p>
         <p className="mt-3 text-muted-foreground">
-          We build the free, ad-supported alternative. Each tool on this site
+          We build the free alternative. Each tool on this site
           targets a specific paid product — FreshBooks, Resume.io, Adobe
           Audition, Loom, TI-84, and others — and replaces the most common
-          workflows with a desktop-quality browser version. The ads are how the
-          tools stay free; the tools themselves never ask you for anything else.
+          workflows with a desktop-quality browser version. There are no ads, and the tools never ask you to sign up or pay.
         </p>
       </section>
 
@@ -144,18 +143,16 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="mt-10" id="ads-and-money">
+      <section className="mt-10" id="how-we-stay-free">
         <h2 className="text-xl font-semibold text-foreground">
           How We Stay Free
         </h2>
         <p className="mt-3 text-muted-foreground">
-          The site is supported by display advertising. Ads appear in fixed
-          slots — a top banner, a sidebar unit, and one mid-page placement
-          below the tool workspace. We don&apos;t use interstitials, autoplay
-          video, or pop-ups, and we keep ads out of the tool itself so the
-          workspace stays clean. If ads ever stop covering hosting and
-          bandwidth, we&apos;ll talk about it on this page before we change the
-          model.
+          There are no ads on this site, no paid tier and no data for sale.
+          That works because the tools run on your computer instead of ours:
+          there are no processing servers to pay for, so running the site costs
+          very little. If that ever changes, we&apos;ll say so on this page
+          first.
         </p>
       </section>
 

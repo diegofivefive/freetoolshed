@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { ToolTldr } from "@/components/shared/tool-tldr";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
 import { AudioMergerLoader } from "./_components/audio-merger-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "Audio Merger",
@@ -32,7 +29,7 @@ export default function AudioMergerPage() {
         name: "Is this audio merger really free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No hidden fees, no premium tiers, no watermarks, and no sign-up required. The tool is ad-supported, which is how it stays free for everyone.",
+          text: "Yes, completely free. No hidden fees, no premium tiers, no watermarks, and no sign-up required. There are no ads either.",
         },
       },
       {
@@ -95,87 +92,77 @@ export default function AudioMergerPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Media Toolkit", href: "/tools/media-toolkit" },
-          { label: "Audio Merger" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Audio Merger — Combine MP3s Into One File
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Merge hundreds of audio files into a single M4A, MP3, or OGG — a free
-        alternative to Adobe Audition. No sign-up required.
-      </p>
-
-      <ToolTldr>
-        Combine MP3, M4A, WAV, OGG, or FLAC files into a single audio file with
-        optional chapter markers, all in your browser via ffmpeg.wasm. Built for
-        audiobook compilation, podcast stitching, and DJ-set assembly — no
-        upload, no account, no track-count limit beyond your browser&apos;s
-        memory. A free alternative to Adobe Audition&apos;s batch merge and
-        desktop tools like Audacity for one-shot concatenation.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Merge 300+ Files</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Drag and drop hundreds of audiobook chapters, podcast episodes, or
-            music tracks. Reorder by dragging or auto-sort by filename.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Chapter Markers</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Each input file becomes a chapter in the output M4A. Navigate your
-            audiobook by chapter in any player that supports M4A chapters.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Multiple Output Formats</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Export as M4A (AAC), MP3, or OGG with configurable bitrate from
-            64 kbps to 320 kbps. Mix and match input formats freely.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">100% Private</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            All processing happens in your browser using WebAssembly. Your
-            files never leave your device — no uploads, no servers, no accounts.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <AudioMergerLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="media-toolkit/audio-merger"
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Tools", href: "/tools" },
+        { label: "Media Toolkit", href: "/tools/media-toolkit" },
+        { label: "Audio Merger" },
+      ]}
+      jsonLd={[jsonLd, faqJsonLd, howToJsonLd]}
+      title={
+        <>
+          Free Audio Merger — Combine MP3s Into One File
+        </>
+      }
+      intro={
+        <>
+          Merge hundreds of audio files into a single M4A, MP3, or OGG — a free
+          alternative to Adobe Audition. No sign-up required.
+        </>
+      }
+      tool={<AudioMergerLoader />}
+      summary={
+        <>
+          Combine MP3, M4A, WAV, OGG, or FLAC files into a single audio file with
+          optional chapter markers, all in your browser via ffmpeg.wasm. Built for
+          audiobook compilation, podcast stitching, and DJ-set assembly — no
+          upload, no account, no track-count limit beyond your browser&apos;s
+          memory. A free alternative to Adobe Audition&apos;s batch merge and
+          desktop tools like Audacity for one-shot concatenation.
+        </>
+      }
+      features={[
+        {
+          title: <>Merge 300+ Files</>,
+          body: (
+            <>
+              Drag and drop hundreds of audiobook chapters, podcast episodes, or
+              music tracks. Reorder by dragging or auto-sort by filename.
+            </>
+          ),
+        },
+        {
+          title: <>Chapter Markers</>,
+          body: (
+            <>
+              Each input file becomes a chapter in the output M4A. Navigate your
+              audiobook by chapter in any player that supports M4A chapters.
+            </>
+          ),
+        },
+        {
+          title: <>Multiple Output Formats</>,
+          body: (
+            <>
+              Export as M4A (AAC), MP3, or OGG with configurable bitrate from
+              64 kbps to 320 kbps. Mix and match input formats freely.
+            </>
+          ),
+        },
+        {
+          title: <>100% Private</>,
+          body: (
+            <>
+              All processing happens in your browser using WebAssembly. Your
+              files never leave your device — no uploads, no servers, no accounts.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }

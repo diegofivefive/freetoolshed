@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Gabarito, Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteNav } from "@/components/layout/site-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { AdSenseScript } from "@/components/layout/adsense-script";
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/author";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const gabarito = Gabarito({
+  variable: "--font-gabarito",
   subsets: ["latin"],
 });
 
@@ -24,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Free Tool Shed",
   },
   description:
-    "Free online tools that replace paid software. No sign up, no downloads — just open and use. Ad-supported alternatives to expensive SaaS.",
+    "Free online tools that replace paid software. No sign up, no ads, no uploads. Just open a tool and use it.",
   metadataBase: new URL("https://freetoolshed.com"),
   openGraph: {
     siteName: "Free Tool Shed",
@@ -41,17 +45,11 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     other: {
       "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "",
     },
-  },
-  other: {
-    "google-adsense-account": "ca-pub-7700405385978151",
   },
 };
 
@@ -64,7 +62,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} ${gabarito.variable} h-full`}
     >
       <head>
         {/*
@@ -89,11 +87,16 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col antialiased">
-        <AdSenseScript />
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-lg bg-marigold px-4 py-2 font-medium text-marigold-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
         <ThemeProvider>
           <TooltipProvider>
             <SiteNav />
-            <div className="flex flex-1 flex-col">{children}</div>
+            <div id="main" className="flex flex-1 flex-col">{children}</div>
             <SiteFooter />
           </TooltipProvider>
         </ThemeProvider>

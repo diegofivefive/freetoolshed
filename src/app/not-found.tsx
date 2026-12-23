@@ -14,9 +14,9 @@ export default function NotFound() {
           <Home className="size-4" data-icon="inline-start" />
           Home
         </Button>
-        <Button variant="outline" render={<Link href="/tools/invoice-generator" />}>
+        <Button variant="outline" render={<Link href="/tools" />}>
           <Wrench className="size-4" data-icon="inline-start" />
-          Invoice Generator
+          All tools
         </Button>
       </div>
     </main>

@@ -1,100 +1,249 @@
-import type { Tool } from "@/types";
+import type { Tool, ToolCategory, ToolCategoryId } from "@/types";
+
+/** Directory sections, in display order. Colors live in globals.css as --cat-<id>. */
+export const TOOL_CATEGORIES: ToolCategory[] = [
+  { id: "pdf", name: "PDF and scanning", blurb: "Merge, split, sign and read documents." },
+  { id: "business", name: "Business and career", blurb: "Paperwork that looks the part." },
+  { id: "image", name: "Images", blurb: "Resize, convert and pick colors." },
+  { id: "media", name: "Audio and video", blurb: "Record, trim, convert and compress." },
+  { id: "calculator", name: "Calculators", blurb: "Graphs, units, money and percentages." },
+  { id: "text", name: "Text and developer", blurb: "Format, compare, encode and generate." },
+];
 
 /**
- * Canonical list of top-level tools. Single source of truth shared by the
- * homepage directory and the house-ad inventory (`src/lib/house-ads.ts`), so a
- * new tool added here automatically appears in both places.
+ * Canonical list of tools. Single source of truth for the homepage, the /tools
+ * directory, search, related tools and the sitemap: add an entry here and the
+ * tool appears in all of them.
  */
 export const TOOLS: Tool[] = [
+  {
+    name: "OCR Scanner",
+    slug: "ocr-scanner",
+    description:
+      "Extract text from images and scanned PDFs with browser-based OCR. Export as .txt, .docx, or searchable PDF.",
+    short: "Turn scans and photos into editable text",
+    category: "pdf",
+    icon: "ScanText",
+    paidAlternative: "Adobe Acrobat",
+    keywords: ["image to text", "scan", "pdf to text"],
+  },
   {
     name: "Invoice Generator",
     slug: "invoice-generator",
     description:
       "Create professional invoices with custom templates, tax calculations, and instant PDF export.",
-    category: "Business",
+    short: "Bill a client and download the PDF",
+    category: "business",
     icon: "FileText",
     paidAlternative: "FreshBooks",
+    keywords: ["bill", "billing", "receipt", "quote"],
   },
   {
     name: "Pay Stub Generator",
     slug: "pay-stub-generator",
     description:
       "Generate professional pay stubs with earnings, deductions, YTD tracking, and instant PDF export.",
-    category: "Business",
+    short: "Earnings, deductions and year-to-date totals",
+    category: "business",
     icon: "Receipt",
     paidAlternative: "PayStubCreator",
+    keywords: ["payslip", "payroll", "paycheck", "salary"],
   },
   {
     name: "Resume Builder",
     slug: "resume-builder",
     description:
       "Build professional, ATS-friendly resumes with multiple templates and instant PDF export.",
-    category: "Career",
+    short: "Templates, live preview and an ATS check",
+    category: "business",
     icon: "FileUser",
     paidAlternative: "Resume.io",
-  },
-  {
-    name: "Audio Editor",
-    slug: "audio-editor",
-    description:
-      "Edit, trim, merge, and convert audio files with a visual waveform editor. Export as WAV, MP3, or OGG.",
-    category: "Media",
-    icon: "AudioLines",
-    paidAlternative: "Adobe Audition",
-  },
-  {
-    name: "OCR Scanner",
-    slug: "ocr-scanner",
-    description:
-      "Extract text from images and scanned PDFs with browser-based OCR. Export as .txt, .docx, or searchable PDF.",
-    category: "Document",
-    icon: "ScanText",
-    paidAlternative: "Adobe Acrobat",
-  },
-  {
-    name: "Graphing Calculator",
-    slug: "graphing-calculator",
-    description:
-      "Plot functions, run statistics, solve matrices, and compute distributions — TI-84 workflow with a modern HD interface.",
-    category: "Education",
-    icon: "LineChart",
-    paidAlternative: "TI-84 Online",
-  },
-  {
-    name: "Screen Recorder",
-    slug: "screen-recorder",
-    description:
-      "Record your screen, window, or tab with a webcam picture-in-picture overlay. Trim and export as WebM, MP4, or GIF.",
-    category: "Media",
-    icon: "Video",
-    paidAlternative: "Loom",
-  },
-  {
-    name: "Media Toolkit",
-    slug: "media-toolkit",
-    description:
-      "Merge, convert, compress, and trim audio and video files. Combine audiobook MP3s into a single M4A, convert formats, extract audio — all in your browser.",
-    category: "Media",
-    icon: "Clapperboard",
-    paidAlternative: "Adobe Media Encoder",
-  },
-  {
-    name: "Unit Converter",
-    slug: "unit-converter",
-    description:
-      "Convert between 800+ units across 23 categories — length, weight, temperature, plus engineering and scientific units like viscosity, torque, and thermal conductivity.",
-    category: "Utility",
-    icon: "Ruler",
-    paidAlternative: "Wolfram Alpha",
+    keywords: ["cv", "job", "curriculum vitae"],
   },
   {
     name: "Flowchart Maker",
     slug: "flowchart-maker",
     description:
       "Create flowcharts, process diagrams, and decision trees with smart connection routing. Export as SVG, PNG, or PDF.",
-    category: "Design",
+    short: "Draw process diagrams and decision trees",
+    category: "business",
     icon: "GitBranch",
     paidAlternative: "Lucidchart",
-    badge: "Under Construction",
+    keywords: ["diagram", "process", "org chart", "visio"],
+  },
+  {
+    name: "Image Converter",
+    slug: "media-toolkit/image-converter",
+    description:
+      "Bulk convert images between PNG, JPG, WebP, and AVIF with quality controls.",
+    short: "Convert batches to PNG, JPG, WebP or AVIF",
+    category: "image",
+    icon: "Images",
+    paidAlternative: "Photoshop",
+    keywords: ["png to jpg", "webp", "avif", "photo"],
+  },
+  {
+    name: "Screen Recorder",
+    slug: "screen-recorder",
+    description:
+      "Record your screen, window, or tab with a webcam picture-in-picture overlay. Trim and export as WebM, MP4, or GIF.",
+    short: "Capture your screen with a webcam bubble",
+    category: "media",
+    icon: "Video",
+    paidAlternative: "Loom",
+    keywords: ["capture", "webcam", "gif", "screencast"],
+  },
+  {
+    name: "Audio Editor",
+    slug: "audio-editor",
+    description:
+      "Edit, trim, merge, and convert audio files with a visual waveform editor. Export as WAV, MP3, or OGG.",
+    short: "Cut, fade and add effects on a waveform",
+    category: "media",
+    icon: "AudioLines",
+    paidAlternative: "Adobe Audition",
+    keywords: ["sound", "waveform", "audacity", "mp3", "record"],
+  },
+  {
+    name: "Video Compressor",
+    slug: "media-toolkit/video-compressor",
+    description:
+      "Reduce video file size with quality presets. H.264 encoding right in your browser.",
+    short: "Make a video small enough to send",
+    category: "media",
+    icon: "Minimize2",
+    paidAlternative: "Adobe Media Encoder",
+    keywords: ["reduce", "shrink", "mp4", "handbrake"],
+  },
+  {
+    name: "Video Converter",
+    slug: "media-toolkit/video-converter",
+    description:
+      "Convert between MP4, WebM, MOV, AVI, and GIF. No uploads, no watermarks.",
+    short: "Switch between MP4, WebM, MOV, AVI and GIF",
+    category: "media",
+    icon: "Film",
+    paidAlternative: "Adobe Media Encoder",
+    keywords: ["mov to mp4", "video to gif", "webm"],
+  },
+  {
+    name: "Video Trimmer",
+    slug: "media-toolkit/video-trimmer",
+    description:
+      "Quick-cut video clips without re-encoding the entire file. Fast stream copy mode.",
+    short: "Cut a clip without losing quality",
+    category: "media",
+    icon: "ScissorsLineDashed",
+    paidAlternative: "Adobe Premiere Pro",
+    keywords: ["cut video", "clip", "shorten"],
+  },
+  {
+    name: "Audio Converter",
+    slug: "media-toolkit/audio-converter",
+    description:
+      "Convert between MP3, M4A, WAV, OGG, FLAC, and more. Single file or batch mode.",
+    short: "MP3, M4A, WAV, OGG and FLAC, in batches",
+    category: "media",
+    icon: "ArrowLeftRight",
+    paidAlternative: "Adobe Media Encoder",
+    keywords: ["wav to mp3", "m4a to mp3", "flac"],
+  },
+  {
+    name: "Audio Trimmer",
+    slug: "media-toolkit/audio-trimmer",
+    description:
+      "Trim audio files or split them by time markers. Quick and precise cuts.",
+    short: "Trim one clip or split at markers",
+    category: "media",
+    icon: "Scissors",
+    paidAlternative: "Adobe Audition",
+    keywords: ["cut audio", "ringtone", "split audio"],
+  },
+  {
+    name: "Audio Merger",
+    slug: "media-toolkit/audio-merger",
+    description:
+      "Combine multiple audio files into a single file. Perfect for audiobooks, podcast compilations, and music playlists.",
+    short: "Join files into one, with chapters",
+    category: "media",
+    icon: "Combine",
+    paidAlternative: "Adobe Audition",
+    keywords: ["join audio", "audiobook", "m4b", "chapters"],
+  },
+  {
+    name: "Audio Extractor",
+    slug: "media-toolkit/audio-extractor",
+    description:
+      "Extract audio tracks from video files. Convert to MP3, M4A, WAV, OGG, or FLAC.",
+    short: "Pull the soundtrack out of a video",
+    category: "media",
+    icon: "Music",
+    paidAlternative: "Adobe Media Encoder",
+    keywords: ["video to mp3", "mp4 to mp3", "soundtrack"],
+  },
+  {
+    name: "Subtitle Extractor",
+    slug: "media-toolkit/subtitle-extractor",
+    description:
+      "Pull embedded subtitle tracks from MKV, MP4, and other video containers.",
+    short: "Save embedded subtitles as SRT or VTT",
+    category: "media",
+    icon: "Subtitles",
+    keywords: ["srt", "captions", "mkv", "vtt"],
+  },
+  {
+    name: "Metadata Editor",
+    slug: "media-toolkit/metadata-editor",
+    description:
+      "View, edit, and strip metadata tags from audio and video files.",
+    short: "Edit or strip tags on audio and video",
+    category: "media",
+    icon: "Tags",
+    keywords: ["id3", "mp3 tags", "exif", "remove metadata"],
+  },
+  {
+    name: "Graphing Calculator",
+    slug: "graphing-calculator",
+    description:
+      "Plot functions, run statistics, solve matrices, and compute distributions — TI-84 workflow with a modern HD interface.",
+    short: "Plots, statistics and matrices, TI-84 style",
+    category: "calculator",
+    icon: "LineChart",
+    paidAlternative: "TI-84 Online",
+    keywords: ["ti-84", "plot", "math", "statistics", "matrix"],
+  },
+  {
+    name: "Unit Converter",
+    slug: "unit-converter",
+    description:
+      "Convert between hundreds of units across 23 categories — length, weight, temperature, plus engineering and scientific units like viscosity, torque, and thermal conductivity.",
+    short: "Everyday and engineering units, 23 categories",
+    category: "calculator",
+    icon: "Ruler",
+    paidAlternative: "Wolfram Alpha",
+    keywords: ["metric", "imperial", "cm to inches", "kg to lbs", "measurement"],
   },
 ];
+
+export function getTool(slug: string): Tool | undefined {
+  return TOOLS.find((tool) => tool.slug === slug);
+}
+
+export function getToolsByCategory(category: ToolCategoryId): Tool[] {
+  return TOOLS.filter((tool) => tool.category === category);
+}
+
+/** Up to `count` other tools, same category first. */
+export function getRelatedTools(slug: string, count = 6): Tool[] {
+  const current = getTool(slug);
+  const others = TOOLS.filter((tool) => tool.slug !== slug);
+  if (!current) return others.slice(0, count);
+  const index = TOOLS.indexOf(current);
+  const rotate = (list: Tool[]) => {
+    const start = list.findIndex((tool) => TOOLS.indexOf(tool) > index);
+    return start > 0 ? [...list.slice(start), ...list.slice(0, start)] : list;
+  };
+  const same = rotate(others.filter((tool) => tool.category === current.category));
+  const rest = rotate(others.filter((tool) => tool.category !== current.category));
+  return [...same, ...rest].slice(0, count);
+}

@@ -1,10 +1,7 @@
 import { generateToolMetadata, generateToolJsonLd, generateHowToJsonLd } from "@/lib/seo";
-import { ToolByline } from "@/components/shared/tool-byline";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { ToolTldr } from "@/components/shared/tool-tldr";
+import { ToolPage } from "@/components/shared/tool-page";
 import { SeoContent, HOW_TO_STEPS } from "./_components/seo-content";
 import { PayStubGeneratorLoader } from "./_components/pay-stub-generator-loader";
-import { AdSlot } from "@/components/layout/ad-slot";
 
 const toolConfig = {
   name: "Pay Stub Generator",
@@ -32,7 +29,7 @@ export default function PayStubGeneratorPage() {
         name: "Is this pay stub generator really free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, completely free. No hidden fees, no per-stub charges, and no sign-up required. The tool is ad-supported so it can remain free for everyone.",
+          text: "Yes, completely free. No hidden fees, no per-stub charges, and no sign-up required. There are no ads either.",
         },
       },
       {
@@ -95,88 +92,73 @@ export default function PayStubGeneratorPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Pay Stub Generator" },
-        ]}
-      />
-
-      <h1 className="text-3xl font-bold tracking-tight">
-        Free Pay Stub Generator
-      </h1>
-      <p className="mt-2 text-lg text-muted-foreground">
-        Create professional pay stubs with earnings, deductions, and YTD
-        tracking — a free alternative to PayStubCreator and ThePayStubs. No
-        sign-up required.
-      </p>
-
-      <ToolTldr>
-        Generate professional pay stubs with itemized earnings, deductions, and
-        year-to-date tracking, then export a print-ready PDF — all in your
-        browser. Supports hourly and salary pay periods, federal/state/FICA
-        deduction breakdowns, and standard US pay stub layouts. No sign-up, no
-        upload, no per-stub fee. A free alternative to PayStubCreator and Real
-        Check Stubs for legitimate use cases: replacing a lost stub, contractor
-        pay, or household employer records.
-      </ToolTldr>
-
-      <ToolByline />
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Hourly &amp; Salary Support</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Generate pay stubs for hourly employees with overtime or salaried
-            workers with flat amounts. Supports bonus, commission, and tips.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Instant PDF Export</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Download professional pay stubs as PDF in one click. Your data never
-            leaves your browser — everything is processed locally on your device.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Standard US Deductions</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            One-click setup for Federal, State, Social Security, Medicare,
-            401(k), and health insurance deductions. Add custom deductions too.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h2 className="text-sm font-semibold">Year-to-Date Tracking</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Track cumulative earnings and deductions across pay periods with YTD
-            totals on every pay stub. Save stubs to history for easy reference.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <PayStubGeneratorLoader />
-      </div>
-
-      <div className="my-8 flex justify-center">
-        <AdSlot slot="mid-content" />
-      </div>
-
+    <ToolPage
+      slug="pay-stub-generator"
+      jsonLd={[jsonLd, faqJsonLd, howToJsonLd]}
+      title={
+        <>
+          Free Pay Stub Generator
+        </>
+      }
+      intro={
+        <>
+          Create professional pay stubs with earnings, deductions, and YTD
+          tracking — a free alternative to PayStubCreator and ThePayStubs. No
+          sign-up required.
+        </>
+      }
+      tool={<PayStubGeneratorLoader />}
+      summary={
+        <>
+          Generate professional pay stubs with itemized earnings, deductions, and
+          year-to-date tracking, then export a print-ready PDF — all in your
+          browser. Supports hourly and salary pay periods, federal/state/FICA
+          deduction breakdowns, and standard US pay stub layouts. No sign-up, no
+          upload, no per-stub fee. A free alternative to PayStubCreator and Real
+          Check Stubs for legitimate use cases: replacing a lost stub, contractor
+          pay, or household employer records.
+        </>
+      }
+      features={[
+        {
+          title: <>Hourly &amp; Salary Support</>,
+          body: (
+            <>
+              Generate pay stubs for hourly employees with overtime or salaried
+              workers with flat amounts. Supports bonus, commission, and tips.
+            </>
+          ),
+        },
+        {
+          title: <>Instant PDF Export</>,
+          body: (
+            <>
+              Download professional pay stubs as PDF in one click. Your data never
+              leaves your browser — everything is processed locally on your device.
+            </>
+          ),
+        },
+        {
+          title: <>Standard US Deductions</>,
+          body: (
+            <>
+              One-click setup for Federal, State, Social Security, Medicare,
+              401(k), and health insurance deductions. Add custom deductions too.
+            </>
+          ),
+        },
+        {
+          title: <>Year-to-Date Tracking</>,
+          body: (
+            <>
+              Track cumulative earnings and deductions across pay periods with YTD
+              totals on every pay stub. Save stubs to history for easy reference.
+            </>
+          ),
+        },
+      ]}
+    >
       <SeoContent />
-    </>
+    </ToolPage>
   );
 }
