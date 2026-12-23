@@ -17,6 +17,83 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
  */
 export const TOOLS: Tool[] = [
   {
+    name: "Merge PDF",
+    slug: "merge-pdf",
+    description:
+      "Combine PDF files into one in the order you choose, with page previews and page ranges.",
+    short: "Join files in any order",
+    category: "pdf",
+    icon: "Merge",
+    paidAlternative: "Adobe Acrobat",
+    keywords: ["combine pdf", "join pdf"],
+  },
+  {
+    name: "Split PDF",
+    slug: "split-pdf",
+    description:
+      "Split a PDF by page ranges, every few pages, or into single pages, and download the parts as a ZIP.",
+    short: "Break one file into several",
+    category: "pdf",
+    icon: "Split",
+    paidAlternative: "Adobe Acrobat",
+    keywords: ["extract pages", "separate pdf"],
+  },
+  {
+    name: "Organize PDF",
+    slug: "organize-pdf",
+    description:
+      "Reorder, rotate, delete and duplicate PDF pages, and add page numbers or a watermark.",
+    short: "Reorder, rotate, delete and number pages",
+    category: "pdf",
+    icon: "FileStack",
+    paidAlternative: "Adobe Acrobat",
+    keywords: ["rotate pdf", "delete pages", "page numbers", "watermark"],
+  },
+  {
+    name: "Compress PDF",
+    slug: "compress-pdf",
+    description:
+      "Reduce the size of a PDF for email and upload limits, with a before-and-after comparison.",
+    short: "Get under an upload limit",
+    category: "pdf",
+    icon: "FileArchive",
+    paidAlternative: "Adobe Acrobat",
+    keywords: ["reduce pdf size", "shrink pdf"],
+  },
+  {
+    name: "Sign PDF",
+    slug: "sign-pdf",
+    description:
+      "Draw, type or upload a signature and place it on a PDF, along with text, dates and check marks.",
+    short: "Add a signature, dates and text",
+    category: "pdf",
+    icon: "FilePen",
+    paidAlternative: "DocuSign",
+    keywords: ["esign", "signature", "fill pdf", "annotate"],
+  },
+  {
+    name: "PDF to Image",
+    slug: "pdf-to-image",
+    description:
+      "Turn PDF pages into PNG or JPG images at the resolution you need.",
+    short: "Save pages as PNG or JPG",
+    category: "pdf",
+    icon: "FileImage",
+    paidAlternative: "Adobe Acrobat",
+    keywords: ["pdf to jpg", "pdf to png"],
+  },
+  {
+    name: "Image to PDF",
+    slug: "image-to-pdf",
+    description:
+      "Combine photos, scans and screenshots into one PDF with page size, margin and fit options.",
+    short: "Put photos and scans in one PDF",
+    category: "pdf",
+    icon: "Images",
+    paidAlternative: "Adobe Acrobat",
+    keywords: ["jpg to pdf", "png to pdf", "scan"],
+  },
+  {
     name: "OCR Scanner",
     slug: "ocr-scanner",
     description:

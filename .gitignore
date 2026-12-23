@@ -24,6 +24,9 @@
 .DS_Store
 *.pem
 
+# copied from node_modules by scripts/copy-pdfjs.mjs
+/public/pdfjs/
+
 # claude code (machine-specific)
 .claude/settings.local.json
 
