@@ -2,12 +2,12 @@ import type { Tool, ToolCategory, ToolCategoryId } from "@/types";
 
 /** Directory sections, in display order. Colors live in globals.css as --cat-<id>. */
 export const TOOL_CATEGORIES: ToolCategory[] = [
-  { id: "pdf", name: "PDF and scanning", blurb: "Merge, split, sign and read documents." },
-  { id: "business", name: "Business and career", blurb: "Paperwork that looks the part." },
-  { id: "image", name: "Images", blurb: "Resize, convert and pick colors." },
-  { id: "media", name: "Audio and video", blurb: "Record, trim, convert and compress." },
-  { id: "calculator", name: "Calculators", blurb: "Graphs, units, money and percentages." },
-  { id: "text", name: "Text and developer", blurb: "Format, compare, encode and generate." },
+  { id: "pdf", name: "PDF and scanning", blurb: "Join, split, shrink, reorder and sign PDFs, or turn a scan into text you can edit." },
+  { id: "business", name: "Business and career", blurb: "Make the paperwork of running a business or finding a job, with a live preview as you type." },
+  { id: "image", name: "Images", blurb: "Change the size, shape or format of photos, one at a time or in batches, and work with colors." },
+  { id: "media", name: "Audio and video", blurb: "Record your screen, then cut, convert and compress sound and video on your own computer." },
+  { id: "calculator", name: "Calculators", blurb: "Work out graphs, units, loan payments, percentages and dates without opening a spreadsheet." },
+  { id: "text", name: "Text and developer", blurb: "Small jobs for writers and developers: format, compare, encode, count and generate." },
 ];
 
 /**

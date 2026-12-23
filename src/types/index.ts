@@ -32,6 +32,8 @@ export interface ToolCategory {
 export interface Simulator {
   name: string;
   slug: string;
+  /** A few words for lists. */
+  short: string;
   description: string;
   /** Short topic label shown on cards, e.g. "Astronomy". */
   topic: string;
@@ -44,6 +46,8 @@ export interface Simulator {
 export interface Adventure {
   name: string;
   slug: string;
+  /** A few words for lists. */
+  short: string;
   description: string;
   /** Short label shown on cards, e.g. "Motorcycle · USA". */
   kind: string;

@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { Search, X } from "lucide-react";
+import { SectionBoard, ToolSections } from "@/app/_components/tool-sections";
 import { ToolList } from "@/components/shared/tool-list";
-import { TOOLS, TOOL_CATEGORIES, getTool } from "@/lib/tools";
+import { TOOLS, getTool } from "@/lib/tools";
 import { SEARCH_ENTRIES, searchSite } from "@/lib/site-search";
 import type { Tool } from "@/types";
 
@@ -17,7 +18,7 @@ export function ToolDirectory() {
     ? searchSite(query, TOOL_ENTRIES)
         .map((entry) => getTool(entry.href.replace("/tools/", "")))
         .filter((tool): tool is Tool => tool !== undefined)
-    : TOOLS;
+    : [];
 
   return (
     <div>
@@ -56,27 +57,10 @@ export function ToolDirectory() {
           )}
         </div>
       ) : (
-        <div className="mt-4 divide-y divide-border">
-          {TOOL_CATEGORIES.map((category) => {
-            const tools = matches.filter((tool) => tool.category === category.id);
-            if (tools.length === 0) return null;
-            return (
-              <section
-                key={category.id}
-                id={category.id}
-                aria-labelledby={`${category.id}-heading`}
-                className="grid scroll-mt-16 gap-3 py-7 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8"
-              >
-                <div className="lg:pt-2.5">
-                  <h2 id={`${category.id}-heading`} className="text-xl font-bold tracking-tight">
-                    {category.name}
-                  </h2>
-                  <p className="mt-1 text-sm text-muted-foreground">{category.blurb}</p>
-                </div>
-                <ToolList tools={tools} className="-mx-2.5 lg:mx-0" />
-              </section>
-            );
-          })}
+        <div className="mt-5">
+          <SectionBoard>
+            <ToolSections />
+          </SectionBoard>
         </div>
       )}
     </div>

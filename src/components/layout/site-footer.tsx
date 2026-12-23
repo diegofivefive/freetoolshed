@@ -30,7 +30,7 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-border bg-card">
+    <footer className="on-black dark mt-16">
       <div className="mx-auto grid max-w-[108rem] gap-10 px-4 py-12 sm:px-6 md:grid-cols-[2fr_1fr_1fr_1fr] lg:px-8">
         <div>
           <p className="flex items-center gap-2.5 font-heading text-lg font-bold">

@@ -24,7 +24,7 @@ export function SiteNav() {
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <header className="on-black dark sticky top-0 z-40">
       <div className="mx-auto flex h-14 max-w-[108rem] items-center gap-2 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
