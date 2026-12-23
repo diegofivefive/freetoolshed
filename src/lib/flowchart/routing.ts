@@ -1,360 +1,218 @@
-import type { FlowchartEdge, FlowchartNode, AnchorPosition, RouteType } from "./types";
-import { getAnchorWorldPosition } from "./shapes";
+import { anchorAt, nodeBounds, type Anchor, type Box } from "./geometry";
+import type { FlowchartEdge, FlowchartNode, Point, RouteType } from "./types";
 
-// ── Route computation ─────────────────────────────────────────
-
-export interface RouteResult {
-  /** SVG path `d` attribute */
-  path: string;
-  /** Label position (midpoint of the edge) */
-  labelX: number;
-  labelY: number;
+export interface Route {
+  /** SVG path data. */
+  d: string;
+  start: Point;
+  end: Point;
+  /** Points just inside each end, which give the arrowheads their direction. */
+  afterStart: Point;
+  beforeEnd: Point;
+  /** Where the label goes, and the handle for bending the line. */
+  middle: Point;
 }
 
-/**
- * Compute the SVG path for an edge, given source/target nodes.
- */
-export function computeEdgePath(
-  edge: FlowchartEdge,
-  sourceNode: FlowchartNode,
-  targetNode: FlowchartNode
-): RouteResult {
-  const src = getAnchorWorldPosition(sourceNode, edge.sourceAnchor);
-  const tgt = getAnchorWorldPosition(targetNode, edge.targetAnchor);
+/** How far lines run straight out of a shape before turning. */
+const LEAD = 24;
+const CORNER = 8;
 
-  // If there are user-defined control points, use them
-  if (edge.controlPoints.length > 0) {
-    return computeCustomPath(src, tgt, edge.controlPoints);
-  }
+const round = (value: number) => Math.round(value * 100) / 100;
+const at = ({ x, y }: Point) => `${round(x)} ${round(y)}`;
+const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
-  switch (edge.routeType) {
-    case "straight":
-      return computeStraightPath(src, tgt);
-    case "bezier":
-      return computeBezierPath(src, tgt, edge.sourceAnchor, edge.targetAnchor);
-    case "orthogonal":
-      return computeOrthogonalPath(src, tgt, edge.sourceAnchor, edge.targetAnchor);
-    default:
-      return computeBezierPath(src, tgt, edge.sourceAnchor, edge.targetAnchor);
-  }
+function cubic(start: Point, a: Point, b: Point, end: Point): Route {
+  const mix = (axis: "x" | "y") => (start[axis] + 3 * a[axis] + 3 * b[axis] + end[axis]) / 8;
+  return {
+    d: `M ${at(start)} C ${at(a)} ${at(b)} ${at(end)}`,
+    start,
+    end,
+    afterStart: a,
+    beforeEnd: b,
+    middle: { x: mix("x"), y: mix("y") },
+  };
 }
 
-/**
- * Compute a draft edge path (while user is dragging to connect).
- */
-export function computeDraftEdgePath(
-  sourceNode: FlowchartNode,
-  sourceAnchor: AnchorPosition,
-  mouseX: number,
-  mouseY: number,
-  routeType: RouteType
-): string {
-  const src = getAnchorWorldPosition(sourceNode, sourceAnchor);
-  const tgt = { x: mouseX, y: mouseY };
+function curveThrough(start: Point, control: Point, end: Point): Route {
+  return {
+    d: `M ${at(start)} Q ${at(control)} ${at(end)}`,
+    start,
+    end,
+    afterStart: control,
+    beforeEnd: control,
+    middle: { x: (start.x + 2 * control.x + end.x) / 4, y: (start.y + 2 * control.y + end.y) / 4 },
+  };
+}
 
-  switch (routeType) {
-    case "straight":
-      return `M ${src.x} ${src.y} L ${tgt.x} ${tgt.y}`;
-    case "bezier": {
-      const cp = getAutoBezierControls(src, tgt, sourceAnchor, "top");
-      return `M ${src.x} ${src.y} C ${cp.cp1x} ${cp.cp1y}, ${cp.cp2x} ${cp.cp2y}, ${tgt.x} ${tgt.y}`;
+function polyline(points: Point[]): Route {
+  const parts = [`M ${at(points[0])}`];
+  let length = 0;
+  for (let i = 1; i < points.length; i++) length += distance(points[i - 1], points[i]);
+  let left = length / 2;
+  let middle = points[0];
+  for (let i = 1; i < points.length; i++) {
+    const [from, to] = [points[i - 1], points[i]];
+    const segment = distance(from, to);
+    if (left >= 0 && left <= segment && segment > 0) {
+      middle = { x: from.x + ((to.x - from.x) * left) / segment, y: from.y + ((to.y - from.y) * left) / segment };
     }
-    case "orthogonal": {
-      const result = computeOrthogonalPath(src, tgt, sourceAnchor, "top");
-      return result.path;
-    }
-    default:
-      return `M ${src.x} ${src.y} L ${tgt.x} ${tgt.y}`;
-  }
-}
-
-// ── Straight line ────────────────────────────────────────────
-
-function computeStraightPath(
-  src: { x: number; y: number },
-  tgt: { x: number; y: number }
-): RouteResult {
-  return {
-    path: `M ${src.x} ${src.y} L ${tgt.x} ${tgt.y}`,
-    labelX: (src.x + tgt.x) / 2,
-    labelY: (src.y + tgt.y) / 2,
-  };
-}
-
-// ── Smooth bezier curve (Coggle-style) ───────────────────────
-
-/**
- * Compute the two auto-generated bezier control points for a source/target pair.
- * Exported so that svg-canvas can initialize draggable control points.
- */
-export function getAutoBezierControls(
-  src: { x: number; y: number },
-  tgt: { x: number; y: number },
-  srcAnchor: AnchorPosition,
-  tgtAnchor: AnchorPosition
-) {
-  const dist = Math.hypot(tgt.x - src.x, tgt.y - src.y);
-  // Control point offset — proportional to distance, with a min/max
-  const offset = Math.max(40, Math.min(dist * 0.4, 200));
-
-  const srcDir = anchorDirection(srcAnchor);
-  const tgtDir = anchorDirection(tgtAnchor);
-
-  return {
-    cp1x: src.x + srcDir.dx * offset,
-    cp1y: src.y + srcDir.dy * offset,
-    cp2x: tgt.x + tgtDir.dx * offset,
-    cp2y: tgt.y + tgtDir.dy * offset,
-  };
-}
-
-function computeBezierPath(
-  src: { x: number; y: number },
-  tgt: { x: number; y: number },
-  srcAnchor: AnchorPosition,
-  tgtAnchor: AnchorPosition
-): RouteResult {
-  const cp = getAutoBezierControls(src, tgt, srcAnchor, tgtAnchor);
-
-  // Label position: evaluate cubic bezier at t=0.5
-  const t = 0.5;
-  const t1 = 1 - t;
-  const labelX =
-    t1 * t1 * t1 * src.x +
-    3 * t1 * t1 * t * cp.cp1x +
-    3 * t1 * t * t * cp.cp2x +
-    t * t * t * tgt.x;
-  const labelY =
-    t1 * t1 * t1 * src.y +
-    3 * t1 * t1 * t * cp.cp1y +
-    3 * t1 * t * t * cp.cp2y +
-    t * t * t * tgt.y;
-
-  return {
-    path: `M ${src.x} ${src.y} C ${cp.cp1x} ${cp.cp1y}, ${cp.cp2x} ${cp.cp2y}, ${tgt.x} ${tgt.y}`,
-    labelX,
-    labelY,
-  };
-}
-
-// ── Custom path (user-defined control points) ────────────────
-
-function computeCustomPath(
-  src: { x: number; y: number },
-  tgt: { x: number; y: number },
-  controlPoints: { x: number; y: number }[]
-): RouteResult {
-  if (controlPoints.length === 1) {
-    // Quadratic bezier through one control point
-    const cp = controlPoints[0];
-    const labelX = 0.25 * src.x + 0.5 * cp.x + 0.25 * tgt.x;
-    const labelY = 0.25 * src.y + 0.5 * cp.y + 0.25 * tgt.y;
-    return {
-      path: `M ${src.x} ${src.y} Q ${cp.x} ${cp.y}, ${tgt.x} ${tgt.y}`,
-      labelX,
-      labelY,
-    };
-  }
-
-  if (controlPoints.length === 2) {
-    // Cubic bezier
-    const cp1 = controlPoints[0];
-    const cp2 = controlPoints[1];
-    const t = 0.5;
-    const t1 = 1 - t;
-    const labelX =
-      t1 * t1 * t1 * src.x +
-      3 * t1 * t1 * t * cp1.x +
-      3 * t1 * t * t * cp2.x +
-      t * t * t * tgt.x;
-    const labelY =
-      t1 * t1 * t1 * src.y +
-      3 * t1 * t1 * t * cp1.y +
-      3 * t1 * t * t * cp2.y +
-      t * t * t * tgt.y;
-    return {
-      path: `M ${src.x} ${src.y} C ${cp1.x} ${cp1.y}, ${cp2.x} ${cp2.y}, ${tgt.x} ${tgt.y}`,
-      labelX,
-      labelY,
-    };
-  }
-
-  // Multiple control points — use poly-bezier (smooth curve through points)
-  const allPts = [src, ...controlPoints, tgt];
-  const parts: string[] = [`M ${allPts[0].x} ${allPts[0].y}`];
-  for (let i = 1; i < allPts.length; i++) {
-    parts.push(`L ${allPts[i].x} ${allPts[i].y}`);
-  }
-  const mid = allPts[Math.floor(allPts.length / 2)];
-  return {
-    path: parts.join(" "),
-    labelX: mid.x,
-    labelY: mid.y,
-  };
-}
-
-// ── Orthogonal (right-angle) path ────────────────────────────
-
-function computeOrthogonalPath(
-  src: { x: number; y: number },
-  tgt: { x: number; y: number },
-  srcAnchor: AnchorPosition,
-  tgtAnchor: AnchorPosition
-): RouteResult {
-  const offset = 30;
-  const srcDir = anchorDirection(srcAnchor);
-  const tgtDir = anchorDirection(tgtAnchor);
-
-  // Extend from source
-  const s1 = {
-    x: src.x + srcDir.dx * offset,
-    y: src.y + srcDir.dy * offset,
-  };
-  // Extend from target
-  const t1 = {
-    x: tgt.x + tgtDir.dx * offset,
-    y: tgt.y + tgtDir.dy * offset,
-  };
-
-  // Route through intermediate points for a clean orthogonal path
-  const midX = (s1.x + t1.x) / 2;
-  const midY = (s1.y + t1.y) / 2;
-
-  let points: { x: number; y: number }[];
-
-  const srcHorizontal = srcAnchor === "left" || srcAnchor === "right";
-  const tgtHorizontal = tgtAnchor === "left" || tgtAnchor === "right";
-
-  if (srcHorizontal && tgtHorizontal) {
-    // Both horizontal exits — route via midX
-    points = [
-      src,
-      s1,
-      { x: midX, y: s1.y },
-      { x: midX, y: t1.y },
-      t1,
-      tgt,
-    ];
-  } else if (!srcHorizontal && !tgtHorizontal) {
-    // Both vertical exits — route via midY
-    points = [
-      src,
-      s1,
-      { x: s1.x, y: midY },
-      { x: t1.x, y: midY },
-      t1,
-      tgt,
-    ];
-  } else if (srcHorizontal && !tgtHorizontal) {
-    // Horizontal → vertical
-    points = [
-      src,
-      s1,
-      { x: t1.x, y: s1.y },
-      t1,
-      tgt,
-    ];
-  } else {
-    // Vertical → horizontal
-    points = [
-      src,
-      s1,
-      { x: s1.x, y: t1.y },
-      t1,
-      tgt,
-    ];
-  }
-
-  // Build path with rounded corners
-  const path = buildRoundedPolyline(points, 8);
-  const mid2 = points[Math.floor(points.length / 2)];
-
-  return {
-    path,
-    labelX: mid2.x,
-    labelY: mid2.y,
-  };
-}
-
-// ── Rounded polyline helper ─────────────────────────────────
-
-function buildRoundedPolyline(
-  points: { x: number; y: number }[],
-  radius: number
-): string {
-  if (points.length < 2) return "";
-  if (points.length === 2) {
-    return `M ${points[0].x} ${points[0].y} L ${points[1].x} ${points[1].y}`;
-  }
-
-  const parts: string[] = [`M ${points[0].x} ${points[0].y}`];
-
-  for (let i = 1; i < points.length - 1; i++) {
-    const prev = points[i - 1];
-    const curr = points[i];
+    left -= segment;
     const next = points[i + 1];
-
-    // Distance to adjacent points
-    const d1 = Math.hypot(curr.x - prev.x, curr.y - prev.y);
-    const d2 = Math.hypot(next.x - curr.x, next.y - curr.y);
-    const r = Math.min(radius, d1 / 2, d2 / 2);
-
-    if (r < 1) {
-      // Too close, just go straight
-      parts.push(`L ${curr.x} ${curr.y}`);
+    if (!next) {
+      parts.push(`L ${at(to)}`);
       continue;
     }
-
-    // Points before and after the corner
-    const dx1 = (curr.x - prev.x) / d1;
-    const dy1 = (curr.y - prev.y) / d1;
-    const dx2 = (next.x - curr.x) / d2;
-    const dy2 = (next.y - curr.y) / d2;
-
-    const before = { x: curr.x - dx1 * r, y: curr.y - dy1 * r };
-    const after = { x: curr.x + dx2 * r, y: curr.y + dy2 * r };
-
-    parts.push(`L ${before.x} ${before.y}`);
-    parts.push(`Q ${curr.x} ${curr.y} ${after.x} ${after.y}`);
+    const radius = Math.min(CORNER, segment / 2, distance(to, next) / 2);
+    const toward = (target: Point) => {
+      const d = distance(to, target) || 1;
+      return { x: to.x + ((target.x - to.x) * radius) / d, y: to.y + ((target.y - to.y) * radius) / d };
+    };
+    parts.push(`L ${at(toward(from))} Q ${at(to)} ${at(toward(next))}`);
   }
-
-  const last = points[points.length - 1];
-  parts.push(`L ${last.x} ${last.y}`);
-
-  return parts.join(" ");
+  return {
+    d: parts.join(" "),
+    start: points[0],
+    end: points[points.length - 1],
+    afterStart: points[1],
+    beforeEnd: points[points.length - 2],
+    middle,
+  };
 }
 
-// ── Direction vectors for anchor positions ──────────────────
-
-function anchorDirection(anchor: AnchorPosition): { dx: number; dy: number } {
-  switch (anchor) {
-    case "top":    return { dx: 0, dy: -1 };
-    case "right":  return { dx: 1, dy: 0 };
-    case "bottom": return { dx: 0, dy: 1 };
-    case "left":   return { dx: -1, dy: 0 };
+/** Drop repeated points and points in the middle of a straight run. */
+function simplify(points: Point[]): Point[] {
+  const out: Point[] = [];
+  for (const point of points) {
+    const last = out[out.length - 1];
+    if (last && distance(last, point) < 0.5) continue;
+    const before = out[out.length - 2];
+    if (before && last) {
+      const sameX = Math.abs(before.x - last.x) < 0.5 && Math.abs(last.x - point.x) < 0.5;
+      const sameY = Math.abs(before.y - last.y) < 0.5 && Math.abs(last.y - point.y) < 0.5;
+      const forward = (last.x - before.x) * (point.x - last.x) + (last.y - before.y) * (point.y - last.y) >= 0;
+      if ((sameX || sameY) && forward) out.pop();
+    }
+    out.push(point);
   }
+  return out.length > 1 ? out : [points[0], points[points.length - 1]];
 }
 
-// ── Closest anchor to a point ───────────────────────────────
+function crosses(a: Point, b: Point, box: Box): boolean {
+  // A little slack, so lines may touch the edge they start from.
+  const slack = 2;
+  return (
+    Math.max(a.x, b.x) > box.x + slack &&
+    Math.min(a.x, b.x) < box.x + box.width - slack &&
+    Math.max(a.y, b.y) > box.y + slack &&
+    Math.min(a.y, b.y) < box.y + box.height - slack
+  );
+}
 
-const ANCHORS: AnchorPosition[] = ["top", "right", "bottom", "left"];
+/** The way a line leaves. Rotated shapes use the nearest axis. */
+function axisOf(anchor: Anchor): Point {
+  return Math.abs(anchor.dx) >= Math.abs(anchor.dy)
+    ? { x: Math.sign(anchor.dx), y: 0 }
+    : { x: 0, y: Math.sign(anchor.dy) };
+}
 
-export function findClosestAnchor(
-  node: FlowchartNode,
-  worldX: number,
-  worldY: number
-): { anchor: AnchorPosition; distance: number } {
-  let bestAnchor: AnchorPosition = "top";
-  let bestDist = Infinity;
+/** The first and last corner. Closer than two leads apart, facing sides meet halfway. */
+function leads(source: Anchor, target: Anchor): [Point, Point] {
+  const [out, into] = [axisOf(source), axisOf(target)];
+  let length = LEAD;
+  if (out.x === -into.x && out.y === -into.y) {
+    const apart = (target.x - source.x) * out.x + (target.y - source.y) * out.y;
+    if (apart > 0) length = Math.min(LEAD, apart / 2);
+  }
+  return [
+    { x: source.x + out.x * length, y: source.y + out.y * length },
+    { x: target.x + into.x * length, y: target.y + into.y * length },
+  ];
+}
 
-  for (const anchor of ANCHORS) {
-    const pos = getAnchorWorldPosition(node, anchor);
-    const dist = Math.hypot(pos.x - worldX, pos.y - worldY);
-    if (dist < bestDist) {
-      bestDist = dist;
-      bestAnchor = anchor;
+/**
+ * A line of horizontal and vertical parts. Tries the usual ways to connect two
+ * points and keeps the best: around the shapes, with few corners, and short.
+ */
+function withCorners(source: Anchor, target: Anchor, ends: Box[], others: Box[], bend: Point | undefined): Point[] {
+  const [a, b] = leads(source, target);
+  const all = [...ends, { x: a.x, y: a.y, width: 0, height: 0 }, { x: b.x, y: b.y, width: 0, height: 0 }];
+  const xs = bend
+    ? [bend.x]
+    : [
+        (a.x + b.x) / 2,
+        Math.min(...all.map((box) => box.x)) - LEAD,
+        Math.max(...all.map((box) => box.x + box.width)) + LEAD,
+      ];
+  const ys = bend
+    ? [bend.y]
+    : [
+        (a.y + b.y) / 2,
+        Math.min(...all.map((box) => box.y)) - LEAD,
+        Math.max(...all.map((box) => box.y + box.height)) + LEAD,
+      ];
+  const middles: Point[][] = [
+    ...xs.map((x) => [{ x, y: a.y }, { x, y: b.y }]),
+    ...ys.map((y) => [{ x: a.x, y }, { x: b.x, y }]),
+  ];
+  if (!bend) middles.push([{ x: b.x, y: a.y }], [{ x: a.x, y: b.y }]);
+
+  let best: Point[] = [];
+  let bestCost = Infinity;
+  for (const middle of middles) {
+    const points = simplify([source, a, ...middle, b, target]);
+    let cost = 0;
+    for (let i = 1; i < points.length; i++) {
+      const [from, to] = [points[i - 1], points[i]];
+      cost += distance(from, to) + 30;
+      cost += ends.filter((box) => crosses(from, to, box)).length * 4000;
+      cost += others.filter((box) => crosses(from, to, box)).length * 400;
+      const next = points[i + 1];
+      // Doubling back over itself.
+      if (next && (to.x - from.x) * (next.x - to.x) + (to.y - from.y) * (next.y - to.y) < -0.5) cost += 8000;
+    }
+    if (cost < bestCost) {
+      bestCost = cost;
+      best = points;
     }
   }
+  return best;
+}
 
-  return { anchor: bestAnchor, distance: bestDist };
+export function routeBetween(
+  source: Anchor,
+  target: Anchor,
+  type: RouteType,
+  { controlPoints = [], ends = [], others = [] }: { controlPoints?: Point[]; ends?: Box[]; others?: Box[] } = {},
+): Route {
+  if (controlPoints.length === 2) return cubic(source, controlPoints[0], controlPoints[1], target);
+  if (controlPoints.length > 2) return polyline([source, ...controlPoints, target]);
+  if (type === "orthogonal") return polyline(withCorners(source, target, ends, others, controlPoints[0]));
+  if (controlPoints.length === 1) return curveThrough(source, controlPoints[0], target);
+  if (type === "straight") return polyline([source, target]);
+  const reach = Math.min(200, Math.max(40, distance(source, target) * 0.4));
+  return cubic(
+    source,
+    { x: source.x + source.dx * reach, y: source.y + source.dy * reach },
+    { x: target.x + target.dx * reach, y: target.y + target.dy * reach },
+    target,
+  );
+}
+
+/** The route of a line, or null when one of its shapes is gone. */
+export function routeEdge(edge: FlowchartEdge, nodes: FlowchartNode[]): Route | null {
+  const source = nodes.find((node) => node.id === edge.sourceNodeId);
+  const target = nodes.find((node) => node.id === edge.targetNodeId);
+  if (!source || !target) return null;
+  return routeBetween(anchorAt(source, edge.sourceAnchor), anchorAt(target, edge.targetAnchor), edge.routeType, {
+    controlPoints: edge.controlPoints,
+    ends: [nodeBounds(source), nodeBounds(target)],
+    others: nodes.filter((node) => node !== source && node !== target && node.shape !== "comment").map(nodeBounds),
+  });
+}
+
+/** Control points that make a line pass through the point its handle was dragged to. */
+export function bendThrough(point: Point, route: Route, type: RouteType): Point[] {
+  if (type === "orthogonal") return [point];
+  const { start, end } = route;
+  return [{ x: 2 * point.x - (start.x + end.x) / 2, y: 2 * point.y - (start.y + end.y) / 2 }];
 }

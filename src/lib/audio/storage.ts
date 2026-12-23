@@ -1,44 +1,33 @@
-/**
- * Persist user preferences for the audio editor.
- * AudioBuffers can't be serialized, so we only save settings.
- */
-
-import type { ExportFormat } from "./types";
+import { BITRATES, EXPORT_FORMATS } from "./constants";
+import type { AudioPrefs } from "./types";
 
 const STORAGE_KEY = "freetoolshed:audio-editor:prefs";
+const DEFAULTS: AudioPrefs = { exportFormat: "mp3", exportBitrate: 192 };
 
-interface AudioEditorPrefs {
-  exportFormat: ExportFormat;
-  exportBitrate: number;
-}
-
-const DEFAULTS: AudioEditorPrefs = {
-  exportFormat: "wav",
-  exportBitrate: 192,
-};
-
-export function loadPrefs(): AudioEditorPrefs {
-  if (typeof window === "undefined") return DEFAULTS;
+export function readPrefs(raw: string | null): AudioPrefs {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULTS;
-    const parsed = JSON.parse(raw) as Partial<AudioEditorPrefs>;
+    const saved = JSON.parse(raw ?? "{}") as Partial<Record<keyof AudioPrefs, unknown>> | null;
     return {
-      exportFormat: parsed.exportFormat ?? DEFAULTS.exportFormat,
-      exportBitrate: parsed.exportBitrate ?? DEFAULTS.exportBitrate,
+      exportFormat: EXPORT_FORMATS.find((format) => format.value === saved?.exportFormat)?.value ?? DEFAULTS.exportFormat,
+      exportBitrate: BITRATES.find((rate) => rate === saved?.exportBitrate) ?? DEFAULTS.exportBitrate,
     };
   } catch {
     return DEFAULTS;
   }
 }
 
-export function savePrefs(prefs: Partial<AudioEditorPrefs>) {
-  if (typeof window === "undefined") return;
+export function loadPrefs(): AudioPrefs {
   try {
-    const current = loadPrefs();
-    const merged = { ...current, ...prefs };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+    return readPrefs(localStorage.getItem(STORAGE_KEY));
   } catch {
-    // localStorage full or unavailable — fail silently
+    return DEFAULTS;
+  }
+}
+
+export function savePrefs(prefs: AudioPrefs): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+  } catch {
+    // Storage is full or blocked; the settings just won't be remembered.
   }
 }

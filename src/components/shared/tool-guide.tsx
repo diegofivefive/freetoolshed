@@ -24,7 +24,7 @@ function GuideSections({ sections }: { sections: ToolGuideSection[] }) {
     <>
       {sections.map((section, i) => (
         <div key={i} className={i > 0 ? "mt-4 border-t border-border pt-4" : ""}>
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-brand">
+          <h4 className="text-sm font-semibold text-brand">
             {section.title}
           </h4>
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{section.content}</p>

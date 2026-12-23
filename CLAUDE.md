@@ -7,6 +7,7 @@
 - Next.js 16 (App Router), React 19, TypeScript strict, Tailwind CSS v4
 - shadcn/ui, `base-nova` style, on `@base-ui/react` primitives (NOT Radix)
 - `next-themes` for light/dark
+- Also: qrcode-generator, diff, marked, yaml (text tools)
 - Work happens in the browser: Canvas, Web Audio, pdf-lib, pdfjs-dist, jsPDF, ffmpeg.wasm (from unpkg), tesseract.js (from jsdelivr), fflate for ZIP
 - Hosting: Cloudflare Workers through OpenNext. **A push to `main` goes live.**
 - Package manager: pnpm. Commit `pnpm-lock.yaml` with any dependency change.
@@ -21,6 +22,7 @@
 - **Status colors:** errors pink-400/500/600 (never red or rose), success emerald, caution amber. Prefer `<Notice tone>`.
 - **Signature:** the pegboard (`.pegboard`, homepage hero). Keep it to branded surfaces; tool workspaces stay quiet.
 - Sentence case. No all-caps labels, no eyebrow text above headings, no gradients as decoration.
+- Page width is `max-w-[108rem]` so tools can use wide monitors. Cap line length on text, not on workspaces.
 - Layout is designed for 1024px and up, and must work at 390px with no sideways scrolling.
 - Everything interactive needs a visible focus style and a label.
 
@@ -33,6 +35,8 @@
 | `shared/file-upload` `<FileUpload>` | Drop area; explains skipped files; `paste`, `compact` |
 | `shared/copy-button`, `shared/confirm-button` | Copy with feedback; ask before erasing work |
 | `ui/slider`, `ui/switch`, `ui/segmented`, `ui/dialog` | Controls |
+| `shared/document/`, `lib/document/` | Live PDF preview, saved drafts and form parts for invoice, pay stub and resume |
+| `app/tools/_pdf`, `app/tools/_text` | Parts shared by the PDF tools and by the text tools |
 | `lib/download` | `downloadBlob`, `downloadText`, `downloadZip`, `formatBytes`, `stripExtension` |
 
 - Polymorphic buttons use `render`, not `asChild`: `<Button render={<Link href="/" />} nativeButton={false}>`.
@@ -43,6 +47,7 @@
 - Server components by default; `"use client"` only where needed.
 - `dynamic(..., { ssr: false })` must live in a `"use client"` loader file, not in a page.
 - Pure logic goes in `src/lib/[tool]/` with vitest tests in `__tests__/`.
+- pdf.js assets are self-hosted: `scripts/copy-pdfjs.mjs` fills the git-ignored `public/pdfjs` before `dev` and `build`.
 - Load heavy libraries with `import()` at the moment they are needed.
 - Revoke object URLs, stop media tracks and close bitmaps/workers on unmount.
 

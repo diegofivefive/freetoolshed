@@ -1,6 +1,5 @@
-import { fetchFile } from "@ffmpeg/util";
-import { loadFFmpeg, resetFFmpeg } from "./ffmpeg";
-import type { ExportFormat, TrimRange } from "./types";
+import { loadFFmpeg, resetFFmpeg } from "@/lib/ffmpeg";
+import type { ExportFormat, RecordingContainer, TrimRange } from "./types";
 
 export type ExportStatus =
   | "idle"
@@ -17,10 +16,12 @@ export interface ExportResult {
 
 export interface ExportOptions {
   sourceBlob: Blob;
-  sourceMimeType: string | null;
+  sourceContainer: RecordingContainer;
   sourceDurationMs: number;
   trim: TrimRange | null;
   format: ExportFormat;
+  /** Re-encode so a trimmed start is exact, instead of copying from the last key frame. */
+  exact: boolean;
   onStatusChange?: (status: ExportStatus) => void;
   onProgress?: (progress: number) => void;
   signal?: AbortSignal;
@@ -56,35 +57,6 @@ export function effectiveExportSeconds(
   return Math.max(0, Math.min(trim.end, totalSeconds) - Math.max(trim.start, 0));
 }
 
-/**
- * Rough output-size estimate in bytes. Used for UX hints only — actual size
- * depends on content entropy, codec behaviour, etc.
- */
-export function estimateExportBytes(
-  format: ExportFormat,
-  durationSeconds: number,
-  sourceBytes: number,
-  sourceDurationMs: number,
-): number | null {
-  if (durationSeconds <= 0) return 0;
-  const totalSeconds = sourceDurationMs / 1000;
-  const trimRatio =
-    totalSeconds > 0 ? Math.min(1, durationSeconds / totalSeconds) : 1;
-
-  if (format === "webm") {
-    return Math.round(sourceBytes * trimRatio);
-  }
-  if (format === "mp4") {
-    // H.264 ultrafast CRF 23 tends to land near the source bitrate.
-    return Math.round(sourceBytes * trimRatio * 1.05);
-  }
-  if (format === "gif") {
-    // GIFs vary wildly; fall back to null so the UI can show "varies".
-    return null;
-  }
-  return null;
-}
-
 const FORMAT_META: Record<
   ExportFormat,
   { extension: string; mimeType: string; outputName: string }
@@ -94,21 +66,23 @@ const FORMAT_META: Record<
   gif: { extension: "gif", mimeType: "image/gif", outputName: "output.gif" },
 };
 
-function inferInputName(sourceMimeType: string | null): string {
-  if (sourceMimeType && sourceMimeType.includes("mp4")) return "input.mp4";
-  return "input.webm";
+/** Whether the file can be saved without converting the picture. */
+export function canCopy(format: ExportFormat, container: RecordingContainer, exact: boolean): boolean {
+  return format === container && !exact;
 }
 
-function buildFFmpegArgs({
+export function buildFFmpegArgs({
   input,
   output,
   format,
+  copy,
   trim,
   sourceDurationMs,
 }: {
   input: string;
   output: string;
   format: ExportFormat;
+  copy: boolean;
   trim: TrimRange | null;
   sourceDurationMs: number;
 }): string[] {
@@ -127,11 +101,19 @@ function buildFFmpegArgs({
 
   args.push("-i", input);
 
-  if (format === "webm") {
-    // Stream-copy — no re-encode, near-instant even for long recordings.
-    args.push("-c", "copy");
+  if (copy) {
+    args.push("-c", "copy", "-avoid_negative_ts", "make_zero");
+    if (format === "mp4") args.push("-movflags", "+faststart");
+  } else if (format === "webm") {
+    // Vorbis, because the Opus encoder in this ffmpeg build crashes.
+    args.push("-c:v", "libvpx", "-deadline", "realtime", "-cpu-used", "8", "-b:v", "4M", "-c:a", "libvorbis");
   } else if (format === "mp4") {
     args.push(
+      // H.264 needs even dimensions; a shared window can be any size.
+      "-vf",
+      "scale=trunc(iw/2)*2:trunc(ih/2)*2",
+      "-r",
+      "30",
       "-c:v",
       "libx264",
       "-preset",
@@ -151,7 +133,7 @@ function buildFFmpegArgs({
     // Two-pass palette generation in a single filter graph for quality.
     args.push(
       "-filter_complex",
-      "fps=12,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer:bayer_scale=5",
+      "fps=12,scale='min(720,iw)':-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer:bayer_scale=5",
     );
     args.push("-loop", "0");
   }
@@ -167,10 +149,11 @@ function buildFFmpegArgs({
 export async function runExport(options: ExportOptions): Promise<ExportResult> {
   const {
     sourceBlob,
-    sourceMimeType,
+    sourceContainer,
     sourceDurationMs,
     trim,
     format,
+    exact,
     onStatusChange,
     onProgress,
     signal,
@@ -178,13 +161,15 @@ export async function runExport(options: ExportOptions): Promise<ExportResult> {
 
   const meta = FORMAT_META[format];
 
-  // Fast path: WebM, no trim → download the original blob as-is.
-  if (format === "webm" && isFullRangeTrim(trim, sourceDurationMs)) {
+  const isFull = isFullRangeTrim(trim, sourceDurationMs);
+
+  // Nothing to change: save the recording as it is.
+  if (format === sourceContainer && isFull) {
     onStatusChange?.("done");
     onProgress?.(1);
     return {
       blob: sourceBlob,
-      mimeType: sourceMimeType ?? meta.mimeType,
+      mimeType: meta.mimeType,
       extension: meta.extension,
     };
   }
@@ -194,7 +179,7 @@ export async function runExport(options: ExportOptions): Promise<ExportResult> {
   const ffmpeg = await loadFFmpeg();
   if (signal?.aborted) throw new DOMException("Export cancelled", "AbortError");
 
-  const inputName = inferInputName(sourceMimeType);
+  const inputName = `input.${sourceContainer}`;
   const outputName = meta.outputName;
 
   const handleProgress = (event: { progress: number }) => {
@@ -221,18 +206,20 @@ export async function runExport(options: ExportOptions): Promise<ExportResult> {
 
   try {
     onStatusChange?.("transcoding");
-    await ffmpeg.writeFile(inputName, await fetchFile(sourceBlob));
+    await ffmpeg.writeFile(inputName, new Uint8Array(await sourceBlob.arrayBuffer()));
     if (aborted) throw new DOMException("Export cancelled", "AbortError");
 
     const args = buildFFmpegArgs({
       input: inputName,
       output: outputName,
       format,
+      copy: canCopy(format, sourceContainer, exact),
       trim,
       sourceDurationMs,
     });
+    let exitCode = 0;
     try {
-      await ffmpeg.exec(args);
+      exitCode = await ffmpeg.exec(args);
     } catch (execErr) {
       // ffmpeg.terminate() rejects in-flight exec() with a non-AbortError.
       // Promote it to AbortError so the caller can distinguish user cancel
@@ -240,9 +227,15 @@ export async function runExport(options: ExportOptions): Promise<ExportResult> {
       if (aborted) {
         throw new DOMException("Export cancelled", "AbortError");
       }
+      // A crash leaves the converter unusable; load a fresh one next time.
+      ffmpeg.terminate();
+      resetFFmpeg();
       throw execErr;
     }
     if (aborted) throw new DOMException("Export cancelled", "AbortError");
+    if (exitCode !== 0) {
+      throw new Error(`The video couldn't be converted to ${format.toUpperCase()}.`);
+    }
 
     const data = await ffmpeg.readFile(outputName);
     // ffmpeg.wasm returns Uint8Array | string; string only when the second
@@ -282,24 +275,5 @@ export async function runExport(options: ExportOptions): Promise<ExportResult> {
   } finally {
     ffmpeg.off("progress", handleProgress);
     signal?.removeEventListener("abort", onAbort);
-  }
-}
-
-/**
- * Trigger a browser download for a blob without leaving a dangling object URL.
- */
-export function triggerBlobDownload(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob);
-  try {
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    a.rel = "noopener";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  } finally {
-    // Revoke on the next tick so Chrome has time to kick off the download.
-    window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
   }
 }

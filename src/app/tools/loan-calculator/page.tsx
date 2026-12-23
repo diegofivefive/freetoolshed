@@ -17,7 +17,7 @@ export default function LoanCalculatorPage() {
   return (
     <ToolPage
       slug={slug}
-      title="Free Loan Calculator"
+      title="Free loan calculator"
       intro="See the monthly payment, total interest and payoff date, and what extra payments change."
       tool={<LoanCalculatorLoader />}
       jsonLd={[

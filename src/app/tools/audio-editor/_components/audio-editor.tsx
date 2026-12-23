@@ -1,981 +1,605 @@
 "use client";
 
-import { useReducer, useCallback, useRef, useEffect, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import {
-  Upload,
-  Play,
+  ClipboardPaste,
+  Copy,
+  Crop,
+  FolderOpen,
+  Maximize2,
+  Mic,
   Pause,
-  Square,
+  Play,
+  Plus,
+  Redo2,
+  Repeat,
+  Scissors,
   SkipBack,
+  Square,
   Trash2,
   Undo2,
-  Redo2,
-  ZoomIn,
-  ZoomOut,
   Volume2,
   VolumeX,
-  VolumeOff,
-  Crop,
-  Repeat,
-  FilePlus,
-  Mic,
-  CircleDot,
-  AlertCircle,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
+import { MicMeter } from "@/app/tools/screen-recorder/_components/mic-meter";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { editorReducer } from "@/lib/audio/reducer";
-import {
-  INITIAL_EDITOR_STATE,
-  IMPORT_ACCEPT,
-  MIN_ZOOM,
-  MAX_ZOOM,
-  ZOOM_STEP,
-} from "@/lib/audio/constants";
-import {
-  trimToSelection,
-  deleteSelection,
-  silenceSelection,
-  concatenateBuffers,
-  resampleBuffer,
-} from "@/lib/audio/operations";
-import { Waveform } from "./waveform";
+import { Slider } from "@/components/ui/slider";
+import { ConfirmButton } from "@/components/shared/confirm-button";
+import { FileUpload } from "@/components/shared/file-upload";
+import { ToolGuide } from "@/components/shared/tool-guide";
+import { Notice, ProgressBar, Workspace, WorkspaceBar, WorkspaceSplit } from "@/components/shared/workspace";
+import { clipDuration, fromAudioBuffer, resampleClip, silenceRegion, sliceClip, spliceClip } from "@/lib/audio/clip";
+import { IMPORT_ACCEPT, MAX_FILE_MB } from "@/lib/audio/constants";
+import { docReducer } from "@/lib/audio/document";
+import { applyEffect, type Effect } from "@/lib/audio/effects";
+import { Player, playRange } from "@/lib/audio/player";
+import { loadPrefs, savePrefs } from "@/lib/audio/storage";
+import type { AudioPrefs, Clip, Region } from "@/lib/audio/types";
+import { clampView, followView, formatTime, viewRegion, zoomView, type View } from "@/lib/audio/view";
+import { GUIDE_SECTIONS, SHORTCUTS } from "./content";
 import { EffectsPanel } from "./effects-panel";
 import { ExportPanel } from "./export-panel";
-import { loadPrefs, savePrefs } from "@/lib/audio/storage";
-import { ToolGuide } from "@/components/shared/tool-guide";
-import type { ToolGuideSection } from "@/components/shared/tool-guide";
-
-const AUDIO_GUIDE_SECTIONS: ToolGuideSection[] = [
-  {
-    title: "Getting Started",
-    content:
-      "Drop an audio file onto the editor or click the upload area to browse. Supports MP3, WAV, OGG, AAC, FLAC, and WebM formats.",
-    steps: [
-      "Import an audio file or record from your microphone",
-      "Use the waveform to navigate and select regions",
-      "Apply effects, trim, or edit your audio",
-      "Export in your preferred format",
-    ],
-  },
-  {
-    title: "Selection & Navigation",
-    content:
-      "Click and drag on the waveform to select a region. Effects and operations like trim, delete, and silence apply to the selected region. If nothing is selected, effects apply to the entire track.",
-    steps: [
-      "Click + drag on the waveform to select a region",
-      "Use the minimap below the waveform to navigate long files",
-      "Ctrl+scroll to zoom at cursor, scroll to pan",
-    ],
-  },
-  {
-    title: "Keyboard Shortcuts",
-    content: "Speed up your workflow with these shortcuts:",
-    steps: [
-      "Space — Play / Pause",
-      "T — Trim to selection",
-      "Delete — Delete selection",
-      "L — Toggle loop playback",
-      "Ctrl+Z — Undo",
-      "Ctrl+Y — Redo",
-      "+ / - — Zoom in / out",
-    ],
-  },
-  {
-    title: "Effects",
-    content:
-      "Apply effects to the entire track or just a selection. Each effect can be undone. The effects bar shows which region will be affected.",
-    steps: [
-      "Fade In / Fade Out — Gradual volume ramp",
-      "Normalize — Boost volume to peak level",
-      "Reverse — Flip audio backwards",
-      "Amplify — Multiply volume by a gain factor",
-      "Denoise — Reduce background noise (0–1 strength)",
-      "Speed — Change playback speed and pitch",
-      "EQ — Apply preset or custom frequency adjustments",
-      "Compress — Apply dynamics compression",
-    ],
-  },
-  {
-    title: "EQ (Equalizer)",
-    content:
-      "Choose a preset from the dropdown, or select \"Custom...\" to fine-tune a specific frequency band.",
-    steps: [
-      "Frequency (Hz) — The center frequency to boost or cut",
-      "Gain (dB) — How much to boost (+) or cut (-)",
-      "Q factor — Bandwidth: higher = narrower, more surgical",
-    ],
-  },
-  {
-    title: "Recording",
-    content:
-      "Click the microphone icon to record from your device. Choose \"replace\" to start fresh or \"append\" to add to existing audio.",
-  },
-  {
-    title: "Export",
-    content:
-      "Choose your output format (WAV, MP3, or OGG) and bitrate, then click Download. WAV is lossless; MP3 and OGG are compressed for smaller files.",
-  },
-];
-
-function getInitialState() {
-  const prefs = loadPrefs();
-  return {
-    ...INITIAL_EDITOR_STATE,
-    exportFormat: prefs.exportFormat,
-    exportBitrate: prefs.exportBitrate,
-  };
-}
+import { TimeField } from "./time-field";
+import { useMicRecorder } from "./use-mic-recorder";
+import { Waveform } from "./waveform";
 
 export function AudioEditor() {
-  const [state, dispatch] = useReducer(editorReducer, undefined, getInitialState);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const appendInputRef = useRef<HTMLInputElement>(null);
-  const audioContextRef = useRef<AudioContext | null>(null);
-  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
-  const gainNodeRef = useRef<GainNode | null>(null);
-  const playbackStartTimeRef = useRef<number>(0);
-  const playbackOffsetRef = useRef<number>(0);
-  const animFrameRef = useRef<number>(0);
-  const isLoopingRef = useRef(state.isLooping);
-  const startPlaybackRef = useRef<((fromPosition?: number) => void) | null>(null);
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const recordedChunksRef = useRef<Blob[]>([]);
-  const recordStreamRef = useRef<MediaStream | null>(null);
-  const recordTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const [isRecording, setIsRecording] = useState(false);
-  const [recordingTime, setRecordingTime] = useState(0);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [doc, dispatch] = useReducer(docReducer, null);
+  const [prefs, setPrefs] = useState(loadPrefs);
+  const [player] = useState(() => new Player());
+  const [view, setView] = useState<View>({ start: 0, span: 1 });
+  const [playing, setPlaying] = useState<"no" | "track" | "preview">("no");
+  const [playhead, setPlayhead] = useState(0);
+  const [loop, setLoop] = useState(false);
+  const [volume, setVolume] = useState(100);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [clipboard, setClipboard] = useState<Clip | null>(null);
+  const addInputRef = useRef<HTMLInputElement>(null);
+  const openCount = useRef(0);
+  const [docKey, setDocKey] = useState(0);
 
-  // Keep looping ref in sync with state
+  const duration = doc ? clipDuration(doc.clip) : 0;
+  const selection = doc?.selection ?? null;
+  const position = playing === "track" ? playhead : (doc?.cursor ?? 0);
+
+  useEffect(() => () => player.dispose(), [player]);
+
   useEffect(() => {
-    isLoopingRef.current = state.isLooping;
-  }, [state.isLooping]);
+    if (!doc?.dirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [doc?.dirty]);
 
-  const getAudioContext = useCallback(() => {
-    if (!audioContextRef.current) {
-      audioContextRef.current = new AudioContext();
-    }
-    return audioContextRef.current;
-  }, []);
-
-  const MAX_FILE_SIZE = 500 * 1024 * 1024; // 500 MB
-
-  const handleFileSelect = useCallback(
-    async (file: File) => {
-      setErrorMessage(null);
-      if (file.size > MAX_FILE_SIZE) {
-        setErrorMessage(
-          `File too large (${Math.round(file.size / 1024 / 1024)} MB). Maximum is 500 MB.`
-        );
-        return;
-      }
-      try {
-        dispatch({ type: "SET_PROCESSING", payload: true });
-        const arrayBuffer = await file.arrayBuffer();
-        const ctx = getAudioContext();
-        const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
-        dispatch({
-          type: "LOAD_TRACK",
-          payload: { name: file.name, buffer: audioBuffer },
-        });
-      } catch {
-        dispatch({ type: "SET_PROCESSING", payload: false });
-        setErrorMessage(
-          `Could not decode "${file.name}". The file may be corrupt or in an unsupported format.`
-        );
-      }
-    },
-    [getAudioContext]
-  );
-
-  const handleFileInputChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const file = e.target.files?.[0];
-      if (file) handleFileSelect(file);
-      e.target.value = "";
-    },
-    [handleFileSelect]
-  );
-
-  const handleDrop = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      const file = e.dataTransfer.files[0];
-      if (file && file.type.startsWith("audio/")) {
-        handleFileSelect(file);
-      }
-    },
-    [handleFileSelect]
-  );
-
-  const handleDragOver = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-  }, []);
-
-  const handleZoomIn = useCallback(() => {
-    dispatch({
-      type: "SET_ZOOM",
-      payload: Math.min(state.zoom * ZOOM_STEP, MAX_ZOOM),
-    });
-  }, [state.zoom]);
-
-  const handleZoomOut = useCallback(() => {
-    dispatch({
-      type: "SET_ZOOM",
-      payload: Math.max(state.zoom / ZOOM_STEP, MIN_ZOOM),
-    });
-  }, [state.zoom]);
-
-  // --- Playback engine ---
-  const stopPlayback = useCallback(() => {
-    if (sourceNodeRef.current) {
-      try {
-        sourceNodeRef.current.onended = null;
-        sourceNodeRef.current.stop();
-      } catch {
-        // already stopped
-      }
-      sourceNodeRef.current = null;
-    }
-    cancelAnimationFrame(animFrameRef.current);
-    dispatch({ type: "SET_PLAYBACK_STATUS", payload: "idle" });
-  }, []);
-
-  // --- Append / merge ---
-  const handleAppendFile = useCallback(
-    async (file: File) => {
-      if (!state.track) return;
-      setErrorMessage(null);
-      try {
-        dispatch({ type: "SET_PROCESSING", payload: true });
-        const arrayBuffer = await file.arrayBuffer();
-        const ctx = getAudioContext();
-        let appendBuffer = await ctx.decodeAudioData(arrayBuffer);
-
-        // Resample if sample rates differ
-        if (appendBuffer.sampleRate !== state.track.sampleRate) {
-          appendBuffer = await resampleBuffer(appendBuffer, state.track.sampleRate);
-        }
-
-        stopPlayback();
-        const merged = concatenateBuffers(ctx, state.track.buffer, appendBuffer);
-        dispatch({
-          type: "APPLY_BUFFER",
-          payload: { buffer: merged, label: `Append: ${file.name}` },
-        });
-      } catch {
-        dispatch({ type: "SET_PROCESSING", payload: false });
-        setErrorMessage(
-          `Could not append "${file.name}". The file may be corrupt or in an unsupported format.`
-        );
-      }
-    },
-    [state.track, getAudioContext, stopPlayback]
-  );
-
-  const handleAppendInputChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const file = e.target.files?.[0];
-      if (file) handleAppendFile(file);
-      e.target.value = "";
-    },
-    [handleAppendFile]
-  );
-
-  // --- Mic recording ---
-  const startRecording = useCallback(
-    async (mode: "new" | "append") => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        recordStreamRef.current = stream;
-        recordedChunksRef.current = [];
-
-        const recorder = new MediaRecorder(stream);
-        mediaRecorderRef.current = recorder;
-
-        recorder.ondataavailable = (e) => {
-          if (e.data.size > 0) recordedChunksRef.current.push(e.data);
-        };
-
-        recorder.onstop = async () => {
-          // Stop all tracks on the stream
-          stream.getTracks().forEach((t) => t.stop());
-          recordStreamRef.current = null;
-
-          if (recordTimerRef.current) {
-            clearInterval(recordTimerRef.current);
-            recordTimerRef.current = null;
-          }
-          setIsRecording(false);
-          setRecordingTime(0);
-
-          const blob = new Blob(recordedChunksRef.current, {
-            type: recorder.mimeType,
-          });
-          if (blob.size === 0) return;
-
-          try {
-            dispatch({ type: "SET_PROCESSING", payload: true });
-            const arrayBuffer = await blob.arrayBuffer();
-            const ctx = getAudioContext();
-            const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
-
-            if (mode === "append" && state.track) {
-              let buf = audioBuffer;
-              if (buf.sampleRate !== state.track.sampleRate) {
-                buf = await resampleBuffer(buf, state.track.sampleRate);
-              }
-              stopPlayback();
-              const merged = concatenateBuffers(ctx, state.track.buffer, buf);
-              dispatch({
-                type: "APPLY_BUFFER",
-                payload: { buffer: merged, label: "Append: mic recording" },
-              });
-            } else {
-              dispatch({
-                type: "LOAD_TRACK",
-                payload: { name: "Recording.webm", buffer: audioBuffer },
-              });
-            }
-          } catch {
-            dispatch({ type: "SET_PROCESSING", payload: false });
-            setErrorMessage("Could not decode the recording. Please try again.");
-          }
-        };
-
-        recorder.start(100); // collect data every 100ms
-        setIsRecording(true);
-
-        // Timer for elapsed display
-        const startMs = Date.now();
-        recordTimerRef.current = setInterval(() => {
-          setRecordingTime((Date.now() - startMs) / 1000);
-        }, 100);
-      } catch {
-        setErrorMessage(
-          "Could not access microphone. Check that you've granted permission and that a mic is connected."
-        );
-      }
-    },
-    [getAudioContext, state.track, stopPlayback]
-  );
-
-  const stopRecording = useCallback(() => {
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
-      mediaRecorderRef.current.stop();
-    }
-  }, []);
-
-  const startPlayback = useCallback(
-    (fromPosition?: number) => {
-      if (!state.track) return;
-      const ctx = getAudioContext();
-      if (ctx.state === "suspended") ctx.resume();
-
-      // Stop any existing playback
-      if (sourceNodeRef.current) {
-        sourceNodeRef.current.onended = null;
-        try { sourceNodeRef.current.stop(); } catch { /* noop */ }
-      }
-
-      const source = ctx.createBufferSource();
-      source.buffer = state.track.buffer;
-
-      const gain = ctx.createGain();
-      gain.gain.value = state.track.muted ? 0 : state.track.gain;
-      gainNodeRef.current = gain;
-
-      source.connect(gain).connect(ctx.destination);
-
-      const offset = fromPosition ?? state.playheadPosition;
-      playbackOffsetRef.current = offset;
-      playbackStartTimeRef.current = ctx.currentTime;
-
-      // If selection exists, play only the selection
-      const selStart = state.selection?.start;
-      const selEnd = state.selection?.end;
-      if (selStart !== undefined && selEnd !== undefined && selEnd > selStart) {
-        source.start(0, selStart, selEnd - selStart);
-        playbackOffsetRef.current = selStart;
-      } else {
-        source.start(0, offset);
-      }
-
-      sourceNodeRef.current = source;
-      dispatch({ type: "SET_PLAYBACK_STATUS", payload: "playing" });
-
-      // Animate playhead
-      const loopStartPos = selStart ?? 0;
-      const tick = () => {
-        const elapsed = ctx.currentTime - playbackStartTimeRef.current;
-        const currentPos = playbackOffsetRef.current + elapsed;
-        const endPos = selEnd ?? state.track!.duration;
-        if (currentPos >= endPos) {
-          if (isLoopingRef.current) {
-            // Restart from loop start
-            dispatch({ type: "SET_PLAYHEAD", payload: loopStartPos });
-            startPlaybackRef.current?.(loopStartPos);
-            return;
-          }
-          dispatch({ type: "SET_PLAYHEAD", payload: endPos });
-          stopPlayback();
-          return;
-        }
-        dispatch({ type: "SET_PLAYHEAD", payload: currentPos });
-        animFrameRef.current = requestAnimationFrame(tick);
-      };
-      animFrameRef.current = requestAnimationFrame(tick);
-
-      source.onended = () => {
-        // Only treat as stop if not looping (loop restarts via tick)
-        if (!isLoopingRef.current) {
-          cancelAnimationFrame(animFrameRef.current);
-          dispatch({ type: "SET_PLAYBACK_STATUS", payload: "idle" });
-          sourceNodeRef.current = null;
-        }
-      };
-    },
-    [state.track, state.playheadPosition, state.selection, getAudioContext, stopPlayback]
-  );
-
-  // Keep ref in sync for loop callbacks
-  startPlaybackRef.current = startPlayback;
-
-  const togglePlayback = useCallback(() => {
-    if (state.playbackStatus === "playing") {
-      // Pause: capture position
-      const ctx = audioContextRef.current;
-      if (ctx) {
-        const elapsed = ctx.currentTime - playbackStartTimeRef.current;
-        const pos = playbackOffsetRef.current + elapsed;
-        dispatch({ type: "SET_PLAYHEAD", payload: pos });
-      }
-      stopPlayback();
-      dispatch({ type: "SET_PLAYBACK_STATUS", payload: "paused" });
-    } else {
-      startPlayback();
-    }
-  }, [state.playbackStatus, startPlayback, stopPlayback]);
-
-  // --- Editing operations ---
-  const hasSelection = state.selection !== null;
-
-  const handleTrim = useCallback(() => {
-    if (!state.track || !state.selection) return;
-    stopPlayback();
-    const ctx = getAudioContext();
-    const newBuffer = trimToSelection(
-      ctx,
-      state.track.buffer,
-      state.selection.start,
-      state.selection.end
-    );
-    dispatch({
-      type: "APPLY_BUFFER",
-      payload: { buffer: newBuffer, label: "Trim to selection" },
-    });
-    dispatch({ type: "SET_SELECTION", payload: null });
-    dispatch({ type: "SET_PLAYHEAD", payload: 0 });
-    dispatch({ type: "SET_SCROLL_OFFSET", payload: 0 });
-  }, [state.track, state.selection, getAudioContext, stopPlayback]);
-
-  const handleDelete = useCallback(() => {
-    if (!state.track || !state.selection) return;
-    stopPlayback();
-    const ctx = getAudioContext();
-    const newBuffer = deleteSelection(
-      ctx,
-      state.track.buffer,
-      state.selection.start,
-      state.selection.end
-    );
-    dispatch({
-      type: "APPLY_BUFFER",
-      payload: { buffer: newBuffer, label: "Delete selection" },
-    });
-    dispatch({ type: "SET_PLAYHEAD", payload: state.selection.start });
-    dispatch({ type: "SET_SELECTION", payload: null });
-  }, [state.track, state.selection, getAudioContext, stopPlayback]);
-
-  const handleSilence = useCallback(() => {
-    if (!state.track || !state.selection) return;
-    stopPlayback();
-    const ctx = getAudioContext();
-    const newBuffer = silenceSelection(
-      ctx,
-      state.track.buffer,
-      state.selection.start,
-      state.selection.end
-    );
-    dispatch({
-      type: "APPLY_BUFFER",
-      payload: { buffer: newBuffer, label: "Silence selection" },
-    });
-  }, [state.track, state.selection, getAudioContext, stopPlayback]);
-
-  // Update gain in real time
+  // Move the playhead while the track plays, and keep it in view.
   useEffect(() => {
-    if (gainNodeRef.current && state.track) {
-      gainNodeRef.current.gain.value = state.track.muted
-        ? 0
-        : state.track.gain;
-    }
-  }, [state.track?.muted, state.track?.gain]);
-
-  // Keyboard shortcuts
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
-      )
-        return;
-
-      if (e.key === " ") {
-        e.preventDefault();
-        togglePlayback();
-      } else if (e.key === "z" && (e.ctrlKey || e.metaKey) && !e.shiftKey) {
-        e.preventDefault();
-        dispatch({ type: "UNDO" });
-      } else if (
-        (e.key === "y" && (e.ctrlKey || e.metaKey)) ||
-        (e.key === "z" && (e.ctrlKey || e.metaKey) && e.shiftKey)
-      ) {
-        e.preventDefault();
-        dispatch({ type: "REDO" });
-      } else if (e.key === "Delete" || e.key === "Backspace") {
-        e.preventDefault();
-        handleDelete();
-      } else if (e.key === "t" && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault();
-        handleTrim();
-      } else if (e.key === "l" && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault();
-        dispatch({ type: "TOGGLE_LOOP" });
+    if (playing !== "track") return;
+    let frame = 0;
+    const tick = () => {
+      const at = player.position();
+      if (at !== null) {
+        setPlayhead(at);
+        setView((now) => followView(now, at, duration));
       }
+      frame = requestAnimationFrame(tick);
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [togglePlayback, handleDelete, handleTrim]);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, player, duration]);
 
-  // Persist export preferences
-  useEffect(() => {
-    savePrefs({
-      exportFormat: state.exportFormat,
-      exportBitrate: state.exportBitrate,
+  /* ---------- playback ---------- */
+
+  const playFrom = (from: number, region: Region, looped = loop) => {
+    if (!doc) return;
+    setPlayhead(from);
+    setPlaying("track");
+    player.play(doc.clip, region, from, looped, () => {
+      setPlaying("no");
+      dispatch({ type: "cursor", time: region.start });
     });
-  }, [state.exportFormat, state.exportBitrate]);
-
-  // Warn before leaving with unsaved edits
-  useEffect(() => {
-    if (!state.track || state.undoStack.length === 0) return;
-    const handler = (e: BeforeUnloadEvent) => {
-      e.preventDefault();
-    };
-    window.addEventListener("beforeunload", handler);
-    return () => window.removeEventListener("beforeunload", handler);
-  }, [state.track, state.undoStack.length]);
-
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      cancelAnimationFrame(animFrameRef.current);
-      if (sourceNodeRef.current) {
-        try { sourceNodeRef.current.stop(); } catch { /* noop */ }
-      }
-      if (audioContextRef.current) {
-        audioContextRef.current.close();
-      }
-      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
-        mediaRecorderRef.current.stop();
-      }
-      if (recordStreamRef.current) {
-        recordStreamRef.current.getTracks().forEach((t) => t.stop());
-      }
-      if (recordTimerRef.current) {
-        clearInterval(recordTimerRef.current);
-      }
-    };
-  }, []);
-
-  const formatTime = (seconds: number): string => {
-    const m = Math.floor(seconds / 60);
-    const s = Math.floor(seconds % 60);
-    const ms = Math.floor((seconds % 1) * 100);
-    return `${m}:${s.toString().padStart(2, "0")}.${ms.toString().padStart(2, "0")}`;
   };
 
-  const errorBanner = errorMessage ? (
-    <div className="mb-3 flex items-start gap-2 rounded-lg border border-pink-500/50 bg-pink-500/10 px-3 py-2 text-sm text-pink-400">
-      <AlertCircle className="mt-0.5 size-4 shrink-0" />
-      <span className="flex-1">{errorMessage}</span>
-      <button
-        type="button"
-        onClick={() => setErrorMessage(null)}
-        className="text-pink-400 hover:text-pink-300"
-        aria-label="Dismiss error"
-      >
-        ×
-      </button>
-    </div>
-  ) : null;
+  const halt = (keepPosition = true) => {
+    const at = player.position();
+    if (playing === "track" && keepPosition && at !== null) dispatch({ type: "cursor", time: at });
+    player.stop();
+    setPlaying("no");
+  };
 
-  // No track loaded — show drop zone or recording UI
-  if (!state.track) {
-    if (isRecording) {
-      return (
-        <div className="flex min-h-[400px] flex-col items-center justify-center rounded-lg border-2 border-dashed border-pink-500/50 bg-card">
-          <CircleDot className="mb-4 size-12 animate-pulse text-pink-500" />
-          <p className="text-lg font-medium">Recording...</p>
-          <p className="mt-1 font-mono text-2xl text-pink-500">
-            {formatTime(recordingTime)}
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-4 border-pink-500 text-pink-500 hover:bg-pink-500/10"
-            onClick={stopRecording}
-          >
-            <Square className="mr-1.5 size-3.5" />
-            Stop Recording
-          </Button>
-        </div>
-      );
+  const togglePlay = () => {
+    if (!doc) return;
+    if (playing === "track") {
+      halt();
+      return;
     }
+    const range = playRange(doc.clip, selection, doc.cursor);
+    playFrom(range.from, range.region);
+  };
 
+  const seek = (time: number) => {
+    dispatch({ type: "cursor", time });
+    if (playing === "track") playFrom(time, { start: 0, end: duration });
+  };
+
+  const goToStart = () => {
+    halt(false);
+    dispatch({ type: "cursor", time: 0 });
+    setView((now) => clampView({ ...now, start: 0 }, duration));
+  };
+
+  const toggleLoop = () => {
+    setLoop(!loop);
+    if (playing === "track") {
+      const at = player.position() ?? 0;
+      const region = selection ?? { start: 0, end: duration };
+      playFrom(at >= region.start && at < region.end ? at : region.start, region, !loop);
+    }
+  };
+
+  /* ---------- opening and adding ---------- */
+
+  const decode = async (file: Blob): Promise<Clip> =>
+    fromAudioBuffer(await player.getContext().decodeAudioData(await file.arrayBuffer()));
+
+  const open = async (file: Blob, name: string) => {
+    halt(false);
+    setError(null);
+    setBusy(`Opening ${name}`);
+    const turn = ++openCount.current;
+    try {
+      const clip = await decode(file);
+      if (turn !== openCount.current) return;
+      dispatch({ type: "open", name, clip });
+      setDocKey(turn);
+      setView({ start: 0, span: clipDuration(clip) });
+    } catch {
+      setError(
+        `${name} couldn't be opened. The browser can read MP3, WAV, M4A, OGG, FLAC and WebM; if it's another kind, convert it first, or check that the file plays elsewhere.`,
+      );
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const commit = (clip: Clip, label: string, nextSelection: Region | null, cursor: number) => {
+    halt(false);
+    dispatch({ type: "edit", clip, label, selection: nextSelection, cursor });
+    const next = clipDuration(clip);
+    // Stay zoomed in where possible, but show everything if everything was showing.
+    setView((now) => (now.span >= duration * 0.999 ? { start: 0, span: next } : clampView(now, next)));
+  };
+
+  const append = async (file: Blob, name: string) => {
+    if (!doc) return;
+    setError(null);
+    setBusy(`Adding ${name}`);
+    try {
+      const added = await resampleClip(await decode(file), doc.clip.sampleRate);
+      const region = { start: duration, end: duration + clipDuration(added) };
+      commit(spliceClip(doc.clip, { start: duration, end: duration }, added), `Add ${name}`, region, duration);
+    } catch {
+      setError(`${name} couldn't be added. Check that the file plays elsewhere, or convert it to MP3 or WAV first.`);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const mic = useMicRecorder((blob) => {
+    if (doc) void append(blob, "recording");
+    else void open(blob, "Recording");
+  });
+
+  const startMic = async () => {
+    halt();
+    setError(null);
+    try {
+      await mic.start();
+    } catch (problem) {
+      setError(problem instanceof Error ? problem.message : "The microphone couldn't be opened.");
+    }
+  };
+
+  /* ---------- editing ---------- */
+
+  const locked = busy !== null || mic.recording !== null;
+
+  const keepSelection = () => {
+    if (doc && selection) {
+      commit(sliceClip(doc.clip, selection), "Trim", null, 0);
+      setView({ start: 0, span: selection.end - selection.start });
+    }
+  };
+  const cannotRemove = () => {
+    if (!selection || selection.end - selection.start < duration - 0.001) return false;
+    setError("That would remove the whole track. Select a smaller part, or open another file.");
+    return true;
+  };
+  const remove = (label = "Delete") => {
+    if (doc && selection && !cannotRemove()) commit(spliceClip(doc.clip, selection, null), label, null, selection.start);
+  };
+  const silence = () => {
+    if (doc && selection) commit(silenceRegion(doc.clip, selection), "Silence", selection, selection.start);
+  };
+  const copy = () => {
+    if (doc && selection) setClipboard(sliceClip(doc.clip, selection));
+  };
+  const cut = () => {
+    if (!selection || cannotRemove()) return;
+    copy();
+    remove("Cut");
+  };
+  const paste = async () => {
+    if (!doc || !clipboard) return;
+    const at = selection ?? { start: position, end: position };
+    const added = await resampleClip(clipboard, doc.clip.sampleRate);
+    commit(spliceClip(doc.clip, at, added), "Paste", { start: at.start, end: at.start + clipDuration(added) }, at.start);
+  };
+  const step = (type: "undo" | "redo") => {
+    if (!doc || (type === "undo" ? doc.undo : doc.redo).length === 0) return;
+    halt(false);
+    dispatch({ type });
+    const entry = (type === "undo" ? doc.undo : doc.redo).at(-1);
+    if (entry) setView({ start: 0, span: clipDuration(entry.clip) });
+  };
+
+  const withEffect = async (effect: Effect, deliver: (clip: Clip, region: Region) => void) => {
+    if (!doc) return;
+    halt(false);
+    setError(null);
+    setBusy("Working on the effect");
+    // Let the progress bar appear before the heavy work starts.
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    try {
+      const result = await applyEffect(doc.clip, selection, effect);
+      deliver(result.clip, result.region);
+    } catch {
+      setError("The effect couldn't be applied, probably because the track is too long for this browser's memory. Select a shorter part and try again.");
+    } finally {
+      setBusy(null);
+    }
+  };
+  const preview = (effect: Effect) =>
+    void withEffect(effect, (clip, region) => {
+      setPlaying("preview");
+      player.play(clip, region, region.start, false, () => setPlaying("no"));
+    });
+  const apply = (effect: Effect, label: string) =>
+    void withEffect(effect, (clip, region) => commit(clip, label, selection ? region : null, region.start));
+
+  const zoom = (factor: number) => {
+    const visible = position >= view.start && position <= view.start + view.span;
+    const anchor = selection ? (selection.start + selection.end) / 2 : visible ? position : view.start + view.span / 2;
+    setView(zoomView(view, factor, anchor, duration));
+  };
+  const select = (next: Region | null) => {
+    if (playing === "track") halt();
+    dispatch({ type: "select", selection: next });
+    if (next) dispatch({ type: "cursor", time: next.start });
+  };
+
+  /* ---------- keyboard ---------- */
+
+  const keysRef = useRef<(event: KeyboardEvent) => void>(() => undefined);
+  useEffect(() => {
+    keysRef.current = (event) => {
+      if (!doc || locked) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest("input, textarea, select, [contenteditable], [role=dialog], [role=listbox]")) return;
+      const command = event.metaKey || event.ctrlKey;
+      const key = event.key.toLowerCase();
+      // Space and Enter belong to a focused button.
+      if (!command && (key === " " || key === "enter") && target?.closest("button, a, summary, [role=switch]")) return;
+      if (command && key === "c" && window.getSelection()?.toString()) return;
+
+      const actions: Record<string, () => void> = command
+        ? {
+            z: () => step(event.shiftKey ? "redo" : "undo"),
+            y: () => step("redo"),
+            x: cut,
+            c: copy,
+            v: () => void paste(),
+            a: () => select({ start: 0, end: duration }),
+          }
+        : {
+            " ": togglePlay,
+            t: keepSelection,
+            delete: () => remove(),
+            backspace: () => remove(),
+            s: silence,
+            l: toggleLoop,
+            "+": () => zoom(1.5),
+            "=": () => zoom(1.5),
+            "-": () => zoom(1 / 1.5),
+            "0": () => setView({ start: 0, span: duration }),
+            home: goToStart,
+            escape: () => select(null),
+            arrowleft: () => seek(position - (event.shiftKey ? 1 : 0.1)),
+            arrowright: () => seek(position + (event.shiftKey ? 1 : 0.1)),
+          };
+      if (event.altKey || !Object.hasOwn(actions, key)) return;
+      event.preventDefault();
+      actions[key]();
+    };
+  });
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => keysRef.current(event);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const updatePrefs = (next: AudioPrefs) => {
+    setPrefs(next);
+    savePrefs(next);
+  };
+
+  const micPanel = mic.recording && (
+    <div className="flex flex-wrap items-center gap-4 rounded-lg border border-pink-500/40 bg-pink-500/10 p-3">
+      <span className="font-heading text-xl font-semibold tabular-nums" role="timer">
+        {formatTime(mic.seconds, 1)}
+      </span>
+      <div className="min-w-32 flex-1">
+        <MicMeter stream={mic.recording.stream} />
+      </div>
+      <Button variant="outline" onClick={mic.cancel}>
+        Discard
+      </Button>
+      <Button onClick={mic.stop}>
+        <Square className="fill-current" /> Finish recording
+      </Button>
+    </div>
+  );
+  const messages = (error || busy || mic.recording) && (
+    <div className="space-y-3">
+      {error && <Notice tone="error">{error}</Notice>}
+      {busy && <ProgressBar label={busy} />}
+      {micPanel}
+    </div>
+  );
+
+  if (!doc) {
     return (
       <>
-      {errorBanner}
-      <div
-        onDrop={handleDrop}
-        onDragOver={handleDragOver}
-        className="flex min-h-[400px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-border bg-card transition-colors hover:border-brand/50 hover:bg-muted/30"
-        onClick={() => fileInputRef.current?.click()}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            fileInputRef.current?.click();
-          }
-        }}
-      >
-        <Upload className="mb-4 size-12 text-muted-foreground" />
-        <p className="text-lg font-medium">
-          {state.isProcessing ? "Decoding audio..." : "Drop an audio file here"}
-        </p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          or click to browse — MP3, WAV, OGG, AAC, FLAC, WebM
-        </p>
-        <Button
-          variant="outline"
-          size="sm"
-          className="mt-4"
-          onClick={(e) => {
-            e.stopPropagation();
-            startRecording("new");
-          }}
-        >
-          <Mic className="mr-1.5 size-3.5" />
-          Record from Microphone
-        </Button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept={IMPORT_ACCEPT}
-          onChange={handleFileInputChange}
-          className="hidden"
-        />
-      </div>
-      <ToolGuide sections={AUDIO_GUIDE_SECTIONS} />
-    </>
+        <Workspace className="space-y-4 p-4 sm:p-5">
+          {messages}
+          <FileUpload
+            accept={IMPORT_ACCEPT}
+            maxSizeMB={MAX_FILE_MB}
+            title="Drop an audio file here, or click to choose"
+            hint={`MP3, WAV, M4A, OGG, FLAC or WebM, up to ${MAX_FILE_MB} MB`}
+            onFiles={([file]) => void open(file, file.name)}
+          />
+          {!mic.recording && (
+            <div className="text-center">
+              <Button variant="outline" disabled={locked} onClick={() => void startMic()}>
+                <Mic /> Record from the microphone
+              </Button>
+            </div>
+          )}
+        </Workspace>
+        <ToolGuide sections={GUIDE_SECTIONS} />
+      </>
     );
   }
 
-  // Track loaded — show editor
+  const undoLabel = doc.undo.at(-1)?.label;
+  const redoLabel = doc.redo.at(-1)?.label;
+  const need = "Drag over the waveform first";
+
   return (
     <>
-    {errorBanner}
-    <div className="flex flex-col gap-3 rounded-lg border border-border bg-card">
-      {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-1 border-b border-border px-3 py-2">
-        {/* File */}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => fileInputRef.current?.click()}
-          title="Open file"
-        >
-          <Upload className="size-4" />
-        </Button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept={IMPORT_ACCEPT}
-          onChange={handleFileInputChange}
-          className="hidden"
-        />
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => appendInputRef.current?.click()}
-          title="Append audio file"
-          disabled={state.isProcessing}
-        >
-          <FilePlus className="size-4" />
-        </Button>
-        <input
-          ref={appendInputRef}
-          type="file"
-          accept={IMPORT_ACCEPT}
-          onChange={handleAppendInputChange}
-          className="hidden"
-        />
-        {isRecording ? (
+      <Workspace>
+        <WorkspaceBar>
+          <p className="mr-auto min-w-0 truncate text-sm font-medium" title={doc.name}>
+            {doc.name}
+            <span className="ml-2 font-normal text-muted-foreground">
+              {doc.clip.channels.length === 1 ? "Mono" : "Stereo"}, {doc.clip.sampleRate / 1000} kHz
+            </span>
+          </p>
           <Button
-            variant="ghost"
-            size="sm"
-            onClick={stopRecording}
-            title={`Stop recording (${formatTime(recordingTime)})`}
-            className="text-pink-500"
+            variant="outline"
+            size="icon"
+            aria-label={undoLabel ? `Undo ${undoLabel}` : "Undo"}
+            title={undoLabel ? `Undo: ${undoLabel}` : "Undo"}
+            disabled={!undoLabel || locked}
+            onClick={() => step("undo")}
           >
-            <CircleDot className="size-4 animate-pulse" />
-            <span className="ml-1 font-mono text-xs">{formatTime(recordingTime)}</span>
+            <Undo2 />
           </Button>
-        ) : (
           <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => startRecording("append")}
-            title="Record from microphone (append)"
-            disabled={state.isProcessing}
+            variant="outline"
+            size="icon"
+            aria-label={redoLabel ? `Redo ${redoLabel}` : "Redo"}
+            title={redoLabel ? `Redo: ${redoLabel}` : "Redo"}
+            disabled={!redoLabel || locked}
+            onClick={() => step("redo")}
           >
-            <Mic className="size-4" />
+            <Redo2 />
           </Button>
-        )}
-
-        <Separator orientation="vertical" className="mx-1 h-6" />
-
-        {/* Undo / Redo */}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => dispatch({ type: "UNDO" })}
-          disabled={state.undoStack.length === 0}
-          title="Undo (Ctrl+Z)"
-        >
-          <Undo2 className="size-4" />
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => dispatch({ type: "REDO" })}
-          disabled={state.redoStack.length === 0}
-          title="Redo (Ctrl+Y)"
-        >
-          <Redo2 className="size-4" />
-        </Button>
-
-        <Separator orientation="vertical" className="mx-1 h-6" />
-
-        {/* Edit operations */}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleTrim}
-          disabled={!hasSelection}
-          title="Trim to selection (T)"
-        >
-          <Crop className="size-4" />
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleDelete}
-          disabled={!hasSelection}
-          title="Delete selection (Del)"
-        >
-          <Trash2 className="size-4" />
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleSilence}
-          disabled={!hasSelection}
-          title="Silence selection"
-        >
-          <VolumeOff className="size-4" />
-        </Button>
-
-        <Separator orientation="vertical" className="mx-1 h-6" />
-
-        {/* Transport */}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            stopPlayback();
-            dispatch({ type: "SET_PLAYHEAD", payload: 0 });
-          }}
-          title="Go to start"
-        >
-          <SkipBack className="size-4" />
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={togglePlayback}
-          title="Play/Pause (Space)"
-        >
-          {state.playbackStatus === "playing" ? (
-            <Pause className="size-4" />
-          ) : (
-            <Play className="size-4" />
-          )}
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            stopPlayback();
-            dispatch({ type: "SET_PLAYHEAD", payload: 0 });
-          }}
-          title="Stop"
-        >
-          <Square className="size-4" />
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => dispatch({ type: "TOGGLE_LOOP" })}
-          title={state.isLooping ? "Disable loop (L)" : "Enable loop (L)"}
-          className={state.isLooping ? "text-brand" : ""}
-        >
-          <Repeat className="size-4" />
-        </Button>
-
-        <Separator orientation="vertical" className="mx-1 h-6" />
-
-        {/* Mute / Volume */}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => dispatch({ type: "TOGGLE_MUTE" })}
-          title={state.track.muted ? "Unmute" : "Mute"}
-        >
-          {state.track.muted ? (
-            <VolumeX className="size-4" />
-          ) : (
-            <Volume2 className="size-4" />
-          )}
-        </Button>
-
-        <Separator orientation="vertical" className="mx-1 h-6" />
-
-        {/* Zoom */}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleZoomOut}
-          title="Zoom out (-)"
-        >
-          <ZoomOut className="size-4" />
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleZoomIn}
-          title="Zoom in (+)"
-        >
-          <ZoomIn className="size-4" />
-        </Button>
-
-      </div>
-
-      {/* Time display — fixed second row so it never causes layout shift */}
-      <div className="flex items-center gap-4 border-b border-border px-3 pb-2 text-xs font-mono text-muted-foreground">
-        <span>{formatTime(state.playheadPosition)} / {formatTime(state.track.duration)}</span>
-        <span className="text-muted-foreground/50">
-          {state.selection
-            ? `Sel: ${formatTime(state.selection.start)} – ${formatTime(state.selection.end)}`
-            : "No selection"}
-        </span>
-      </div>
-
-      {/* Waveform area */}
-      <div className="px-3 pb-3">
-        <Waveform
-          buffer={state.track.buffer}
-          zoom={state.zoom}
-          scrollOffset={state.scrollOffset}
-          playheadPosition={state.playheadPosition}
-          selection={state.selection}
-          onSelectionChange={(sel) =>
-            dispatch({ type: "SET_SELECTION", payload: sel })
-          }
-          onPlayheadChange={(pos) => {
-            if (state.playbackStatus === "playing") stopPlayback();
-            dispatch({ type: "SET_PLAYHEAD", payload: pos });
-          }}
-          onScrollOffsetChange={(offset) =>
-            dispatch({ type: "SET_SCROLL_OFFSET", payload: offset })
-          }
-          onZoomChange={(z) => dispatch({ type: "SET_ZOOM", payload: z })}
-        />
-
-        {/* Effects panel */}
-        <div className="mt-2">
-          <EffectsPanel
-            buffer={state.track.buffer}
-            selection={state.selection}
-            audioContext={getAudioContext()}
-            onApply={(buffer, label) => {
-              stopPlayback();
-              dispatch({
-                type: "APPLY_BUFFER",
-                payload: { buffer, label },
-              });
+          <Button variant="outline" disabled={locked} onClick={() => addInputRef.current?.click()} title="Join another file to the end">
+            <Plus /> Add audio
+          </Button>
+          <input
+            ref={addInputRef}
+            type="file"
+            accept={IMPORT_ACCEPT}
+            aria-label="Audio file to add"
+            className="hidden"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (file) void append(file, file.name);
             }}
-            onProcessingChange={(value) =>
-              dispatch({ type: "SET_PROCESSING", payload: value })
-            }
-            disabled={state.isProcessing}
           />
-        </div>
+          <Button variant="outline" disabled={locked} onClick={() => void startMic()} title="Record and join to the end">
+            <Mic /> Record
+          </Button>
+          <ConfirmButton
+            variant="ghost"
+            disabled={locked}
+            when={doc.dirty}
+            title="Close this track?"
+            description="Changes you haven't downloaded will be lost."
+            confirmLabel="Close track"
+            onConfirm={() => {
+              halt(false);
+              setError(null);
+              dispatch({ type: "close" });
+            }}
+          >
+            <FolderOpen /> Open another
+          </ConfirmButton>
+        </WorkspaceBar>
+        <WorkspaceSplit
+          aside={
+            <>
+              <ExportPanel
+                key={docKey}
+                clip={doc.clip}
+                selection={selection}
+                name={doc.name}
+                prefs={prefs}
+                onPrefs={updatePrefs}
+                onSaved={() => dispatch({ type: "saved" })}
+              />
+              <details className="border-t border-border pt-4 text-sm" open>
+                <summary className="cursor-pointer font-medium marker:text-brand">Keyboard shortcuts</summary>
+                <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 text-muted-foreground">
+                  {SHORTCUTS.map(([keys, action]) => (
+                    <div key={keys} className="contents">
+                      <dt>{action}</dt>
+                      <dd>
+                        <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-sans text-xs text-foreground">{keys}</kbd>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            </>
+          }
+        >
+          <div className="space-y-4">
+            {messages}
+            <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Edit">
+              <Button variant={selection ? "default" : "outline"} disabled={!selection || locked} title={selection ? "Keep only the selection (T)" : need} onClick={keepSelection}>
+                <Crop /> Trim to selection
+              </Button>
+              <Button variant="outline" disabled={!selection || locked} title={selection ? "Delete the selection (Delete)" : need} onClick={() => remove()}>
+                <Trash2 /> Delete
+              </Button>
+              <Button variant="outline" disabled={!selection || locked} title={selection ? "Silence the selection (S)" : need} onClick={silence}>
+                <VolumeX /> Silence
+              </Button>
+              <Button variant="ghost" size="icon" aria-label="Cut" title="Cut" disabled={!selection || locked} onClick={cut}>
+                <Scissors />
+              </Button>
+              <Button variant="ghost" size="icon" aria-label="Copy" title="Copy" disabled={!selection || locked} onClick={copy}>
+                <Copy />
+              </Button>
+              <Button variant="ghost" size="icon" aria-label="Paste" title="Paste at the playhead" disabled={!clipboard || locked} onClick={() => void paste()}>
+                <ClipboardPaste />
+              </Button>
+              <span className="ml-auto flex items-center gap-1">
+                <Button variant="ghost" size="icon" aria-label="Zoom out" title="Zoom out (-)" onClick={() => zoom(1 / 1.5)}>
+                  <ZoomOut />
+                </Button>
+                <Button variant="ghost" size="icon" aria-label="Zoom in" title="Zoom in (+)" onClick={() => zoom(1.5)}>
+                  <ZoomIn />
+                </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => setView(selection && view.span >= duration * 0.999 ? viewRegion(selection, duration) : { start: 0, span: duration })}
+                  title="Show everything (0)"
+                >
+                  <Maximize2 /> {selection && view.span >= duration * 0.999 ? "Zoom to selection" : "Fit"}
+                </Button>
+              </span>
+            </div>
 
-        {/* Export panel */}
-        <div className="mt-2">
-          <ExportPanel
-            buffer={state.track.buffer}
-            trackName={state.track.name}
-            format={state.exportFormat}
-            bitrate={state.exportBitrate}
-            onFormatChange={(f) =>
-              dispatch({ type: "SET_EXPORT_FORMAT", payload: f })
-            }
-            onBitrateChange={(b) =>
-              dispatch({ type: "SET_EXPORT_BITRATE", payload: b })
-            }
-          />
-        </div>
+            <Waveform
+              clip={doc.clip}
+              view={view}
+              selection={selection}
+              playhead={position}
+              onView={setView}
+              onSelect={select}
+              onSeek={seek}
+            />
 
-        {/* Track info bar */}
-        <div className="mt-2 flex items-center gap-4 text-xs text-muted-foreground">
-          <span className="font-medium text-foreground">
-            {state.track.name}
-          </span>
-          <span>
-            {state.track.channels === 1 ? "Mono" : "Stereo"}
-          </span>
-          <span>{state.track.sampleRate} Hz</span>
-          <span>{formatTime(state.track.duration)}</span>
-          <span>Zoom: {Math.round(state.zoom)}px/s</span>
-        </div>
-      </div>
-    </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <div className="flex items-center gap-1">
+                <Button variant="ghost" size="icon" aria-label="Go to start" title="Go to start (Home)" onClick={goToStart}>
+                  <SkipBack />
+                </Button>
+                <Button size="lg" variant="secondary" className="min-w-24" onClick={togglePlay} disabled={locked}>
+                  {playing === "track" ? <Pause /> : <Play />}
+                  {playing === "track" ? "Pause" : "Play"}
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Loop"
+                  title="Loop (L)"
+                  aria-pressed={loop}
+                  onClick={toggleLoop}
+                  className={loop ? "bg-brand/12 text-brand" : ""}
+                >
+                  <Repeat />
+                </Button>
+              </div>
+              <span className="text-sm tabular-nums" data-testid="time">
+                {formatTime(position)} <span className="text-muted-foreground">of {formatTime(duration)}</span>
+              </span>
+              <span className="flex w-32 items-center gap-2" title="Listening volume. Doesn't change the file.">
+                <Volume2 className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <Slider
+                  aria-label="Listening volume"
+                  min={0}
+                  max={100}
+                  value={volume}
+                  onValueChange={(value) => {
+                    setVolume(value);
+                    player.setVolume((value / 100) ** 2);
+                  }}
+                />
+              </span>
+              <span className="flex flex-wrap items-center gap-3 sm:ml-auto">
+                {selection ? (
+                  <>
+                    <TimeField
+                      label="From"
+                      value={selection.start}
+                      onChange={(start) => select({ start: Math.min(start, selection.end - 0.01), end: selection.end })}
+                    />
+                    <TimeField
+                      label="to"
+                      value={selection.end}
+                      onChange={(end) => select({ start: selection.start, end: Math.max(end, selection.start + 0.01) })}
+                    />
+                    <span className="text-sm text-muted-foreground tabular-nums">{formatTime(selection.end - selection.start)} long</span>
+                  </>
+                ) : (
+                  <span className="text-sm text-muted-foreground">Drag over the waveform to select a part.</span>
+                )}
+              </span>
+            </div>
 
-    <ToolGuide sections={AUDIO_GUIDE_SECTIONS} />
-  </>
+            <EffectsPanel
+              target={selection ? "the selection" : "the whole track"}
+              busy={locked}
+              previewing={playing === "preview"}
+              onPreview={preview}
+              onStopPreview={() => {
+                if (playing === "preview") halt(false);
+              }}
+              onApply={apply}
+            />
+          </div>
+        </WorkspaceSplit>
+      </Workspace>
+      <ToolGuide sections={GUIDE_SECTIONS} />
+    </>
   );
 }

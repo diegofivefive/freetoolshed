@@ -21,7 +21,7 @@ export default function UnitConverterPage() {
   return (
     <ToolPage
       slug="unit-converter"
-      title="Free Unit Converter"
+      title="Free unit converter"
       intro={`Convert between ${UNIT_COUNT} units, from feet and pounds to torque and viscosity. Type a value the way you'd write it.`}
       tool={<UnitConverterLoader />}
       jsonLd={[

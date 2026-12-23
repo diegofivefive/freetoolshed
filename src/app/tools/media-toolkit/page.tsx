@@ -45,7 +45,7 @@ export default function MediaToolkitPage() {
       <header className="flex items-start gap-4">
         <ToolIcon icon="Clapperboard" category="media" size="lg" className="hidden sm:inline-flex" />
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Free Media Toolkit</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Free media toolkit</h1>
           <p className="mt-1 max-w-3xl text-muted-foreground">
             Ten small tools for audio, video and images, each made for one job. Files are processed in your browser and never uploaded.
           </p>

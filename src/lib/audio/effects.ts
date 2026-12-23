@@ -1,252 +1,7 @@
-/**
- * Audio effects — all operate on AudioBuffer and return a new buffer.
- * When a Selection is provided, only the selected region is affected.
- */
+import { clipDuration, clipLength, fromAudioBuffer, render, sliceClip, spliceClip, toAudioBuffer } from "./clip";
+import { fft } from "./fft";
+import type { Clip, Region } from "./types";
 
-interface Region {
-  startSample: number;
-  endSample: number;
-}
-
-function getRegion(
-  buffer: AudioBuffer,
-  startTime?: number,
-  endTime?: number
-): Region {
-  const sr = buffer.sampleRate;
-  return {
-    startSample: startTime !== undefined ? Math.floor(startTime * sr) : 0,
-    endSample:
-      endTime !== undefined
-        ? Math.min(Math.floor(endTime * sr), buffer.length)
-        : buffer.length,
-  };
-}
-
-function cloneBuffer(ctx: AudioContext, source: AudioBuffer): AudioBuffer {
-  const buf = ctx.createBuffer(
-    source.numberOfChannels,
-    source.length,
-    source.sampleRate
-  );
-  for (let ch = 0; ch < source.numberOfChannels; ch++) {
-    buf.getChannelData(ch).set(source.getChannelData(ch));
-  }
-  return buf;
-}
-
-/** Linear fade in over the region */
-export function fadeIn(
-  ctx: AudioContext,
-  source: AudioBuffer,
-  startTime?: number,
-  endTime?: number
-): AudioBuffer {
-  const buf = cloneBuffer(ctx, source);
-  const { startSample, endSample } = getRegion(buf, startTime, endTime);
-  const len = endSample - startSample;
-  if (len <= 0) return buf;
-
-  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
-    const data = buf.getChannelData(ch);
-    for (let i = 0; i < len; i++) {
-      data[startSample + i] *= i / len;
-    }
-  }
-  return buf;
-}
-
-/** Linear fade out over the region */
-export function fadeOut(
-  ctx: AudioContext,
-  source: AudioBuffer,
-  startTime?: number,
-  endTime?: number
-): AudioBuffer {
-  const buf = cloneBuffer(ctx, source);
-  const { startSample, endSample } = getRegion(buf, startTime, endTime);
-  const len = endSample - startSample;
-  if (len <= 0) return buf;
-
-  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
-    const data = buf.getChannelData(ch);
-    for (let i = 0; i < len; i++) {
-      data[startSample + i] *= 1 - i / len;
-    }
-  }
-  return buf;
-}
-
-/** Normalize peak amplitude to 1.0 (or target) */
-export function normalize(
-  ctx: AudioContext,
-  source: AudioBuffer,
-  target: number = 1.0,
-  startTime?: number,
-  endTime?: number
-): AudioBuffer {
-  const buf = cloneBuffer(ctx, source);
-  const { startSample, endSample } = getRegion(buf, startTime, endTime);
-
-  // Find peak across all channels in region
-  let peak = 0;
-  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
-    const data = buf.getChannelData(ch);
-    for (let i = startSample; i < endSample; i++) {
-      const abs = Math.abs(data[i]);
-      if (abs > peak) peak = abs;
-    }
-  }
-
-  if (peak === 0) return buf;
-
-  const gain = target / peak;
-  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
-    const data = buf.getChannelData(ch);
-    for (let i = startSample; i < endSample; i++) {
-      data[i] *= gain;
-    }
-  }
-  return buf;
-}
-
-/** Reverse the audio in the region */
-export function reverse(
-  ctx: AudioContext,
-  source: AudioBuffer,
-  startTime?: number,
-  endTime?: number
-): AudioBuffer {
-  const buf = cloneBuffer(ctx, source);
-  const { startSample, endSample } = getRegion(buf, startTime, endTime);
-
-  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
-    const data = buf.getChannelData(ch);
-    const slice = data.slice(startSample, endSample);
-    slice.reverse();
-    data.set(slice, startSample);
-  }
-  return buf;
-}
-
-/** Amplify (change volume) by a gain factor */
-export function amplify(
-  ctx: AudioContext,
-  source: AudioBuffer,
-  gainFactor: number,
-  startTime?: number,
-  endTime?: number
-): AudioBuffer {
-  const buf = cloneBuffer(ctx, source);
-  const { startSample, endSample } = getRegion(buf, startTime, endTime);
-
-  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
-    const data = buf.getChannelData(ch);
-    for (let i = startSample; i < endSample; i++) {
-      data[i] = Math.max(-1, Math.min(1, data[i] * gainFactor));
-    }
-  }
-  return buf;
-}
-
-/**
- * Change speed (and pitch) by resampling.
- * rate > 1 = faster/higher pitch, rate < 1 = slower/lower pitch.
- * Applies to entire buffer (not region-scoped — speed change alters duration).
- */
-export async function changeSpeed(
-  source: AudioBuffer,
-  rate: number
-): Promise<AudioBuffer> {
-  if (rate <= 0 || rate === 1) return source;
-
-  const newLength = Math.ceil(source.length / rate);
-  const offline = new OfflineAudioContext(
-    source.numberOfChannels,
-    newLength,
-    source.sampleRate
-  );
-
-  const bufferSource = offline.createBufferSource();
-  bufferSource.buffer = source;
-  bufferSource.playbackRate.value = rate;
-  bufferSource.connect(offline.destination);
-  bufferSource.start(0);
-
-  return offline.startRendering();
-}
-
-/**
- * Simple noise reduction using spectral gating.
- * Estimates noise floor from the quietest 10% of the signal,
- * then attenuates samples below the threshold.
- */
-export function noiseReduction(
-  ctx: AudioContext,
-  source: AudioBuffer,
-  strength: number = 0.8,
-  startTime?: number,
-  endTime?: number
-): AudioBuffer {
-  const buf = cloneBuffer(ctx, source);
-  const { startSample, endSample } = getRegion(buf, startTime, endTime);
-  const len = endSample - startSample;
-  if (len <= 0) return buf;
-
-  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
-    const data = buf.getChannelData(ch);
-
-    // Calculate RMS in small windows to estimate noise floor
-    const windowSize = Math.min(1024, len);
-    const windowCount = Math.floor(len / windowSize);
-    if (windowCount === 0) continue;
-
-    const rmsValues: number[] = [];
-    for (let w = 0; w < windowCount; w++) {
-      let sumSq = 0;
-      const wStart = startSample + w * windowSize;
-      for (let i = 0; i < windowSize; i++) {
-        const val = data[wStart + i];
-        sumSq += val * val;
-      }
-      rmsValues.push(Math.sqrt(sumSq / windowSize));
-    }
-
-    // Noise floor = average of quietest 10% of windows
-    rmsValues.sort((a, b) => a - b);
-    const quietCount = Math.max(1, Math.floor(rmsValues.length * 0.1));
-    let noiseFloor = 0;
-    for (let i = 0; i < quietCount; i++) {
-      noiseFloor += rmsValues[i];
-    }
-    noiseFloor /= quietCount;
-
-    // Threshold with strength factor
-    const threshold = noiseFloor * (1 + strength * 3);
-
-    // Apply soft gate
-    for (let w = 0; w < windowCount; w++) {
-      let sumSq = 0;
-      const wStart = startSample + w * windowSize;
-      for (let i = 0; i < windowSize; i++) {
-        const val = data[wStart + i];
-        sumSq += val * val;
-      }
-      const rms = Math.sqrt(sumSq / windowSize);
-
-      if (rms < threshold) {
-        // Soft attenuation: reduce by strength factor
-        const attenuation = 1 - strength * (1 - rms / threshold);
-        for (let i = 0; i < windowSize; i++) {
-          data[wStart + i] *= Math.max(0, attenuation);
-        }
-      }
-    }
-  }
-  return buf;
-}
-
-/** A single EQ band definition */
 export interface EqBand {
   type: BiquadFilterType;
   frequency: number;
@@ -254,76 +9,284 @@ export interface EqBand {
   Q: number;
 }
 
-/**
- * Apply parametric EQ bands to the entire buffer using OfflineAudioContext.
- * Each band is a BiquadFilterNode chained in series.
- */
-export async function applyEq(
-  source: AudioBuffer,
-  bands: EqBand[]
-): Promise<AudioBuffer> {
-  if (bands.length === 0) return source;
+export interface CompressorSettings {
+  threshold: number;
+  knee: number;
+  ratio: number;
+  attack: number;
+  release: number;
+}
 
-  const offline = new OfflineAudioContext(
-    source.numberOfChannels,
-    source.length,
-    source.sampleRate
-  );
+export type Effect =
+  | { id: "fadeIn" }
+  | { id: "fadeOut" }
+  | { id: "reverse" }
+  | { id: "volume"; db: number }
+  | { id: "normalize"; db: number }
+  | { id: "denoise"; strength: number }
+  | { id: "speed"; rate: number; keepPitch: boolean }
+  | { id: "eq"; bands: EqBand[] }
+  | { id: "compress"; settings: CompressorSettings };
 
-  const bufferSource = offline.createBufferSource();
-  bufferSource.buffer = source;
+const fromDb = (db: number) => 10 ** (db / 20);
 
-  // Chain filters
-  let lastNode: AudioNode = bufferSource;
-  for (const band of bands) {
-    const filter = offline.createBiquadFilter();
-    filter.type = band.type;
-    filter.frequency.value = band.frequency;
-    filter.Q.value = band.Q;
-    filter.gain.value = band.gain;
-    lastNode.connect(filter);
-    lastNode = filter;
+function mapSamples(clip: Clip, change: (sample: number, index: number, length: number) => number): Clip {
+  return {
+    ...clip,
+    channels: clip.channels.map((data) => {
+      const out = new Float32Array(data.length);
+      for (let i = 0; i < data.length; i++) out[i] = change(data[i], i, data.length);
+      return out;
+    }),
+  };
+}
+
+export function clipPeak(clip: Clip): number {
+  let peak = 0;
+  for (const data of clip.channels) {
+    for (let i = 0; i < data.length; i++) peak = Math.max(peak, Math.abs(data[i]));
   }
-  lastNode.connect(offline.destination);
+  return peak;
+}
 
-  bufferSource.start(0);
-  return offline.startRendering();
+const pause = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+const FRAME = 2048;
+const HOP = FRAME / 4;
+
+/**
+ * Spectral noise reduction: learns the steady background in each frequency band
+ * from its quietest moments, then turns down whatever is close to that level.
+ */
+async function denoiseChannel(data: Float32Array<ArrayBuffer>, strength: number): Promise<Float32Array<ArrayBuffer>> {
+  if (data.length < FRAME || strength <= 0) return data;
+  const window = Float32Array.from({ length: FRAME }, (_, i) => Math.sqrt(0.5 - 0.5 * Math.cos((2 * Math.PI * i) / FRAME)));
+  const padded = new Float32Array(data.length + FRAME * 2);
+  padded.set(data, FRAME);
+  const frames = Math.floor((padded.length - FRAME) / HOP) + 1;
+  const bins = FRAME / 2 + 1;
+  const re = new Float32Array(FRAME);
+  const im = new Float32Array(FRAME);
+  const load = (frame: number) => {
+    for (let i = 0; i < FRAME; i++) re[i] = padded[frame * HOP + i] * window[i];
+    im.fill(0);
+    fft(re, im);
+  };
+
+  // Sample up to 400 frames that lie fully inside the audio for the noise level.
+  const firstFull = FRAME / HOP;
+  const lastFull = Math.max(firstFull, Math.floor(data.length / HOP));
+  const step = Math.max(1, Math.floor((lastFull - firstFull + 1) / 400));
+  const levels: number[][] = Array.from({ length: bins }, () => []);
+  for (let f = firstFull; f <= lastFull; f += step) {
+    load(f);
+    for (let k = 0; k < bins; k++) levels[k].push(Math.hypot(re[k], im[k]));
+  }
+  const noise = levels.map((values) => {
+    values.sort((a, b) => a - b);
+    return values[Math.floor(values.length * 0.2)] ?? 0;
+  });
+
+  const out = new Float32Array(padded.length);
+  const gains = new Float32Array(bins).fill(1);
+  const floor = 1 - strength * 0.95;
+  for (let f = 0; f < frames; f++) {
+    if (f % 500 === 499) await pause();
+    load(f);
+    for (let k = 0; k < bins; k++) {
+      const level = Math.hypot(re[k], im[k]);
+      const wanted = level > 0 ? Math.max(floor, 1 - (noise[k] * (1 + 2 * strength)) / level) : floor;
+      // Open quickly, close slowly, so quiet word endings aren't chopped.
+      gains[k] = wanted > gains[k] ? wanted : gains[k] * 0.7 + wanted * 0.3;
+      re[k] *= gains[k];
+      im[k] *= gains[k];
+      if (k > 0 && k < FRAME / 2) {
+        re[FRAME - k] = re[k];
+        im[FRAME - k] = -im[k];
+      }
+    }
+    fft(re, im, true);
+    // Squared window at 75% overlap adds up to 2.
+    for (let i = 0; i < FRAME; i++) out[f * HOP + i] += (re[i] * window[i]) / 2;
+  }
+  return out.slice(FRAME, FRAME + data.length);
+}
+
+/** Change speed without changing pitch, by overlapping short pieces that line up (WSOLA). */
+export function stretchClip(clip: Clip, rate: number): Clip {
+  const length = clipLength(clip);
+  const size = Math.round(clip.sampleRate * 0.05) & ~1;
+  const hop = size / 2;
+  const search = Math.round(clip.sampleRate * 0.012);
+  const outLength = Math.round(length / rate);
+  if (length < size * 3) return clip;
+
+  const mix = new Float32Array(length);
+  for (const data of clip.channels) for (let i = 0; i < length; i++) mix[i] += data[i];
+  const window = Float32Array.from({ length: size }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / size));
+  const outs = clip.channels.map(() => new Float32Array(outLength + size));
+  const weight = new Float32Array(outLength + size);
+
+  let previous = 0;
+  for (let at = 0; at < outLength; at += hop) {
+    const ideal = Math.round(at * rate);
+    let from = Math.min(ideal, length - size);
+    if (at > 0) {
+      // Find the piece that best continues the previous one.
+      const target = previous + hop;
+      let best = -Infinity;
+      const low = Math.max(0, ideal - search);
+      const high = Math.min(length - size, ideal + search);
+      for (let candidate = low; candidate <= high; candidate += 4) {
+        let score = 0;
+        let energy = 1e-9;
+        for (let i = 0; i < hop; i += 4) {
+          const b = mix[candidate + i];
+          score += (mix[target + i] ?? 0) * b;
+          energy += b * b;
+        }
+        score /= Math.sqrt(energy);
+        if (score > best) {
+          best = score;
+          from = candidate;
+        }
+      }
+    }
+    for (let i = 0; i < size; i++) weight[at + i] += window[i];
+    clip.channels.forEach((data, c) => {
+      for (let i = 0; i < size; i++) outs[c][at + i] += (data[from + i] ?? 0) * window[i];
+    });
+    previous = from;
+  }
+  return {
+    ...clip,
+    channels: outs.map((out) => {
+      for (let i = 0; i < outLength; i++) out[i] = weight[i] > 1e-3 ? out[i] / weight[i] : out[i];
+      return out.slice(0, outLength);
+    }),
+  };
+}
+
+async function runEffect(clip: Clip, effect: Effect): Promise<Clip> {
+  switch (effect.id) {
+    case "fadeIn":
+      return mapSamples(clip, (sample, i, length) => sample * (i / length));
+    case "fadeOut":
+      return mapSamples(clip, (sample, i, length) => sample * (1 - i / length));
+    case "reverse":
+      return { ...clip, channels: clip.channels.map((data) => data.slice().reverse()) };
+    case "volume": {
+      const gain = fromDb(effect.db);
+      return mapSamples(clip, (sample) => Math.max(-1, Math.min(1, sample * gain)));
+    }
+    case "normalize": {
+      const peak = clipPeak(clip);
+      if (peak === 0) return clip;
+      const gain = fromDb(effect.db) / peak;
+      return mapSamples(clip, (sample) => sample * gain);
+    }
+    case "denoise": {
+      const channels: Float32Array<ArrayBuffer>[] = [];
+      for (const data of clip.channels) channels.push(await denoiseChannel(data, effect.strength));
+      return { ...clip, channels };
+    }
+    case "speed":
+      if (effect.rate === 1) return clip;
+      if (effect.keepPitch) return stretchClip(clip, effect.rate);
+      return fromAudioBuffer(
+        await render(
+          toAudioBuffer(clip),
+          clip.channels.length,
+          clipLength(clip) / effect.rate,
+          clip.sampleRate,
+          (_, source) => {
+            source.playbackRate.value = effect.rate;
+            return source;
+          },
+        ),
+      );
+    case "eq":
+      return throughNodes(clip, (context) =>
+        effect.bands.map((band) => {
+          const filter = context.createBiquadFilter();
+          filter.type = band.type;
+          filter.frequency.value = band.frequency;
+          filter.Q.value = band.Q;
+          filter.gain.value = band.gain;
+          return filter;
+        }),
+      );
+    case "compress":
+      return throughNodes(clip, (context) => {
+        const node = context.createDynamicsCompressor();
+        for (const key of ["threshold", "knee", "ratio", "attack", "release"] as const) {
+          node[key].value = effect.settings[key];
+        }
+        return [node];
+      });
+  }
+}
+
+async function throughNodes(clip: Clip, build: (context: OfflineAudioContext) => AudioNode[]): Promise<Clip> {
+  const output = await render(
+    toAudioBuffer(clip),
+    clip.channels.length,
+    clipLength(clip),
+    clip.sampleRate,
+    (context, source) => build(context).reduce<AudioNode>((from, node) => from.connect(node), source),
+  );
+  return fromAudioBuffer(output);
+}
+
+export interface EffectResult {
+  clip: Clip;
+  /** Where the changed part ended up. */
+  region: Region;
+}
+
+/** Apply an effect to a region, leaving the rest of the clip alone. */
+export async function applyEffect(clip: Clip, region: Region | null, effect: Effect): Promise<EffectResult> {
+  const whole = { start: 0, end: clipDuration(clip) };
+  const target = region ?? whole;
+  const processed = await runEffect(sliceClip(clip, target), effect);
+  const out = region ? spliceClip(clip, target, processed) : processed;
+  return { clip: out, region: { start: target.start, end: target.start + clipDuration(processed) } };
 }
 
 /** Common EQ presets */
 export const EQ_PRESETS: Record<string, { label: string; bands: EqBand[] }> = {
   bassBoost: {
-    label: "Bass Boost",
+    label: "More bass",
     bands: [
       { type: "lowshelf", frequency: 200, gain: 6, Q: 1 },
     ],
   },
   bassCut: {
-    label: "Bass Cut",
+    label: "Less bass",
     bands: [
       { type: "lowshelf", frequency: 200, gain: -6, Q: 1 },
     ],
   },
   trebleBoost: {
-    label: "Treble Boost",
+    label: "More treble",
     bands: [
       { type: "highshelf", frequency: 4000, gain: 6, Q: 1 },
     ],
   },
   trebleCut: {
-    label: "Treble Cut",
+    label: "Less treble",
     bands: [
       { type: "highshelf", frequency: 4000, gain: -6, Q: 1 },
     ],
   },
   midScoop: {
-    label: "Mid Scoop",
+    label: "Less middle",
     bands: [
       { type: "peaking", frequency: 1000, gain: -6, Q: 1.5 },
     ],
   },
   midBoost: {
-    label: "Mid Boost",
+    label: "More middle",
     bands: [
       { type: "peaking", frequency: 1000, gain: 6, Q: 1.5 },
     ],
@@ -343,7 +306,7 @@ export const EQ_PRESETS: Record<string, { label: string; bands: EqBand[] }> = {
     ],
   },
   voiceClarity: {
-    label: "Voice Clarity",
+    label: "Clearer voice",
     bands: [
       { type: "highpass", frequency: 80, gain: 0, Q: 0.7 },
       { type: "peaking", frequency: 2500, gain: 4, Q: 1.5 },
@@ -351,45 +314,6 @@ export const EQ_PRESETS: Record<string, { label: string; bands: EqBand[] }> = {
     ],
   },
 };
-
-/** Compressor settings */
-export interface CompressorSettings {
-  threshold: number;  // dB, typically -50 to 0
-  knee: number;       // dB, 0 to 40
-  ratio: number;      // 1 to 20
-  attack: number;     // seconds, 0 to 1
-  release: number;    // seconds, 0 to 1
-}
-
-/**
- * Apply dynamics compression to the entire buffer.
- * Uses DynamicsCompressorNode via OfflineAudioContext.
- */
-export async function applyCompressor(
-  source: AudioBuffer,
-  settings: CompressorSettings
-): Promise<AudioBuffer> {
-  const offline = new OfflineAudioContext(
-    source.numberOfChannels,
-    source.length,
-    source.sampleRate
-  );
-
-  const bufferSource = offline.createBufferSource();
-  bufferSource.buffer = source;
-
-  const compressor = offline.createDynamicsCompressor();
-  compressor.threshold.value = settings.threshold;
-  compressor.knee.value = settings.knee;
-  compressor.ratio.value = settings.ratio;
-  compressor.attack.value = settings.attack;
-  compressor.release.value = settings.release;
-
-  bufferSource.connect(compressor).connect(offline.destination);
-  bufferSource.start(0);
-
-  return offline.startRendering();
-}
 
 /** Common compressor presets */
 export const COMPRESSOR_PRESETS: Record<string, { label: string; settings: CompressorSettings }> = {

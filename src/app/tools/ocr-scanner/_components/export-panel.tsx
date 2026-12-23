@@ -1,142 +1,69 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Download, Copy, Check, Loader2 } from "lucide-react";
+import { useState } from "react";
+import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { EXPORT_FORMAT_LABELS } from "@/lib/ocr/constants";
-import { exportOcrResult, copyTextToClipboard } from "@/lib/ocr/export";
+import { Segmented } from "@/components/ui/segmented";
+import { CopyButton } from "@/components/shared/copy-button";
+import { Notice } from "@/components/shared/workspace";
+import { downloadBlob, downloadText } from "@/lib/download";
+import { EXPORT_FORMATS } from "@/lib/ocr/constants";
+import { joinPages } from "@/lib/ocr/text";
 import type { ExportFormat } from "@/lib/ocr/types";
 
-type ExportStatus = "idle" | "exporting" | "success" | "error";
-
 interface ExportPanelProps {
-  text: string;
+  texts: string[];
+  /** File name without its ending. */
+  name: string;
+  /** Pages not read yet; they would be missing. */
+  missing: number;
   format: ExportFormat;
-  onFormatChange: (format: ExportFormat) => void;
-  disabled?: boolean;
-  defaultFilename?: string;
-  /** Returns per-page searchable PDF bytes in page order. Called at export time. */
-  getPagePdfs?: () => Uint8Array[];
+  onFormat: (format: ExportFormat) => void;
+  makePdf: () => Promise<Blob>;
 }
 
-export function ExportPanel({
-  text,
-  format,
-  onFormatChange,
-  disabled = false,
-  defaultFilename = "ocr-result",
-  getPagePdfs,
-}: ExportPanelProps) {
-  const [exportStatus, setExportStatus] = useState<ExportStatus>("idle");
-  const [copyStatus, setCopyStatus] = useState<ExportStatus>("idle");
-  const [filename, setFilename] = useState(defaultFilename);
+export function ExportPanel({ texts, name, missing, format, onFormat, makePdf }: ExportPanelProps) {
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const all = joinPages(texts);
+  const chosen = EXPORT_FORMATS.find((item) => item.value === format) ?? EXPORT_FORMATS[0];
 
-  // Update filename when the default changes (e.g. new file uploaded)
-  useEffect(() => {
-    setFilename(defaultFilename);
-  }, [defaultFilename]);
-
-  const hasText = text.trim().length > 0;
-  const isDisabled = disabled || !hasText;
-
-  const handleExport = async () => {
-    if (isDisabled) return;
-    setExportStatus("exporting");
-
+  const save = async () => {
+    setBusy(true);
+    setFailed(false);
     try {
-      await exportOcrResult({
-        format,
-        text,
-        filename: filename || "ocr-result",
-        pagePdfs: format === "pdf" ? getPagePdfs?.() ?? [] : undefined,
-      });
-      setExportStatus("success");
-      setTimeout(() => setExportStatus("idle"), 2500);
+      if (format === "txt") downloadText(all, `${name}.txt`);
+      else if (format === "docx") {
+        const { makeDocx } = await import("@/lib/ocr/export");
+        downloadBlob(await makeDocx(texts), `${name}.docx`);
+      } else downloadBlob(await makePdf(), `${name}-searchable.pdf`);
     } catch {
-      setExportStatus("error");
-      setTimeout(() => setExportStatus("idle"), 2500);
+      setFailed(true);
+    } finally {
+      setBusy(false);
     }
   };
 
-  const handleCopy = async () => {
-    if (!hasText) return;
-    setCopyStatus("exporting");
-
-    const ok = await copyTextToClipboard(text);
-    setCopyStatus(ok ? "success" : "error");
-    setTimeout(() => setCopyStatus("idle"), 2500);
-  };
-
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-4 py-3">
-      <p className="mr-1 text-sm font-medium text-muted-foreground">Export:</p>
-
-      {/* Filename input */}
-      <input
-        type="text"
-        value={filename}
-        onChange={(e) => setFilename(e.target.value)}
-        placeholder="filename"
-        className="w-36 rounded-md border border-border bg-background px-2 py-1.5 text-sm"
-        disabled={isDisabled}
-      />
-
-      {/* Format selector */}
-      <select
-        value={format}
-        onChange={(e) => onFormatChange(e.target.value as ExportFormat)}
-        className="rounded-md border border-border bg-background px-2 py-1.5 text-sm"
-        disabled={isDisabled}
-      >
-        {(Object.entries(EXPORT_FORMAT_LABELS) as [ExportFormat, string][]).map(
-          ([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ),
-        )}
-      </select>
-
-      {/* Download button */}
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={handleExport}
-        disabled={isDisabled || exportStatus === "exporting"}
-      >
-        {exportStatus === "exporting" ? (
-          <Loader2 className="mr-1.5 size-4 animate-spin" />
-        ) : exportStatus === "success" ? (
-          <Check className="mr-1.5 size-4 text-emerald-500" />
-        ) : (
-          <Download className="mr-1.5 size-4" />
-        )}
-        {exportStatus === "success"
-          ? "Downloaded"
-          : exportStatus === "error"
-            ? "Failed"
-            : "Download"}
+    <section aria-labelledby="ocr-export" className="space-y-3">
+      <h2 id="ocr-export" className="text-lg font-semibold">
+        Save the text
+      </h2>
+      <Segmented label="Format" value={format} onValueChange={onFormat} options={EXPORT_FORMATS} />
+      <p className="text-xs leading-relaxed text-muted-foreground">{chosen.hint}</p>
+      <Button size="lg" className="w-full" disabled={busy || (format !== "pdf" && !all)} onClick={() => void save()}>
+        <Download /> {busy ? "Preparing" : `Download ${chosen.label === "Text" ? "text" : chosen.label}`}
       </Button>
-
-      {/* Copy button */}
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={handleCopy}
-        disabled={!hasText || copyStatus === "exporting"}
-      >
-        {copyStatus === "success" ? (
-          <Check className="mr-1.5 size-4 text-emerald-500" />
-        ) : (
-          <Copy className="mr-1.5 size-4" />
-        )}
-        {copyStatus === "success"
-          ? "Copied!"
-          : copyStatus === "error"
-            ? "Failed"
-            : "Copy Text"}
-      </Button>
-
-    </div>
+      <CopyButton text={all} label={texts.length > 1 ? "Copy all pages" : "Copy text"} className="w-full" disabled={!all} />
+      {missing > 0 && (
+        <p className="text-xs text-muted-foreground">
+          {missing === 1 ? "1 page hasn't" : `${missing} pages haven't`} been read yet, so {missing === 1 ? "its" : "their"} text is
+          missing.
+        </p>
+      )}
+      {failed && (
+        <Notice tone="error">The file couldn&apos;t be made. Try another format, or remove some pages and try again.</Notice>
+      )}
+    </section>
   );
 }

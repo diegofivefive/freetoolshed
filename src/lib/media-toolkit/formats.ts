@@ -19,7 +19,8 @@ export const AUDIO_FORMATS: Record<AudioFormat, AudioFormatInfo> = {
   wav: { label: "WAV", hint: "Uncompressed, large, opens in every editor", mime: "audio/wav", codec: ["-c:a", "pcm_s16le"], lossless: true, cover: false },
   flac: { label: "FLAC", hint: "Lossless, about half the size of WAV", mime: "audio/flac", codec: ["-c:a", "flac"], lossless: true, cover: true },
   ogg: { label: "OGG (Vorbis)", hint: "Open format, common in games", mime: "audio/ogg", codec: ["-c:a", "libvorbis"], lossless: false, cover: false },
-  opus: { label: "Opus", hint: "Smallest files for speech and streaming", mime: "audio/ogg", codec: ["-c:a", "libopus"], lossless: false, cover: false },
+  // Effort 7 and above, the default included, crashes this ffmpeg build.
+  opus: { label: "Opus", hint: "Smallest files for speech and streaming", mime: "audio/ogg", codec: ["-c:a", "libopus", "-compression_level", "4"], lossless: false, cover: false },
 };
 
 export const AUDIO_FORMAT_ITEMS = (Object.keys(AUDIO_FORMATS) as AudioFormat[]).map((value) => ({

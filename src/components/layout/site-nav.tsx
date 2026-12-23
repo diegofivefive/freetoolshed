@@ -25,7 +25,7 @@ export function SiteNav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex h-14 max-w-[88rem] items-center gap-2 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-[108rem] items-center gap-2 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="mr-4 flex shrink-0 items-center gap-2.5 rounded-md font-heading text-xl font-bold tracking-tight whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50"

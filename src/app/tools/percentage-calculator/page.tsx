@@ -17,7 +17,7 @@ export default function PercentageCalculatorPage() {
   return (
     <ToolPage
       slug={slug}
-      title="Free Percentage Calculator"
+      title="Free percentage calculator"
       intro="Fill in the blanks and get the answer with the working shown."
       tool={<PercentageCalculatorLoader />}
       jsonLd={[

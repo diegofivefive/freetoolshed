@@ -5,7 +5,7 @@ export const CONTENT: MediaToolContent = {
   slug: "media-toolkit/subtitle-extractor",
   description:
     "Save subtitle tracks from MKV, MP4 and other videos as SRT, VTT, ASS or plain text, with a preview.",
-  title: "Free Subtitle Extractor",
+  title: "Free subtitle extractor",
   intro:
     "See which subtitle tracks are inside a video and save them as SRT, VTT, ASS or plain text.",
   summary:

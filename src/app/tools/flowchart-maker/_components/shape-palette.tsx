@@ -1,108 +1,68 @@
 "use client";
 
-import type { Dispatch } from "react";
-import type { FlowchartAction, NodeShapeType } from "@/lib/flowchart/types";
-import {
-  SHAPE_PRESETS,
-  SHAPE_CATEGORIES,
-  type ShapePreset,
-} from "@/lib/flowchart/constants";
-import { getShapePath, isOpenShape } from "@/lib/flowchart/shapes";
+import { useRef, useState, type PointerEvent } from "react";
+import { SHAPES } from "@/lib/flowchart/constants";
+import type { NodeShapeType } from "@/lib/flowchart/types";
+import { ShapeIcon } from "./shape-icon";
 
 interface ShapePaletteProps {
-  activeShapeType: NodeShapeType;
-  dispatch: Dispatch<FlowchartAction>;
+  /** Click or keyboard: add it somewhere sensible. */
+  onAdd: (shape: NodeShapeType) => void;
+  /** Dropped at a point on the page. False when that isn't on the canvas. */
+  onDrop: (shape: NodeShapeType, at: { clientX: number; clientY: number }) => void;
 }
 
-function ShapeThumbnail({
-  preset,
-  isActive,
-  onClick,
-}: {
-  preset: ShapePreset;
-  isActive: boolean;
-  onClick: () => void;
-}) {
-  // Render a small preview of the shape
-  const thumbW = 48;
-  const thumbH = 36;
-  const scale = Math.min(
-    (thumbW - 8) / preset.defaultWidth,
-    (thumbH - 8) / preset.defaultHeight
-  );
-  const w = preset.defaultWidth * scale;
-  const h = preset.defaultHeight * scale;
-  const path = getShapePath(preset.type, w, h);
-  const open = isOpenShape(preset.type);
+/** Shapes to click or drag onto the canvas. */
+export function ShapePalette({ onAdd, onDrop }: ShapePaletteProps) {
+  const [ghost, setGhost] = useState<{ shape: NodeShapeType; x: number; y: number } | null>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const dragged = useRef(false);
 
-  return (
-    <button
-      onClick={onClick}
-      className={`group flex flex-col items-center gap-1 rounded-md p-1.5 transition-colors ${
-        isActive
-          ? "bg-brand/10 ring-1 ring-brand/40"
-          : "hover:bg-accent"
-      }`}
-      title={preset.label}
-    >
-      <svg
-        width={thumbW}
-        height={thumbH}
-        viewBox={`${-((thumbW - w) / 2)} ${-((thumbH - h) / 2)} ${thumbW} ${thumbH}`}
-      >
-        <path
-          d={path}
-          fill={open ? "none" : "var(--color-muted)"}
-          stroke={
-            isActive ? "var(--color-brand)" : "var(--color-muted-foreground)"
-          }
-          strokeWidth={1.5}
-          opacity={isActive ? 1 : 0.7}
-        />
-      </svg>
-      <span
-        className={`text-[10px] leading-tight ${
-          isActive ? "text-brand font-medium" : "text-muted-foreground"
-        }`}
-      >
-        {preset.label}
-      </span>
-    </button>
-  );
-}
-
-export function ShapePalette({ activeShapeType, dispatch }: ShapePaletteProps) {
-  const handleSelect = (type: NodeShapeType) => {
-    dispatch({ type: "SET_ACTIVE_SHAPE", payload: type });
-    dispatch({ type: "SET_TOOL", payload: "add-shape" });
+  const move = (event: PointerEvent, shape: NodeShapeType) => {
+    if (!start.current || event.pointerType === "touch") return;
+    if (!ghost && Math.hypot(event.clientX - start.current.x, event.clientY - start.current.y) < 5) return;
+    dragged.current = true;
+    setGhost({ shape, x: event.clientX, y: event.clientY });
   };
 
   return (
-    <div className="w-44 overflow-y-auto border-r border-border bg-card">
-      {SHAPE_CATEGORIES.map((category) => {
-        const shapes = SHAPE_PRESETS.filter(
-          (s) => s.category === category.key
-        );
-        if (shapes.length === 0) return null;
-
-        return (
-          <div key={category.key} className="px-2 py-1.5">
-            <h4 className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-              {category.label}
-            </h4>
-            <div className="grid grid-cols-2 gap-0.5">
-              {shapes.map((preset) => (
-                <ShapeThumbnail
-                  key={preset.type}
-                  preset={preset}
-                  isActive={activeShapeType === preset.type}
-                  onClick={() => handleSelect(preset.type)}
-                />
-              ))}
-            </div>
-          </div>
-        );
-      })}
+    <div role="group" aria-label="Shapes" className="flex gap-1 overflow-x-auto p-2 lg:h-full lg:flex-col lg:overflow-x-visible lg:overflow-y-auto">
+      {SHAPES.map(({ type, label, meaning }) => (
+        <button
+          key={type}
+          type="button"
+          title={`${meaning}. Click to add, or drag onto the canvas.`}
+          onPointerDown={(event) => {
+            if (event.button !== 0) return;
+            dragged.current = false;
+            start.current = { x: event.clientX, y: event.clientY };
+            if (event.pointerType !== "touch") event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => move(event, type)}
+          onPointerUp={(event) => {
+            start.current = null;
+            setGhost(null);
+            if (dragged.current) onDrop(type, event);
+          }}
+          onPointerCancel={() => {
+            start.current = null;
+            setGhost(null);
+          }}
+          onClick={() => {
+            if (!dragged.current) onAdd(type);
+            dragged.current = false;
+          }}
+          className="flex shrink-0 cursor-grab items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm whitespace-nowrap outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <ShapeIcon shape={type} className="h-5 w-7 shrink-0 text-brand" />
+          {label}
+        </button>
+      ))}
+      {ghost && (
+        <div className="pointer-events-none fixed z-50 -translate-1/2" style={{ left: ghost.x, top: ghost.y }}>
+          <ShapeIcon shape={ghost.shape} className="h-14 w-20 text-brand" />
+        </div>
+      )}
     </div>
   );
 }

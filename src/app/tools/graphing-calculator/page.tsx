@@ -21,7 +21,7 @@ export default function GraphingCalculatorPage() {
   return (
     <ToolPage
       slug="graphing-calculator"
-      title="Free Graphing Calculator"
+      title="Free graphing calculator"
       intro="Type a function to graph it. Zeros, extremes and intersections are marked for you."
       tool={<GraphingCalculatorLoader />}
       jsonLd={[

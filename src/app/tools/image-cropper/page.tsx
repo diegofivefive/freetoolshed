@@ -17,7 +17,7 @@ export default function ImageCropperPage() {
   return (
     <ToolPage
       slug={slug}
-      title="Free Image Cropper"
+      title="Free image cropper"
       intro="Crop to any shape, straighten, rotate and flip, at full resolution."
       tool={<ImageCropperLoader />}
       jsonLd={[

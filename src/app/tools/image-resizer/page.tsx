@@ -17,7 +17,7 @@ export default function ImageResizerPage() {
   return (
     <ToolPage
       slug={slug}
-      title="Free Image Resizer"
+      title="Free image resizer"
       intro="Resize and compress a whole batch by pixels, percent or file size."
       tool={<ImageResizerLoader />}
       jsonLd={[

@@ -1,119 +1,110 @@
 import { z } from "zod";
+import { DEFAULT_EDGE_STYLE, DEFAULT_NODE_STYLE, emptyDiagram, MIN_NODE_SIZE, newId } from "./constants";
+import type { FlowchartDiagram, FlowchartEdge, FlowchartNode } from "./types";
 
-// ── Node style schema ────────────────────────────────────────
+/**
+ * Reading saved diagrams and imported files. Anything odd falls back to a
+ * default, and shapes or lines that can't be used are left out, so one bad
+ * value never costs someone their whole diagram.
+ */
 
-export const nodeStyleSchema = z.object({
-  fill: z.string(),
-  stroke: z.string(),
-  strokeWidth: z.number().positive(),
-  fontSize: z.number().positive(),
-  fontWeight: z.enum(["normal", "bold"]),
-  textAlign: z.enum(["left", "center", "right"]),
-  textColor: z.string(),
-  opacity: z.number().min(0).max(1),
+const number = (fallback: number) => z.number().finite().catch(fallback);
+/** Colors end up in SVG attributes, so only plain color syntax is let through. */
+const color = (fallback: string) =>
+  z.string().regex(/^(#[0-9a-f]{3,8}|[a-z]+)$/i).catch(fallback);
+const opacity = z.number().min(0).max(1).catch(1);
+const anchor = z.enum(["top", "right", "bottom", "left"]);
+const arrow = z.enum(["none", "arrow", "filled-arrow", "diamond", "circle"]);
+
+const nodeStyle = z.object({
+  fill: color(DEFAULT_NODE_STYLE.fill),
+  stroke: color(DEFAULT_NODE_STYLE.stroke),
+  strokeWidth: z.number().min(0).max(40).catch(DEFAULT_NODE_STYLE.strokeWidth),
+  fontSize: z.number().min(4).max(200).catch(DEFAULT_NODE_STYLE.fontSize),
+  fontWeight: z.enum(["normal", "bold"]).catch("normal"),
+  textAlign: z.enum(["left", "center", "right"]).catch("center"),
+  textColor: color(DEFAULT_NODE_STYLE.textColor),
+  opacity,
 });
 
-// ── Node schema ──────────────────────────────────────────────
-
-export const nodeShapeTypeSchema = z.enum([
-  "process", "decision", "terminal", "io", "document",
-  "predefined-process", "manual-input", "preparation",
-  "database", "connector", "comment",
-]);
-
-export const flowchartNodeSchema = z.object({
-  id: z.string(),
-  shape: nodeShapeTypeSchema,
-  x: z.number(),
-  y: z.number(),
-  width: z.number().positive(),
-  height: z.number().positive(),
-  text: z.string(),
-  style: nodeStyleSchema,
-  rotation: z.number(),
-  locked: z.boolean(),
-  zIndex: z.number(),
+const nodeSchema = z.object({
+  id: z.string().min(1),
+  shape: z
+    .enum([
+      "process",
+      "decision",
+      "terminal",
+      "io",
+      "document",
+      "predefined-process",
+      "manual-input",
+      "preparation",
+      "database",
+      "connector",
+      "comment",
+    ])
+    .catch("process"),
+  x: z.number().finite(),
+  y: z.number().finite(),
+  width: z.number().min(MIN_NODE_SIZE).max(20000).catch(160),
+  height: z.number().min(MIN_NODE_SIZE).max(20000).catch(80),
+  text: z.string().catch(""),
+  style: nodeStyle.catch(DEFAULT_NODE_STYLE),
+  rotation: number(0),
+  locked: z.boolean().catch(false),
+  zIndex: number(0),
 });
 
-// ── Edge style schema ────────────────────────────────────────
-
-export const edgeStyleSchema = z.object({
-  stroke: z.string(),
-  strokeWidth: z.number().positive(),
-  dashArray: z.string(),
-  arrowHead: z.enum(["none", "arrow", "filled-arrow", "diamond", "circle"]),
-  arrowTail: z.enum(["none", "arrow", "filled-arrow", "diamond", "circle"]),
-  opacity: z.number().min(0).max(1),
-});
-
-// ── Edge schema ──────────────────────────────────────────────
-
-export const anchorPositionSchema = z.enum(["top", "right", "bottom", "left"]);
-
-export const controlPointSchema = z.object({
-  x: z.number(),
-  y: z.number(),
-});
-
-export const flowchartEdgeSchema = z.object({
-  id: z.string(),
+const edgeSchema = z.object({
+  id: z.string().min(1),
   sourceNodeId: z.string(),
-  sourceAnchor: anchorPositionSchema,
+  sourceAnchor: anchor.catch("bottom"),
   targetNodeId: z.string(),
-  targetAnchor: anchorPositionSchema,
-  routeType: z.enum(["straight", "bezier", "orthogonal"]),
-  controlPoints: z.array(controlPointSchema),
-  label: z.string(),
-  style: edgeStyleSchema,
-  zIndex: z.number(),
+  targetAnchor: anchor.catch("top"),
+  routeType: z.enum(["straight", "bezier", "orthogonal"]).catch("orthogonal"),
+  controlPoints: z.array(z.object({ x: z.number().finite(), y: z.number().finite() })).catch([]),
+  label: z.string().catch(""),
+  style: z
+    .object({
+      stroke: color(DEFAULT_EDGE_STYLE.stroke),
+      strokeWidth: z.number().min(0.25).max(40).catch(DEFAULT_EDGE_STYLE.strokeWidth),
+      dashArray: z.string().regex(/^[\d. ]*$/).catch(""),
+      arrowHead: arrow.catch("filled-arrow"),
+      arrowTail: arrow.catch("none"),
+      opacity,
+    })
+    .catch(DEFAULT_EDGE_STYLE),
+  zIndex: number(0),
 });
 
-// ── Diagram schema ───────────────────────────────────────────
+function valid<T>(items: unknown, schema: z.ZodType<T>): T[] {
+  if (!Array.isArray(items)) return [];
+  return items.flatMap((item) => {
+    const result = schema.safeParse(item);
+    return result.success ? [result.data] : [];
+  });
+}
 
-export const flowchartDiagramSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  nodes: z.array(flowchartNodeSchema),
-  edges: z.array(flowchartEdgeSchema),
-  gridSize: z.number().positive(),
-  gridSnap: z.boolean(),
-  gridVisible: z.boolean(),
-  backgroundColor: z.string(),
-});
-
-// ── Saved diagram schema ─────────────────────────────────────
-
-export const savedDiagramSchema = z.object({
-  id: z.string(),
-  diagram: flowchartDiagramSchema,
-  createdAt: z.string(),
-  updatedAt: z.string(),
-});
-
-export const exportEnvelopeSchema = z.object({
-  tool: z.literal("freetoolshed-flowchart-maker"),
-  version: z.literal(1),
-  exportedAt: z.string(),
-  diagrams: z.array(savedDiagramSchema),
-});
-
-// ── Validation ───────────────────────────────────────────────
-
-export type DiagramValidationError = {
-  field: string;
-  message: string;
-};
-
-export function validateDiagram(
-  data: unknown
-): { success: true } | { success: false; errors: DiagramValidationError[] } {
-  const result = flowchartDiagramSchema.safeParse(data);
-  if (result.success) {
-    return { success: true };
-  }
-  const errors: DiagramValidationError[] = result.error.issues.map((issue) => ({
-    field: issue.path.join("."),
-    message: issue.message,
-  }));
-  return { success: false, errors };
+/** Null when this isn't a diagram at all. */
+export function readDiagram(raw: unknown): FlowchartDiagram | null {
+  if (typeof raw !== "object" || raw === null || !Array.isArray((raw as { nodes?: unknown }).nodes)) return null;
+  const data = raw as Record<string, unknown>;
+  const defaults = emptyDiagram();
+  const seen = new Set<string>();
+  const unique = (item: { id: string }) => !seen.has(item.id) && Boolean(seen.add(item.id));
+  const nodes: FlowchartNode[] = valid(data.nodes, nodeSchema).filter(unique);
+  const nodeIds = new Set(nodes.map((node) => node.id));
+  const edges: FlowchartEdge[] = valid(data.edges, edgeSchema)
+    .filter(unique)
+    .filter((edge) => nodeIds.has(edge.sourceNodeId) && nodeIds.has(edge.targetNodeId));
+  return {
+    id: typeof data.id === "string" && data.id ? data.id : newId(),
+    name: typeof data.name === "string" ? data.name.slice(0, 200) : defaults.name,
+    nodes,
+    edges,
+    gridSize: z.number().min(5).max(200).catch(defaults.gridSize).parse(data.gridSize),
+    gridSnap: data.gridSnap !== false,
+    gridVisible: data.gridVisible !== false,
+    backgroundColor: color(defaults.backgroundColor).parse(data.backgroundColor),
+  };
 }

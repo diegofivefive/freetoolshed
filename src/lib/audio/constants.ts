@@ -1,71 +1,17 @@
-import type { EditorState, ExportFormat } from "./types";
+import type { ExportFormat } from "./types";
 
-/** Maximum undo/redo history depth */
-export const MAX_HISTORY = 50;
+export const IMPORT_ACCEPT = ".mp3,.wav,.ogg,.opus,.m4a,.aac,.flac,.webm,.mp4,audio/*";
+export const MAX_FILE_MB = 500;
 
-/** Default zoom: pixels per second of audio */
-export const DEFAULT_ZOOM = 100;
+export const EXPORT_FORMATS: { value: ExportFormat; label: string; hint: string }[] = [
+  { value: "mp3", label: "MP3", hint: "Plays everywhere." },
+  { value: "wav", label: "WAV", hint: "No quality loss, large. 16-bit." },
+  { value: "m4a", label: "M4A (AAC)", hint: "Good quality at small sizes. Apple devices and most players." },
+  { value: "ogg", label: "OGG Vorbis", hint: "Open format for games and Linux." },
+  { value: "flac", label: "FLAC", hint: "No quality loss, about half the size of WAV. 16-bit." },
+];
 
-/** Min/max zoom bounds */
-export const MIN_ZOOM = 10;
-export const MAX_ZOOM = 1000;
-
-/** Zoom step multiplier for scroll wheel */
-export const ZOOM_STEP = 1.25;
-
-/** Waveform canvas height in pixels */
-export const WAVEFORM_HEIGHT = 200;
-
-/** Waveform colors (CSS variable references) */
-export const WAVEFORM_COLORS = {
-  background: "var(--color-card)",
-  waveform: "var(--color-brand)",
-  waveformMuted: "var(--color-muted-foreground)",
-  selection: "oklch(0.72 0.19 163 / 0.25)", // brand emerald with alpha
-  selectionBorder: "var(--color-brand)",
-  playhead: "oklch(0.85 0.15 85)", // amber
-  gridLine: "var(--color-border)",
-  timeLabel: "var(--color-muted-foreground)",
-} as const;
-
-/** Supported import MIME types */
-export const IMPORT_MIME_TYPES = [
-  "audio/mpeg",
-  "audio/wav",
-  "audio/wave",
-  "audio/x-wav",
-  "audio/ogg",
-  "audio/aac",
-  "audio/flac",
-  "audio/webm",
-] as const;
-
-/** File extension to display name */
-export const FORMAT_LABELS: Record<ExportFormat, string> = {
-  wav: "WAV (lossless)",
-  mp3: "MP3",
-  ogg: "OGG / WebM Opus",
-};
-
-/** Available MP3 bitrate options */
-export const MP3_BITRATES = [128, 192, 256, 320] as const;
-
-/** Import accept string for file input */
-export const IMPORT_ACCEPT = ".mp3,.wav,.ogg,.aac,.flac,.webm,audio/*";
-
-/** Default editor state */
-export const INITIAL_EDITOR_STATE: EditorState = {
-  track: null,
-  playbackStatus: "idle",
-  playheadPosition: 0,
-  selection: null,
-  activeTool: "select",
-  zoom: DEFAULT_ZOOM,
-  scrollOffset: 0,
-  undoStack: [],
-  redoStack: [],
-  isProcessing: false,
-  exportFormat: "wav",
-  exportBitrate: 192,
-  isLooping: false,
-};
+export const BITRATES = [96, 128, 192, 256, 320] as const;
+export const isLossless = (format: ExportFormat) => format === "wav" || format === "flac";
+/** These load the 31 MB converter the first time. */
+export const needsConverter = (format: ExportFormat) => format === "m4a" || format === "ogg" || format === "flac";

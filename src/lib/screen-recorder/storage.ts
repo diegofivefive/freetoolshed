@@ -1,19 +1,7 @@
-import {
-  DEFAULT_AUDIO_CONFIG,
-  DEFAULT_EXPORT_FORMAT,
-  DEFAULT_QUALITY,
-  DEFAULT_WEBCAM_CONFIG,
-} from "./constants";
+import { DEFAULT_PREFS as DEFAULTS } from "./constants";
 import type { RecorderPrefs } from "./types";
 
 const STORAGE_KEY = "freetoolshed:screen-recorder:prefs";
-
-const DEFAULTS: RecorderPrefs = {
-  quality: DEFAULT_QUALITY,
-  audioSources: DEFAULT_AUDIO_CONFIG,
-  webcam: DEFAULT_WEBCAM_CONFIG,
-  exportFormat: DEFAULT_EXPORT_FORMAT,
-};
 
 const QUALITY_VALUES = new Set(["720p", "1080p", "1440p"]);
 const POSITION_VALUES = new Set([
@@ -30,7 +18,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
-function sanitize(raw: unknown): RecorderPrefs {
+export function sanitizePrefs(raw: unknown): RecorderPrefs {
   if (!isRecord(raw)) return DEFAULTS;
 
   const quality =
@@ -73,7 +61,12 @@ function sanitize(raw: unknown): RecorderPrefs {
       ? (raw.exportFormat as RecorderPrefs["exportFormat"])
       : DEFAULTS.exportFormat;
 
-  return { quality, audioSources, webcam, exportFormat };
+  // Added later, so older saved settings don't have them.
+  const container =
+    raw.container === "webm" || raw.container === "mp4" ? raw.container : DEFAULTS.container;
+  const countdown = typeof raw.countdown === "boolean" ? raw.countdown : DEFAULTS.countdown;
+
+  return { quality, audioSources, webcam, exportFormat, container, countdown };
 }
 
 export function loadPrefs(): RecorderPrefs {
@@ -81,18 +74,16 @@ export function loadPrefs(): RecorderPrefs {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULTS;
-    return sanitize(JSON.parse(raw));
+    return sanitizePrefs(JSON.parse(raw));
   } catch {
     return DEFAULTS;
   }
 }
 
-export function savePrefs(prefs: Partial<RecorderPrefs>) {
+export function savePrefs(prefs: RecorderPrefs): void {
   if (typeof window === "undefined") return;
   try {
-    const current = loadPrefs();
-    const merged: RecorderPrefs = { ...current, ...prefs };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
   } catch {
     // localStorage full, disabled, or unavailable — ignore silently.
   }

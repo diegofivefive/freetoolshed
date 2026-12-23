@@ -24,7 +24,7 @@ const PROMISES = [
 export default function HomePage() {
   return (
     <main className="flex-1">
-      <section className="mx-auto grid w-full max-w-[88rem] items-center gap-10 px-4 pt-8 pb-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16 lg:px-8 lg:pt-14">
+      <section className="mx-auto grid w-full max-w-[108rem] items-center gap-10 px-4 pt-8 pb-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16 lg:px-8 lg:pt-14 2xl:grid-cols-[minmax(0,1fr)_minmax(0,54rem)]">
         <div>
           <h1 className="max-w-[13ch] text-5xl leading-[0.98] font-extrabold tracking-tight sm:text-6xl xl:text-7xl">
             Borrow any tool. Keep your files.
@@ -53,13 +53,13 @@ export default function HomePage() {
       </section>
 
       <section id="tools" className="scroll-mt-14 border-y border-border bg-card">
-        <div className="mx-auto w-full max-w-[88rem] px-4 pt-12 pb-6 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[108rem] px-4 pt-12 pb-6 sm:px-6 lg:px-8">
           <h2 className="mb-5 text-3xl font-bold tracking-tight">Everything in the shed</h2>
           <ToolDirectory />
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[88rem] px-4 pt-16 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-[108rem] px-4 pt-16 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold tracking-tight">Simulators and adventures</h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">
           Not everything here is for work. Fly through the solar system, change
@@ -89,7 +89,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="mx-auto w-full max-w-[88rem] px-4 pt-16 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-[108rem] px-4 pt-16 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold tracking-tight">How it stays simple</h2>
         <div className="mt-6 grid gap-8 md:grid-cols-3">
           {PROMISES.map((promise) => (

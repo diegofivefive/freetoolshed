@@ -17,7 +17,7 @@ export default function ColorToolsPage() {
   return (
     <ToolPage
       slug={slug}
-      title="Free Color Picker and Contrast Checker"
+      title="Free color picker and contrast checker"
       intro="Pick a color, convert it, build a palette and check that text is readable."
       tool={<ColorToolsLoader />}
       jsonLd={[

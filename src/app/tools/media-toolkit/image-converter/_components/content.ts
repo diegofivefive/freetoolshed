@@ -6,7 +6,7 @@ export const CONTENT: MediaToolContent = {
   paidAlternative: "Photoshop",
   description:
     "Convert images to JPG, PNG or WebP in batches, resize them on the way, and compare sizes before and after.",
-  title: "Free Image Converter",
+  title: "Free image converter",
   intro:
     "Convert a batch of images to JPG, PNG or WebP, resize them in the same step, and download them as a ZIP.",
   summary:

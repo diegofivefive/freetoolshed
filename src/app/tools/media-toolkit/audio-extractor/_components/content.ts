@@ -6,7 +6,7 @@ export const CONTENT: MediaToolContent = {
   paidAlternative: "Adobe Media Encoder",
   description:
     "Save the sound from video files as MP3, M4A, WAV, FLAC, OGG or Opus, or copy the original track without re-encoding.",
-  title: "Free Audio Extractor",
+  title: "Free audio extractor",
   intro:
     "Pull the soundtrack out of one video or many. Save it as MP3, or keep the original track with no quality loss.",
   summary:

@@ -1,476 +1,194 @@
-import type { FlowchartDiagram, FlowchartNode, FlowchartEdge } from "./types";
-import { getShapePath, isOpenShape, getShapeOverlays } from "./shapes";
-import { computeEdgePath } from "./routing";
+import { FONT_FAMILY } from "./constants";
+import type { Box } from "./geometry";
+import { diagramBounds, drawDiagram, type Drawing, type PathPart, type TextPart } from "./scene";
+import type { FlowchartDiagram } from "./types";
 
-// ── Helpers ──────────────────────────────────────────────────
+const MARGIN = 24;
+/** Browsers refuse larger canvases, or run out of memory. */
+const MAX_PIXELS = 100_000_000;
+const MAX_SIDE = 16000;
 
-function downloadBlob(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
+const escapeXml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function slugify(name: string): string {
-  return name
-    .replace(/\s+/g, "-")
-    .toLowerCase()
-    .replace(/[^a-z0-9-]/g, "");
-}
+const n = (value: number) => String(Math.round(value * 100) / 100);
 
-function escapeXml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
-
-// ── Bounding box ────────────────────────────────────────────
-
-interface BoundingBox {
-  minX: number;
-  minY: number;
-  maxX: number;
-  maxY: number;
-  width: number;
-  height: number;
-}
-
-function getDiagramBounds(diagram: FlowchartDiagram, padding: number = 40): BoundingBox {
-  if (diagram.nodes.length === 0) {
-    return { minX: 0, minY: 0, maxX: 400, maxY: 300, width: 400, height: 300 };
-  }
-
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-
-  for (const node of diagram.nodes) {
-    minX = Math.min(minX, node.x);
-    minY = Math.min(minY, node.y);
-    maxX = Math.max(maxX, node.x + node.width);
-    maxY = Math.max(maxY, node.y + node.height);
-  }
-
-  minX -= padding;
-  minY -= padding;
-  maxX += padding;
-  maxY += padding;
-
+function pageBox(diagram: FlowchartDiagram): Box {
+  const bounds = diagramBounds(diagram) ?? { x: 0, y: 0, width: 200, height: 100 };
   return {
-    minX,
-    minY,
-    maxX,
-    maxY,
-    width: maxX - minX,
-    height: maxY - minY,
+    x: Math.floor(bounds.x - MARGIN),
+    y: Math.floor(bounds.y - MARGIN),
+    width: Math.ceil(bounds.width + MARGIN * 2),
+    height: Math.ceil(bounds.height + MARGIN * 2),
   };
 }
 
-// ── Arrow marker defs for standalone SVG ────────────────────
+export const ANCHOR_FOR = { left: "start", center: "middle", right: "end" } as const;
 
-function buildMarkerDefs(diagram: FlowchartDiagram): string {
-  const markers: string[] = [];
-
-  // Generate per-edge markers (unique by color + strokeWidth) using userSpaceOnUse
-  const seen = new Set<string>();
-  for (const edge of diagram.edges) {
-    const cid = edge.style.stroke.replace(/[^a-zA-Z0-9]/g, "_");
-    const swKey = String(edge.style.strokeWidth);
-    const key = `${cid}_${swKey}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-
-    const color = edge.style.stroke;
-    const sz = Math.max(10, edge.style.strokeWidth * 4);
-    const suffix = `${cid}-${swKey}`;
-
-    // Filled arrow
-    markers.push(
-      `<marker id="fc-exp-filled-arrow-${suffix}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${sz}" markerHeight="${sz}" markerUnits="userSpaceOnUse" orient="auto-start-reverse">`,
-      `  <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="${color}"/>`,
-      `</marker>`
-    );
-
-    // Open arrow
-    markers.push(
-      `<marker id="fc-exp-arrow-${suffix}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${sz}" markerHeight="${sz}" markerUnits="userSpaceOnUse" orient="auto-start-reverse">`,
-      `  <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="${color}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`,
-      `</marker>`
-    );
-
-    // Diamond
-    markers.push(
-      `<marker id="fc-exp-diamond-${suffix}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="${sz}" markerHeight="${sz}" markerUnits="userSpaceOnUse" orient="auto-start-reverse">`,
-      `  <path d="M 0 5 L 5 1 L 10 5 L 5 9 Z" fill="${color}"/>`,
-      `</marker>`
-    );
-
-    // Circle
-    markers.push(
-      `<marker id="fc-exp-circle-${suffix}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="${sz}" markerHeight="${sz}" markerUnits="userSpaceOnUse" orient="auto-start-reverse">`,
-      `  <circle cx="5" cy="5" r="4" fill="${color}"/>`,
-      `</marker>`
-    );
-  }
-
-  return `<defs>\n${markers.join("\n")}\n</defs>`;
-}
-
-// ── Build node SVG ──────────────────────────────────────────
-
-function buildNodeSvg(node: FlowchartNode, offsetX: number, offsetY: number): string {
-  const x = node.x - offsetX;
-  const y = node.y - offsetY;
-  const parts: string[] = [];
-
-  const transform = node.rotation !== 0
-    ? ` transform="rotate(${node.rotation}, ${x + node.width / 2}, ${y + node.height / 2})"`
-    : "";
-
-  parts.push(`<g${transform}>`);
-
-  // Shape path
-  const shapePath = getShapePath(node.shape, node.width, node.height);
-  const open = isOpenShape(node.shape);
-
-  parts.push(
-    `  <path d="${shapePath}" transform="translate(${x}, ${y})"`,
-    `    fill="${open ? "none" : node.style.fill}"`,
-    `    stroke="${node.style.stroke}"`,
-    `    stroke-width="${node.style.strokeWidth}"`,
-    `    opacity="${node.style.opacity}"`,
-    `    stroke-linejoin="round"/>`,
-  );
-
-  // Shape overlays (predefined-process inner lines, database arc)
-  const overlays = getShapeOverlays(node.shape, node.width, node.height);
-  for (const overlay of overlays) {
-    parts.push(
-      `  <path d="${overlay}" transform="translate(${x}, ${y})"`,
-      `    fill="none" stroke="${node.style.stroke}" stroke-width="${node.style.strokeWidth * 0.7}"/>`
-    );
-  }
-
-  // Text
-  if (node.text) {
-    const cx = x + node.width / 2;
-    const cy = y + node.height / 2;
-    const maxChars = Math.max(4, Math.floor((node.width - 20) / (node.style.fontSize * 0.55)));
-    const words = node.text.split(" ");
-    const lines: string[] = [];
-    let current = "";
-    for (const word of words) {
-      if (current && (current + " " + word).length > maxChars) {
-        lines.push(current);
-        current = word;
-      } else {
-        current = current ? current + " " + word : word;
-      }
-    }
-    if (current) lines.push(current);
-
-    const lineHeight = node.style.fontSize * 1.3;
-    const startY = cy - ((lines.length - 1) * lineHeight) / 2;
-
-    parts.push(
-      `  <text x="${cx}" y="${startY}"`,
-      `    text-anchor="middle" dominant-baseline="central"`,
-      `    font-size="${node.style.fontSize}" font-weight="${node.style.fontWeight}"`,
-      `    font-family="system-ui, -apple-system, sans-serif"`,
-      `    fill="${node.style.textColor}">`
-    );
-
-    for (let i = 0; i < lines.length; i++) {
-      if (i === 0) {
-        parts.push(`    ${escapeXml(lines[i])}`);
-      } else {
-        parts.push(`    <tspan x="${cx}" dy="${lineHeight}">${escapeXml(lines[i])}</tspan>`);
-      }
-    }
-    parts.push(`  </text>`);
-  }
-
-  parts.push(`</g>`);
-  return parts.join("\n");
-}
-
-// ── Build edge SVG ──────────────────────────────────────────
-
-function buildEdgeSvg(
-  edge: FlowchartEdge,
-  diagram: FlowchartDiagram,
-  offsetX: number,
-  offsetY: number
-): string {
-  const sourceNode = diagram.nodes.find((n) => n.id === edge.sourceNodeId);
-  const targetNode = diagram.nodes.find((n) => n.id === edge.targetNodeId);
-  if (!sourceNode || !targetNode) return "";
-
-  const route = computeEdgePath(edge, sourceNode, targetNode);
-
-  // Offset the path by translating coordinates
-  const parts: string[] = [];
-
-  const cid = edge.style.stroke.replace(/[^a-zA-Z0-9]/g, "_");
-  const suffix = `${cid}-${edge.style.strokeWidth}`;
-  const markerEnd =
-    edge.style.arrowHead !== "none"
-      ? ` marker-end="url(#fc-exp-${edge.style.arrowHead}-${suffix})"`
+function partToSvg(part: PathPart | TextPart): string {
+  const opacity = part.opacity < 1 ? ` opacity="${part.opacity}"` : "";
+  if (part.kind === "path") {
+    const move = part.x || part.y ? ` transform="translate(${n(part.x)} ${n(part.y)})"` : "";
+    const stroke = part.stroke
+      ? ` stroke="${escapeXml(part.stroke)}" stroke-width="${n(part.width)}" stroke-linejoin="round"`
       : "";
-  const markerStart =
-    edge.style.arrowTail !== "none"
-      ? ` marker-start="url(#fc-exp-${edge.style.arrowTail}-${suffix})"`
-      : "";
+    const dash = part.dash.length > 0 ? ` stroke-dasharray="${part.dash.map(n).join(" ")}"` : "";
+    return `<path d="${part.d}"${move} fill="${escapeXml(part.fill ?? "none")}"${stroke}${dash}${opacity}/>`;
+  }
+  const lines = part.lines
+    .map((line, i) => `<tspan x="${n(part.x)}" y="${n(part.y + i * part.lineHeight)}">${escapeXml(line)}</tspan>`)
+    .join("");
+  return `<text font-family="${FONT_FAMILY}" font-size="${part.size}"${part.bold ? ' font-weight="bold"' : ""} fill="${escapeXml(part.color)}" text-anchor="${ANCHOR_FOR[part.align]}"${opacity}>${lines}</text>`;
+}
 
-  parts.push(
-    `<g transform="translate(${-offsetX}, ${-offsetY})">`,
-    `  <path d="${route.path}"`,
-    `    fill="none"`,
-    `    stroke="${edge.style.stroke}"`,
-    `    stroke-width="${edge.style.strokeWidth}"`,
-    `    stroke-linecap="round"`,
-    `    stroke-linejoin="round"`,
-    `    opacity="${edge.style.opacity}"`,
-    edge.style.dashArray ? `    stroke-dasharray="${edge.style.dashArray}"` : "",
-    `    ${markerEnd}${markerStart}/>`,
-  );
+/** A standalone SVG file. */
+export function toSvg(diagram: FlowchartDiagram, transparent = false): { svg: string; width: number; height: number } {
+  const box = pageBox(diagram);
+  const paper = diagram.backgroundColor;
+  const drawings = drawDiagram(diagram, transparent ? null : paper).map(({ parts, rotation, center }) => {
+    const turn = rotation ? ` transform="rotate(${n(rotation)} ${n(center.x)} ${n(center.y)})"` : "";
+    return `<g${turn}>${parts.map(partToSvg).join("")}</g>`;
+  });
+  const background = transparent
+    ? ""
+    : `<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" fill="${escapeXml(paper)}"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}" viewBox="${box.x} ${box.y} ${box.width} ${box.height}"><title>${escapeXml(diagram.name)}</title>${background}${drawings.join("")}</svg>`;
+  return { svg, width: box.width, height: box.height };
+}
 
-  // Edge label
-  if (edge.label) {
-    const lx = route.labelX;
-    const ly = route.labelY;
-    const labelW = edge.label.length * 7 + 12;
-    parts.push(
-      `  <rect x="${lx - labelW / 2}" y="${ly - 10}" width="${labelW}" height="20"`,
-      `    rx="4" fill="white" stroke="#e2e8f0" stroke-width="1"/>`,
-      `  <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central"`,
-      `    font-size="12" font-family="system-ui, -apple-system, sans-serif"`,
-      `    fill="#111827">${escapeXml(edge.label)}</text>`
+/** Pixel size of a PNG, reduced when the browser couldn't make it. */
+export function pngSize(width: number, height: number, scale: number): { width: number; height: number; scale: number } {
+  const fit = Math.min(scale, MAX_SIDE / Math.max(width, height), Math.sqrt(MAX_PIXELS / (width * height)));
+  return { width: Math.round(width * fit), height: Math.round(height * fit), scale: fit };
+}
+
+export async function toPng(diagram: FlowchartDiagram, scale: number, transparent = false): Promise<Blob> {
+  const { svg, width, height } = toSvg(diagram, transparent);
+  const size = pngSize(width, height, scale);
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = size.width;
+    canvas.height = size.height;
+    canvas.getContext("2d")?.drawImage(image, 0, 0, size.width, size.height);
+    return await new Promise((resolve, reject) =>
+      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("The picture is too large."))), "image/png"),
     );
-  }
-
-  parts.push(`</g>`);
-  return parts.filter(Boolean).join("\n");
-}
-
-// ── Build standalone SVG string ─────────────────────────────
-
-export function buildSvgString(
-  diagram: FlowchartDiagram,
-  options: { includeGrid?: boolean; background?: string } = {}
-): string {
-  const bounds = getDiagramBounds(diagram);
-  const parts: string[] = [];
-
-  parts.push(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${bounds.width}" height="${bounds.height}" viewBox="0 0 ${bounds.width} ${bounds.height}">`
-  );
-
-  // Marker defs (per-color)
-  parts.push(buildMarkerDefs(diagram));
-
-  // Background
-  const bg = options.background ?? "#ffffff";
-  parts.push(
-    `<rect x="0" y="0" width="${bounds.width}" height="${bounds.height}" fill="${bg}"/>`
-  );
-
-  // Edges first (behind nodes)
-  const sortedEdges = [...diagram.edges].sort((a, b) => a.zIndex - b.zIndex);
-  for (const edge of sortedEdges) {
-    parts.push(buildEdgeSvg(edge, diagram, bounds.minX, bounds.minY));
-  }
-
-  // Nodes
-  const sortedNodes = [...diagram.nodes].sort((a, b) => a.zIndex - b.zIndex);
-  for (const node of sortedNodes) {
-    parts.push(buildNodeSvg(node, bounds.minX, bounds.minY));
-  }
-
-  parts.push(`</svg>`);
-  return parts.join("\n");
-}
-
-// ── Export SVG ───────────────────────────────────────────────
-
-export function exportSvg(diagram: FlowchartDiagram): void {
-  const svgStr = buildSvgString(diagram);
-  const blob = new Blob([svgStr], { type: "image/svg+xml" });
-  downloadBlob(blob, `${slugify(diagram.name) || "flowchart"}.svg`);
-}
-
-// ── Export PNG ───────────────────────────────────────────────
-
-export function exportPng(
-  diagram: FlowchartDiagram,
-  scale: number = 2
-): void {
-  const svgStr = buildSvgString(diagram);
-  const bounds = getDiagramBounds(diagram);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = bounds.width * scale;
-  canvas.height = bounds.height * scale;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const img = new Image();
-  const svgBlob = new Blob([svgStr], {
-    type: "image/svg+xml;charset=utf-8",
-  });
-  const url = URL.createObjectURL(svgBlob);
-
-  img.onload = () => {
-    ctx.scale(scale, scale);
-    ctx.drawImage(img, 0, 0, bounds.width, bounds.height);
+  } finally {
     URL.revokeObjectURL(url);
-
-    canvas.toBlob((blob) => {
-      if (blob) {
-        downloadBlob(blob, `${slugify(diagram.name) || "flowchart"}.png`);
-      }
-    }, "image/png");
-  };
-  img.onerror = () => {
-    URL.revokeObjectURL(url);
-  };
-  img.src = url;
+  }
 }
 
-// ── Export PDF ───────────────────────────────────────────────
+export type PaperSize = "a4" | "letter" | "fit";
+const PAPER: Record<Exclude<PaperSize, "fit">, [number, number]> = { a4: [595.28, 841.89], letter: [612, 792] };
 
-export async function exportPdf(
+/**
+ * A PDF made of shapes and real text, sharp at any size. The built-in PDF font
+ * only covers western European letters; `picture` is used for anything else.
+ */
+export async function toPdf(
   diagram: FlowchartDiagram,
-  paperSize: "a4" | "letter" = "a4"
-): Promise<void> {
-  const svgStr = buildSvgString(diagram);
-  const bounds = getDiagramBounds(diagram);
+  paper: PaperSize,
+  picture: () => Promise<Blob>,
+): Promise<Blob> {
+  const lib = await import("pdf-lib");
+  const doc = await lib.PDFDocument.create();
+  doc.setTitle(diagram.name);
+  const box = pageBox(diagram);
+  // Screen pixels are 1/96 inch, PDF points 1/72.
+  let size: [number, number] = [box.width * 0.75, box.height * 0.75];
+  let scale = 0.75;
+  if (paper !== "fit") {
+    const [short, long] = PAPER[paper];
+    size = box.width > box.height ? [long, short] : [short, long];
+    scale = Math.min(0.75, (size[0] - 40) / box.width, (size[1] - 40) / box.height);
+  }
+  const page = doc.addPage(size);
+  const left = (size[0] - box.width * scale) / 2;
+  const bottom = (size[1] - box.height * scale) / 2;
+  const regular = await doc.embedFont(lib.StandardFonts.Helvetica);
+  const bold = await doc.embedFont(lib.StandardFonts.HelveticaBold);
 
-  // Render SVG to canvas
-  const scale = 2;
-  const canvas = document.createElement("canvas");
-  canvas.width = bounds.width * scale;
-  canvas.height = bounds.height * scale;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const img = new Image();
-  const svgBlob = new Blob([svgStr], {
-    type: "image/svg+xml;charset=utf-8",
-  });
-  const url = URL.createObjectURL(svgBlob);
-
-  return new Promise<void>((resolve) => {
-    img.onload = async () => {
-      ctx.scale(scale, scale);
-      ctx.drawImage(img, 0, 0, bounds.width, bounds.height);
-      URL.revokeObjectURL(url);
-
-      const imgData = canvas.toDataURL("image/png");
-
-      // Lazy load jsPDF
-      const { default: jsPDF } = await import("jspdf");
-
-      const isLandscape = bounds.width > bounds.height;
-      const doc = new jsPDF({
-        orientation: isLandscape ? "landscape" : "portrait",
-        unit: "mm",
-        format: paperSize,
-      });
-
-      const pageW = doc.internal.pageSize.getWidth();
-      const pageH = doc.internal.pageSize.getHeight();
-      const margin = 10;
-      const headerH = 14;
-
-      // Title
-      doc.setFontSize(11);
-      doc.setTextColor(55, 65, 81);
-      doc.text(diagram.name || "Flowchart", margin, margin + 6);
-
-      // Subtitle
-      doc.setFontSize(8);
-      doc.setTextColor(156, 163, 175);
-      doc.text("Created with Free Tool Shed", margin, margin + 11);
-
-      // Fit diagram image to page
-      const availW = pageW - margin * 2;
-      const availH = pageH - margin * 2 - headerH;
-      const ratio = Math.min(availW / bounds.width, availH / bounds.height);
-      const imgW = bounds.width * ratio;
-      const imgH = bounds.height * ratio;
-      const offsetX = margin + (availW - imgW) / 2;
-      const offsetY = margin + headerH + (availH - imgH) / 2;
-
-      doc.addImage(imgData, "PNG", offsetX, offsetY, imgW, imgH);
-      doc.save(`${slugify(diagram.name) || "flowchart"}.pdf`);
-      resolve();
+  const drawings = drawDiagram(diagram, diagram.backgroundColor);
+  const encodable = (text: string) => {
+    try {
+      regular.encodeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const texts = drawings.flatMap(({ parts }) => parts.flatMap((part) => (part.kind === "text" ? part.lines : [])));
+  if (!texts.every(encodable)) {
+    const image = await doc.embedPng(await (await picture()).arrayBuffer());
+    page.drawImage(image, { x: left, y: bottom, width: box.width * scale, height: box.height * scale });
+  } else {
+    const colorOf = (value: string) => {
+      const [r, g, b] = parseColor(value);
+      return lib.rgb(r / 255, g / 255, b / 255);
     };
+    page.drawRectangle({ x: 0, y: 0, width: size[0], height: size[1], color: colorOf(diagram.backgroundColor) });
+    // From here on, draw in diagram coordinates with y pointing up.
+    page.pushOperators(
+      lib.pushGraphicsState(),
+      lib.concatTransformationMatrix(scale, 0, 0, scale, left - box.x * scale, bottom + (box.y + box.height) * scale),
+      lib.setLineJoin(lib.LineJoinStyle.Round),
+    );
+    for (const drawing of drawings) drawForPdf(drawing);
+    page.pushOperators(lib.popGraphicsState());
 
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      resolve();
-    };
-    img.src = url;
-  });
-}
-
-// ── Copy to clipboard as PNG ────────────────────────────────
-
-export async function copyToClipboard(
-  diagram: FlowchartDiagram,
-  scale: number = 2
-): Promise<boolean> {
-  const svgStr = buildSvgString(diagram);
-  const bounds = getDiagramBounds(diagram);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = bounds.width * scale;
-  canvas.height = bounds.height * scale;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return false;
-
-  return new Promise<boolean>((resolve) => {
-    const img = new Image();
-    const svgBlob = new Blob([svgStr], {
-      type: "image/svg+xml;charset=utf-8",
-    });
-    const url = URL.createObjectURL(svgBlob);
-
-    img.onload = async () => {
-      ctx.scale(scale, scale);
-      ctx.drawImage(img, 0, 0, bounds.width, bounds.height);
-      URL.revokeObjectURL(url);
-
-      try {
-        const blob = await new Promise<Blob | null>((res) =>
-          canvas.toBlob(res, "image/png")
+    function drawForPdf({ parts, rotation, center }: Drawing) {
+      page.pushOperators(lib.pushGraphicsState());
+      if (rotation) {
+        page.pushOperators(
+          lib.translate(center.x, -center.y),
+          lib.rotateDegrees(-rotation),
+          lib.translate(-center.x, center.y),
         );
-        if (blob) {
-          await navigator.clipboard.write([
-            new ClipboardItem({ "image/png": blob }),
-          ]);
-          resolve(true);
-        } else {
-          resolve(false);
-        }
-      } catch {
-        resolve(false);
       }
-    };
+      for (const part of parts) {
+        if (part.kind === "path") {
+          page.drawSvgPath(part.d, {
+            x: part.x,
+            y: -part.y,
+            color: part.fill ? colorOf(part.fill) : undefined,
+            opacity: part.opacity,
+            borderColor: part.stroke ? colorOf(part.stroke) : undefined,
+            borderWidth: part.stroke ? part.width : 0,
+            borderDashArray: part.dash.length > 0 ? part.dash : undefined,
+            borderOpacity: part.opacity,
+          });
+          continue;
+        }
+        const font = part.bold ? bold : regular;
+        for (const [i, line] of part.lines.entries()) {
+          const width = font.widthOfTextAtSize(line, part.size);
+          const shift = part.align === "left" ? 0 : part.align === "right" ? width : width / 2;
+          page.drawText(line, {
+            x: part.x - shift,
+            y: -(part.y + i * part.lineHeight),
+            size: part.size,
+            font,
+            color: colorOf(part.color),
+            opacity: part.opacity,
+          });
+        }
+      }
+      page.pushOperators(lib.popGraphicsState());
+    }
+  }
+  return new Blob([(await doc.save()) as Uint8Array<ArrayBuffer>], { type: "application/pdf" });
+}
 
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      resolve(false);
-    };
-    img.src = url;
-  });
+const NAMED: Record<string, string> = { black: "#000000", white: "#ffffff", gray: "#808080", red: "#ff0000", green: "#008000", blue: "#0000ff" };
+
+/** Red, green and blue from 0 to 255. Unknown names count as black. */
+export function parseColor(value: string): [number, number, number] {
+  let hex = (NAMED[value.toLowerCase()] ?? value).replace("#", "");
+  if (hex.length === 3 || hex.length === 4) hex = [...hex].map((digit) => digit + digit).join("");
+  const number = /^[0-9a-f]{6}/i.test(hex) ? parseInt(hex.slice(0, 6), 16) : 0;
+  return [number >> 16, (number >> 8) & 255, number & 255];
 }

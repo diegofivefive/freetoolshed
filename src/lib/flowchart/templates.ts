@@ -1,240 +1,192 @@
-import type {
-  FlowchartDiagram,
-  FlowchartNode,
-  FlowchartEdge,
-  NodeShapeType,
-  AnchorPosition,
-} from "./types";
-import { DEFAULT_NODE_STYLE, DEFAULT_EDGE_STYLE } from "./constants";
+import { DEFAULT_EDGE_STYLE, DEFAULT_NODE_STYLE as nodeStyle, emptyDiagram, newId, shapePreset } from "./constants";
+import type { AnchorPosition, FlowchartDiagram, NodeShapeType } from "./types";
 
-export interface FlowchartTemplate {
-  id: string;
+/** Shape, column and row of its center in steps of 220 by 140, and text. */
+type NodeSpec = [shape: NodeShapeType, column: number, row: number, text: string];
+/** From and to by position in the list, with sides as t, r, b, l. */
+type EdgeSpec = [from: number, sides: string, to: number, label?: string];
+
+interface TemplateSpec {
   name: string;
-  description: string;
-  diagram: Omit<FlowchartDiagram, "id">;
+  about: string;
+  nodes: NodeSpec[];
+  edges: EdgeSpec[];
 }
 
-// ── Helpers ──────────────────────────────────────────────────
+const COLUMN = 220;
+const ROW = 140;
+const SIDES: Record<string, AnchorPosition> = { t: "top", r: "right", b: "bottom", l: "left" };
 
-let _seq = 0;
-function tid(): string {
-  return `tpl-${Date.now()}-${_seq++}`;
-}
-
-function node(
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  text: string,
-  shape: NodeShapeType,
-  fill: string,
-  z: number
-): FlowchartNode {
-  return {
-    id: tid(),
-    shape,
-    x,
-    y,
-    width: w,
-    height: h,
-    text,
-    style: { ...DEFAULT_NODE_STYLE, fill },
-    rotation: 0,
-    locked: false,
-    zIndex: z,
-  };
-}
-
-function edge(
-  src: FlowchartNode,
-  srcAnchor: AnchorPosition,
-  tgt: FlowchartNode,
-  tgtAnchor: AnchorPosition,
-  label = "",
-  z = 0
-): FlowchartEdge {
-  return {
-    id: tid(),
-    sourceNodeId: src.id,
-    sourceAnchor: srcAnchor,
-    targetNodeId: tgt.id,
-    targetAnchor: tgtAnchor,
-    routeType: "bezier",
-    controlPoints: [],
-    label,
-    style: { ...DEFAULT_EDGE_STYLE },
-    zIndex: z,
-  };
-}
-
-// ── 1. Simple Flowchart ─────────────────────────────────────
-
-function createSimpleFlowchart(): Omit<FlowchartDiagram, "id"> {
-  const start = node(200, 40, 160, 60, "Start", "terminal", "#d1fae5", 0);
-  const process1 = node(200, 150, 160, 80, "Step 1", "process", "#ffffff", 1);
-  const decision = node(220, 290, 120, 100, "Condition?", "decision", "#fef9c3", 2);
-  const process2 = node(200, 440, 160, 80, "Step 2", "process", "#ffffff", 3);
-  const process3 = node(420, 300, 160, 80, "Step 3", "process", "#dbeafe", 4);
-  const end = node(200, 580, 160, 60, "End", "terminal", "#fce7f3", 5);
-
-  const nodes = [start, process1, decision, process2, process3, end];
-  const edges = [
-    edge(start, "bottom", process1, "top"),
-    edge(process1, "bottom", decision, "top"),
-    edge(decision, "bottom", process2, "top", "Yes"),
-    edge(decision, "right", process3, "left", "No"),
-    edge(process2, "bottom", end, "top"),
-    edge(process3, "bottom", end, "right"),
-  ];
-
-  return {
-    name: "Simple Flowchart",
-    nodes,
-    edges,
-    gridSize: 20,
-    gridSnap: true,
-    gridVisible: true,
-    backgroundColor: "#ffffff",
-  };
-}
-
-// ── 2. Decision Tree ────────────────────────────────────────
-
-function createDecisionTree(): Omit<FlowchartDiagram, "id"> {
-  const root = node(260, 40, 160, 80, "Problem Analysis", "process", "#dbeafe", 0);
-  const d1 = node(280, 180, 120, 100, "Is it urgent?", "decision", "#fef9c3", 1);
-  const yes1 = node(80, 340, 160, 80, "Escalate to Manager", "process", "#fce7f3", 2);
-  const no1 = node(440, 340, 120, 100, "Has workaround?", "decision", "#fef9c3", 3);
-  const yes2 = node(320, 500, 160, 80, "Document Workaround", "io", "#d1fae5", 4);
-  const no2 = node(560, 500, 160, 80, "Schedule Fix", "process", "#ede9fe", 5);
-  const end1 = node(80, 480, 160, 60, "Done", "terminal", "#d1fae5", 6);
-  const end2 = node(320, 640, 160, 60, "Done", "terminal", "#d1fae5", 7);
-  const end3 = node(560, 640, 160, 60, "Done", "terminal", "#d1fae5", 8);
-
-  const nodes = [root, d1, yes1, no1, yes2, no2, end1, end2, end3];
-  const edges = [
-    edge(root, "bottom", d1, "top"),
-    edge(d1, "left", yes1, "top", "Yes"),
-    edge(d1, "right", no1, "top", "No"),
-    edge(yes1, "bottom", end1, "top"),
-    edge(no1, "bottom", yes2, "top", "Yes"),
-    edge(no1, "right", no2, "left", "No"),
-    edge(yes2, "bottom", end2, "top"),
-    edge(no2, "bottom", end3, "top"),
-  ];
-
-  return {
-    name: "Decision Tree",
-    nodes,
-    edges,
-    gridSize: 20,
-    gridSnap: true,
-    gridVisible: true,
-    backgroundColor: "#ffffff",
-  };
-}
-
-// ── 3. Process Map ──────────────────────────────────────────
-
-function createProcessMap(): Omit<FlowchartDiagram, "id"> {
-  const start = node(200, 40, 160, 60, "Customer Request", "terminal", "#d1fae5", 0);
-  const input = node(200, 150, 160, 80, "Receive Input", "io", "#dbeafe", 1);
-  const validate = node(220, 290, 120, 100, "Valid?", "decision", "#fef9c3", 2);
-  const reject = node(440, 300, 160, 80, "Send Error Notice", "document", "#fce7f3", 3);
-  const process = node(200, 440, 160, 80, "Process Request", "predefined-process", "#ede9fe", 4);
-  const review = node(220, 580, 120, 100, "Approved?", "decision", "#fef9c3", 5);
-  const output = node(200, 740, 160, 80, "Generate Output", "io", "#dbeafe", 6);
-  const end = node(200, 880, 160, 60, "Deliver to Customer", "terminal", "#d1fae5", 7);
-  const revise = node(440, 600, 160, 80, "Revise", "manual-input", "#ccfbf1", 8);
-
-  const nodes = [start, input, validate, reject, process, review, output, end, revise];
-  const edges = [
-    edge(start, "bottom", input, "top"),
-    edge(input, "bottom", validate, "top"),
-    edge(validate, "bottom", process, "top", "Yes"),
-    edge(validate, "right", reject, "left", "No"),
-    edge(process, "bottom", review, "top"),
-    edge(review, "bottom", output, "top", "Yes"),
-    edge(review, "right", revise, "left", "No"),
-    edge(revise, "top", process, "right"),
-    edge(output, "bottom", end, "top"),
-  ];
-
-  return {
-    name: "Process Map",
-    nodes,
-    edges,
-    gridSize: 20,
-    gridSnap: true,
-    gridVisible: true,
-    backgroundColor: "#ffffff",
-  };
-}
-
-// ── 4. SDLC (Software Development Lifecycle) ────────────────
-
-function createSdlc(): Omit<FlowchartDiagram, "id"> {
-  const plan = node(200, 40, 160, 80, "Planning", "preparation", "#fef3c7", 0);
-  const requirements = node(200, 170, 160, 80, "Requirements", "document", "#dbeafe", 1);
-  const design = node(200, 300, 160, 80, "Design", "process", "#ede9fe", 2);
-  const develop = node(200, 430, 160, 80, "Development", "process", "#ffffff", 3);
-  const test = node(220, 570, 120, 100, "Testing", "decision", "#fef9c3", 4);
-  const fix = node(440, 440, 160, 80, "Fix Bugs", "manual-input", "#fce7f3", 5);
-  const deploy = node(200, 720, 160, 80, "Deployment", "predefined-process", "#d1fae5", 6);
-  const maintain = node(200, 850, 160, 80, "Maintenance", "process", "#e0f2fe", 7);
-  const db = node(440, 720, 100, 120, "Production DB", "database", "#e0f2fe", 8);
-
-  const nodes = [plan, requirements, design, develop, test, fix, deploy, maintain, db];
-  const edges = [
-    edge(plan, "bottom", requirements, "top"),
-    edge(requirements, "bottom", design, "top"),
-    edge(design, "bottom", develop, "top"),
-    edge(develop, "bottom", test, "top"),
-    edge(test, "right", fix, "left", "Fail"),
-    edge(fix, "top", develop, "right"),
-    edge(test, "bottom", deploy, "top", "Pass"),
-    edge(deploy, "right", db, "left"),
-    edge(deploy, "bottom", maintain, "top"),
-    edge(maintain, "top", plan, "right"),
-  ];
-
-  return {
-    name: "SDLC",
-    nodes,
-    edges,
-    gridSize: 20,
-    gridSnap: true,
-    gridVisible: true,
-    backgroundColor: "#ffffff",
-  };
-}
-
-// ── Exported templates array ────────────────────────────────
-
-export const FLOWCHART_TEMPLATES: FlowchartTemplate[] = [
+const SPECS: TemplateSpec[] = [
   {
-    id: "simple-flowchart",
-    name: "Simple Flowchart",
-    description: "Basic start → process → decision → end flow",
-    diagram: createSimpleFlowchart(),
+    name: "Simple process",
+    about: "Steps with one decision",
+    nodes: [
+      ["terminal", 0, 0, "Start"],
+      ["process", 0, 1, "Do the first step"],
+      ["decision", 0, 2, "Did it work?"],
+      ["process", 1, 2, "Fix the problem"],
+      ["process", 0, 3, "Do the next step"],
+      ["terminal", 0, 4, "End"],
+    ],
+    edges: [
+      [0, "bt", 1],
+      [1, "bt", 2],
+      [2, "bt", 4, "Yes"],
+      [2, "rl", 3, "No"],
+      [3, "tr", 1],
+      [4, "bt", 5],
+    ],
   },
   {
-    id: "decision-tree",
-    name: "Decision Tree",
-    description: "Multi-branch decision tree with outcomes",
-    diagram: createDecisionTree(),
+    name: "Decision tree",
+    about: "Questions that lead to outcomes",
+    nodes: [
+      ["decision", 1.5, 0, "Is it urgent?"],
+      ["decision", 0.5, 1, "Can you fix it now?"],
+      ["decision", 2.5, 1, "Is it important?"],
+      ["process", 0, 2, "Do it now"],
+      ["process", 1, 2, "Ask for help"],
+      ["process", 2, 2, "Plan it this week"],
+      ["process", 3, 2, "Leave it"],
+    ],
+    edges: [
+      [0, "lt", 1, "Yes"],
+      [0, "rt", 2, "No"],
+      [1, "lt", 3, "Yes"],
+      [1, "rt", 4, "No"],
+      [2, "lt", 5, "Yes"],
+      [2, "rt", 6, "No"],
+    ],
   },
   {
-    id: "process-map",
-    name: "Process Map",
-    description: "End-to-end process with validation and review",
-    diagram: createProcessMap(),
+    name: "Approval",
+    about: "A request that is checked and approved",
+    nodes: [
+      ["terminal", 0, 0, "Request received"],
+      ["document", 0, 1, "Fill in the form"],
+      ["decision", 0, 2, "Is it complete?"],
+      ["process", 1, 1, "Ask for the missing details"],
+      ["decision", 0, 3, "Does the manager approve?"],
+      ["document", 1, 3, "Send the reasons"],
+      ["process", 0, 4, "Carry out the request"],
+      ["terminal", 0, 5, "Done"],
+      ["terminal", 1, 5, "Closed"],
+    ],
+    edges: [
+      [0, "bt", 1],
+      [1, "bt", 2],
+      [2, "rb", 3, "No"],
+      [3, "lr", 1],
+      [2, "bt", 4, "Yes"],
+      [4, "rl", 5, "No"],
+      [4, "bt", 6, "Yes"],
+      [6, "bt", 7],
+      [5, "bt", 8],
+    ],
   },
   {
-    id: "sdlc",
-    name: "SDLC",
-    description: "Software development lifecycle with testing loop",
-    diagram: createSdlc(),
+    name: "Customer support",
+    about: "From first message to solved",
+    nodes: [
+      ["terminal", 0, 0, "Customer writes"],
+      ["io", 1, 0, "Log the request"],
+      ["decision", 2, 0, "Known problem?"],
+      ["document", 3, 0, "Send the help article"],
+      ["process", 2, 1, "Investigate"],
+      ["database", 1, 1, "Help articles"],
+      ["process", 3, 1, "Reply with a solution"],
+      ["decision", 3, 2, "Solved?"],
+      ["terminal", 2, 2, "Close"],
+    ],
+    edges: [
+      [0, "rl", 1],
+      [1, "rl", 2],
+      [2, "rl", 3, "Yes"],
+      [2, "bt", 4, "No"],
+      [4, "rl", 6],
+      [4, "lr", 5, "Add"],
+      [3, "bt", 6],
+      [6, "bt", 7],
+      [7, "lr", 8, "Yes"],
+      [7, "rr", 6, "No"],
+    ],
+  },
+  {
+    name: "Software release",
+    about: "Plan, build, test and release",
+    nodes: [
+      ["preparation", 0, 0, "Plan"],
+      ["document", 0, 1, "Write the requirements"],
+      ["process", 0, 2, "Build"],
+      ["decision", 0, 3, "Do the tests pass?"],
+      ["process", 1, 2.5, "Fix the bugs"],
+      ["predefined-process", 0, 4, "Release"],
+      ["database", 1, 4, "Live system"],
+      ["decision", 0, 5, "More to add?"],
+      ["terminal", 0, 6, "Done"],
+    ],
+    edges: [
+      [0, "bt", 1],
+      [1, "bt", 2],
+      [2, "bt", 3],
+      [3, "rb", 4, "No"],
+      [4, "tr", 2],
+      [3, "bt", 5, "Yes"],
+      [5, "rl", 6],
+      [5, "bt", 7],
+      [7, "ll", 0, "Yes"],
+      [7, "bt", 8, "No"],
+    ],
   },
 ];
+
+export interface FlowchartTemplate {
+  name: string;
+  about: string;
+  /** A fresh copy each time, so ids are never shared. */
+  create: () => FlowchartDiagram;
+}
+
+function build({ name, nodes: nodeSpecs, edges: edgeSpecs }: TemplateSpec): FlowchartDiagram {
+  const diagram = emptyDiagram();
+  const nodes = nodeSpecs.map(([shape, column, row, text], i) => {
+    const { width, height, fill } = shapePreset(shape);
+    return {
+      id: newId(),
+      shape,
+      x: 100 + column * COLUMN - width / 2,
+      y: 80 + row * ROW - height / 2,
+      width,
+      height,
+      text,
+      style: { ...nodeStyle, fill },
+      rotation: 0,
+      locked: false,
+      zIndex: i,
+    };
+  });
+  return {
+    ...diagram,
+    name,
+    nodes,
+    edges: edgeSpecs.map(([from, [out, into], to, label = ""], i) => ({
+      id: newId(),
+      sourceNodeId: nodes[from].id,
+      sourceAnchor: SIDES[out],
+      targetNodeId: nodes[to].id,
+      targetAnchor: SIDES[into],
+      routeType: "orthogonal",
+      controlPoints: [],
+      label,
+      style: DEFAULT_EDGE_STYLE,
+      zIndex: i,
+    })),
+  };
+}
+
+export const TEMPLATES: FlowchartTemplate[] = SPECS.map((spec) => ({
+  name: spec.name,
+  about: spec.about,
+  create: () => build(spec),
+}));

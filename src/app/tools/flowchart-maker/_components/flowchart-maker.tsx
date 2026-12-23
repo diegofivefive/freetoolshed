@@ -1,820 +1,429 @@
 "use client";
 
-import { useReducer, useEffect, useCallback, useState, useRef } from "react";
-import type {
-  EditorState,
-  FlowchartAction,
-  FlowchartDiagram,
-  FlowchartNode,
-  FlowchartEdge,
-} from "@/lib/flowchart/types";
-import {
-  createDefaultEditorState,
-  MAX_UNDO_STEPS,
-  ZOOM_MIN,
-  ZOOM_MAX,
-} from "@/lib/flowchart/constants";
-import { saveDraft, loadDraft } from "@/lib/flowchart/storage";
-import { SvgCanvas } from "./svg-canvas";
-import { Toolbar } from "./toolbar";
-import { ZoomControls } from "./zoom-controls";
-import { ShapePalette } from "./shape-palette";
-import { PropertiesPanel } from "./properties-panel";
-import { DiagramManager } from "./diagram-manager";
-import { ExportPanel } from "./export-panel";
-import { ToolGuide } from "@/components/shared/tool-guide";
-import type { ToolGuideSection } from "@/components/shared/tool-guide";
+import { useEffect, useReducer, useRef, useState } from "react";
+import { Download, FilePlus2, FolderOpen, Hand, Keyboard, Maximize2, MousePointer2, Redo2, Undo2, Upload, ZoomIn, ZoomOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Undo2, Redo2, Download } from "lucide-react";
+import { ToolGuide } from "@/components/shared/tool-guide";
+import { Notice, Workspace, WorkspaceBar } from "@/components/shared/workspace";
+import { emptyDiagram } from "@/lib/flowchart/constants";
+import {
+  addNode,
+  copyItems,
+  editorReducer,
+  findSpace,
+  makeNode,
+  moveNodes,
+  openEditor,
+  pasteItems,
+  removeItems,
+  type Clipping,
+} from "@/lib/flowchart/editor";
+import { contains, fitView, toWorld, zoomAt } from "@/lib/flowchart/geometry";
+import { diagramBounds } from "@/lib/flowchart/scene";
+import { fromJson, loadDraft, loadList, putInList, saveDraft, saveList } from "@/lib/flowchart/storage";
+import type { FlowchartDiagram, NodeShapeType, RouteType, SavedDiagram, Viewport } from "@/lib/flowchart/types";
+import { cn } from "@/lib/utils";
+import { Canvas, type ChangeOptions } from "./canvas";
+import { GUIDE_SECTIONS, SHORTCUTS } from "./content";
+import { ExportDialog } from "./export-dialog";
+import { LibraryDialog } from "./library-dialog";
+import { PropertiesPanel } from "./properties-panel";
+import { ShapePalette } from "./shape-palette";
+import { TemplateCards } from "./template-cards";
 
-// ── Guide sections ──────────────────────────────────────────
-
-const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
-  {
-    title: "Getting Started",
-    content: "Create flowcharts by placing shapes on the canvas and connecting them with edges.",
-    steps: [
-      "Select a shape from the palette on the left",
-      "Click on the canvas to place the shape",
-      "Switch to Connect mode (C) to draw edges between shapes",
-      "Double-click a shape to edit its text",
-    ],
-  },
-  {
-    title: "Tools",
-    content: "Switch tools with the left toolbar or keyboard shortcuts.",
-    steps: [
-      "V — Select: move, resize, and edit shapes",
-      "H — Pan: drag the canvas to navigate",
-      "S — Add Shape: click to place the active shape",
-      "C — Connect: click two shapes to draw an edge",
-      "T — Text: click to add a text label",
-    ],
-  },
-  {
-    title: "Shapes",
-    content: "11 shape types across 4 categories: Basic (process, terminal, connector), Flowchart (decision, I/O, document, predefined process, manual input, preparation), Data (database), and Annotation (comment).",
-  },
-  {
-    title: "Connections",
-    content: "Draw edges between shapes using the Connect tool. Edges snap to anchor points (top, right, bottom, left) on each shape.",
-    steps: [
-      "Select the Connect tool (C)",
-      "Click a shape to start the connection",
-      "Click another shape to complete it",
-      "Select an edge to change its route type, style, and labels in the properties panel",
-    ],
-  },
-  {
-    title: "Keyboard Shortcuts",
-    content: "Common shortcuts for fast editing.",
-    steps: [
-      "Ctrl+Z / Ctrl+Y — Undo / Redo",
-      "Ctrl+C / Ctrl+V — Copy / Paste",
-      "Ctrl+D — Duplicate selection",
-      "Ctrl+A — Select all",
-      "Delete — Remove selected",
-      "Escape — Deselect / cancel",
-    ],
-  },
-  {
-    title: "File Menu",
-    content: "Use the File menu in the top-left to manage diagrams.",
-    steps: [
-      "New Diagram — start fresh",
-      "From Template — load a starter flowchart",
-      "Save / Load — save to browser history",
-      "Export / Import JSON — backup and share",
-    ],
-  },
-  {
-    title: "Export",
-    content: "Click the download icon in the top bar to open the export panel.",
-    steps: [
-      "SVG — scalable vector, best for editing",
-      "PNG — raster image at 1x, 2x, or 4x",
-      "PDF — print-ready on A4 or Letter paper",
-      "Clipboard — paste into any app",
-    ],
-  },
-  {
-    title: "Auto-Save",
-    content: "Your diagram is automatically saved to your browser every few seconds. It restores when you return. Use File > Save to History for permanent snapshots.",
-  },
-];
-
-// ── Helpers ──────────────────────────────────────────────────
-
-function withUndo(state: EditorState): EditorState {
-  return {
-    ...state,
-    undoStack: [
-      ...state.undoStack.slice(-(MAX_UNDO_STEPS - 1)),
-      state.diagram,
-    ],
-    redoStack: [],
-  };
-}
-
-function clampZoom(zoom: number): number {
-  return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, zoom));
-}
-
-function removeConnectedEdges(
-  edges: FlowchartEdge[],
-  nodeIds: string[]
-): FlowchartEdge[] {
-  return edges.filter(
-    (e) => !nodeIds.includes(e.sourceNodeId) && !nodeIds.includes(e.targetNodeId)
-  );
-}
-
-// ── Reducer ──────────────────────────────────────────────────
-
-function flowchartReducer(
-  state: EditorState,
-  action: FlowchartAction
-): EditorState {
-  switch (action.type) {
-    // ── Diagram metadata ──
-    case "SET_NAME":
-      return {
-        ...state,
-        diagram: { ...state.diagram, name: action.payload },
-      };
-
-    case "SET_GRID":
-      return {
-        ...state,
-        diagram: { ...state.diagram, ...action.payload },
-      };
-
-    case "SET_BACKGROUND":
-      return {
-        ...withUndo(state),
-        diagram: { ...state.diagram, backgroundColor: action.payload },
-      };
-
-    // ── Nodes ──
-    case "ADD_NODE":
-      return {
-        ...withUndo(state),
-        diagram: {
-          ...state.diagram,
-          nodes: [...state.diagram.nodes, action.payload],
-        },
-      };
-
-    case "UPDATE_NODE":
-      return {
-        ...withUndo(state),
-        diagram: {
-          ...state.diagram,
-          nodes: state.diagram.nodes.map((n) =>
-            n.id === action.payload.id
-              ? ({ ...n, ...action.payload } as FlowchartNode)
-              : n
-          ),
-        },
-      };
-
-    case "MOVE_NODES": {
-      const { ids, dx, dy } = action.payload;
-      return {
-        ...state,
-        diagram: {
-          ...state.diagram,
-          nodes: state.diagram.nodes.map((n) =>
-            ids.includes(n.id)
-              ? { ...n, x: n.x + dx, y: n.y + dy }
-              : n
-          ),
-        },
-      };
-    }
-
-    case "RESIZE_NODE":
-      return {
-        ...state,
-        diagram: {
-          ...state.diagram,
-          nodes: state.diagram.nodes.map((n) => {
-            if (n.id !== action.payload.id) return n;
-            return {
-              ...n,
-              width: action.payload.width,
-              height: action.payload.height,
-              ...(action.payload.x !== undefined ? { x: action.payload.x } : {}),
-              ...(action.payload.y !== undefined ? { y: action.payload.y } : {}),
-            };
-          }),
-        },
-      };
-
-    case "REMOVE_NODES":
-      return {
-        ...withUndo(state),
-        diagram: {
-          ...state.diagram,
-          nodes: state.diagram.nodes.filter(
-            (n) => !action.payload.includes(n.id)
-          ),
-          edges: removeConnectedEdges(state.diagram.edges, action.payload),
-        },
-        selectedNodeIds: state.selectedNodeIds.filter(
-          (id) => !action.payload.includes(id)
-        ),
-        selectedEdgeIds: [],
-      };
-
-    case "BRING_TO_FRONT": {
-      const maxZ = Math.max(
-        0,
-        ...state.diagram.nodes.map((n) => n.zIndex)
-      );
-      return {
-        ...withUndo(state),
-        diagram: {
-          ...state.diagram,
-          nodes: state.diagram.nodes.map((n) =>
-            n.id === action.payload ? { ...n, zIndex: maxZ + 1 } : n
-          ),
-        },
-      };
-    }
-
-    case "SEND_TO_BACK": {
-      const minZ = Math.min(
-        0,
-        ...state.diagram.nodes.map((n) => n.zIndex)
-      );
-      return {
-        ...withUndo(state),
-        diagram: {
-          ...state.diagram,
-          nodes: state.diagram.nodes.map((n) =>
-            n.id === action.payload ? { ...n, zIndex: minZ - 1 } : n
-          ),
-        },
-      };
-    }
-
-    case "LOCK_NODES":
-      return {
-        ...state,
-        diagram: {
-          ...state.diagram,
-          nodes: state.diagram.nodes.map((n) =>
-            action.payload.includes(n.id) ? { ...n, locked: true } : n
-          ),
-        },
-      };
-
-    case "UNLOCK_NODES":
-      return {
-        ...state,
-        diagram: {
-          ...state.diagram,
-          nodes: state.diagram.nodes.map((n) =>
-            action.payload.includes(n.id) ? { ...n, locked: false } : n
-          ),
-        },
-      };
-
-    // ── Edges ──
-    case "ADD_EDGE":
-      return {
-        ...withUndo(state),
-        diagram: {
-          ...state.diagram,
-          edges: [...state.diagram.edges, action.payload],
-        },
-      };
-
-    case "UPDATE_EDGE":
-      return {
-        ...withUndo(state),
-        diagram: {
-          ...state.diagram,
-          edges: state.diagram.edges.map((e) =>
-            e.id === action.payload.id
-              ? ({ ...e, ...action.payload } as FlowchartEdge)
-              : e
-          ),
-        },
-      };
-
-    case "MOVE_CONTROL_POINT": {
-      const { edgeId, cpIndex, x, y } = action.payload;
-      return {
-        ...state,
-        diagram: {
-          ...state.diagram,
-          edges: state.diagram.edges.map((e) => {
-            if (e.id !== edgeId) return e;
-            const newCps = [...e.controlPoints];
-            newCps[cpIndex] = { x, y };
-            return { ...e, controlPoints: newCps };
-          }),
-        },
-      };
-    }
-
-    case "REMOVE_EDGES":
-      return {
-        ...withUndo(state),
-        diagram: {
-          ...state.diagram,
-          edges: state.diagram.edges.filter(
-            (e) => !action.payload.includes(e.id)
-          ),
-        },
-        selectedEdgeIds: state.selectedEdgeIds.filter(
-          (id) => !action.payload.includes(id)
-        ),
-      };
-
-    // ── Selection ──
-    case "SELECT_NODES":
-      return { ...state, selectedNodeIds: action.payload, selectedEdgeIds: [] };
-
-    case "SELECT_EDGES":
-      return { ...state, selectedEdgeIds: action.payload, selectedNodeIds: [] };
-
-    case "SELECT_ALL":
-      return {
-        ...state,
-        selectedNodeIds: state.diagram.nodes.map((n) => n.id),
-        selectedEdgeIds: state.diagram.edges.map((e) => e.id),
-      };
-
-    case "DESELECT_ALL":
-      return { ...state, selectedNodeIds: [], selectedEdgeIds: [] };
-
-    // ── Tools ──
-    case "SET_TOOL":
-      return {
-        ...state,
-        activeTool: action.payload,
-        selectedNodeIds: [],
-        selectedEdgeIds: [],
-        connectDraft: null,
-        isConnecting: false,
-        marquee: null,
-      };
-
-    case "SET_ACTIVE_SHAPE":
-      return { ...state, activeShapeType: action.payload };
-
-    case "SET_DEFAULT_ROUTE_TYPE":
-      return { ...state, defaultRouteType: action.payload };
-
-    // ── Viewport ──
-    case "SET_VIEWPORT":
-      return {
-        ...state,
-        viewport: {
-          ...state.viewport,
-          ...action.payload,
-          zoom:
-            action.payload.zoom !== undefined
-              ? clampZoom(action.payload.zoom)
-              : state.viewport.zoom,
-        },
-      };
-
-    case "ZOOM_TO_FIT": {
-      if (state.diagram.nodes.length === 0) {
-        return {
-          ...state,
-          viewport: { zoom: 1, panX: 100, panY: 100 },
-        };
-      }
-      // Compute bounding box of all nodes
-      let minX = Infinity,
-        minY = Infinity,
-        maxX = -Infinity,
-        maxY = -Infinity;
-      for (const n of state.diagram.nodes) {
-        minX = Math.min(minX, n.x);
-        minY = Math.min(minY, n.y);
-        maxX = Math.max(maxX, n.x + n.width);
-        maxY = Math.max(maxY, n.y + n.height);
-      }
-      const pad = 60;
-      const contentW = maxX - minX + pad * 2;
-      const contentH = maxY - minY + pad * 2;
-      // Assume viewport ~800x600 (actual size is handled by the canvas)
-      const zoom = clampZoom(
-        Math.min(800 / contentW, 600 / contentH) * 0.9
-      );
-      return {
-        ...state,
-        viewport: {
-          zoom,
-          panX: -(minX - pad) * zoom + 20,
-          panY: -(minY - pad) * zoom + 20,
-        },
-      };
-    }
-
-    // ── Connection drafting ──
-    case "START_CONNECT":
-      return {
-        ...state,
-        isConnecting: true,
-        connectDraft: {
-          sourceNodeId: action.payload.sourceNodeId,
-          sourceAnchor: action.payload.sourceAnchor,
-          mouseX: 0,
-          mouseY: 0,
-        },
-      };
-
-    case "UPDATE_CONNECT":
-      return state.connectDraft
-        ? {
-            ...state,
-            connectDraft: {
-              ...state.connectDraft,
-              mouseX: action.payload.mouseX,
-              mouseY: action.payload.mouseY,
-            },
-          }
-        : state;
-
-    case "END_CONNECT":
-      return { ...state, isConnecting: false, connectDraft: null };
-
-    case "CANCEL_CONNECT":
-      return { ...state, isConnecting: false, connectDraft: null };
-
-    // ── Marquee ──
-    case "START_MARQUEE":
-      return {
-        ...state,
-        marquee: {
-          startX: action.payload.x,
-          startY: action.payload.y,
-          currentX: action.payload.x,
-          currentY: action.payload.y,
-        },
-      };
-
-    case "UPDATE_MARQUEE":
-      return state.marquee
-        ? {
-            ...state,
-            marquee: {
-              ...state.marquee,
-              currentX: action.payload.x,
-              currentY: action.payload.y,
-            },
-          }
-        : state;
-
-    case "END_MARQUEE":
-      return { ...state, marquee: null };
-
-    // ── Clipboard ──
-    case "COPY": {
-      const selectedNodes = state.diagram.nodes.filter((n) =>
-        state.selectedNodeIds.includes(n.id)
-      );
-      const selectedNodeIdSet = new Set(state.selectedNodeIds);
-      const selectedEdges = state.diagram.edges.filter(
-        (e) =>
-          selectedNodeIdSet.has(e.sourceNodeId) &&
-          selectedNodeIdSet.has(e.targetNodeId)
-      );
-      return {
-        ...state,
-        clipboard:
-          selectedNodes.length > 0
-            ? { nodes: selectedNodes, edges: selectedEdges }
-            : null,
-      };
-    }
-
-    case "PASTE": {
-      if (!state.clipboard || state.clipboard.nodes.length === 0) return state;
-      const idMap = new Map<string, string>();
-      const newNodes = state.clipboard.nodes.map((n) => {
-        const newId = crypto.randomUUID();
-        idMap.set(n.id, newId);
-        return {
-          ...n,
-          id: newId,
-          x: n.x + action.payload.offsetX,
-          y: n.y + action.payload.offsetY,
-        };
-      });
-      const newEdges = state.clipboard.edges
-        .filter(
-          (e) => idMap.has(e.sourceNodeId) && idMap.has(e.targetNodeId)
-        )
-        .map((e) => ({
-          ...e,
-          id: crypto.randomUUID(),
-          sourceNodeId: idMap.get(e.sourceNodeId)!,
-          targetNodeId: idMap.get(e.targetNodeId)!,
-        }));
-      return {
-        ...withUndo(state),
-        diagram: {
-          ...state.diagram,
-          nodes: [...state.diagram.nodes, ...newNodes],
-          edges: [...state.diagram.edges, ...newEdges],
-        },
-        selectedNodeIds: newNodes.map((n) => n.id),
-        selectedEdgeIds: [],
-      };
-    }
-
-    case "DUPLICATE": {
-      if (state.selectedNodeIds.length === 0) return state;
-      // Re-use COPY + PASTE logic inline
-      const selectedNodes = state.diagram.nodes.filter((n) =>
-        state.selectedNodeIds.includes(n.id)
-      );
-      const selectedNodeIdSet = new Set(state.selectedNodeIds);
-      const selectedEdges = state.diagram.edges.filter(
-        (e) =>
-          selectedNodeIdSet.has(e.sourceNodeId) &&
-          selectedNodeIdSet.has(e.targetNodeId)
-      );
-      const idMap = new Map<string, string>();
-      const newNodes = selectedNodes.map((n) => {
-        const newId = crypto.randomUUID();
-        idMap.set(n.id, newId);
-        return { ...n, id: newId, x: n.x + 20, y: n.y + 20 };
-      });
-      const newEdges = selectedEdges
-        .filter(
-          (e) => idMap.has(e.sourceNodeId) && idMap.has(e.targetNodeId)
-        )
-        .map((e) => ({
-          ...e,
-          id: crypto.randomUUID(),
-          sourceNodeId: idMap.get(e.sourceNodeId)!,
-          targetNodeId: idMap.get(e.targetNodeId)!,
-        }));
-      return {
-        ...withUndo(state),
-        diagram: {
-          ...state.diagram,
-          nodes: [...state.diagram.nodes, ...newNodes],
-          edges: [...state.diagram.edges, ...newEdges],
-        },
-        selectedNodeIds: newNodes.map((n) => n.id),
-        selectedEdgeIds: [],
-      };
-    }
-
-    // ── Undo / Redo ──
-    case "UNDO": {
-      if (state.undoStack.length === 0) return state;
-      const previous = state.undoStack[state.undoStack.length - 1];
-      return {
-        ...state,
-        diagram: previous,
-        undoStack: state.undoStack.slice(0, -1),
-        redoStack: [...state.redoStack, state.diagram],
-        selectedNodeIds: [],
-        selectedEdgeIds: [],
-      };
-    }
-
-    case "REDO": {
-      if (state.redoStack.length === 0) return state;
-      const next = state.redoStack[state.redoStack.length - 1];
-      return {
-        ...state,
-        diagram: next,
-        redoStack: state.redoStack.slice(0, -1),
-        undoStack: [...state.undoStack, state.diagram],
-        selectedNodeIds: [],
-        selectedEdgeIds: [],
-      };
-    }
-
-    // ── Load / Reset ──
-    case "LOAD_DIAGRAM":
-      return {
-        ...createDefaultEditorState(),
-        diagram: action.payload,
-      };
-
-    case "RESET":
-      return createDefaultEditorState();
-
-    default:
-      return state;
-  }
-}
-
-// ── Main component ───────────────────────────────────────────
+const SAVE_DELAY = 400;
 
 export function FlowchartMaker() {
-  const [state, dispatch] = useReducer(flowchartReducer, null, () => {
-    const draft = loadDraft();
-    if (draft) {
-      return { ...createDefaultEditorState(), diagram: draft };
-    }
-    return createDefaultEditorState();
-  });
+  const [state, dispatch] = useReducer(editorReducer, null, () => openEditor(loadDraft() ?? emptyDiagram()));
+  const { diagram, selection } = state;
+  const [list, setList] = useState<SavedDiagram[]>(loadList);
+  const [view, setView] = useState<Viewport>({ zoom: 1, panX: 0, panY: 0 });
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const [hand, setHand] = useState(false);
+  const [routeType, setRouteType] = useState<RouteType>("orthogonal");
+  const [editing, setEditing] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<"library" | "export" | "shortcuts" | null>(null);
+  const [blank, setBlank] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const importRef = useRef<HTMLInputElement>(null);
+  const clipboard = useRef<{ clipping: Clipping; pasted: number } | null>(null);
 
-  const [showShapePalette, setShowShapePalette] = useState(true);
-  const [showExportPanel, setShowExportPanel] = useState(false);
+  /* ---------- saving ---------- */
 
-  // Auto-save draft (debounced 500ms)
-  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latest = useRef(diagram);
+  const unsaved = useRef(false);
   useEffect(() => {
-    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
-    saveTimerRef.current = setTimeout(() => {
-      saveDraft(state.diagram);
-    }, 500);
-    return () => {
-      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    if (latest.current === diagram) return;
+    latest.current = diagram;
+    unsaved.current = true;
+    const timer = setTimeout(() => {
+      unsaved.current = false;
+      setSaveFailed(!saveDraft(diagram));
+    }, SAVE_DELAY);
+    return () => clearTimeout(timer);
+  }, [diagram]);
+  useEffect(() => {
+    // Closing the tab or leaving the page right after a change must not lose it.
+    const flush = () => {
+      if (unsaved.current) saveDraft(latest.current);
+      unsaved.current = false;
     };
-  }, [state.diagram]);
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+  }, []);
 
-  // Keyboard shortcuts
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement).tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  const updateList = (next: SavedDiagram[]) => {
+    setList(next);
+    setSaveFailed(!saveList(next));
+  };
 
-      if (e.key === "Delete" || e.key === "Backspace") {
-        if (state.selectedNodeIds.length > 0) {
-          e.preventDefault();
-          dispatch({ type: "REMOVE_NODES", payload: state.selectedNodeIds });
-        } else if (state.selectedEdgeIds.length > 0) {
-          e.preventDefault();
-          dispatch({ type: "REMOVE_EDGES", payload: state.selectedEdgeIds });
-        }
-      } else if (e.key === "Escape") {
-        if (state.isConnecting) {
-          dispatch({ type: "CANCEL_CONNECT" });
-        } else {
-          dispatch({ type: "DESELECT_ALL" });
-          dispatch({ type: "SET_TOOL", payload: "select" });
-        }
-      } else if (e.key === "z" && (e.ctrlKey || e.metaKey) && e.shiftKey) {
-        e.preventDefault();
-        dispatch({ type: "REDO" });
-      } else if (e.key === "z" && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault();
-        dispatch({ type: "UNDO" });
-      } else if (e.key === "y" && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault();
-        dispatch({ type: "REDO" });
-      } else if (e.key === "a" && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault();
-        dispatch({ type: "SELECT_ALL" });
-      } else if (e.key === "c" && (e.ctrlKey || e.metaKey)) {
-        if (state.selectedNodeIds.length > 0) {
-          e.preventDefault();
-          dispatch({ type: "COPY" });
-        }
-      } else if (e.key === "v" && (e.ctrlKey || e.metaKey)) {
-        if (state.clipboard) {
-          e.preventDefault();
-          dispatch({ type: "PASTE", payload: { offsetX: 30, offsetY: 30 } });
-        }
-      } else if (e.key === "d" && (e.ctrlKey || e.metaKey)) {
-        if (state.selectedNodeIds.length > 0) {
-          e.preventDefault();
-          dispatch({ type: "DUPLICATE" });
-        }
-      } else if (e.key === "v" && !e.ctrlKey && !e.metaKey) {
-        dispatch({ type: "SET_TOOL", payload: "select" });
-      } else if (e.key === "h" && !e.ctrlKey && !e.metaKey) {
-        dispatch({ type: "SET_TOOL", payload: "pan" });
-      } else if (e.key === "s" && !e.ctrlKey && !e.metaKey) {
-        dispatch({ type: "SET_TOOL", payload: "add-shape" });
-        setShowShapePalette(true);
-      } else if (e.key === "c" && !e.ctrlKey && !e.metaKey) {
-        dispatch({ type: "SET_TOOL", payload: "connect" });
-      } else if (e.key === "t" && !e.ctrlKey && !e.metaKey) {
-        dispatch({ type: "SET_TOOL", payload: "text" });
-      }
-    },
-    [state.selectedNodeIds, state.selectedEdgeIds, state.clipboard, state.isConnecting]
-  );
+  /** The current flowchart in the list, unless it is empty. */
+  const listWithCurrent = () => (diagram.nodes.length > 0 ? putInList(list, diagram) : list);
 
+  const openDiagram = (next: FlowchartDiagram) => {
+    updateList(listWithCurrent());
+    dispatch({ type: "open", diagram: next });
+    setEditing(null);
+    setProblem(null);
+    setBlank(false);
+    setView(fitView(diagramBounds(next), size));
+  };
+
+  const importFile = async (file: File) => {
+    const found = fromJson(await file.text());
+    if (found.length === 0) {
+      setProblem(`${file.name} isn't a flowchart saved by this tool. Choose a JSON file made with Export or “Back up all”.`);
+      return;
+    }
+    const next = [...found].reverse().reduce(putInList, listWithCurrent());
+    updateList(next);
+    dispatch({ type: "open", diagram: found[0] });
+    setView(fitView(diagramBounds(found[0]), size));
+    setProblem(null);
+    if (found.length > 1) setDialog("library");
+  };
+
+  /* ---------- editing ---------- */
+
+  const change = (next: FlowchartDiagram, options: ChangeOptions = {}) =>
+    dispatch({ type: "change", diagram: next, at: performance.now(), ...options });
+
+  const addShape = (shape: NodeShapeType, center = toWorld({ x: size.width / 2, y: size.height / 2 }, view), exact = false) => {
+    const node = makeNode(diagram, shape, center);
+    const placed = exact ? node : findSpace(diagram, node);
+    change(addNode(diagram, placed), { select: [placed.id] });
+    canvasRef.current?.focus({ preventScroll: true });
+  };
+
+  const dropShape = (shape: NodeShapeType, { clientX, clientY }: { clientX: number; clientY: number }) => {
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect || !contains(rect, { x: clientX, y: clientY })) return;
+    addShape(shape, toWorld({ x: clientX - rect.left, y: clientY - rect.top }, view), true);
+  };
+
+  const copy = () => {
+    const clipping = copyItems(diagram, selection);
+    if (clipping) clipboard.current = { clipping, pasted: 0 };
+    return clipping;
+  };
+  const paste = () => {
+    if (!clipboard.current) return;
+    clipboard.current.pasted += 1;
+    const offset = clipboard.current.pasted * 20;
+    const result = pasteItems(diagram, clipboard.current.clipping, { x: offset, y: offset });
+    change(result.diagram, { select: result.ids });
+  };
+  const duplicate = () => {
+    const clipping = copyItems(diagram, selection);
+    if (!clipping) return;
+    const result = pasteItems(diagram, clipping, { x: 20, y: 20 });
+    change(result.diagram, { select: result.ids });
+  };
+  const remove = () => change(removeItems(diagram, selection));
+  const fit = () => setView(fitView(diagramBounds(diagram), size));
+  const zoom = (factor: number) => setView(zoomAt(view, view.zoom * factor, { x: size.width / 2, y: size.height / 2 }));
+
+  /* ---------- keyboard ---------- */
+
+  const onKeyRef = useRef<(event: KeyboardEvent) => void>(() => undefined);
   useEffect(() => {
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleKeyDown]);
+    onKeyRef.current = (event) => {
+      if (dialog || editing || event.altKey || event.defaultPrevented) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target !== document.body && !rootRef.current?.contains(target)) return;
+      if (target?.closest("input, textarea, select, [role=listbox], [role=dialog]")) return;
+      const onCanvas = target === document.body || target === canvasRef.current;
+      const command = event.metaKey || event.ctrlKey;
+      const key = event.key.toLowerCase();
+      const selected = selection.length > 0;
+
+      const nudge = (x: number, y: number) => {
+        const step = event.shiftKey ? 10 : 1;
+        change(moveNodes(diagram, selection, { x: x * step, y: y * step }), { key: "nudge" });
+      };
+      const actions: Record<string, (() => void) | false> = command
+        ? {
+            z: () => dispatch({ type: event.shiftKey ? "redo" : "undo" }),
+            y: () => dispatch({ type: "redo" }),
+            a: () => dispatch({ type: "select", ids: [...diagram.nodes, ...diagram.edges].map((item) => item.id) }),
+            c: selected && !window.getSelection()?.toString() && copy,
+            x: selected && (() => copy() && remove()),
+            v: clipboard.current !== null && paste,
+            d: selected && duplicate,
+            s: () => setDialog("export"),
+          }
+        : {
+            delete: selected && remove,
+            backspace: selected && remove,
+            escape: () => {
+              setHand(false);
+              dispatch({ type: "select", ids: [] });
+            },
+            // Arrow keys and Enter keep their usual meaning on buttons and sliders.
+            arrowleft: onCanvas && selected && (() => nudge(-1, 0)),
+            arrowright: onCanvas && selected && (() => nudge(1, 0)),
+            arrowup: onCanvas && selected && (() => nudge(0, -1)),
+            arrowdown: onCanvas && selected && (() => nudge(0, 1)),
+            enter: onCanvas && selection.length === 1 && (() => setEditing(selection[0])),
+            f2: selection.length === 1 && (() => setEditing(selection[0])),
+            "+": () => zoom(1.25),
+            "=": () => zoom(1.25),
+            "-": () => zoom(0.8),
+            "0": fit,
+            h: () => setHand(true),
+            v: () => setHand(false),
+            "?": () => setDialog("shortcuts"),
+          };
+      const action = Object.hasOwn(actions, key) && actions[key];
+      if (!action) return;
+      event.preventDefault();
+      action();
+    };
+  });
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => onKeyRef.current(event);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const empty = diagram.nodes.length === 0;
 
   return (
     <>
-    <div className="flex h-[calc(100vh-16rem)] min-h-[500px] flex-col rounded-lg border border-border bg-card">
-      {/* Top bar */}
-      <div className="flex items-center gap-2 border-b border-border px-3 py-2">
-        <DiagramManager diagram={state.diagram} dispatch={dispatch} />
-
-        <div className="mx-1 h-4 w-px bg-border" />
-
-        <Input
-          value={state.diagram.name}
-          onChange={(e) =>
-            dispatch({ type: "SET_NAME", payload: e.target.value })
-          }
-          className="h-7 w-48 text-sm font-medium"
-          aria-label="Diagram name"
-        />
-
-        <div className="mx-2 h-4 w-px bg-border" />
-
-        <button
-          onClick={() => dispatch({ type: "UNDO" })}
-          disabled={state.undoStack.length === 0}
-          className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent"
-          title="Undo (Ctrl+Z)"
-        >
-          <Undo2 className="h-4 w-4" />
-        </button>
-        <button
-          onClick={() => dispatch({ type: "REDO" })}
-          disabled={state.redoStack.length === 0}
-          className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent"
-          title="Redo (Ctrl+Shift+Z)"
-        >
-          <Redo2 className="h-4 w-4" />
-        </button>
-
-        <div className="mx-2 h-4 w-px bg-border" />
-
-        <span className="text-xs text-muted-foreground">
-          {Math.round(state.viewport.zoom * 100)}%
-        </span>
-
-        <div className="mx-2 h-4 w-px bg-border" />
-
-        <button
-          onClick={() => setShowExportPanel((p) => !p)}
-          className={`rounded p-1 hover:bg-accent hover:text-foreground ${
-            showExportPanel
-              ? "bg-accent text-brand"
-              : "text-muted-foreground"
-          }`}
-          title="Export diagram"
-        >
-          <Download className="h-4 w-4" />
-        </button>
-
-        <div className="flex-1" />
-
-        <span className="text-xs text-muted-foreground">
-          {state.diagram.nodes.length} node{state.diagram.nodes.length !== 1 ? "s" : ""}
-          {state.diagram.edges.length > 0 &&
-            ` · ${state.diagram.edges.length} edge${state.diagram.edges.length !== 1 ? "s" : ""}`}
-        </span>
-      </div>
-
-      {/* Main workspace */}
-      <div className="flex flex-1 overflow-hidden">
-        {/* Left toolbar */}
-        <Toolbar
-          activeTool={state.activeTool}
-          showShapePalette={showShapePalette}
-          onToggleShapePalette={() => setShowShapePalette((prev) => !prev)}
-          dispatch={dispatch}
-        />
-
-        {/* Shape palette (collapsible) */}
-        {showShapePalette && (
-          <ShapePalette
-            activeShapeType={state.activeShapeType}
-            dispatch={dispatch}
+      <Workspace ref={rootRef}>
+        <WorkspaceBar>
+          <Input
+            aria-label="Flowchart name"
+            value={diagram.name}
+            onChange={(event) => change({ ...diagram, name: event.target.value }, { key: "name" })}
+            className="w-44 font-medium"
           />
+          <Button variant="outline" size="icon" aria-label="Undo" title="Undo" disabled={state.undo.length === 0} onClick={() => dispatch({ type: "undo" })}>
+            <Undo2 />
+          </Button>
+          <Button variant="outline" size="icon" aria-label="Redo" title="Redo" disabled={state.redo.length === 0} onClick={() => dispatch({ type: "redo" })}>
+            <Redo2 />
+          </Button>
+          <span className="mr-auto" />
+          <Button variant="ghost" onClick={() => openDiagram(emptyDiagram())} disabled={empty}>
+            <FilePlus2 /> New
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              updateList(listWithCurrent());
+              setDialog("library");
+            }}
+          >
+            <FolderOpen /> Open
+          </Button>
+          <Button variant="ghost" onClick={() => importRef.current?.click()}>
+            <Upload /> Import
+          </Button>
+          <input
+            ref={importRef}
+            type="file"
+            accept=".json,application/json"
+            aria-label="Flowchart file"
+            className="hidden"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (file) void importFile(file);
+            }}
+          />
+          <Button disabled={empty} onClick={() => setDialog("export")}>
+            <Download /> Export
+          </Button>
+        </WorkspaceBar>
+
+        {(problem || saveFailed) && (
+          <div className="space-y-2 border-b border-border p-3">
+            {problem && (
+              <Notice
+                tone="error"
+                action={
+                  <Button variant="outline" size="sm" onClick={() => setProblem(null)}>
+                    Dismiss
+                  </Button>
+                }
+              >
+                {problem}
+              </Notice>
+            )}
+            {saveFailed && (
+              <Notice tone="error">
+                Your changes aren&apos;t being saved, because this browser&apos;s storage is full or blocked. Export the flowchart as
+                JSON to keep it, or delete old ones under Open.
+              </Notice>
+            )}
+          </div>
         )}
 
-        {/* Canvas area */}
-        <div className="relative flex-1 overflow-hidden bg-muted/30">
-          <SvgCanvas state={state} dispatch={dispatch} />
-
-          {/* Export panel overlay */}
-          {showExportPanel && (
-            <ExportPanel
-              diagram={state.diagram}
-              onClose={() => setShowExportPanel(false)}
+        <div className="grid lg:h-[clamp(34rem,calc(100dvh-13rem),60rem)] lg:grid-cols-[11rem_minmax(0,1fr)_17rem]">
+          <div className="min-w-0 border-b border-border lg:min-h-0 lg:border-r lg:border-b-0">
+            <ShapePalette onAdd={(shape) => addShape(shape)} onDrop={dropShape} />
+          </div>
+          <div className="relative h-[65dvh] min-h-96 min-w-0 lg:h-auto">
+            <Canvas
+              diagram={diagram}
+              selection={selection}
+              view={view}
+              hand={hand}
+              routeType={routeType}
+              editing={editing}
+              canvasRef={canvasRef}
+              onView={setView}
+              onSize={(next) => {
+                setSize(next);
+                if (size.width === 0) setView(fitView(diagramBounds(diagram), next));
+              }}
+              onSelect={(ids) => dispatch({ type: "select", ids })}
+              onPreview={(next) => dispatch({ type: "preview", diagram: next })}
+              onChange={change}
+              onEdit={setEditing}
             />
-          )}
 
-          {/* Zoom controls overlay */}
-          <div className="absolute bottom-3 right-3">
-            <ZoomControls zoom={state.viewport.zoom} dispatch={dispatch} />
+            {empty && !blank && (
+              <div className="absolute inset-0 overflow-y-auto bg-background/80 p-4 sm:p-8">
+                <div className="mx-auto max-w-2xl space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="text-lg font-semibold">Start with a template or an empty canvas</h2>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        setBlank(true);
+                        canvasRef.current?.focus({ preventScroll: true });
+                      }}
+                    >
+                      Empty canvas
+                    </Button>
+                  </div>
+                  <TemplateCards onPick={openDiagram} />
+                </div>
+              </div>
+            )}
+            {empty && blank && (
+              <p className="pointer-events-none absolute inset-x-4 top-1/3 text-center text-sm text-muted-foreground">
+                Click a shape to add it, or double-click here for a step.
+              </p>
+            )}
+
+            <div className="absolute right-3 bottom-3 flex items-center rounded-lg border border-border bg-card p-0.5 shadow-sm" role="toolbar" aria-label="View">
+              <ViewButton label="Select (V)" pressed={!hand} onClick={() => setHand(false)}>
+                <MousePointer2 />
+              </ViewButton>
+              <ViewButton label="Move the canvas (H)" pressed={hand} onClick={() => setHand(true)}>
+                <Hand />
+              </ViewButton>
+              <ViewButton label="Zoom out (-)" onClick={() => zoom(0.8)}>
+                <ZoomOut />
+              </ViewButton>
+              <button
+                type="button"
+                title="Zoom to 100%"
+                onClick={() => setView(zoomAt(view, 1, { x: size.width / 2, y: size.height / 2 }))}
+                className="w-12 rounded text-center text-xs tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                {Math.round(view.zoom * 100)}%
+              </button>
+              <ViewButton label="Zoom in (+)" onClick={() => zoom(1.25)}>
+                <ZoomIn />
+              </ViewButton>
+              <ViewButton label="Show everything (0)" onClick={fit}>
+                <Maximize2 />
+              </ViewButton>
+              <ViewButton label="Keyboard shortcuts (?)" onClick={() => setDialog("shortcuts")}>
+                <Keyboard />
+              </ViewButton>
+            </div>
+          </div>
+          <div className="border-t border-border lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
+            <PropertiesPanel
+              diagram={diagram}
+              selection={selection}
+              routeType={routeType}
+              onRouteType={setRouteType}
+              onChange={(next, key) => change(next, { key })}
+              onDuplicate={duplicate}
+              onDelete={remove}
+            />
           </div>
         </div>
+      </Workspace>
 
-        {/* Right properties panel */}
-        <PropertiesPanel state={state} dispatch={dispatch} />
-      </div>
-    </div>
-    <ToolGuide sections={TOOL_GUIDE_SECTIONS} />
+      <LibraryDialog
+        open={dialog === "library"}
+        onOpenChange={(open) => setDialog(open ? "library" : null)}
+        list={list}
+        currentId={diagram.id}
+        onList={updateList}
+        onPick={openDiagram}
+      />
+      <ExportDialog open={dialog === "export"} onOpenChange={(open) => setDialog(open ? "export" : null)} diagram={diagram} />
+      <Dialog open={dialog === "shortcuts"} onOpenChange={(open) => setDialog(open ? "shortcuts" : null)}>
+        <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-md">
+          <div className="space-y-1.5 pr-8">
+            <DialogTitle>Keyboard and mouse</DialogTitle>
+            <DialogDescription>On a Mac, use ⌘ instead of Ctrl.</DialogDescription>
+          </div>
+          <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 text-sm">
+            {SHORTCUTS.map(([keys, action]) => (
+              <div key={keys} className="contents">
+                <dt>{action}</dt>
+                <dd className="text-right">
+                  <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-sans text-xs">{keys}</kbd>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </DialogContent>
+      </Dialog>
+      <ToolGuide sections={GUIDE_SECTIONS} />
     </>
+  );
+}
+
+function ViewButton({ label, pressed, onClick, children }: { label: string; pressed?: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      aria-label={label}
+      title={label}
+      aria-pressed={pressed}
+      onClick={onClick}
+      className={cn(pressed && "bg-brand/12 text-brand")}
+    >
+      {children}
+    </Button>
   );
 }

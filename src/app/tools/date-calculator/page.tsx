@@ -17,7 +17,7 @@ export default function DateCalculatorPage() {
   return (
     <ToolPage
       slug={slug}
-      title="Free Date Calculator"
+      title="Free date calculator"
       intro="Count the days between dates, add time to a date, or work out business days and exact age."
       tool={<DateCalculatorLoader />}
       jsonLd={[

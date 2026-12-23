@@ -6,7 +6,7 @@ export const CONTENT: MediaToolContent = {
   paidAlternative: "Adobe Media Encoder",
   description:
     "Make a video small enough to send. Pick a target size such as 10 MB or 25 MB, or a quality level, and compare before and after.",
-  title: "Free Video Compressor",
+  title: "Free video compressor",
   intro:
     "Type the size you need, such as 10 MB for Discord or 25 MB for Gmail, and get an MP4 that fits.",
   summary:

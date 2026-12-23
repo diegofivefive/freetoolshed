@@ -5,7 +5,7 @@ export const CONTENT: MediaToolContent = {
   slug: "media-toolkit/metadata-editor",
   description:
     "View, edit and remove tags and cover art in audio and video files without re-encoding.",
-  title: "Free Metadata Editor",
+  title: "Free metadata editor",
   intro:
     "Fix titles, artists and cover art in music files, or remove hidden details such as location from a video before you share it.",
   summary:

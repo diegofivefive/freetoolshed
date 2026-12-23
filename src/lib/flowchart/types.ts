@@ -1,4 +1,4 @@
-// ── Node shape types ────────────────────────────────────────
+// Node shape types
 
 export type NodeShapeType =
   | "process"
@@ -13,13 +13,11 @@ export type NodeShapeType =
   | "connector"
   | "comment";
 
-export type ShapeCategory = "basic" | "flowchart" | "data" | "annotation";
-
-// ── Anchors ─────────────────────────────────────────────────
+// Anchors
 
 export type AnchorPosition = "top" | "right" | "bottom" | "left";
 
-// ── Node ────────────────────────────────────────────────────
+// Node
 
 export interface NodeStyle {
   fill: string;
@@ -41,12 +39,13 @@ export interface FlowchartNode {
   height: number;
   text: string;
   style: NodeStyle;
+  /** Clockwise degrees around the center. */
   rotation: number;
   locked: boolean;
   zIndex: number;
 }
 
-// ── Edge ────────────────────────────────────────────────────
+// Edge
 
 export type RouteType = "straight" | "bezier" | "orthogonal";
 export type ArrowHead = "none" | "arrow" | "filled-arrow" | "diamond" | "circle";
@@ -60,7 +59,7 @@ export interface EdgeStyle {
   opacity: number;
 }
 
-export interface ControlPoint {
+export interface Point {
   x: number;
   y: number;
 }
@@ -72,13 +71,14 @@ export interface FlowchartEdge {
   targetNodeId: string;
   targetAnchor: AnchorPosition;
   routeType: RouteType;
-  controlPoints: ControlPoint[];
+  /** Set when the visitor has bent the line. One point: see routing.ts. */
+  controlPoints: Point[];
   label: string;
   style: EdgeStyle;
   zIndex: number;
 }
 
-// ── Diagram document ────────────────────────────────────────
+// Diagram document
 
 export interface FlowchartDiagram {
   id: string;
@@ -88,10 +88,11 @@ export interface FlowchartDiagram {
   gridSize: number;
   gridSnap: boolean;
   gridVisible: boolean;
+  /** Paper color. White also means "follow the theme" while editing. */
   backgroundColor: string;
 }
 
-// ── Viewport ────────────────────────────────────────────────
+// Viewport
 
 export interface Viewport {
   zoom: number;
@@ -99,100 +100,7 @@ export interface Viewport {
   panY: number;
 }
 
-// ── Tool modes ──────────────────────────────────────────────
-
-export type ToolMode = "select" | "pan" | "add-shape" | "connect" | "text";
-
-// ── Transient interaction state ─────────────────────────────
-
-export interface ConnectDraft {
-  sourceNodeId: string;
-  sourceAnchor: AnchorPosition;
-  mouseX: number;
-  mouseY: number;
-}
-
-export interface MarqueeState {
-  startX: number;
-  startY: number;
-  currentX: number;
-  currentY: number;
-}
-
-// ── Editor state ────────────────────────────────────────────
-
-export interface EditorState {
-  diagram: FlowchartDiagram;
-  selectedNodeIds: string[];
-  selectedEdgeIds: string[];
-  activeTool: ToolMode;
-  activeShapeType: NodeShapeType;
-  defaultRouteType: RouteType;
-  viewport: Viewport;
-  clipboard: { nodes: FlowchartNode[]; edges: FlowchartEdge[] } | null;
-  undoStack: FlowchartDiagram[];
-  redoStack: FlowchartDiagram[];
-  isDragging: boolean;
-  isConnecting: boolean;
-  connectDraft: ConnectDraft | null;
-  marquee: MarqueeState | null;
-}
-
-// ── Reducer actions ─────────────────────────────────────────
-
-export type FlowchartAction =
-  // Diagram metadata
-  | { type: "SET_NAME"; payload: string }
-  | { type: "SET_GRID"; payload: Partial<Pick<FlowchartDiagram, "gridSize" | "gridSnap" | "gridVisible">> }
-  | { type: "SET_BACKGROUND"; payload: string }
-  // Nodes
-  | { type: "ADD_NODE"; payload: FlowchartNode }
-  | { type: "UPDATE_NODE"; payload: { id: string } & Partial<Omit<FlowchartNode, "id">> }
-  | { type: "MOVE_NODES"; payload: { ids: string[]; dx: number; dy: number } }
-  | { type: "RESIZE_NODE"; payload: { id: string; width: number; height: number; x?: number; y?: number } }
-  | { type: "REMOVE_NODES"; payload: string[] }
-  | { type: "BRING_TO_FRONT"; payload: string }
-  | { type: "SEND_TO_BACK"; payload: string }
-  | { type: "LOCK_NODES"; payload: string[] }
-  | { type: "UNLOCK_NODES"; payload: string[] }
-  // Edges
-  | { type: "ADD_EDGE"; payload: FlowchartEdge }
-  | { type: "UPDATE_EDGE"; payload: { id: string } & Partial<Omit<FlowchartEdge, "id">> }
-  | { type: "MOVE_CONTROL_POINT"; payload: { edgeId: string; cpIndex: number; x: number; y: number } }
-  | { type: "REMOVE_EDGES"; payload: string[] }
-  // Selection
-  | { type: "SELECT_NODES"; payload: string[] }
-  | { type: "SELECT_EDGES"; payload: string[] }
-  | { type: "SELECT_ALL" }
-  | { type: "DESELECT_ALL" }
-  // Tools
-  | { type: "SET_TOOL"; payload: ToolMode }
-  | { type: "SET_ACTIVE_SHAPE"; payload: NodeShapeType }
-  | { type: "SET_DEFAULT_ROUTE_TYPE"; payload: RouteType }
-  // Viewport
-  | { type: "SET_VIEWPORT"; payload: Partial<Viewport> }
-  | { type: "ZOOM_TO_FIT" }
-  // Connection drafting
-  | { type: "START_CONNECT"; payload: { sourceNodeId: string; sourceAnchor: AnchorPosition } }
-  | { type: "UPDATE_CONNECT"; payload: { mouseX: number; mouseY: number } }
-  | { type: "END_CONNECT" }
-  | { type: "CANCEL_CONNECT" }
-  // Marquee
-  | { type: "START_MARQUEE"; payload: { x: number; y: number } }
-  | { type: "UPDATE_MARQUEE"; payload: { x: number; y: number } }
-  | { type: "END_MARQUEE" }
-  // Clipboard
-  | { type: "COPY" }
-  | { type: "PASTE"; payload: { offsetX: number; offsetY: number } }
-  | { type: "DUPLICATE" }
-  // Undo / Redo
-  | { type: "UNDO" }
-  | { type: "REDO" }
-  // Load / Reset
-  | { type: "LOAD_DIAGRAM"; payload: FlowchartDiagram }
-  | { type: "RESET" };
-
-// ── Persistence ─────────────────────────────────────────────
+// Persistence
 
 export interface SavedDiagram {
   id: string;

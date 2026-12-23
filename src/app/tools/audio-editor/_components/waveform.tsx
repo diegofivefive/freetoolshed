@@ -1,542 +1,259 @@
 "use client";
 
-import {
-  useRef,
-  useEffect,
-  useCallback,
-  useState,
-  type MouseEvent,
-} from "react";
-import { WAVEFORM_HEIGHT, WAVEFORM_COLORS } from "@/lib/audio/constants";
-import type { Selection } from "@/lib/audio/types";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useTheme } from "next-themes";
+import { clipDuration, clipLength } from "@/lib/audio/clip";
+import { buildPeaks, peakBetween, type Peaks } from "@/lib/audio/peaks";
+import type { Clip, Region } from "@/lib/audio/types";
+import { clampView, formatTime, rulerStep, zoomView, type View } from "@/lib/audio/view";
 
-/** Resolve CSS variable references (e.g. "var(--color-brand)") to actual
- *  color values that the Canvas 2D API can use. Raw color values pass through. */
-function resolveColor(el: HTMLElement, color: string): string {
-  const match = color.match(/^var\((.+)\)$/);
-  if (!match) return color;
-  return getComputedStyle(el).getPropertyValue(match[1]).trim() || color;
-}
+const RULER = 24;
+const EDGE_PIXELS = 7;
+const DRAG_PIXELS = 3;
 
 interface WaveformProps {
-  buffer: AudioBuffer;
-  zoom: number;
-  scrollOffset: number;
-  playheadPosition: number;
-  selection: Selection | null;
-  onSelectionChange: (sel: Selection | null) => void;
-  onPlayheadChange: (pos: number) => void;
-  onScrollOffsetChange: (offset: number) => void;
-  onZoomChange: (zoom: number) => void;
+  clip: Clip;
+  view: View;
+  selection: Region | null;
+  playhead: number;
+  onView: (view: View) => void;
+  onSelect: (selection: Region | null) => void;
+  onSeek: (time: number) => void;
 }
 
-/** Downsample audio channel data into min/max peaks per pixel column */
-function getPeaks(
-  channelData: Float32Array,
+type Drag =
+  | { kind: "new"; anchor: number; x: number; moved: boolean }
+  | { kind: "edge"; anchor: number }
+  | null;
+
+function setUp(canvas: HTMLCanvasElement, width: number, height: number) {
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const context = canvas.getContext("2d");
+  context?.scale(ratio, ratio);
+  const styles = getComputedStyle(canvas);
+  return { context, color: (name: string) => styles.getPropertyValue(name).trim() };
+}
+
+function drawWave(
+  context: CanvasRenderingContext2D,
+  data: Float32Array,
+  peaks: Peaks,
+  from: number,
+  perPixel: number,
   width: number,
-  startSample: number,
-  samplesPerPixel: number
-): { min: number; max: number }[] {
-  const peaks: { min: number; max: number }[] = [];
-  for (let i = 0; i < width; i++) {
-    const start = Math.floor(startSample + i * samplesPerPixel);
-    const end = Math.min(
-      Math.floor(start + samplesPerPixel),
-      channelData.length
-    );
-    let min = 1;
-    let max = -1;
-    for (let j = start; j < end; j++) {
-      const val = channelData[j];
-      if (val < min) min = val;
-      if (val > max) max = val;
-    }
-    peaks.push({ min, max });
+  top: number,
+  height: number,
+) {
+  const middle = top + height / 2;
+  const scale = height * 0.47;
+  for (let x = 0; x < width; x++) {
+    const start = from + x * perPixel;
+    if (start >= data.length) break;
+    const [low, high] = peakBetween(data, peaks, start, start + perPixel);
+    const y = middle - Math.min(1, high) * scale;
+    context.fillRect(x, y, 1, Math.max(1, middle - Math.max(-1, low) * scale - y));
   }
-  return peaks;
 }
 
-const MINIMAP_HEIGHT = 40;
-const RULER_HEIGHT = 24;
+export function Waveform({ clip, view, selection, playhead, onView, onSelect, onSeek }: WaveformProps) {
+  const { resolvedTheme } = useTheme();
+  const boxRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLCanvasElement>(null);
+  const mapRef = useRef<HTMLCanvasElement>(null);
+  const dragRef = useRef<Drag>(null);
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const [cursor, setCursor] = useState<"text" | "ew-resize">("text");
+  const duration = clipDuration(clip);
+  const peaks = useMemo(() => clip.channels.map((data) => buildPeaks(data)), [clip]);
+  const { width, height } = size;
+  const zoomed = view.span < duration * 0.999;
 
-export function Waveform({
-  buffer,
-  zoom,
-  scrollOffset,
-  playheadPosition,
-  selection,
-  onSelectionChange,
-  onPlayheadChange,
-  onScrollOffsetChange,
-  onZoomChange,
-}: WaveformProps) {
-  const rulerRef = useRef<HTMLCanvasElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const minimapRef = useRef<HTMLCanvasElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [containerWidth, setContainerWidth] = useState(800);
-  const [isDragging, setIsDragging] = useState(false);
-  const [isMinimapDragging, setIsMinimapDragging] = useState(false);
-  const dragStartRef = useRef<number>(0);
-
-  // Measure container
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const observer = new ResizeObserver((entries) => {
-      const w = entries[0]?.contentRect.width;
-      if (w && w > 0) setContainerWidth(Math.floor(w));
+    const box = boxRef.current;
+    if (!box) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setSize({ width: Math.floor(entry.contentRect.width), height: Math.floor(entry.contentRect.height) });
     });
-    observer.observe(el);
+    observer.observe(box);
     return () => observer.disconnect();
   }, []);
 
-  // Convert pixel X to time in seconds
-  const pxToTime = useCallback(
-    (px: number): number => {
-      return scrollOffset + px / zoom;
-    },
-    [scrollOffset, zoom]
-  );
-
-  // Convert time to pixel X
-  const timeToPx = useCallback(
-    (time: number): number => {
-      return (time - scrollOffset) * zoom;
-    },
-    [scrollOffset, zoom]
-  );
-
-  // Draw waveform
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const canvas = mainRef.current;
+    if (!canvas || width === 0) return;
+    const { context, color } = setUp(canvas, width, height);
+    if (!context) return;
+    const x = (time: number) => ((time - view.start) / view.span) * width;
 
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = containerWidth * dpr;
-    canvas.height = WAVEFORM_HEIGHT * dpr;
-    ctx.scale(dpr, dpr);
-
-    const width = containerWidth;
-    const height = WAVEFORM_HEIGHT;
-
-    // Resolve CSS variables once per frame
-    const rc = (c: string) => resolveColor(canvas, c);
-
-    // Background
-    ctx.fillStyle = rc(WAVEFORM_COLORS.background);
-    ctx.fillRect(0, 0, width, height);
-
-    // Grid lines (no labels — ruler handles those)
-    const startTime = scrollOffset;
-    const endTime = scrollOffset + width / zoom;
-    const gridStep = zoom > 200 ? 0.5 : zoom > 50 ? 1 : zoom > 20 ? 5 : 10;
-
-    ctx.strokeStyle = rc(WAVEFORM_COLORS.gridLine);
-    ctx.lineWidth = 0.5;
-
-    const firstGrid = Math.ceil(startTime / gridStep) * gridStep;
-    for (let t = firstGrid; t <= endTime; t += gridStep) {
-      const x = timeToPx(t);
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
-      ctx.stroke();
+    const step = rulerStep(view.span, width);
+    const decimals = step >= 1 ? 0 : step >= 0.1 ? 1 : step >= 0.01 ? 2 : 3;
+    context.font = `11px ${getComputedStyle(canvas).fontFamily}`;
+    for (let i = Math.floor(view.start / step); i * step <= view.start + view.span; i++) {
+      const at = Math.round(x(i * step)) + 0.5;
+      context.fillStyle = color("--color-border");
+      context.fillRect(at, 0, 1, height);
+      context.fillStyle = color("--color-muted-foreground");
+      context.fillText(formatTime(i * step, decimals), at + 5, 15);
     }
 
-    // Selection highlight
-    if (selection) {
-      const selX1 = timeToPx(selection.start);
-      const selX2 = timeToPx(selection.end);
-      ctx.fillStyle = rc(WAVEFORM_COLORS.selection);
-      ctx.fillRect(selX1, 0, selX2 - selX1, height);
+    const perPixel = (view.span * clip.sampleRate) / width;
+    const lane = (height - RULER) / clip.channels.length;
+    context.fillStyle = color("--color-brand");
+    clip.channels.forEach((data, i) => {
+      drawWave(context, data, peaks[i], view.start * clip.sampleRate, perPixel, width, RULER + lane * i, lane);
+    });
+  }, [clip, peaks, view, width, height, resolvedTheme]);
 
-      ctx.strokeStyle = rc(WAVEFORM_COLORS.selectionBorder);
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(selX1, 0);
-      ctx.lineTo(selX1, height);
-      ctx.moveTo(selX2, 0);
-      ctx.lineTo(selX2, height);
-      ctx.stroke();
-    }
-
-    // Draw waveform for each channel
-    const channelCount = buffer.numberOfChannels;
-    const channelHeight = height / channelCount;
-    const samplesPerPixel = buffer.sampleRate / zoom;
-    const startSample = Math.floor(scrollOffset * buffer.sampleRate);
-
-    for (let ch = 0; ch < channelCount; ch++) {
-      const channelData = buffer.getChannelData(ch);
-      const peaks = getPeaks(channelData, width, startSample, samplesPerPixel);
-      const centerY = channelHeight * ch + channelHeight / 2;
-
-      ctx.fillStyle = rc(WAVEFORM_COLORS.waveform);
-
-      for (let i = 0; i < peaks.length; i++) {
-        const { min, max } = peaks[i];
-        const y1 = centerY - max * (channelHeight / 2) * 0.9;
-        const y2 = centerY - min * (channelHeight / 2) * 0.9;
-        ctx.fillRect(i, y1, 1, Math.max(1, y2 - y1));
-      }
-
-      // Center line
-      if (channelCount > 1) {
-        ctx.strokeStyle = rc(WAVEFORM_COLORS.gridLine);
-        ctx.lineWidth = 0.5;
-        ctx.beginPath();
-        ctx.moveTo(0, channelHeight * (ch + 1));
-        ctx.lineTo(width, channelHeight * (ch + 1));
-        ctx.stroke();
-      }
-    }
-
-    // Playhead
-    const phX = timeToPx(playheadPosition);
-    if (phX >= 0 && phX <= width) {
-      ctx.strokeStyle = rc(WAVEFORM_COLORS.playhead);
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(phX, 0);
-      ctx.lineTo(phX, height);
-      ctx.stroke();
-    }
-  }, [
-    buffer,
-    containerWidth,
-    zoom,
-    scrollOffset,
-    playheadPosition,
-    selection,
-    timeToPx,
-  ]);
-
-  // --- Time ruler rendering ---
   useEffect(() => {
-    const canvas = rulerRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const canvas = mapRef.current;
+    // The overview is only on the page while zoomed in.
+    if (!canvas || !zoomed || width === 0) return;
+    const { context, color } = setUp(canvas, width, 36);
+    if (!context) return;
+    context.fillStyle = color("--color-muted-foreground");
+    drawWave(context, clip.channels[0], peaks[0], 0, clipLength(clip) / width, width, 0, 36);
+  }, [clip, peaks, width, zoomed, resolvedTheme]);
 
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = containerWidth * dpr;
-    canvas.height = RULER_HEIGHT * dpr;
-    ctx.scale(dpr, dpr);
-
-    const width = containerWidth;
-    const height = RULER_HEIGHT;
-    const rc = (c: string) => resolveColor(canvas, c);
-
-    // Background
-    ctx.fillStyle = rc(WAVEFORM_COLORS.background);
-    ctx.fillRect(0, 0, width, height);
-
-    // Bottom border line
-    ctx.strokeStyle = rc(WAVEFORM_COLORS.gridLine);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, height - 0.5);
-    ctx.lineTo(width, height - 0.5);
-    ctx.stroke();
-
-    const startTime = scrollOffset;
-    const endTime = scrollOffset + width / zoom;
-
-    // Determine major and minor grid steps based on zoom
-    let majorStep: number;
-    let minorStep: number;
-    if (zoom > 400) {
-      majorStep = 0.5;
-      minorStep = 0.1;
-    } else if (zoom > 200) {
-      majorStep = 1;
-      minorStep = 0.5;
-    } else if (zoom > 100) {
-      majorStep = 2;
-      minorStep = 1;
-    } else if (zoom > 50) {
-      majorStep = 5;
-      minorStep = 1;
-    } else if (zoom > 20) {
-      majorStep = 10;
-      minorStep = 5;
-    } else {
-      majorStep = 30;
-      minorStep = 10;
-    }
-
-    // Draw minor ticks
-    ctx.strokeStyle = rc(WAVEFORM_COLORS.gridLine);
-    ctx.lineWidth = 0.5;
-    const firstMinor = Math.ceil(startTime / minorStep) * minorStep;
-    for (let t = firstMinor; t <= endTime; t += minorStep) {
-      const x = timeToPx(t);
-      ctx.beginPath();
-      ctx.moveTo(x, height - 5);
-      ctx.lineTo(x, height);
-      ctx.stroke();
-    }
-
-    // Draw major ticks + labels
-    const timeLabelColor = rc(WAVEFORM_COLORS.timeLabel);
-    ctx.strokeStyle = timeLabelColor;
-    ctx.lineWidth = 1;
-    ctx.fillStyle = timeLabelColor;
-    const monoFont = getComputedStyle(canvas).getPropertyValue("--font-geist-mono").trim() || "monospace";
-    ctx.font = `10px ${monoFont}`;
-    ctx.textBaseline = "top";
-
-    const firstMajor = Math.ceil(startTime / majorStep) * majorStep;
-    for (let t = firstMajor; t <= endTime; t += majorStep) {
-      const x = timeToPx(t);
-
-      // Major tick
-      ctx.beginPath();
-      ctx.moveTo(x, height - 10);
-      ctx.lineTo(x, height);
-      ctx.stroke();
-
-      // Label
-      const min = Math.floor(t / 60);
-      const sec = Math.floor(t % 60);
-      const label =
-        majorStep < 1
-          ? `${min}:${sec.toString().padStart(2, "0")}.${Math.round((t % 1) * 10)}`
-          : `${min}:${sec.toString().padStart(2, "0")}`;
-      ctx.fillText(label, x + 3, 2);
-    }
-
-    // Playhead marker on ruler
-    const phX = timeToPx(playheadPosition);
-    if (phX >= 0 && phX <= width) {
-      ctx.fillStyle = rc(WAVEFORM_COLORS.playhead);
-      ctx.beginPath();
-      ctx.moveTo(phX - 4, height);
-      ctx.lineTo(phX + 4, height);
-      ctx.lineTo(phX, height - 6);
-      ctx.closePath();
-      ctx.fill();
-    }
-  }, [containerWidth, zoom, scrollOffset, playheadPosition, timeToPx]);
-
-  // Mouse handlers for selection
-  const handleMouseDown = useCallback(
-    (e: MouseEvent<HTMLCanvasElement>) => {
-      const rect = canvasRef.current?.getBoundingClientRect();
+  const wheelRef = useRef<(event: WheelEvent) => void>(() => undefined);
+  useEffect(() => {
+    wheelRef.current = (event) => {
+      const rect = mainRef.current?.getBoundingClientRect();
       if (!rect) return;
-      const x = e.clientX - rect.left;
-      const time = pxToTime(x);
-      dragStartRef.current = time;
-      setIsDragging(true);
-      onPlayheadChange(Math.max(0, Math.min(time, buffer.duration)));
-      onSelectionChange(null);
-    },
-    [pxToTime, buffer.duration, onPlayheadChange, onSelectionChange]
-  );
-
-  const handleMouseMove = useCallback(
-    (e: MouseEvent<HTMLCanvasElement>) => {
-      if (!isDragging) return;
-      const rect = canvasRef.current?.getBoundingClientRect();
-      if (!rect) return;
-      const x = e.clientX - rect.left;
-      const time = Math.max(0, Math.min(pxToTime(x), buffer.duration));
-      const start = Math.min(dragStartRef.current, time);
-      const end = Math.max(dragStartRef.current, time);
-      if (end - start > 0.01) {
-        onSelectionChange({ start, end });
+      if (event.ctrlKey || event.metaKey) {
+        event.preventDefault();
+        const anchor = view.start + ((event.clientX - rect.left) / rect.width) * view.span;
+        onView(zoomView(view, Math.exp(-event.deltaY * 0.005), anchor, duration));
+        return;
       }
-    },
-    [isDragging, pxToTime, buffer.duration, onSelectionChange]
-  );
-
-  const handleMouseUp = useCallback(() => {
-    setIsDragging(false);
-  }, []);
-
-  // Scroll wheel: Ctrl/Cmd+scroll = zoom at cursor, plain scroll = horizontal pan
-  const handleWheel = useCallback(
-    (e: WheelEvent) => {
-      e.preventDefault();
-      if (e.ctrlKey || e.metaKey) {
-        // Zoom toward cursor position
-        const rect = canvasRef.current?.getBoundingClientRect();
-        const cursorX = rect ? e.clientX - rect.left : containerWidth / 2;
-        const cursorTime = scrollOffset + cursorX / zoom;
-
-        const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
-        const newZoom = Math.max(10, Math.min(1000, zoom * factor));
-
-        // Adjust scroll so the time under the cursor stays at the same pixel
-        const newOffset = cursorTime - cursorX / newZoom;
-        const maxOffset = Math.max(0, buffer.duration - containerWidth / newZoom);
-        onScrollOffsetChange(Math.max(0, Math.min(newOffset, maxOffset)));
-        onZoomChange(newZoom);
-      } else {
-        // Horizontal scroll (pan)
-        const delta = e.deltaY / zoom;
-        const maxOffset = Math.max(0, buffer.duration - containerWidth / zoom);
-        onScrollOffsetChange(
-          Math.max(0, Math.min(scrollOffset + delta, maxOffset))
-        );
-      }
-    },
-    [zoom, buffer.duration, containerWidth, scrollOffset, onZoomChange, onScrollOffsetChange]
-  );
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ruler = rulerRef.current;
-    if (!canvas) return;
-    canvas.addEventListener("wheel", handleWheel, { passive: false });
-    ruler?.addEventListener("wheel", handleWheel, { passive: false });
-    return () => {
-      canvas.removeEventListener("wheel", handleWheel);
-      ruler?.removeEventListener("wheel", handleWheel);
+      // Plain up/down scrolling is left to the page.
+      const sideways = event.shiftKey && event.deltaX === 0 ? event.deltaY : event.deltaX;
+      if (Math.abs(sideways) <= Math.abs(event.shiftKey ? 0 : event.deltaY)) return;
+      event.preventDefault();
+      onView(clampView({ ...view, start: view.start + (sideways / rect.width) * view.span }, duration));
     };
-  }, [handleWheel]);
-
-  // --- Minimap rendering ---
+  });
   useEffect(() => {
-    const canvas = minimapRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = containerWidth * dpr;
-    canvas.height = MINIMAP_HEIGHT * dpr;
-    ctx.scale(dpr, dpr);
-
-    const width = containerWidth;
-    const height = MINIMAP_HEIGHT;
-    const rc = (c: string) => resolveColor(canvas, c);
-
-    // Background
-    ctx.fillStyle = rc(WAVEFORM_COLORS.background);
-    ctx.fillRect(0, 0, width, height);
-
-    // Draw full waveform (all channels mixed)
-    const samplesPerPixel = buffer.length / width;
-    const channelCount = buffer.numberOfChannels;
-    const waveformMuted = rc(WAVEFORM_COLORS.waveformMuted);
-
-    for (let i = 0; i < width; i++) {
-      let min = 1;
-      let max = -1;
-      const startSample = Math.floor(i * samplesPerPixel);
-      const endSample = Math.min(
-        Math.floor(startSample + samplesPerPixel),
-        buffer.length
-      );
-      for (let ch = 0; ch < channelCount; ch++) {
-        const data = buffer.getChannelData(ch);
-        for (let j = startSample; j < endSample; j++) {
-          if (data[j] < min) min = data[j];
-          if (data[j] > max) max = data[j];
-        }
-      }
-      const y1 = height / 2 - max * (height / 2) * 0.85;
-      const y2 = height / 2 - min * (height / 2) * 0.85;
-      ctx.fillStyle = waveformMuted;
-      ctx.fillRect(i, y1, 1, Math.max(1, y2 - y1));
-    }
-
-    // Selection overlay on minimap
-    if (selection) {
-      const selX1 = (selection.start / buffer.duration) * width;
-      const selX2 = (selection.end / buffer.duration) * width;
-      ctx.fillStyle = rc(WAVEFORM_COLORS.selection);
-      ctx.fillRect(selX1, 0, selX2 - selX1, height);
-    }
-
-    // Viewport indicator
-    const vpStart = (scrollOffset / buffer.duration) * width;
-    const vpWidth = (containerWidth / zoom / buffer.duration) * width;
-
-    // Dim areas outside viewport
-    ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
-    ctx.fillRect(0, 0, vpStart, height);
-    ctx.fillRect(vpStart + vpWidth, 0, width - vpStart - vpWidth, height);
-
-    // Viewport border
-    ctx.strokeStyle = rc(WAVEFORM_COLORS.selectionBorder);
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(vpStart, 0.5, vpWidth, height - 1);
-
-    // Playhead on minimap
-    const phX = (playheadPosition / buffer.duration) * width;
-    ctx.strokeStyle = rc(WAVEFORM_COLORS.playhead);
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(phX, 0);
-    ctx.lineTo(phX, height);
-    ctx.stroke();
-  }, [buffer, containerWidth, zoom, scrollOffset, playheadPosition, selection]);
-
-  // Minimap click/drag to navigate
-  const minimapToOffset = useCallback(
-    (clientX: number): number => {
-      const rect = minimapRef.current?.getBoundingClientRect();
-      if (!rect) return 0;
-      const x = clientX - rect.left;
-      const time = (x / containerWidth) * buffer.duration;
-      const viewDuration = containerWidth / zoom;
-      const offset = time - viewDuration / 2;
-      const maxOffset = Math.max(0, buffer.duration - viewDuration);
-      return Math.max(0, Math.min(offset, maxOffset));
-    },
-    [containerWidth, buffer.duration, zoom]
-  );
-
-  const handleMinimapDown = useCallback(
-    (e: MouseEvent<HTMLCanvasElement>) => {
-      setIsMinimapDragging(true);
-      onScrollOffsetChange(minimapToOffset(e.clientX));
-    },
-    [minimapToOffset, onScrollOffsetChange]
-  );
-
-  const handleMinimapMove = useCallback(
-    (e: MouseEvent<HTMLCanvasElement>) => {
-      if (!isMinimapDragging) return;
-      onScrollOffsetChange(minimapToOffset(e.clientX));
-    },
-    [isMinimapDragging, minimapToOffset, onScrollOffsetChange]
-  );
-
-  const handleMinimapUp = useCallback(() => {
-    setIsMinimapDragging(false);
+    const box = boxRef.current;
+    const onWheel = (event: WheelEvent) => wheelRef.current(event);
+    box?.addEventListener("wheel", onWheel, { passive: false });
+    return () => box?.removeEventListener("wheel", onWheel);
   }, []);
+
+  const timeAt = (event: PointerEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const time = view.start + ((event.clientX - rect.left) / rect.width) * view.span;
+    return Math.min(duration, Math.max(0, time));
+  };
+
+  /** The fixed end, when the pointer is over an edge of the selection. */
+  const edgeAnchor = (event: PointerEvent<HTMLElement>): number | null => {
+    if (!selection) return null;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (time: number) => rect.left + ((time - view.start) / view.span) * rect.width;
+    const toStart = Math.abs(event.clientX - x(selection.start));
+    const toEnd = Math.abs(event.clientX - x(selection.end));
+    if (Math.min(toStart, toEnd) > EDGE_PIXELS) return null;
+    return toStart < toEnd ? selection.end : selection.start;
+  };
+
+  const between = (a: number, b: number): Region => ({ start: Math.min(a, b), end: Math.max(a, b) });
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const anchor = edgeAnchor(event);
+    const time = timeAt(event);
+    if (anchor !== null) dragRef.current = { kind: "edge", anchor };
+    else if (event.shiftKey) {
+      const from = selection ? (time < selection.start ? selection.end : selection.start) : playhead;
+      dragRef.current = { kind: "edge", anchor: from };
+      onSelect(between(from, time));
+    } else dragRef.current = { kind: "new", anchor: time, x: event.clientX, moved: false };
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag) {
+      setCursor(edgeAnchor(event) === null ? "text" : "ew-resize");
+      return;
+    }
+    if (drag.kind === "new" && !drag.moved) {
+      if (Math.abs(event.clientX - drag.x) < DRAG_PIXELS) return;
+      drag.moved = true;
+    }
+    onSelect(between(drag.anchor, timeAt(event)));
+  };
+
+  const onPointerUp = () => {
+    const drag = dragRef.current;
+    dragRef.current = null;
+    if (drag?.kind === "new" && !drag.moved) {
+      onSelect(null);
+      onSeek(drag.anchor);
+    }
+  };
+
+  const moveMap = (event: PointerEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const time = ((event.clientX - rect.left) / rect.width) * duration;
+    onView(clampView({ ...view, start: time - view.span / 2 }, duration));
+  };
+
+  const inView = (time: number) => `${((time - view.start) / view.span) * 100}%`;
+  const inAll = (time: number) => `${(time / duration) * 100}%`;
 
   return (
-    <div ref={containerRef} className="relative w-full space-y-0">
-      <canvas
-        ref={rulerRef}
-        className="w-full cursor-default rounded-t border border-b-0 border-border"
-        style={{ height: RULER_HEIGHT }}
-      />
-      <canvas
-        ref={canvasRef}
-        className="w-full cursor-crosshair border border-border"
-        style={{ height: WAVEFORM_HEIGHT }}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseUp}
-      />
-      <canvas
-        ref={minimapRef}
-        className="w-full cursor-pointer rounded-b border border-t-0 border-border"
-        style={{ height: MINIMAP_HEIGHT }}
-        onMouseDown={handleMinimapDown}
-        onMouseMove={handleMinimapMove}
-        onMouseUp={handleMinimapUp}
-        onMouseLeave={handleMinimapUp}
-      />
+    <div>
+      <div
+        ref={boxRef}
+        role="group"
+        aria-label="Waveform. Drag to select, click to move the playhead."
+        data-testid="waveform"
+        className="relative h-56 touch-pan-y overflow-hidden rounded-lg border border-border bg-background select-none"
+        style={{ cursor }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => (dragRef.current = null)}
+      >
+        <canvas ref={mainRef} className="absolute inset-0 size-full" aria-hidden="true" />
+        {selection && (
+          <div
+            data-testid="selection"
+            className="pointer-events-none absolute bottom-0 border-x-2 border-marigold bg-marigold/25"
+            style={{ top: RULER, left: inView(selection.start), width: `${((selection.end - selection.start) / view.span) * 100}%` }}
+          />
+        )}
+        {playhead >= view.start && playhead <= view.start + view.span && (
+          <div
+            className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-foreground"
+            style={{ left: inView(playhead) }}
+          />
+        )}
+      </div>
+      {zoomed && (
+        <div
+          aria-hidden="true"
+          data-testid="overview"
+          className="relative mt-2 h-9 cursor-pointer touch-none overflow-hidden rounded-md border border-border bg-background"
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            moveMap(event);
+          }}
+          onPointerMove={(event) => {
+            if (event.buttons === 1) moveMap(event);
+          }}
+        >
+          <canvas ref={mapRef} className="absolute inset-0 size-full" />
+          <div
+            className="pointer-events-none absolute inset-y-0 min-w-1 rounded-sm border-2 border-brand bg-brand/15"
+            style={{ left: inAll(view.start), width: inAll(view.span) }}
+          />
+          <div className="pointer-events-none absolute inset-y-0 w-px bg-foreground" style={{ left: inAll(playhead) }} />
+        </div>
+      )}
     </div>
   );
 }

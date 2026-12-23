@@ -6,7 +6,7 @@ export const CONTENT: MediaToolContent = {
   paidAlternative: "Adobe Premiere Pro",
   description:
     "Cut a clip from a video or split it into parts on a visual timeline. Fast cuts without quality loss, or exact cuts to the frame.",
-  title: "Free Video Trimmer",
+  title: "Free video trimmer",
   intro:
     "Drag the handles on the filmstrip and save the clip. Cut in seconds with no quality loss, or cut exactly to the frame.",
   summary:

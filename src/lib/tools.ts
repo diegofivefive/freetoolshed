@@ -207,7 +207,7 @@ export const TOOLS: Tool[] = [
     name: "Audio Editor",
     slug: "audio-editor",
     description:
-      "Edit, trim, merge, and convert audio files with a visual waveform editor. Export as WAV, MP3, or OGG.",
+      "Edit, trim, merge, and convert audio files with a visual waveform editor. Export as MP3, WAV, M4A, OGG, or FLAC.",
     short: "Cut, fade and add effects on a waveform",
     category: "media",
     icon: "AudioLines",
@@ -362,6 +362,101 @@ export const TOOLS: Tool[] = [
     category: "calculator",
     icon: "Timer",
     keywords: ["days between", "age calculator", "business days", "countdown"],
+  },
+  {
+    name: "QR Code Generator",
+    slug: "qr-code-generator",
+    description:
+      "Create QR codes for links, Wi-Fi, contacts and more, with colors and a logo. Download as PNG or SVG.",
+    short: "Links, Wi-Fi and contacts, as PNG or SVG",
+    category: "text",
+    icon: "QrCode",
+    paidAlternative: "QR Code Generator Pro",
+    keywords: ["qr", "barcode", "wifi"],
+  },
+  {
+    name: "Password Generator",
+    slug: "password-generator",
+    description:
+      "Generate strong random passwords, passphrases, PINs and UUIDs using your browser's secure random source.",
+    short: "Passwords, passphrases, PINs and UUIDs",
+    category: "text",
+    icon: "KeyRound",
+    paidAlternative: "1Password",
+    keywords: ["passphrase", "random", "pin", "uuid", "guid"],
+  },
+  {
+    name: "Word Counter",
+    slug: "word-counter",
+    description:
+      "Count words, characters, sentences and reading time, check keyword use, and clean up or change the case of text.",
+    short: "Counts, reading time and case changes",
+    category: "text",
+    icon: "TextCursorInput",
+    keywords: ["character count", "case converter", "reading time", "lorem ipsum"],
+  },
+  {
+    name: "Markdown Editor",
+    slug: "markdown-editor",
+    description:
+      "Write Markdown with a live preview, then export as Markdown, HTML or PDF.",
+    short: "Write with a live preview and export",
+    category: "text",
+    icon: "NotebookPen",
+    paidAlternative: "Typora",
+    keywords: ["md", "notes", "readme", "html"],
+  },
+  {
+    name: "Text Compare",
+    slug: "text-compare",
+    description:
+      "Compare two pieces of text or code and see every added, removed and changed word.",
+    short: "See what changed between two versions",
+    category: "text",
+    icon: "Diff",
+    paidAlternative: "Beyond Compare",
+    keywords: ["diff", "difference", "compare files"],
+  },
+  {
+    name: "JSON Formatter",
+    slug: "json-formatter",
+    description:
+      "Format, validate, minify and explore JSON, and convert it to and from YAML and CSV.",
+    short: "Format, validate and convert to YAML or CSV",
+    category: "text",
+    icon: "Braces",
+    keywords: ["json validator", "csv to json", "yaml", "beautify"],
+  },
+  {
+    name: "Encoder and Decoder",
+    slug: "encoder-decoder",
+    description:
+      "Encode and decode Base64, URLs, HTML entities, hex and JWTs, and convert Unix timestamps.",
+    short: "Base64, URL, HTML, JWT and timestamps",
+    category: "text",
+    icon: "Binary",
+    keywords: ["base64", "url encode", "jwt", "unix timestamp", "epoch"],
+  },
+  {
+    name: "Hash Generator",
+    slug: "hash-generator",
+    description:
+      "Create and check MD5, SHA-1, SHA-256 and SHA-512 hashes of text and files, plus HMAC.",
+    short: "MD5 and SHA checksums for text and files",
+    category: "text",
+    icon: "Fingerprint",
+    keywords: ["md5", "sha256", "checksum", "hmac"],
+  },
+  {
+    name: "Regex Tester",
+    slug: "regex-tester",
+    description:
+      "Test JavaScript regular expressions with live highlighting, capture groups, replacement and a plain-English explanation.",
+    short: "Live matches, groups and replacement",
+    category: "text",
+    icon: "Regex",
+    paidAlternative: "RegexBuddy",
+    keywords: ["regular expression", "regexp", "pattern"],
   },
 ];
 

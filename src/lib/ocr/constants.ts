@@ -1,73 +1,69 @@
-import type { OcrState, OcrLanguage, ExportFormat, ImageFilters } from "./types";
+import type { ExportFormat, ImageFilters } from "./types";
 
-/** Human-readable language labels */
-export const LANGUAGE_LABELS: Record<OcrLanguage, string> = {
-  eng: "English",
-  fra: "French",
-  deu: "German",
-  spa: "Spanish",
-  ita: "Italian",
-  por: "Portuguese",
-  nld: "Dutch",
-  pol: "Polish",
-  rus: "Russian",
-  jpn: "Japanese",
-  kor: "Korean",
+/** Tesseract language codes. The names are what the visitor sees. */
+export const LANGUAGES = {
+  ara: "Arabic",
+  ben: "Bengali",
+  bul: "Bulgarian",
+  cat: "Catalan",
   chi_sim: "Chinese (Simplified)",
   chi_tra: "Chinese (Traditional)",
-  ara: "Arabic",
+  hrv: "Croatian",
+  ces: "Czech",
+  dan: "Danish",
+  nld: "Dutch",
+  eng: "English",
+  est: "Estonian",
+  fin: "Finnish",
+  fra: "French",
+  deu: "German",
+  ell: "Greek",
+  heb: "Hebrew",
   hin: "Hindi",
-};
+  hun: "Hungarian",
+  ind: "Indonesian",
+  ita: "Italian",
+  jpn: "Japanese",
+  kor: "Korean",
+  lat: "Latin",
+  lav: "Latvian",
+  lit: "Lithuanian",
+  nor: "Norwegian",
+  fas: "Persian",
+  pol: "Polish",
+  por: "Portuguese",
+  ron: "Romanian",
+  rus: "Russian",
+  srp: "Serbian (Cyrillic)",
+  slk: "Slovak",
+  slv: "Slovenian",
+  spa: "Spanish",
+  swe: "Swedish",
+  tam: "Tamil",
+  tha: "Thai",
+  tur: "Turkish",
+  ukr: "Ukrainian",
+  urd: "Urdu",
+  vie: "Vietnamese",
+} as const;
 
-/** Export format labels */
-export const EXPORT_FORMAT_LABELS: Record<ExportFormat, string> = {
-  txt: "Plain Text (.txt)",
-  docx: "Word Document (.docx)",
-  pdf: "Searchable PDF (.pdf)",
-};
+export const EXPORT_FORMATS: { value: ExportFormat; label: string; hint: string }[] = [
+  { value: "txt", label: "Text", hint: "Plain text with your corrections." },
+  { value: "docx", label: "Word", hint: "A Word document with your corrections. Each page starts on a new page." },
+  {
+    value: "pdf",
+    label: "PDF",
+    hint: "The original pages with invisible text on top, so you can search and copy. It holds the text as it was read, without your corrections.",
+  },
+];
 
-/** File input accept string */
-export const INPUT_ACCEPT =
-  ".png,.jpg,.jpeg,.tiff,.tif,.bmp,.webp,.pdf,image/*,application/pdf";
+/** TIFF is missing on purpose: Chrome and Firefox can't open it. */
+export const INPUT_ACCEPT = ".png,.jpg,.jpeg,.webp,.bmp,.gif,.avif,.pdf";
+export const MAX_FILE_SIZE_MB = 100;
+/** Per PDF, to protect the browser's memory. */
+export const MAX_PDF_PAGES = 100;
 
-/** Max file size in MB */
-export const MAX_FILE_SIZE_MB = 50;
+/** Words below this confidence are marked for checking. */
+export const UNSURE_BELOW = 75;
 
-/** Max pages per PDF (safety limit for browser memory) */
-export const MAX_PDF_PAGES = 50;
-
-/** PDF render scale (2 = ~144dpi, good balance for OCR quality vs memory) */
-export const PDF_RENDER_SCALE = 2;
-
-/** Image MIME types */
-export const IMAGE_MIME_TYPES = new Set([
-  "image/png",
-  "image/jpeg",
-  "image/tiff",
-  "image/bmp",
-  "image/webp",
-]);
-
-/** Default image filter values (no-op) */
-export const DEFAULT_FILTERS: ImageFilters = {
-  brightness: 100,
-  contrast: 100,
-  threshold: 0,
-};
-
-/** Default state */
-export const INITIAL_OCR_STATE: OcrState = {
-  files: [],
-  pages: [],
-  selectedPageId: null,
-  viewMode: "combined",
-  language: "eng",
-  isProcessing: false,
-  combinedText: "",
-  editedText: "",
-  isTextEdited: false,
-  exportFormat: "txt",
-  errorMessage: null,
-  filters: DEFAULT_FILTERS,
-  showFilters: false,
-};
+export const DEFAULT_FILTERS: ImageFilters = { brightness: 100, contrast: 100, threshold: 0 };

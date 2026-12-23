@@ -6,7 +6,7 @@ export const CONTENT: MediaToolContent = {
   paidAlternative: "Adobe Audition",
   description:
     "Join audio files into one MP3, M4A, M4B, WAV, FLAC, OGG or Opus file, with chapters, silence between files and even loudness.",
-  title: "Free Audio Merger",
+  title: "Free audio merger",
   intro:
     "Join recordings, songs or audiobook parts into one file, in the order you choose, with a chapter for each part.",
   summary:

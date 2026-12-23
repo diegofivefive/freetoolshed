@@ -6,7 +6,7 @@ export const CONTENT: MediaToolContent = {
   paidAlternative: "Adobe Media Encoder",
   description:
     "Convert audio between MP3, M4A, WAV, FLAC, OGG and Opus in batches, with bitrate, channel, sample rate and loudness controls.",
-  title: "Free Audio Converter",
+  title: "Free audio converter",
   intro:
     "Convert one file or many at once to MP3, M4A, WAV, FLAC, OGG or Opus. Tags and cover art come along where the format allows.",
   summary:

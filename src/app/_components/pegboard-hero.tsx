@@ -4,7 +4,7 @@ import Link from "next/link";
 /**
  * The pegboard: real tools hung on hooks, each a link to its page. Drawings
  * use a 120 x 130 box with the hook at (60, 10), which is also where a tool
- * pivots when you point at it.
+ * pivots when you point at it. `wide` tools join the board on large monitors.
  */
 
 const INK = "#1c2547";
@@ -105,24 +105,89 @@ const badge = (
   </>
 );
 
-const BOARD: { href: string; label: string; art: ReactNode }[] = [
+const paperclip = (
+  <>
+    <rect x="36" y="24" width="64" height="86" rx="4" fill={STEEL} transform="rotate(6 60 60)" />
+    <rect x="26" y="24" width="64" height="88" rx="4" fill={PAPER} />
+    <path d="M38 62h40M38 73h40M38 84h40M38 95h24" stroke={STEEL} strokeWidth="5" strokeLinecap="round" />
+    <path d="M52 44V18a8 8 0 0 1 16 0v30a5 5 0 0 1-10 0V24" fill="none" stroke={CORAL} strokeWidth="5" strokeLinecap="round" />
+  </>
+);
+
+const pen = (
+  <>
+    <rect x="47" y="8" width="26" height="58" rx="8" fill={INK} />
+    <path d="M73 18h7v30" fill="none" stroke={GOLD} strokeWidth="5" strokeLinecap="round" />
+    <rect x="45" y="62" width="30" height="9" rx="2" fill={GOLD} />
+    <path d="M47 71h26l-3 24-10 26-10-26z" fill={PAPER} />
+    <path d="M60 119V97" stroke={INK} strokeWidth="3" />
+    <circle cx="60" cy="94" r="4.5" fill={INK} />
+  </>
+);
+
+const photo = (
+  <>
+    <path d="m34 36 26-24 26 24" fill="none" stroke={STEEL} strokeWidth="4" />
+    <rect x="12" y="34" width="96" height="78" rx="6" fill={GOLD} />
+    <rect x="21" y="43" width="78" height="60" rx="2" fill="#dff1ff" />
+    <circle cx="80" cy="58" r="8" fill={CORAL} />
+    <path d="m21 103 26-34 19 22 11-12 22 24z" fill={MINT} />
+  </>
+);
+
+const paintbrush = (
+  <>
+    <rect x="52" y="8" width="16" height="50" rx="7" fill={GOLD} />
+    <rect x="34" y="54" width="52" height="20" rx="4" fill={STEEL} />
+    <path d="M36 74h48v38l-8 8-8-10-8 12-8-10-8 8-8-10z" fill={PAPER} />
+    <path d="M36 94h48v18l-8 8-8-10-8 12-8-10-8 8-8-10z" fill={CORAL} />
+  </>
+);
+
+const padlock = (
+  <>
+    <path d="M38 62V36a22 22 0 0 1 44 0v26" fill="none" stroke={STEEL} strokeWidth="11" />
+    <rect x="22" y="56" width="76" height="60" rx="10" fill={GOLD} />
+    <circle cx="60" cy="81" r="8" fill={INK} />
+    <path d="M60 84v15" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+  </>
+);
+
+const qrTag = (
+  <>
+    <path d="M40 8h40l20 22v80a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8V30z" fill={PAPER} />
+    <circle cx="60" cy="20" r="5.5" fill={INK} />
+    <g fill="none" stroke={INK} strokeWidth="6">
+      <path d="M34 42h16v16H34zM70 42h16v16H70zM34 78h16v16H34z" />
+    </g>
+    <path d="M57 40h6v10h-6zM57 62h8v8h-8zM31 66h12v6H31zM71 68h18v7H71zM60 78h9v9h-9zM75 82h14v6H75zM62 93h10v7H62zM80 93h9v7h-9z" fill={INK} />
+  </>
+);
+
+const BOARD: { href: string; label: string; art: ReactNode; wide?: boolean }[] = [
   { href: "/tools/invoice-generator", label: "Invoices", art: invoice },
   { href: "/tools/media-toolkit/audio-trimmer", label: "Trim audio", art: scissors },
   { href: "/tools/ocr-scanner", label: "Scan to text", art: magnifier },
+  { href: "/tools/merge-pdf", label: "Merge PDFs", art: paperclip, wide: true },
+  { href: "/tools/sign-pdf", label: "Sign PDFs", art: pen, wide: true },
   { href: "/tools/screen-recorder", label: "Record screen", art: camera },
   { href: "/tools/unit-converter", label: "Convert units", art: ruler },
   { href: "/tools/resume-builder", label: "Resumes", art: badge },
+  { href: "/tools/image-resizer", label: "Resize photos", art: photo, wide: true },
+  { href: "/tools/password-generator", label: "Passwords", art: padlock, wide: true },
   { href: "/tools/audio-editor", label: "Edit audio", art: headphones },
   { href: "/tools/graphing-calculator", label: "Graphs", art: calculator },
   { href: "/tools/media-toolkit/video-compressor", label: "Shrink video", art: clapper },
+  { href: "/tools/color-tools", label: "Pick colors", art: paintbrush, wide: true },
+  { href: "/tools/qr-code-generator", label: "QR codes", art: qrTag, wide: true },
 ];
 
 export function Pegboard() {
   return (
     <div className="pegboard rounded-3xl p-4 shadow-lg sm:p-6">
-      <ul className="grid grid-cols-3 gap-x-2 gap-y-4 sm:gap-x-4">
-        {BOARD.map(({ href, label, art }) => (
-          <li key={href}>
+      <ul className="grid grid-cols-3 gap-x-2 gap-y-4 sm:gap-x-4 2xl:grid-cols-5">
+        {BOARD.map(({ href, label, art, wide }) => (
+          <li key={href} className={wide ? "hidden 2xl:block" : undefined}>
             <Link
               href={href}
               className="hook-tool flex flex-col items-center gap-1.5 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-marigold"

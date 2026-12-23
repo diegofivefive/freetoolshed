@@ -6,7 +6,7 @@ export const CONTENT: MediaToolContent = {
   paidAlternative: "Adobe Media Encoder",
   description:
     "Convert video between MP4, MOV, WebM, MKV, AVI and GIF. Copies tracks without quality loss when the new format allows it.",
-  title: "Free Video Converter",
+  title: "Free video converter",
   intro:
     "Turn MOV into MP4, a clip into a GIF, or almost any video into a format that plays. When only the container has to change, it takes seconds.",
   summary:

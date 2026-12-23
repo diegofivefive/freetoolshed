@@ -1,5 +1,5 @@
-import { SUPPORTED_MIME_TYPES } from "./constants";
-import type { QualityPreset } from "./types";
+import { MIME_TYPES } from "./constants";
+import type { QualityPreset, RecordingContainer } from "./types";
 
 /**
  * Classes of errors we surface to the UI. The `kind` lets callers branch on
@@ -22,48 +22,36 @@ export class StreamError extends Error {
   }
 }
 
-type MediaContext = "display" | "user";
+type MediaContext = "display" | "microphone" | "camera";
 
 function mapDomException(err: DOMException, context: MediaContext): StreamError {
+  const isDisplay = context === "display";
   switch (err.name) {
     case "NotAllowedError":
       return new StreamError(
-        context === "display"
-          ? "Screen sharing was blocked. Click Start Recording and choose Allow in the browser prompt."
-          : "Camera or microphone access was blocked. Check your browser's site permissions and try again.",
+        isDisplay
+          ? "No screen was shared. Choose a tab, window or screen in the browser's window, then press Share. On a Mac, the browser also needs Screen Recording permission in System Settings."
+          : `The ${context} is blocked. Allow it for this site in the address bar, or switch the ${context} off.`,
         "permission",
       );
     case "AbortError":
-      return new StreamError(
-        context === "display"
-          ? "You closed the screen picker. Click Start Recording to try again."
-          : "Camera or microphone request was canceled.",
-        "aborted",
-      );
+      return new StreamError(isDisplay ? "Sharing was canceled." : `The ${context} request was canceled.`, "aborted");
     case "NotFoundError":
       return new StreamError(
-        context === "display"
-          ? "No shareable screen or window was found."
-          : "No camera or microphone was detected on this device.",
+        isDisplay ? "There was nothing to share." : `No ${context} was found. Plug one in, or switch the ${context} off.`,
         "not-found",
       );
     case "NotReadableError":
       return new StreamError(
-        context === "display"
-          ? "Another app is using your screen. Close it and try again."
-          : "Your camera or microphone is already in use by another app.",
+        isDisplay
+          ? "The system wouldn't let the browser capture that. Choose another window or screen."
+          : `The ${context} is in use by another app. Close that app, or switch the ${context} off.`,
         "busy",
       );
     case "OverconstrainedError":
-      return new StreamError(
-        "The requested quality isn't supported by your camera or screen. Try a lower preset.",
-        "unsupported",
-      );
+      return new StreamError(`That ${isDisplay ? "source" : context} isn't available any more. Choose another one.`, "unsupported");
     default:
-      return new StreamError(
-        err.message || "Couldn't access the media device.",
-        "unknown",
-      );
+      return new StreamError(err.message || "Couldn't open the device.", "unknown");
   }
 }
 
@@ -75,32 +63,26 @@ function toStreamError(err: unknown, context: MediaContext): StreamError {
   return new StreamError("Couldn't access the media device.", "unknown");
 }
 
-/**
- * Ask the browser for a screen / window / tab stream. The quality preset drives
- * the requested frame rate and resolution — browsers treat these as hints, not
- * hard constraints.
- */
-export async function requestDisplayStream(
-  preset: QualityPreset,
-  captureSystemAudio: boolean,
-): Promise<MediaStream> {
-  if (
-    typeof navigator === "undefined" ||
-    !navigator.mediaDevices?.getDisplayMedia
-  ) {
-    throw new StreamError(
-      "Your browser doesn't support screen recording. Try Chrome, Edge, or Firefox on desktop.",
-      "unsupported",
-    );
-  }
+export function canRecordScreen(): boolean {
+  return (
+    typeof MediaRecorder !== "undefined" &&
+    typeof navigator.mediaDevices?.getDisplayMedia === "function" &&
+    supportedContainers().length > 0
+  );
+}
+
+/** Opens the browser's share window. Must run first, straight from the click. */
+export async function requestDisplayStream(preset: QualityPreset, withAudio: boolean): Promise<MediaStream> {
   try {
-    const constraints: DisplayMediaStreamOptions = {
+    const constraints: DisplayMediaStreamOptions & Record<string, unknown> = {
       video: {
         frameRate: { ideal: preset.frameRate, max: preset.frameRate },
-        width: { ideal: preset.width },
-        height: { ideal: preset.height },
+        width: { max: preset.width },
+        height: { max: preset.height },
       },
-      audio: captureSystemAudio,
+      audio: withAudio,
+      systemAudio: withAudio ? "include" : "exclude",
+      surfaceSwitching: "include",
     };
     return await navigator.mediaDevices.getDisplayMedia(constraints);
   } catch (err) {
@@ -108,66 +90,47 @@ export async function requestDisplayStream(
   }
 }
 
-export interface UserMediaRequest {
-  video: boolean;
-  audio: boolean;
-}
-
-/**
- * Ask for camera / microphone access. Returns `null` when neither was
- * requested so callers don't need to branch.
- */
-export async function requestUserStream(
-  req: UserMediaRequest,
-): Promise<MediaStream | null> {
-  if (!req.video && !req.audio) return null;
-  if (
-    typeof navigator === "undefined" ||
-    !navigator.mediaDevices?.getUserMedia
-  ) {
-    throw new StreamError(
-      "Your browser doesn't support camera or microphone capture.",
-      "unsupported",
-    );
-  }
+export async function requestMicrophone(deviceId?: string): Promise<MediaStream> {
   try {
     return await navigator.mediaDevices.getUserMedia({
-      video: req.video
-        ? { width: { ideal: 1280 }, height: { ideal: 720 } }
-        : false,
-      audio: req.audio,
+      audio: {
+        ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
+        echoCancellation: true,
+        noiseSuppression: true,
+      },
     });
   } catch (err) {
-    throw toStreamError(err, "user");
+    throw toStreamError(err, "microphone");
   }
 }
 
-/** Stop every track on a stream. Safe to call with null. */
-export function stopStream(stream: MediaStream | null | undefined) {
-  if (!stream) return;
-  for (const track of stream.getTracks()) {
-    try {
-      track.stop();
-    } catch {
-      /* ignore — track may already be ended */
-    }
+export async function requestCamera(deviceId?: string): Promise<MediaStream> {
+  try {
+    return await navigator.mediaDevices.getUserMedia({
+      video: {
+        ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+      },
+    });
+  } catch (err) {
+    throw toStreamError(err, "camera");
   }
 }
 
-/**
- * Return the highest-priority MIME type MediaRecorder supports in this
- * browser, or `null` if none of our candidates work (unlikely — every modern
- * desktop browser handles at least `video/webm`).
- */
-export function pickSupportedMimeType(): string | null {
-  if (
-    typeof MediaRecorder === "undefined" ||
-    typeof MediaRecorder.isTypeSupported !== "function"
-  ) {
-    return null;
-  }
-  for (const mime of SUPPORTED_MIME_TYPES) {
-    if (MediaRecorder.isTypeSupported(mime)) return mime;
-  }
-  return null;
+export function stopStream(stream: MediaStream | null | undefined): void {
+  stream?.getTracks().forEach((track) => track.stop());
+}
+
+export function isLive(stream: MediaStream | null): stream is MediaStream {
+  return stream !== null && stream.getTracks().some((track) => track.readyState === "live");
+}
+
+export function pickMimeType(container: RecordingContainer): string | null {
+  if (typeof MediaRecorder === "undefined") return null;
+  return MIME_TYPES[container].find((mime) => MediaRecorder.isTypeSupported(mime)) ?? null;
+}
+
+export function supportedContainers(): RecordingContainer[] {
+  return (["mp4", "webm"] as const).filter((container) => pickMimeType(container) !== null);
 }

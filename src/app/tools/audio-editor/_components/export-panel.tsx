@@ -1,118 +1,158 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { Download, Loader2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import type { ExportFormat } from "@/lib/audio/types";
-import { FORMAT_LABELS, MP3_BITRATES } from "@/lib/audio/constants";
-import { exportAudio, downloadBlob } from "@/lib/audio/export";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Field, Notice, ProgressBar } from "@/components/shared/workspace";
+import { clipDuration, sliceClip } from "@/lib/audio/clip";
+import { BITRATES, EXPORT_FORMATS, isLossless, needsConverter } from "@/lib/audio/constants";
+import { encodeClip, estimateBytes } from "@/lib/audio/export";
+import type { AudioPrefs, Clip, Region } from "@/lib/audio/types";
+import { formatTime } from "@/lib/audio/view";
+import { downloadBlob, formatBytes, stripExtension } from "@/lib/download";
+
+const BITRATE_ITEMS = BITRATES.map((rate) => ({ value: String(rate), label: `${rate} kbps` }));
 
 interface ExportPanelProps {
-  buffer: AudioBuffer;
-  trackName: string;
-  format: ExportFormat;
-  bitrate: number;
-  onFormatChange: (format: ExportFormat) => void;
-  onBitrateChange: (bitrate: number) => void;
+  clip: Clip;
+  selection: Region | null;
+  /** File name of the opened track. */
+  name: string;
+  prefs: AudioPrefs;
+  onPrefs: (prefs: AudioPrefs) => void;
+  onSaved: () => void;
 }
 
-export function ExportPanel({
-  buffer,
-  trackName,
-  format,
-  bitrate,
-  onFormatChange,
-  onBitrateChange,
-}: ExportPanelProps) {
-  const [isExporting, setIsExporting] = useState(false);
+export function ExportPanel({ clip, selection, name, prefs, onPrefs, onSaved }: ExportPanelProps) {
+  const [fileName, setFileName] = useState(() => stripExtension(name));
+  const [job, setJob] = useState<{ progress: number | undefined } | null>(null);
+  const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  useEffect(() => () => abortRef.current?.abort(), []);
 
-  const baseName = trackName.replace(/\.[^.]+$/, "");
+  const format = EXPORT_FORMATS.find((item) => item.value === prefs.exportFormat) ?? EXPORT_FORMATS[0];
+  const size = estimateBytes(clip, format.value, prefs.exportBitrate);
 
-  const handleExport = useCallback(async () => {
-    setIsExporting(true);
+  const save = async (source: Clip, whole: boolean) => {
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setMessage(null);
+    setJob({ progress: undefined });
     try {
-      const result = await exportAudio(buffer, format, bitrate);
-      downloadBlob(result.blob, `${baseName}.${result.extension}`);
+      const blob = await encodeClip(source, {
+        format: format.value,
+        bitrate: prefs.exportBitrate,
+        signal: controller.signal,
+        onProgress: (progress) => {
+          if (!controller.signal.aborted) setJob({ progress });
+        },
+      });
+      const base = fileName.replace(/[\\/:*?"<>|]/g, "").trim() || "audio";
+      const saveAs = `${base}${whole ? "" : "-selection"}.${format.value}`;
+      downloadBlob(blob, saveAs);
+      setMessage({ tone: "success", text: `Saved ${saveAs} (${formatBytes(blob.size)}).` });
+      if (whole) onSaved();
     } catch {
-      // Export failed silently — user can retry
+      if (controller.signal.aborted) return;
+      setMessage({
+        tone: "error",
+        text: needsConverter(format.value)
+          ? "The file couldn't be made. This format needs a converter from the internet: check your connection, or choose MP3 or WAV, which don't."
+          : "The file couldn't be made. Try WAV, or export a shorter selection.",
+      });
     } finally {
-      setIsExporting(false);
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        setJob(null);
+      }
     }
-  }, [buffer, format, bitrate, baseName]);
+  };
 
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded border border-border bg-muted/30 px-3 py-2">
-      <span className="text-xs font-medium text-muted-foreground">
-        Export:
-      </span>
-
-      {/* Format selector */}
-      <div className="flex items-center gap-1.5">
-        <Label htmlFor="export-format" className="text-xs">
-          Format
-        </Label>
-        <select
-          id="export-format"
-          value={format}
-          onChange={(e) => onFormatChange(e.target.value as ExportFormat)}
-          className="h-8 rounded border border-border bg-background px-2 text-xs"
-        >
-          {(Object.keys(FORMAT_LABELS) as ExportFormat[]).map((f) => (
-            <option key={f} value={f}>
-              {FORMAT_LABELS[f]}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Bitrate (only for mp3/ogg) */}
-      {format !== "wav" && (
-        <div className="flex items-center gap-1.5">
-          <Label htmlFor="export-bitrate" className="text-xs">
-            Bitrate
-          </Label>
-          <select
-            id="export-bitrate"
-            value={bitrate}
-            onChange={(e) => onBitrateChange(Number(e.target.value))}
-            className="h-8 rounded border border-border bg-background px-2 text-xs"
+    <section aria-labelledby="export-heading" className="space-y-4">
+      <h2 id="export-heading" className="text-lg font-semibold">
+        Export
+      </h2>
+      <Field label="File name" htmlFor="audio-file-name">
+        <Input id="audio-file-name" value={fileName} onChange={(event) => setFileName(event.target.value)} />
+      </Field>
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Format">
+          <Select
+            value={format.value}
+            onValueChange={(value) => value && onPrefs({ ...prefs, exportFormat: value })}
+            items={EXPORT_FORMATS}
           >
-            {MP3_BITRATES.map((b) => (
-              <option key={b} value={b}>
-                {b} kbps
-              </option>
-            ))}
-          </select>
+            <SelectTrigger aria-label="Format" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {EXPORT_FORMATS.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+        {!isLossless(format.value) && (
+          <Field label="Quality">
+            <Select
+              value={String(prefs.exportBitrate)}
+              onValueChange={(value) => value && onPrefs({ ...prefs, exportBitrate: Number(value) })}
+              items={BITRATE_ITEMS}
+            >
+              <SelectTrigger aria-label="Quality" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {BITRATE_ITEMS.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+        )}
+      </div>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        {format.hint} {needsConverter(format.value) && "Loads a 10 MB converter the first time."}
+      </p>
+      {job ? (
+        <div className="space-y-3">
+          <ProgressBar label={job.progress === undefined ? "Preparing" : "Encoding"} value={job.progress} />
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => {
+              abortRef.current?.abort();
+              abortRef.current = null;
+              setJob(null);
+            }}
+          >
+            Cancel
+          </Button>
+        </div>
+      ) : (
+        <div className="space-y-2">
+          <Button size="lg" className="w-full" onClick={() => save(clip, true)}>
+            <Download /> Download {format.label.split(" ")[0]}
+          </Button>
+          {selection && (
+            <Button variant="outline" className="w-full" onClick={() => save(sliceClip(clip, selection), false)}>
+              Download only the selection
+            </Button>
+          )}
+          <p className="text-center text-xs text-muted-foreground tabular-nums">
+            {formatTime(clipDuration(clip))}
+            {size !== null && `, about ${formatBytes(size)}`}
+          </p>
         </div>
       )}
-
-      {/* File info */}
-      <span className="text-xs text-muted-foreground">
-        {buffer.numberOfChannels === 1 ? "Mono" : "Stereo"} ·{" "}
-        {buffer.sampleRate} Hz · {buffer.duration.toFixed(1)}s
-      </span>
-
-      {/* Export button */}
-      <Button
-        variant="default"
-        size="sm"
-        onClick={handleExport}
-        disabled={isExporting}
-        className="ml-auto"
-      >
-        {isExporting ? (
-          <>
-            <Loader2 className="mr-1.5 size-3.5 animate-spin" />
-            Exporting…
-          </>
-        ) : (
-          <>
-            <Download className="mr-1.5 size-3.5" />
-            Download {format.toUpperCase()}
-          </>
-        )}
-      </Button>
-    </div>
+      {message && <Notice tone={message.tone}>{message.text}</Notice>}
+    </section>
   );
 }

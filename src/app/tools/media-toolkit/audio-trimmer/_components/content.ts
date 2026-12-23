@@ -6,7 +6,7 @@ export const CONTENT: MediaToolContent = {
   paidAlternative: "Adobe Audition",
   description:
     "Cut audio on a waveform. Keep a part, remove a part or split at markers, with fades and no re-encoding for plain cuts.",
-  title: "Free Audio Trimmer",
+  title: "Free audio trimmer",
   intro:
     "Drag the handles on the waveform, listen to the result, and save. Keep a part, cut a part out, or split a file into several.",
   summary:

@@ -1,22 +1,38 @@
-import { WEBCAM_SIZE_PX } from "./constants";
-import type { QualityPreset, WebcamConfig, WebcamShape } from "./types";
+import { WEBCAM_SIZE_RATIO } from "./constants";
+import { startFrameClock } from "./frame-clock";
+import type { WebcamConfig, WebcamShape } from "./types";
 
 export interface CompositorOptions {
-  screenVideo: HTMLVideoElement;
-  webcamVideo: HTMLVideoElement | null;
-  /**
-   * Callback read on every frame so the caller can change webcam
-   * position/size/shape without tearing down the compositor.
-   */
+  screenTrack: MediaStreamTrack;
+  webcamTrack: MediaStreamTrack | null;
+  /** Read on every frame, so the bubble can move while recording. */
   getConfig: () => WebcamConfig;
-  quality: QualityPreset;
+  /** The picture is scaled down to fit in this box, never up. */
+  maxWidth: number;
+  maxHeight: number;
+  frameRate: number;
 }
 
 export interface Compositor {
-  canvas: HTMLCanvasElement;
-  /** Video-only stream captured from the canvas, ready to feed MediaRecorder. */
+  /** Video-only stream captured from the canvas. */
   stream: MediaStream;
   stop: () => void;
+}
+
+/** Fit inside the box without enlarging, with the even dimensions H.264 needs. */
+export function fitEven(width: number, height: number, maxWidth: number, maxHeight: number) {
+  const scale = Math.min(1, maxWidth / width, maxHeight / height);
+  const even = (n: number) => Math.max(2, Math.floor((n * scale) / 2 + 0.001) * 2);
+  return { width: even(width), height: even(height) };
+}
+
+async function playTrack(track: MediaStreamTrack): Promise<HTMLVideoElement> {
+  const video = document.createElement("video");
+  video.muted = true;
+  video.playsInline = true;
+  video.srcObject = new MediaStream([track]);
+  await video.play().catch(() => undefined);
+  return video;
 }
 
 /** ~24 px at 1080p — scales proportionally at other resolutions. */
@@ -33,7 +49,7 @@ function computeWebcamRect(
   canvasH: number,
   config: WebcamConfig,
 ): WebcamRect {
-  const size = WEBCAM_SIZE_PX[config.size];
+  const size = Math.round(canvasH * WEBCAM_SIZE_RATIO[config.size]);
   const inset = Math.round(Math.min(canvasW, canvasH) * EDGE_INSET_RATIO);
   let x = 0;
   let y = 0;
@@ -142,79 +158,58 @@ function computeScreenRect(
 }
 
 /**
- * Build a canvas-backed compositor that draws `screenVideo` with an optional
- * webcam bubble overlay on every animation frame. The returned `stream` is
- * what the caller feeds into MediaRecorder.
+ * Draws the shared screen plus the webcam bubble onto a canvas and returns the
+ * canvas as a stream. Drawing is timed by a worker, so it carries on while the
+ * tab is hidden.
  */
-export function createCompositor({
-  screenVideo,
-  webcamVideo,
+export async function createCompositor({
+  screenTrack,
+  webcamTrack,
   getConfig,
-  quality,
-}: CompositorOptions): Compositor {
+  maxWidth,
+  maxHeight,
+  frameRate,
+}: CompositorOptions): Promise<Compositor> {
+  const screenVideo = await playTrack(screenTrack);
+  const webcamVideo = webcamTrack ? await playTrack(webcamTrack) : null;
+
+  const settings = screenTrack.getSettings();
   const canvas = document.createElement("canvas");
-  canvas.width = quality.width;
-  canvas.height = quality.height;
+  const size = fitEven(
+    screenVideo.videoWidth || settings.width || maxWidth,
+    screenVideo.videoHeight || settings.height || maxHeight,
+    maxWidth,
+    maxHeight,
+  );
+  canvas.width = size.width;
+  canvas.height = size.height;
   const ctx = canvas.getContext("2d", { alpha: false });
-  if (!ctx) {
-    throw new Error("This browser doesn't support 2D canvas rendering.");
-  }
-
-  // Black base in case the video isn't ready on the first tick.
-  ctx.fillStyle = "#000";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  let rafId: number | null = null;
-  let stopped = false;
+  if (!ctx) throw new Error("This browser can't draw the webcam bubble. Turn the webcam off and try again.");
 
   const draw = () => {
-    if (stopped) return;
-
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    const sRect = computeScreenRect(
-      canvas.width,
-      canvas.height,
-      screenVideo.videoWidth,
-      screenVideo.videoHeight,
-    );
     if (screenVideo.readyState >= 2 && screenVideo.videoWidth > 0) {
-      ctx.drawImage(screenVideo, sRect.dx, sRect.dy, sRect.dw, sRect.dh);
+      const r = computeScreenRect(canvas.width, canvas.height, screenVideo.videoWidth, screenVideo.videoHeight);
+      ctx.drawImage(screenVideo, r.dx, r.dy, r.dw, r.dh);
     }
-
     const config = getConfig();
-    if (
-      config.enabled &&
-      webcamVideo &&
-      webcamVideo.readyState >= 2 &&
-      webcamVideo.videoWidth > 0
-    ) {
-      const rect = computeWebcamRect(canvas.width, canvas.height, config);
-      drawWebcamBubble(ctx, webcamVideo, rect, config.shape);
-    }
-
-    rafId = requestAnimationFrame(draw);
-  };
-
-  rafId = requestAnimationFrame(draw);
-
-  const stream = canvas.captureStream(quality.frameRate);
-
-  const stop = () => {
-    stopped = true;
-    if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    for (const track of stream.getTracks()) {
-      try {
-        track.stop();
-      } catch {
-        /* ignore */
-      }
+    if (config.enabled && webcamVideo && webcamVideo.readyState >= 2) {
+      drawWebcamBubble(ctx, webcamVideo, computeWebcamRect(canvas.width, canvas.height, config), config.shape);
     }
   };
 
-  return { canvas, stream, stop };
+  draw();
+  const stream = canvas.captureStream(frameRate);
+  const clock = startFrameClock(frameRate, draw);
+
+  return {
+    stream,
+    stop: () => {
+      clock.stop();
+      stream.getTracks().forEach((track) => track.stop());
+      screenVideo.srcObject = null;
+      if (webcamVideo) webcamVideo.srcObject = null;
+    },
+  };
 }

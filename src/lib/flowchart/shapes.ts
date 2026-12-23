@@ -1,101 +1,7 @@
-import type { NodeShapeType, AnchorPosition, FlowchartNode } from "./types";
-
-// ── Anchor world positions ───────────────────────────────────
-
-/**
- * Get the world-space position of an anchor point on a node.
- * Coordinates are the point on the node boundary where a connection
- * should attach.
- */
-export function getAnchorWorldPosition(
-  node: FlowchartNode,
-  anchor: AnchorPosition
-): { x: number; y: number } {
-  const cx = node.x + node.width / 2;
-  const cy = node.y + node.height / 2;
-  const hw = node.width / 2;
-  const hh = node.height / 2;
-
-  switch (node.shape) {
-    case "decision": {
-      // Diamond — anchors are at the midpoints of the diamond edges
-      switch (anchor) {
-        case "top":    return { x: cx, y: node.y };
-        case "right":  return { x: node.x + node.width, y: cy };
-        case "bottom": return { x: cx, y: node.y + node.height };
-        case "left":   return { x: node.x, y: cy };
-      }
-      break;
-    }
-
-    case "io": {
-      // Parallelogram — offset anchors for the skew
-      const skew = node.width * 0.15;
-      switch (anchor) {
-        case "top":    return { x: cx + skew / 2, y: node.y };
-        case "right":  return { x: node.x + node.width - skew / 2, y: cy };
-        case "bottom": return { x: cx - skew / 2, y: node.y + node.height };
-        case "left":   return { x: node.x + skew / 2, y: cy };
-      }
-      break;
-    }
-
-    case "manual-input": {
-      // Trapezoid — top is slanted
-      const topSlant = node.height * 0.2;
-      switch (anchor) {
-        case "top":    return { x: cx, y: node.y + topSlant / 2 };
-        case "right":  return { x: node.x + node.width, y: cy };
-        case "bottom": return { x: cx, y: node.y + node.height };
-        case "left":   return { x: node.x, y: cy };
-      }
-      break;
-    }
-
-    case "preparation": {
-      // Hexagon — left/right anchors at the pointed edges
-      const inset = node.width * 0.15;
-      switch (anchor) {
-        case "top":    return { x: cx, y: node.y };
-        case "right":  return { x: node.x + node.width, y: cy };
-        case "bottom": return { x: cx, y: node.y + node.height };
-        case "left":   return { x: node.x, y: cy };
-      }
-      break;
-    }
-
-    case "connector": {
-      // Circle — anchors at the cardinal points of the circle
-      const r = Math.min(hw, hh);
-      switch (anchor) {
-        case "top":    return { x: cx, y: cy - r };
-        case "right":  return { x: cx + r, y: cy };
-        case "bottom": return { x: cx, y: cy + r };
-        case "left":   return { x: cx - r, y: cy };
-      }
-      break;
-    }
-
-    // Default: rectangle-based shapes (process, terminal, document,
-    //   predefined-process, database, comment)
-    default: {
-      switch (anchor) {
-        case "top":    return { x: cx, y: node.y };
-        case "right":  return { x: node.x + node.width, y: cy };
-        case "bottom": return { x: cx, y: node.y + node.height };
-        case "left":   return { x: node.x, y: cy };
-      }
-    }
-  }
-
-  // Fallback (shouldn't reach here)
-  return { x: cx, y: cy };
-}
-
-// ── SVG path generators ──────────────────────────────────────
+import type { NodeShapeType } from "./types";
 
 /** Default corner radius for smooth shapes */
-const R = 14;
+const R = 8;
 
 /**
  * Returns the SVG path `d` attribute for a shape type.
@@ -334,21 +240,26 @@ export function getShapeOverlays(
   }
 }
 
-// ── Helpers ──────────────────────────────────────────────────
-
-function roundedRectPath(w: number, h: number, r: number): string {
-  // Clamp radius so it never exceeds half the shortest side
-  r = Math.max(0, Math.min(r, w / 2, h / 2));
+function roundedRectPath(w: number, h: number, radius: number): string {
+  const r = Math.max(0, Math.min(radius, w / 2, h / 2));
+  const corner = (x: number, y: number) => `A ${r} ${r} 0 0 1 ${x} ${y}`;
   return [
     `M ${r} 0`,
     `L ${w - r} 0`,
-    `Q ${w} 0 ${w} ${r}`,
+    corner(w, r),
     `L ${w} ${h - r}`,
-    `Q ${w} ${h} ${w - r} ${h}`,
+    corner(w - r, h),
     `L ${r} ${h}`,
-    `Q 0 ${h} 0 ${h - r}`,
+    corner(0, h - r),
     `L 0 ${r}`,
-    `Q 0 0 ${r} 0`,
+    corner(r, 0),
     `Z`,
   ].join(" ");
+}
+
+/** How far the rounded points of a diamond or hexagon stay inside their box. */
+export function pointInset(shape: NodeShapeType, w: number, h: number): number {
+  if (shape === "decision") return Math.min(R, w * 0.12, h * 0.12) / 2;
+  if (shape === "preparation") return Math.min(R, w * 0.15 * 0.7, h * 0.12) / 2;
+  return 0;
 }

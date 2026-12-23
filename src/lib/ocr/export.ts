@@ -1,138 +1,86 @@
-import type { ExportFormat } from "./types";
+import type { PDFDocument } from "pdf-lib";
+import { getPageBox, openForEditing, pdfBlob, saveDocument } from "@/lib/pdf/document";
+import { displaySize, normalizeTurn, placeRect } from "@/lib/pdf/geometry";
 
-function downloadBlob(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
+/** Longest side of a page made from a picture: A4 height in points. */
+const PICTURE_PAGE_SIDE = 842;
 
-function sanitizeFilename(name: string): string {
-  return name
-    .replace(/\.[^.]+$/, "")
-    .replace(/\s+/g, "-")
-    .toLowerCase()
-    .replace(/[^a-z0-9-]/g, "")
-    .slice(0, 80);
-}
+const RIGHT_TO_LEFT = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/;
 
-export async function copyTextToClipboard(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export function exportAsTxt(text: string, filename: string): void {
-  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-  downloadBlob(blob, `${sanitizeFilename(filename)}.txt`);
-}
-
-export async function exportAsDocx(
-  text: string,
-  filename: string,
-): Promise<void> {
+export async function makeDocx(texts: string[]): Promise<Blob> {
   const { Document, Packer, Paragraph, TextRun } = await import("docx");
+  const children = texts.flatMap((text, page) =>
+    text
+      .trim()
+      .split(/\n{2,}/)
+      .map((paragraph, i) => {
+        const rightToLeft = RIGHT_TO_LEFT.test(paragraph);
+        return new Paragraph({
+          pageBreakBefore: page > 0 && i === 0,
+          bidirectional: rightToLeft,
+          spacing: { after: 160 },
+          children: paragraph
+            .split("\n")
+            .map((line, n) => new TextRun({ text: line, break: n > 0 ? 1 : 0, size: 22, rightToLeft })),
+        });
+      }),
+  );
+  return Packer.toBlob(new Document({ sections: [{ children }] }));
+}
 
-  const paragraphs = text.split("\n").map((line) => {
-    if (line.trim() === "---") {
-      return new Paragraph({
-        children: [
-          new TextRun({
-            text: "───────────────────────────────",
-            color: "999999",
-            size: 18,
-          }),
-        ],
-        spacing: { before: 200, after: 200 },
-      });
+export interface PdfPageInput {
+  /** The PDF this page comes from; undefined for pictures. */
+  original?: { file: File; number: number };
+  turns: number;
+  /** Picture of the page, used when there is no original page to keep. */
+  picture: () => Promise<Blob>;
+  /** Single page holding only invisible text, from the reader. */
+  textPdf: Uint8Array | null;
+}
+
+/** The original pages with an invisible, searchable text layer. */
+export async function makeSearchablePdf(pages: PdfPageInput[]): Promise<Blob> {
+  const { PDFDocument, degrees } = await import("pdf-lib");
+  const out = await PDFDocument.create();
+  const originals = new Map<File, PDFDocument | null>();
+
+  for (const input of pages) {
+    let source: PDFDocument | null = null;
+    if (input.original) {
+      const { file } = input.original;
+      if (!originals.has(file)) {
+        // Locked or odd files can't be copied; their pages are added as pictures.
+        originals.set(file, await openForEditing(file).catch(() => null));
+      }
+      source = originals.get(file) ?? null;
     }
 
-    return new Paragraph({
-      children: [
-        new TextRun({
-          text: line || " ",
-          size: 24,
-          font: "Calibri",
-        }),
-      ],
-      spacing: { after: 60 },
-    });
-  });
+    let page;
+    if (source && input.original) {
+      [page] = await out.copyPages(source, [input.original.number - 1]);
+      out.addPage(page);
+      page.setRotation(degrees(normalizeTurn(page.getRotation().angle + input.turns * 90)));
+    } else {
+      const blob = await input.picture();
+      const bytes = await blob.arrayBuffer();
+      const image = blob.type === "image/jpeg" ? await out.embedJpg(bytes) : await out.embedPng(bytes);
+      const scale = PICTURE_PAGE_SIDE / Math.max(image.width, image.height);
+      page = out.addPage([image.width * scale, image.height * scale]);
+      page.drawImage(image, { x: 0, y: 0, width: page.getWidth(), height: page.getHeight() });
+    }
 
-  const doc = new Document({
-    sections: [
-      {
-        properties: {
-          page: {
-            margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 },
-          },
-        },
-        children: paragraphs,
-      },
-    ],
-  });
-
-  const buffer = await Packer.toBlob(doc);
-  downloadBlob(buffer, `${sanitizeFilename(filename)}.docx`);
-}
-
-/**
- * Merge per-page searchable PDFs (produced by tesseract with image + invisible
- * text layer) into a single multi-page PDF. Each input PDF has accurate word
- * bounding boxes so text selection/search lines up with the scan.
- */
-export async function exportAsSearchablePdf(
-  pagePdfs: Uint8Array[],
-  filename: string,
-): Promise<void> {
-  if (pagePdfs.length === 0) {
-    throw new Error("No PDF data available. Run OCR first.");
+    if (input.textPdf) {
+      const [layer] = await out.embedPdf(input.textPdf);
+      const box = getPageBox(page);
+      const place = placeRect(box, { x: 0, y: 0, ...displaySize(box) });
+      page.drawPage(layer, {
+        x: place.x,
+        y: place.y,
+        width: place.width,
+        height: place.height,
+        rotate: degrees(place.angle),
+      });
+    }
   }
-
-  const { PDFDocument } = await import("pdf-lib");
-  const merged = await PDFDocument.create();
-
-  for (const bytes of pagePdfs) {
-    const src = await PDFDocument.load(bytes);
-    const copied = await merged.copyPages(src, src.getPageIndices());
-    for (const page of copied) merged.addPage(page);
-  }
-
-  const out = await merged.save();
-  // Copy to a fresh ArrayBuffer so Blob typing is happy regardless of
-  // whether `out` is backed by a SharedArrayBuffer or a plain Uint8Array.
-  const ab = new ArrayBuffer(out.byteLength);
-  new Uint8Array(ab).set(out);
-  downloadBlob(new Blob([ab], { type: "application/pdf" }), `${sanitizeFilename(filename)}.pdf`);
-}
-
-export interface ExportOptions {
-  format: ExportFormat;
-  text: string;
-  filename: string;
-  /** Per-page searchable PDF bytes — required when format === "pdf" */
-  pagePdfs?: Uint8Array[];
-}
-
-export async function exportOcrResult(options: ExportOptions): Promise<void> {
-  const { format, text, filename, pagePdfs } = options;
-
-  switch (format) {
-    case "txt":
-      exportAsTxt(text, filename);
-      break;
-    case "docx":
-      await exportAsDocx(text, filename);
-      break;
-    case "pdf":
-      await exportAsSearchablePdf(pagePdfs ?? [], filename);
-      break;
-  }
+  return pdfBlob(await saveDocument(out));
 }

@@ -1,52 +1,47 @@
-import type { OcrLanguage, ExportFormat } from "./types";
-import { LANGUAGE_LABELS, EXPORT_FORMAT_LABELS } from "./constants";
+import { EXPORT_FORMATS, LANGUAGES } from "./constants";
+import type { ExportFormat, OcrLanguage, OcrPrefs } from "./types";
 
 const STORAGE_KEY = "freetoolshed:ocr-scanner:prefs";
 
-interface OcrPrefs {
-  language: OcrLanguage;
-  exportFormat: ExportFormat;
-}
-
 const DEFAULTS: OcrPrefs = {
   language: "eng",
+  secondLanguage: "none",
   exportFormat: "txt",
+  keepLines: false,
 };
 
-function isValidLanguage(v: unknown): v is OcrLanguage {
-  return typeof v === "string" && v in LANGUAGE_LABELS;
-}
+const isLanguage = (value: unknown): value is OcrLanguage =>
+  typeof value === "string" && Object.hasOwn(LANGUAGES, value);
 
-function isValidExportFormat(v: unknown): v is ExportFormat {
-  return typeof v === "string" && v in EXPORT_FORMAT_LABELS;
-}
+const isFormat = (value: unknown): value is ExportFormat => EXPORT_FORMATS.some((format) => format.value === value);
 
-export function loadPrefs(): OcrPrefs {
-  if (typeof window === "undefined") return DEFAULTS;
+export function readPrefs(raw: string | null): OcrPrefs {
+  if (!raw) return DEFAULTS;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULTS;
-    const parsed = JSON.parse(raw) as Partial<OcrPrefs>;
+    const saved = JSON.parse(raw) as Record<keyof OcrPrefs, unknown> | null;
     return {
-      language: isValidLanguage(parsed.language)
-        ? parsed.language
-        : DEFAULTS.language,
-      exportFormat: isValidExportFormat(parsed.exportFormat)
-        ? parsed.exportFormat
-        : DEFAULTS.exportFormat,
+      language: isLanguage(saved?.language) ? saved.language : DEFAULTS.language,
+      secondLanguage: isLanguage(saved?.secondLanguage) ? saved.secondLanguage : DEFAULTS.secondLanguage,
+      exportFormat: isFormat(saved?.exportFormat) ? saved.exportFormat : DEFAULTS.exportFormat,
+      keepLines: saved?.keepLines === true,
     };
   } catch {
     return DEFAULTS;
   }
 }
 
-export function savePrefs(prefs: Partial<OcrPrefs>) {
-  if (typeof window === "undefined") return;
+export function loadPrefs(): OcrPrefs {
   try {
-    const current = loadPrefs();
-    const merged = { ...current, ...prefs };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+    return readPrefs(localStorage.getItem(STORAGE_KEY));
   } catch {
-    // localStorage full or unavailable
+    return DEFAULTS;
+  }
+}
+
+export function savePrefs(prefs: OcrPrefs): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+  } catch {
+    // Storage is full or blocked; the choice just isn't remembered.
   }
 }
