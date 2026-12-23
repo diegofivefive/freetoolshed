@@ -11,7 +11,7 @@ export const pressureUnits: LinearUnit[] = [
   { id: "psi", name: "Pounds per Square Inch", symbol: "psi", aliases: ["pound per square inch", "lbf/in2"], category: "pressure", factor: 6894.757293168 },
   { id: "mmhg", name: "Millimeters of Mercury", symbol: "mmHg", aliases: ["mm hg", "millimeters mercury"], category: "pressure", factor: 133.322387415 },
   { id: "torr", name: "Torr", symbol: "Torr", aliases: ["torrs"], category: "pressure", factor: 133.322368421 },
-  { id: "inhg", name: "Inches of Mercury", symbol: "inHg", aliases: ["in hg", "inches mercury"], category: "pressure", factor: 3386.389 },
+  { id: "inhg", name: "Inches of Mercury", symbol: "inHg", aliases: ["in hg", "inches mercury"], category: "pressure", factor: 3386.388640341 },
   { id: "inh2o", name: "Inches of Water", symbol: "inH\u2082O", aliases: ["in h2o", "inches water"], category: "pressure", factor: 249.08891 },
   { id: "cmh2o", name: "Centimeters of Water", symbol: "cmH\u2082O", aliases: ["cm h2o"], category: "pressure", factor: 98.0665 },
   { id: "kgf-per-cm2", name: "Kilogram-Force per cm\u00B2", symbol: "kgf/cm\u00B2", aliases: ["kgf/cm2", "technical atmosphere", "at"], category: "pressure", factor: 98066.5 },

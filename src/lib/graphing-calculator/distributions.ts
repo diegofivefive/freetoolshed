@@ -73,37 +73,18 @@ export function factorial(n: number): number {
 
 // ─── Error Function ──────────────────────────────────────────────────────────
 
-/**
- * Error function erf(x) using Abramowitz & Stegun approximation (7.1.26).
- * Maximum error: 1.5e-7.
- */
+/** Error function, from the regularized incomplete gamma function. */
 export function erf(x: number): number {
-  const sign = x < 0 ? -1 : 1;
-  const absX = Math.abs(x);
-
-  const p = 0.3275911;
-  const a1 = 0.254829592;
-  const a2 = -0.284496736;
-  const a3 = 1.421413741;
-  const a4 = -1.453152027;
-  const a5 = 1.061405429;
-
-  const t = 1 / (1 + p * absX);
-  const t2 = t * t;
-  const t3 = t2 * t;
-  const t4 = t3 * t;
-  const t5 = t4 * t;
-
-  const y = 1 - (a1 * t + a2 * t2 + a3 * t3 + a4 * t4 + a5 * t5) * Math.exp(-absX * absX);
-  return sign * y;
+  if (x === 0) return 0;
+  const magnitude = Number.isFinite(x) ? regularizedGammaP(0.5, x * x) : 1;
+  return x < 0 ? -magnitude : magnitude;
 }
 
-/**
- * Complementary error function erfc(x) = 1 - erf(x).
- * For large x, computed directly to avoid catastrophic cancellation.
- */
+/** 1 - erf(x), accurate in the far tail. */
 export function erfc(x: number): number {
-  return 1 - erf(x);
+  if (x <= 0) return 1 + erf(-x);
+  if (!Number.isFinite(x)) return 0;
+  return x * x < 1.5 ? 1 - erf(x) : gammaQContinuedFraction(0.5, x * x);
 }
 
 // ─── Normal Distribution ─────────────────────────────────────────────────────
@@ -133,9 +114,11 @@ export function normalcdf(
 ): number {
   if (stdev <= 0) throw new Error("Standard deviation must be positive");
 
-  const cdfUpper = standardNormalCdf((upper - mean) / stdev);
-  const cdfLower = standardNormalCdf((lower - mean) / stdev);
-  return cdfUpper - cdfLower;
+  const zLower = (lower - mean) / stdev;
+  const zUpper = (upper - mean) / stdev;
+  // Work in the left tail, where the CDF keeps its precision.
+  if (zLower > 0) return standardNormalCdf(-zLower) - standardNormalCdf(-zUpper);
+  return standardNormalCdf(zUpper) - standardNormalCdf(zLower);
 }
 
 /**
@@ -151,7 +134,10 @@ export function invNorm(
   if (area <= 0 || area >= 1) throw new Error("Area must be between 0 and 1 (exclusive)");
   if (stdev <= 0) throw new Error("Standard deviation must be positive");
 
-  const z = invStandardNormal(area);
+  let z = invStandardNormal(area);
+  // One Halley step takes the approximation to full precision.
+  const error = (standardNormalCdf(z) - area) * SQRT_2PI * Math.exp((z * z) / 2);
+  if (Number.isFinite(error)) z -= error / (1 + (z * error) / 2);
   return mean + z * stdev;
 }
 
@@ -162,7 +148,7 @@ export function invNorm(
  */
 export function tpdf(x: number, df: number): number {
   if (df <= 0) throw new Error("Degrees of freedom must be positive");
-  const coeff = gamma((df + 1) / 2) / (Math.sqrt(df * Math.PI) * gamma(df / 2));
+  const coeff = Math.exp(lnGamma((df + 1) / 2) - lnGamma(df / 2)) / Math.sqrt(df * Math.PI);
   return coeff * Math.pow(1 + (x * x) / df, -(df + 1) / 2);
 }
 
@@ -189,10 +175,11 @@ export function invT(area: number, df: number): number {
   if (df <= 0) throw new Error("Degrees of freedom must be positive");
 
   // Bisection on the single-tail CDF
-  let lo = -100;
   let hi = 100;
+  while (tCdfSingle(hi, df) < Math.max(area, 1 - area) && hi < 1e300) hi *= 10;
+  let lo = -hi;
 
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 200; i++) {
     const mid = (lo + hi) / 2;
     const cdf = tCdfSingle(mid, df);
     if (cdf < area) {
@@ -316,7 +303,7 @@ export function poissoncdf(lambda: number, k: number): number {
  * Standard normal CDF using error function: Phi(z) = 0.5 * (1 + erf(z/sqrt(2)))
  */
 function standardNormalCdf(z: number): number {
-  return 0.5 * (1 + erf(z / SQRT_2));
+  return 0.5 * erfc(-z / SQRT_2);
 }
 
 /**
@@ -358,27 +345,24 @@ function invStandardNormal(p: number): number {
   const pLow = 0.02425;
   const pHigh = 1 - pLow;
 
-  let q: number;
-  let r: number;
-
   if (p < pLow) {
     // Rational approximation for lower region
-    q = Math.sqrt(-2 * Math.log(p));
+    const q = Math.sqrt(-2 * Math.log(p));
     return (
       (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
       ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1)
     );
   } else if (p <= pHigh) {
     // Rational approximation for central region
-    q = p - 0.5;
-    r = q * q;
+    const q = p - 0.5;
+    const r = q * q;
     return (
       ((((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q) /
       (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1)
     );
   } else {
     // Rational approximation for upper region
-    q = Math.sqrt(-2 * Math.log(1 - p));
+    const q = Math.sqrt(-2 * Math.log(1 - p));
     return -(
       (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
       ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1)
@@ -417,6 +401,7 @@ function chi2CdfSingle(x: number, df: number): number {
  * Uses series expansion for x < a+1, continued fraction otherwise.
  */
 function regularizedGammaP(a: number, x: number): number {
+  if (x === Infinity) return 1;
   if (x < 0) return 0;
   if (x === 0) return 0;
 
@@ -434,7 +419,7 @@ function gammaPSeries(a: number, x: number): number {
   let sum = 1 / a;
   let term = 1 / a;
 
-  for (let n = 1; n < 200; n++) {
+  for (let n = 1; n < 10_000; n++) {
     term *= x / (a + n);
     sum += term;
     if (Math.abs(term) < Math.abs(sum) * 1e-15) break;
@@ -453,7 +438,7 @@ function gammaQContinuedFraction(a: number, x: number): number {
   let c = f;
   let d = 0;
 
-  for (let i = 1; i < 200; i++) {
+  for (let i = 1; i < 10_000; i++) {
     const an = i * (a - i);
     const bn = x + 2 * i + 1 - a;
 
@@ -493,13 +478,12 @@ function regularizedBeta(x: number, a: number, b: number): number {
   const prefix = Math.exp(lnPrefix);
 
   // Lentz's continued fraction
-  let f = 1;
   let c = 1;
   let d = 1 / (1 - (a + b) * x / (a + 1));
   if (Math.abs(d) < 1e-30) d = 1e-30;
   let h = d;
 
-  for (let m = 1; m < 200; m++) {
+  for (let m = 1; m < 10_000; m++) {
     // Even step: d_{2m}
     let numerator = m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m));
     d = 1 + numerator * d;

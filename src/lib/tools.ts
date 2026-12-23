@@ -152,12 +152,45 @@ export const TOOLS: Tool[] = [
     name: "Image Converter",
     slug: "media-toolkit/image-converter",
     description:
-      "Bulk convert images between PNG, JPG, WebP, and AVIF with quality controls.",
-    short: "Convert batches to PNG, JPG, WebP or AVIF",
+      "Bulk convert images to PNG, JPG or WebP, with quality and resize controls.",
+    short: "Convert batches to PNG, JPG or WebP",
     category: "image",
     icon: "Images",
     paidAlternative: "Photoshop",
     keywords: ["png to jpg", "webp", "avif", "photo"],
+  },
+  {
+    name: "Image Resizer",
+    slug: "image-resizer",
+    description:
+      "Resize and compress images in batches by pixels, percentage or target file size.",
+    short: "Resize or compress a whole batch",
+    category: "image",
+    icon: "Scaling",
+    paidAlternative: "Photoshop",
+    keywords: ["compress image", "shrink photo", "reduce image size"],
+  },
+  {
+    name: "Image Cropper",
+    slug: "image-cropper",
+    description:
+      "Crop, rotate and flip images freehand or to social media, passport and print ratios.",
+    short: "Crop, rotate and flip to any ratio",
+    category: "image",
+    icon: "Crop",
+    paidAlternative: "Photoshop",
+    keywords: ["crop photo", "rotate", "circle crop", "passport photo"],
+  },
+  {
+    name: "Color Picker and Contrast Checker",
+    slug: "color-tools",
+    description:
+      "Pick colors from an image or by hand, convert between HEX, RGB, HSL and OKLCH, build palettes and check WCAG contrast.",
+    short: "Pick, convert and check color contrast",
+    category: "image",
+    icon: "Palette",
+    paidAlternative: "Adobe Color",
+    keywords: ["hex", "rgb", "hsl", "palette", "wcag", "accessibility"],
   },
   {
     name: "Screen Recorder",
@@ -185,7 +218,7 @@ export const TOOLS: Tool[] = [
     name: "Video Compressor",
     slug: "media-toolkit/video-compressor",
     description:
-      "Reduce video file size with quality presets. H.264 encoding right in your browser.",
+      "Reduce video file size to a target such as 10 MB or 25 MB, or by quality. H.264 encoding right in your browser.",
     short: "Make a video small enough to send",
     category: "media",
     icon: "Minimize2",
@@ -196,7 +229,7 @@ export const TOOLS: Tool[] = [
     name: "Video Converter",
     slug: "media-toolkit/video-converter",
     description:
-      "Convert between MP4, WebM, MOV, AVI, and GIF. No uploads, no watermarks.",
+      "Convert between MP4, WebM, MOV, MKV, AVI, and GIF. No uploads, no watermarks.",
     short: "Switch between MP4, WebM, MOV, AVI and GIF",
     category: "media",
     icon: "Film",
@@ -276,29 +309,59 @@ export const TOOLS: Tool[] = [
     short: "Edit or strip tags on audio and video",
     category: "media",
     icon: "Tags",
-    keywords: ["id3", "mp3 tags", "exif", "remove metadata"],
+    keywords: ["id3", "mp3 tags", "cover art", "remove metadata"],
   },
   {
     name: "Graphing Calculator",
     slug: "graphing-calculator",
     description:
-      "Plot functions, run statistics, solve matrices, and compute distributions — TI-84 workflow with a modern HD interface.",
+      "Plot functions, run statistics, solve matrices, and compute distributions, with an optional keypad laid out like a TI-84.",
     short: "Plots, statistics and matrices, TI-84 style",
     category: "calculator",
     icon: "LineChart",
-    paidAlternative: "TI-84 Online",
+    paidAlternative: "a TI-84",
     keywords: ["ti-84", "plot", "math", "statistics", "matrix"],
   },
   {
     name: "Unit Converter",
     slug: "unit-converter",
     description:
-      "Convert between hundreds of units across 23 categories — length, weight, temperature, plus engineering and scientific units like viscosity, torque, and thermal conductivity.",
-    short: "Everyday and engineering units, 23 categories",
+      "Convert between 250 units in 24 categories: length, weight and temperature, plus engineering units like viscosity, torque and thermal conductivity.",
+    short: "Everyday and engineering units, 24 categories",
     category: "calculator",
     icon: "Ruler",
     paidAlternative: "Wolfram Alpha",
     keywords: ["metric", "imperial", "cm to inches", "kg to lbs", "measurement"],
+  },
+  {
+    name: "Loan Calculator",
+    slug: "loan-calculator",
+    description:
+      "Work out mortgage, car and personal loan payments with extra payments and a full payoff schedule.",
+    short: "Payments, interest and payoff schedule",
+    category: "calculator",
+    icon: "Landmark",
+    keywords: ["mortgage", "car loan", "amortization", "interest"],
+  },
+  {
+    name: "Percentage Calculator",
+    slug: "percentage-calculator",
+    description:
+      "Solve percent-of, percent change, discount, tip, markup and margin problems with the steps shown.",
+    short: "Discounts, tips, change and margin",
+    category: "calculator",
+    icon: "Percent",
+    keywords: ["percent", "discount", "tip", "markup", "margin"],
+  },
+  {
+    name: "Date Calculator",
+    slug: "date-calculator",
+    description:
+      "Count days between dates, add or subtract time, count business days and work out an exact age.",
+    short: "Days between dates, deadlines and age",
+    category: "calculator",
+    icon: "Timer",
+    keywords: ["days between", "age calculator", "business days", "countdown"],
   },
 ];
 

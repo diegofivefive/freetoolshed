@@ -1,5 +1,3 @@
-// ─── Category IDs ──────────────────────────────────────────────────────────
-
 export type CategoryId =
   | "length"
   | "mass"
@@ -8,24 +6,23 @@ export type CategoryId =
   | "area"
   | "speed"
   | "time"
-  | "pressure"
-  | "energy"
-  | "power"
+  | "cooking"
   | "data"
-  | "angle"
+  | "fuel-economy"
+  | "energy"
+  | "pressure"
+  | "power"
   | "force"
   | "torque"
+  | "angle"
   | "frequency"
-  | "fuel-economy"
-  | "viscosity"
-  | "thermal-conductivity"
   | "flow-rate"
+  | "viscosity"
+  | "kinematic-viscosity"
+  | "thermal-conductivity"
   | "illuminance"
   | "electric-current"
-  | "voltage"
-  | "cooking";
-
-// ─── Unit Definitions ──────────────────────────────────────────────────────
+  | "voltage";
 
 export interface LinearUnit {
   id: string;
@@ -33,8 +30,8 @@ export interface LinearUnit {
   symbol: string;
   aliases: string[];
   category: CategoryId;
+  /** How many base units one of this unit is. */
   factor: number;
-  offset?: number;
 }
 
 export interface FunctionUnit {
@@ -50,93 +47,30 @@ export interface FunctionUnit {
 export type UnitDefinition = LinearUnit | FunctionUnit;
 
 export function isFunctionUnit(unit: UnitDefinition): unit is FunctionUnit {
-  return "toBase" in unit && typeof unit.toBase === "function";
+  return "toBase" in unit;
 }
-
-// ─── Category Definition ───────────────────────────────────────────────────
 
 export interface CategoryDefinition {
   id: CategoryId;
   label: string;
-  icon: string;
-  baseUnit: string;
+  group: "everyday" | "engineering";
   units: UnitDefinition[];
+  /** Units shown first: from, to. */
+  defaults: [string, string];
 }
 
-// ─── Conversion Results ────────────────────────────────────────────────────
-
-export interface ConversionResult {
-  inputValue: number;
-  outputValue: number;
-  fromUnit: UnitDefinition;
-  toUnit: UnitDefinition;
-  formula: string;
+/** A from/to pair, used for favorites and recents. */
+export interface UnitPair {
+  from: string;
+  to: string;
 }
 
-export interface BatchResult {
-  index: number;
-  inputValue: number;
-  outputValue: number;
-  valid: boolean;
-  error?: string;
+export interface BatchRow {
+  input: string;
+  /** Undefined when the line could not be read. */
+  value?: number;
+  result?: number;
 }
 
-// ─── Favorites & History ───────────────────────────────────────────────────
-
-export interface FavoritePair {
-  id: string;
-  category: CategoryId;
-  fromUnitId: string;
-  toUnitId: string;
-  label: string;
-}
-
-export interface ConversionRecord {
-  timestamp: number;
-  category: CategoryId;
-  fromUnitId: string;
-  toUnitId: string;
-  inputValue: number;
-  outputValue: number;
-}
-
-// ─── Formula Steps ─────────────────────────────────────────────────────────
-
-export interface FormulaStep {
-  label: string;
-  expression: string;
-  result: number;
-}
-
-// ─── State Management ──────────────────────────────────────────────────────
-
-export interface ConverterState {
-  category: CategoryId;
-  fromUnitId: string;
-  toUnitId: string;
-  inputValue: string;
-  batchMode: boolean;
-  batchInput: string;
-  favorites: FavoritePair[];
-  recentConversions: ConversionRecord[];
-  showFormula: boolean;
-  showGraph: boolean;
-  showScale: boolean;
-}
-
-export type ConverterAction =
-  | { type: "SET_CATEGORY"; payload: CategoryId }
-  | { type: "SET_FROM_UNIT"; payload: string }
-  | { type: "SET_TO_UNIT"; payload: string }
-  | { type: "SET_INPUT"; payload: string }
-  | { type: "SWAP_UNITS"; payload?: string }
-  | { type: "TOGGLE_BATCH" }
-  | { type: "SET_BATCH_INPUT"; payload: string }
-  | { type: "ADD_FAVORITE"; payload: FavoritePair }
-  | { type: "REMOVE_FAVORITE"; payload: string }
-  | { type: "ADD_RECENT"; payload: ConversionRecord }
-  | { type: "TOGGLE_FORMULA" }
-  | { type: "TOGGLE_GRAPH" }
-  | { type: "TOGGLE_SCALE" }
-  | { type: "LOAD_STATE"; payload: Partial<ConverterState> }
-  | { type: "RESET" };
+/** "auto" is 8 significant digits; "s4" is 4 significant digits; "d2" is 2 decimals. */
+export type Precision = "auto" | `s${number}` | `d${number}`;

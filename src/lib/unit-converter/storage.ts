@@ -1,45 +1,81 @@
-import { STORAGE_KEY } from "./constants";
-import { persistedStateSchema } from "./schema";
-import type { ConverterState } from "./types";
+import { z } from "zod";
+import type { UnitPair } from "./types";
+import { getUnit } from "./categories";
 
-interface PersistedData {
-  category: string;
-  fromUnitId: string;
-  toUnitId: string;
-  favorites: ConverterState["favorites"];
-  showFormula: boolean;
-  showGraph: boolean;
-  showScale: boolean;
+const KEY = "freetoolshed-unit-converter";
+export const MAX_FAVORITES = 24;
+export const MAX_RECENTS = 8;
+
+const pair = z
+  .object({ from: z.string(), to: z.string() })
+  .refine(({ from, to }) => {
+    const a = getUnit(from);
+    const b = getUnit(to);
+    return a !== undefined && b !== undefined && a.category === b.category;
+  });
+
+const list = z.array(z.unknown()).transform((items) =>
+  items.flatMap((item) => {
+    const parsed = pair.safeParse(item);
+    return parsed.success ? [parsed.data] : [];
+  }),
+);
+
+const schema = z.object({
+  current: pair.optional().catch(undefined),
+  favorites: list.catch([]),
+  recents: list.catch([]),
+  precision: z
+    .string()
+    .regex(/^(auto|[sd]\d{1,2})$/)
+    .catch("auto"),
+});
+
+export interface SavedState {
+  current?: UnitPair;
+  favorites: UnitPair[];
+  recents: UnitPair[];
+  precision: string;
 }
 
-export function saveConverterState(state: ConverterState): void {
+/** Anything missing or unreadable falls back to a default. */
+export function parseSavedState(raw: string | null): SavedState {
+  let data: unknown = {};
   try {
-    const data: PersistedData = {
-      category: state.category,
-      fromUnitId: state.fromUnitId,
-      toUnitId: state.toUnitId,
-      favorites: state.favorites,
-      showFormula: state.showFormula,
-      showGraph: state.showGraph,
-      showScale: state.showScale,
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    data = JSON.parse(raw ?? "{}");
   } catch {
-    // localStorage may be full or unavailable
+    // Treat a damaged entry as empty.
+  }
+  const parsed = schema.safeParse(data);
+  return parsed.success ? parsed.data : { favorites: [], recents: [], precision: "auto" };
+}
+
+export function loadSavedState(): SavedState {
+  try {
+    return parseSavedState(localStorage.getItem(KEY));
+  } catch {
+    return parseSavedState(null);
   }
 }
 
-export function loadConverterState(): Partial<ConverterState> | null {
+export function saveState(state: SavedState): void {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-
-    const parsed = JSON.parse(raw);
-    const validated = persistedStateSchema.safeParse(parsed);
-    if (!validated.success) return null;
-
-    return validated.data as Partial<ConverterState>;
+    localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
-    return null;
+    // Storage can be full or turned off. The converter still works.
   }
+}
+
+export function samePair(a: UnitPair, b: UnitPair): boolean {
+  return a.from === b.from && a.to === b.to;
+}
+
+export function addRecent(recents: UnitPair[], next: UnitPair): UnitPair[] {
+  return [next, ...recents.filter((item) => !samePair(item, next))].slice(0, MAX_RECENTS);
+}
+
+export function toggleFavorite(favorites: UnitPair[], item: UnitPair): UnitPair[] {
+  return favorites.some((favorite) => samePair(favorite, item))
+    ? favorites.filter((favorite) => !samePair(favorite, item))
+    : [...favorites, item].slice(-MAX_FAVORITES);
 }

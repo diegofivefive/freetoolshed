@@ -9,7 +9,7 @@ export const areaUnits: LinearUnit[] = [
   { id: "acre", name: "Acre", symbol: "ac", aliases: ["acres"], category: "area", factor: 4046.8564224 },
   { id: "square-mile", name: "Square Mile", symbol: "mi\u00B2", aliases: ["square miles", "sq mi", "mi2"], category: "area", factor: 2589988.110336 },
   { id: "square-yard", name: "Square Yard", symbol: "yd\u00B2", aliases: ["square yards", "sq yd", "yd2"], category: "area", factor: 0.83612736 },
-  { id: "square-foot", name: "Square Foot", symbol: "ft\u00B2", aliases: ["square feet", "sq ft", "ft2"], category: "area", factor: 0.09290304 },
+  { id: "square-foot", name: "Square Foot", symbol: "ft\u00B2", aliases: ["square feet", "sq ft", "sqft", "ft2"], category: "area", factor: 0.09290304 },
   { id: "square-inch", name: "Square Inch", symbol: "in\u00B2", aliases: ["square inches", "sq in", "in2"], category: "area", factor: 6.4516e-4 },
   { id: "barn", name: "Barn", symbol: "b", aliases: ["barns"], category: "area", factor: 1e-28 },
 ];

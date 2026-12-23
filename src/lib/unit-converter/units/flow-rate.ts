@@ -9,7 +9,7 @@ export const flowRateUnits: LinearUnit[] = [
   { id: "liter-per-hour", name: "Liter per Hour", symbol: "L/h", aliases: ["l/h", "liters per hour"], category: "flow-rate", factor: 1 / 3600000 },
   { id: "cubic-foot-per-second", name: "Cubic Foot per Second", symbol: "ft\u00B3/s", aliases: ["ft3/s", "cfs"], category: "flow-rate", factor: 0.028316846592 },
   { id: "cubic-foot-per-minute", name: "Cubic Foot per Minute", symbol: "ft\u00B3/min", aliases: ["ft3/min", "cfm"], category: "flow-rate", factor: 0.028316846592 / 60 },
-  { id: "us-gallon-per-minute", name: "US Gallon per Minute", symbol: "gpm", aliases: ["gallons per minute", "gal/min"], category: "flow-rate", factor: 6.30902e-5 },
-  { id: "us-gallon-per-hour", name: "US Gallon per Hour", symbol: "gph", aliases: ["gallons per hour", "gal/h"], category: "flow-rate", factor: 6.30902e-5 / 60 },
-  { id: "barrel-per-day", name: "Barrel per Day (Oil)", symbol: "bbl/d", aliases: ["barrels per day", "bpd"], category: "flow-rate", factor: 1.84013e-6 },
+  { id: "us-gallon-per-minute", name: "US Gallon per Minute", symbol: "gpm", aliases: ["gallons per minute", "gal/min"], category: "flow-rate", factor: 0.003785411784 / 60 },
+  { id: "us-gallon-per-hour", name: "US Gallon per Hour", symbol: "gph", aliases: ["gallons per hour", "gal/h"], category: "flow-rate", factor: 0.003785411784 / 3600 },
+  { id: "barrel-per-day", name: "Barrel per Day (Oil)", symbol: "bbl/d", aliases: ["barrels per day", "bpd"], category: "flow-rate", factor: 0.158987294928 / 86400 },
 ];

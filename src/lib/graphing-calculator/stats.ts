@@ -123,27 +123,26 @@ export function linearRegression(
   if (x.length !== y.length) throw new Error("x and y must have same length");
   if (x.length < 2) throw new Error("Need at least 2 data points");
 
-  const n = x.length;
-  const sumX = sum(x);
-  const sumY = sum(y);
-  const sumXY = x.reduce((acc, xi, i) => acc + xi * y[i], 0);
-  const sumX2 = sumOfSquares(x);
-  const sumY2 = sumOfSquares(y);
-
-  const denom = n * sumX2 - sumX * sumX;
-  if (Math.abs(denom) < 1e-15) {
+  // Deviations from the mean keep precision when x is large, such as years.
+  const meanX = mean(x);
+  const meanY = mean(y);
+  let sxx = 0;
+  let sxy = 0;
+  let syy = 0;
+  for (let i = 0; i < x.length; i++) {
+    const dx = x[i] - meanX;
+    const dy = y[i] - meanY;
+    sxx += dx * dx;
+    sxy += dx * dy;
+    syy += dy * dy;
+  }
+  if (sxx < 1e-15) {
     throw new Error("Cannot compute regression: x values are constant");
   }
 
-  const a = (n * sumXY - sumX * sumY) / denom;
-  const b = (sumY - a * sumX) / n;
-
-  // Pearson correlation coefficient
-  const numerR = n * sumXY - sumX * sumY;
-  const denomR = Math.sqrt(
-    (n * sumX2 - sumX * sumX) * (n * sumY2 - sumY * sumY)
-  );
-  const r = denomR === 0 ? 0 : numerR / denomR;
+  const a = sxy / sxx;
+  const b = meanY - a * meanX;
+  const r = syy === 0 ? 0 : sxy / Math.sqrt(sxx * syy);
 
   return { a, b, r, r2: r * r };
 }
@@ -169,46 +168,44 @@ export function quadraticRegression(
 
   const n = x.length;
 
-  // Build sums for normal equations
+  // Fit in u = (x - mean) / spread, then expand. Raw powers of large x values,
+  // such as years, would lose most of their precision.
+  const meanX = mean(x);
+  const spread = Math.max(...x.map((v) => Math.abs(v - meanX))) || 1;
+
   let sx = 0, sx2 = 0, sx3 = 0, sx4 = 0;
   let sy = 0, sxy = 0, sx2y = 0;
-
   for (let i = 0; i < n; i++) {
-    const xi = x[i];
-    const yi = y[i];
-    const xi2 = xi * xi;
-    sx += xi;
-    sx2 += xi2;
-    sx3 += xi2 * xi;
-    sx4 += xi2 * xi2;
-    sy += yi;
-    sxy += xi * yi;
-    sx2y += xi2 * yi;
+    const u = (x[i] - meanX) / spread;
+    const u2 = u * u;
+    sx += u;
+    sx2 += u2;
+    sx3 += u2 * u;
+    sx4 += u2 * u2;
+    sy += y[i];
+    sxy += u * y[i];
+    sx2y += u2 * y[i];
   }
 
-  // Normal equations: M * [a, b, c]^T = V
-  // | sx4  sx3  sx2 |   | a |   | sx2y |
-  // | sx3  sx2  sx  | * | b | = | sxy  |
-  // | sx2  sx   n   |   | c |   | sy   |
-
-  const M = [
-    [sx4, sx3, sx2],
-    [sx3, sx2, sx],
-    [sx2, sx, n],
-  ];
-  const V = [sx2y, sxy, sy];
-
-  const coeffs = solveSystem3x3(M, V);
-  const a = coeffs[0];
-  const b = coeffs[1];
-  const c = coeffs[2];
+  const [p, q, k] = solveSystem3x3(
+    [
+      [sx4, sx3, sx2],
+      [sx3, sx2, sx],
+      [sx2, sx, n],
+    ],
+    [sx2y, sxy, sy],
+  );
+  const a = p / (spread * spread);
+  const b = q / spread - 2 * a * meanX;
+  const c = k - (q / spread) * meanX + a * meanX * meanX;
 
   // Compute R² = 1 - SS_res / SS_tot
   const yMean = sy / n;
   let ssRes = 0;
   let ssTot = 0;
   for (let i = 0; i < n; i++) {
-    const yPred = a * x[i] * x[i] + b * x[i] + c;
+    const u = (x[i] - meanX) / spread;
+    const yPred = p * u * u + q * u + k;
     ssRes += (y[i] - yPred) ** 2;
     ssTot += (y[i] - yMean) ** 2;
   }
@@ -220,6 +217,8 @@ export function quadraticRegression(
 export interface ExponentialRegressionResult {
   a: number;
   b: number;
+  /** Correlation of the straightened (logarithmic) data, as a TI-84 reports it. */
+  r: number;
   r2: number;
 }
 
@@ -245,23 +244,14 @@ export function exponentialRegression(
   const a = Math.exp(linResult.b); // intercept of ln(y) = ln(a)
   const b = Math.exp(linResult.a); // slope of ln(y) = ln(b) * x
 
-  // Compute R² in original space
-  const yMean = mean(y);
-  let ssRes = 0;
-  let ssTot = 0;
-  for (let i = 0; i < x.length; i++) {
-    const yPred = a * b ** x[i];
-    ssRes += (y[i] - yPred) ** 2;
-    ssTot += (y[i] - yMean) ** 2;
-  }
-  const r2 = ssTot === 0 ? 1 : 1 - ssRes / ssTot;
-
-  return { a, b, r2 };
+  return { a, b, r: linResult.r, r2: linResult.r2 };
 }
 
 export interface PowerRegressionResult {
   a: number;
   b: number;
+  /** Correlation of the straightened (logarithmic) data, as a TI-84 reports it. */
+  r: number;
   r2: number;
 }
 
@@ -290,18 +280,7 @@ export function powerRegression(
   const a = Math.exp(linResult.b);
   const b = linResult.a;
 
-  // Compute R² in original space
-  const yMean = mean(y);
-  let ssRes = 0;
-  let ssTot = 0;
-  for (let i = 0; i < x.length; i++) {
-    const yPred = a * x[i] ** b;
-    ssRes += (y[i] - yPred) ** 2;
-    ssTot += (y[i] - yMean) ** 2;
-  }
-  const r2 = ssTot === 0 ? 1 : 1 - ssRes / ssTot;
-
-  return { a, b, r2 };
+  return { a, b, r: linResult.r, r2: linResult.r2 };
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────

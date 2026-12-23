@@ -7,5 +7,5 @@ export const electricCurrentUnits: LinearUnit[] = [
   { id: "nanoampere", name: "Nanoampere", symbol: "nA", aliases: ["nanoamperes", "nanoamp"], category: "electric-current", factor: 1e-9 },
   { id: "kiloampere", name: "Kiloampere", symbol: "kA", aliases: ["kiloamperes", "kiloamp"], category: "electric-current", factor: 1000 },
   { id: "abampere", name: "Abampere", symbol: "abA", aliases: ["abamperes", "biot"], category: "electric-current", factor: 10 },
-  { id: "statampere", name: "Statampere", symbol: "statA", aliases: ["statamperes"], category: "electric-current", factor: 3.33564e-10 },
+  { id: "statampere", name: "Statampere", symbol: "statA", aliases: ["statamperes"], category: "electric-current", factor: 3.3356409519815204e-10 },
 ];

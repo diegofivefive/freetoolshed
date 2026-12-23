@@ -1,464 +1,223 @@
 "use client";
 
-import { useCallback, useReducer, useRef, useState } from "react";
-import {
-  Upload,
-  Plus,
-  ArrowUpDown,
-  ArrowUp,
-  ArrowDown,
-  Trash2,
-  Merge,
-  AlertTriangle,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowUp, Combine, GripVertical, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Slider } from "@/components/ui/slider";
+import { ConfirmButton } from "@/components/shared/confirm-button";
+import { FileUpload } from "@/components/shared/file-upload";
 import { ToolGuide } from "@/components/shared/tool-guide";
-import type { ToolGuideSection } from "@/components/shared/tool-guide";
-import { mergerReducer, initialMergerState } from "@/lib/media-toolkit/reducer";
-import { probeBatch } from "@/lib/media-toolkit/audio-probe";
-import { runMerge, abortMerge } from "@/lib/media-toolkit/merge";
-import {
-  ACCEPTED_AUDIO_TYPES,
-  MEMORY_WARNING_BYTES,
-} from "@/lib/media-toolkit/constants";
-import type { AudioFile, SortMode } from "@/lib/media-toolkit/types";
-import { FileQueue } from "./file-queue";
-import { OutputSettings } from "./output-settings";
-import { MergeProgress } from "./merge-progress";
+import { Field, Notice, Workspace, WorkspaceBar, WorkspaceSplit } from "@/components/shared/workspace";
+import { formatBytes, stripExtension } from "@/lib/download";
+import { ACCEPT_AUDIO, AUDIO_FORMATS, BITRATES, LARGE_INPUT_BYTES, MAX_INPUT_MB, estimateAudioBytes } from "@/lib/media-toolkit/formats";
+import { mergeAudio } from "@/lib/media-toolkit/jobs";
+import { MERGE_FORMAT_ITEMS, supportsChapters, type MergeFormat, type MergeOptions } from "@/lib/media-toolkit/merge";
+import { formatClock } from "@/lib/media-toolkit/time";
+import { cn } from "@/lib/utils";
+import { Choice, Toggle } from "../../_components/controls";
+import { JobProgress } from "../../_components/engine-status";
+import { readMediaInfo } from "../../_components/media-info";
+import { OutputPanel } from "../../_components/output-panel";
+import { makeId, useJob, useOutputs } from "../../_components/use-media";
+import { GUIDE } from "./content";
 
-// ─── Tool Guide ──────────────────────────────────────────────────────────────
-
-const GUIDE_SECTIONS: ToolGuideSection[] = [
-  {
-    title: "Getting Started",
-    content: "Add audio files by dragging them onto the upload area or clicking to browse.",
-    steps: [
-      "Drop files or click Browse",
-      "Arrange the order",
-      "Choose output format",
-      "Click Merge",
-      "Download the result",
-    ],
-  },
-  {
-    title: "Supported Formats",
-    content: "Input: MP3, M4A, WAV, OGG, FLAC, AAC, WebM. Output: M4A (AAC), MP3, OGG.",
-  },
-  {
-    title: "Sorting & Reordering",
-    content:
-      "Sort by Name (natural numeric order), Date Modified, File Size, or Duration. Toggle ascending/descending. Switch to Manual to drag-reorder with grip handles.",
-  },
-  {
-    title: "Chapter Markers",
-    content: "Enable chapter markers (M4A only) to embed chapter metadata. Each file becomes a chapter titled by its filename. Works in Apple Books, VLC, iTunes.",
-  },
-  {
-    title: "Output Settings",
-    content: "Choose M4A for audiobooks (best compatibility + chapters), MP3 for universal playback, OGG for open-source players. Bitrate 128k is a good default for speech.",
-  },
-  {
-    title: "Tips",
-    content: "For audiobooks, 64-128 kbps is plenty for speech. Higher bitrates are better for music. The first merge downloads ffmpeg (~30 MB) — subsequent merges are instant.",
-  },
-];
-
-// ─── Helpers ─────────────────────────────────────────────────────────────────
-
-let nextId = 0;
-function makeId(): string {
-  return `file-${++nextId}-${Date.now()}`;
+interface Item {
+  id: string;
+  file: File;
+  title: string;
+  duration?: number;
 }
 
-function formatSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  if (bytes < 1024 * 1024 * 1024)
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
-}
-
-function estimateOutputSize(
-  totalDuration: number,
-  bitrate: string
-): string {
-  const kbps = parseInt(bitrate, 10);
-  if (!kbps || totalDuration <= 0) return "—";
-  const bytes = (kbps * 1000 * totalDuration) / 8;
-  return formatSize(bytes);
-}
-
-const SORT_OPTIONS: { value: SortMode; label: string }[] = [
-  { value: "manual", label: "Manual (drag)" },
+type SortKey = "name" | "date" | "duration" | "size";
+const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+const SORTS: Record<SortKey, (a: Item, b: Item) => number> = {
+  name: (a, b) => collator.compare(a.file.name, b.file.name),
+  date: (a, b) => a.file.lastModified - b.file.lastModified,
+  duration: (a, b) => (a.duration ?? 0) - (b.duration ?? 0),
+  size: (a, b) => a.file.size - b.file.size,
+};
+const SORT_ITEMS: { value: SortKey; label: string }[] = [
   { value: "name", label: "Name" },
-  { value: "date", label: "Date Modified" },
-  { value: "size", label: "File Size" },
-  { value: "duration", label: "Duration" },
+  { value: "date", label: "Date modified" },
+  { value: "duration", label: "Length" },
+  { value: "size", label: "File size" },
 ];
 
-// ─── Component ───────────────────────────────────────────────────────────────
+const FORMAT_HINT: Partial<Record<MergeFormat, string>> = {
+  m4b: "Same as M4A, but book apps list it as an audiobook.",
+  copy: "Takes seconds and keeps the quality. All files must have the same format, sample rate and channels.",
+};
 
 export function AudioMerger() {
-  const [state, dispatch] = useReducer(mergerReducer, initialMergerState);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const abortRef = useRef<AbortController | null>(null);
-  const [sortMode, setSortMode] = useState<SortMode>("name");
-  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
+  const [items, setItems] = useState<Item[]>([]);
+  const [options, setOptions] = useState<MergeOptions>({ format: "mp3", kbps: "192", gap: 0, normalize: false, chapters: true, title: "" });
+  const [dragged, setDragged] = useState<string | null>(null);
+  const job = useJob();
+  const { outputs, add: addOutput, remove: removeOutput } = useOutputs();
+  const present = useRef(items);
+  useEffect(() => {
+    present.current = items;
+  });
 
-  const { files, options, mergeStatus, mergeProgress, mergeError, outputBlob } =
-    state;
+  const { format, kbps, gap, normalize, chapters, title } = options;
+  const set = (change: Partial<MergeOptions>) => setOptions((prev) => ({ ...prev, ...change }));
+  const copy = format === "copy";
+  const codec = format === "m4b" ? "m4a" : format === "copy" ? null : format;
+  const total = items.reduce((sum, i) => sum + (i.duration ?? 0), 0) + (copy ? 0 : gap * Math.max(0, items.length - 1));
+  const bytes = items.reduce((sum, i) => sum + i.file.size, 0);
+  const estimate = codec ? estimateAudioBytes(codec, kbps, total) : bytes;
 
-  const isMerging =
-    mergeStatus === "loading-ffmpeg" ||
-    mergeStatus === "concatenating" ||
-    mergeStatus === "encoding";
-
-  const readyFiles = files.filter((f) => f.status === "ready");
-  const canMerge = readyFiles.length >= 2 && !isMerging;
-  const totalSize = files.reduce((sum, f) => sum + f.sizeBytes, 0);
-  const totalDuration = files.reduce((sum, f) => sum + f.duration, 0);
-  const showMemoryWarning = totalSize > MEMORY_WARNING_BYTES;
-
-  // ── Sort helper ─────────────────────────────────────────────────────────
-
-  const applySort = useCallback(
-    (mode: SortMode, direction: "asc" | "desc") => {
-      if (mode !== "manual") {
-        dispatch({ type: "SORT", mode, direction });
+  const addFiles = (files: File[]) => {
+    const added = files.map((file): Item => ({ id: makeId(), file, title: stripExtension(file.name) })).sort(SORTS.name);
+    setItems((prev) => [...prev, ...added]);
+    void (async () => {
+      for (const { id, file } of added) {
+        const { duration } = await readMediaInfo(file);
+        setItems((prev) => prev.map((i) => (i.id === id ? { ...i, duration } : i)));
       }
-    },
-    []
-  );
+    })();
+  };
+  const move = (from: number, to: number) =>
+    setItems((prev) => {
+      if (to < 0 || to >= prev.length || from === to) return prev;
+      const next = [...prev];
+      next.splice(to, 0, ...next.splice(from, 1));
+      return next;
+    });
 
-  const handleSortModeChange = useCallback(
-    (value: string | null) => {
-      if (!value) return;
-      const mode = value as SortMode;
-      setSortMode(mode);
-      applySort(mode, sortDirection);
-    },
-    [sortDirection, applySort]
-  );
-
-  const toggleSortDirection = useCallback(() => {
-    const next = sortDirection === "asc" ? "desc" : "asc";
-    setSortDirection(next);
-    applySort(sortMode, next);
-  }, [sortMode, sortDirection, applySort]);
-
-  // ── Add files ───────────────────────────────────────────────────────────
-
-  const addFiles = useCallback(
-    (fileList: FileList | File[]) => {
-      const newFiles: AudioFile[] = Array.from(fileList).map((file) => ({
-        id: makeId(),
-        file,
-        name: file.name,
-        duration: 0,
-        sizeBytes: file.size,
-        lastModified: file.lastModified,
-        status: "probing" as const,
-      }));
-
-      dispatch({ type: "ADD_FILES", files: newFiles });
-
-      // Probe durations in background
-      probeBatch(
-        newFiles.map((f) => ({ id: f.id, file: f.file })),
-        (id, duration) =>
-          dispatch({
-            type: "UPDATE_FILE",
-            id,
-            patch: { duration, status: "ready" },
-          }),
-        (id, error) =>
-          dispatch({
-            type: "UPDATE_FILE",
-            id,
-            patch: { status: "error", error },
-          })
-      );
-
-      // Auto-sort after adding (for non-manual modes)
-      if (sortMode !== "manual") {
-        // Use a microtask so the ADD_FILES dispatch settles first
-        queueMicrotask(() => applySort(sortMode, sortDirection));
-      }
-    },
-    [sortMode, sortDirection, applySort]
-  );
-
-  // ── Drop zone handlers ──────────────────────────────────────────────────
-
-  const handleDrop = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (isMerging) return;
-
-      const droppedFiles = Array.from(e.dataTransfer.files).filter((f) =>
-        f.type.startsWith("audio/")
-      );
-      if (droppedFiles.length > 0) addFiles(droppedFiles);
-    },
-    [addFiles, isMerging]
-  );
-
-  const handleDragOver = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-  }, []);
-
-  const handleFileInput = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      if (e.target.files && e.target.files.length > 0) {
-        addFiles(e.target.files);
-        e.target.value = "";
-      }
-    },
-    [addFiles]
-  );
-
-  // ── Merge ───────────────────────────────────────────────────────────────
-
-  const handleMerge = useCallback(async () => {
-    if (!canMerge) return;
-
-    const controller = new AbortController();
-    abortRef.current = controller;
-
-    dispatch({ type: "SET_MERGE_STATUS", status: "loading-ffmpeg" });
-
-    try {
-      const blob = await runMerge(
-        readyFiles,
-        options,
-        {
-          onStatus: (status) => {
-            if (status === "Reading files…") {
-              dispatch({ type: "SET_MERGE_STATUS", status: "concatenating" });
-            } else if (status === "Merging audio…") {
-              dispatch({ type: "SET_MERGE_STATUS", status: "encoding" });
-            }
-          },
-          onProgress: (fraction) =>
-            dispatch({ type: "SET_MERGE_PROGRESS", progress: fraction }),
-        },
-        controller.signal
-      );
-
-      dispatch({ type: "SET_OUTPUT_BLOB", blob });
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") {
-        dispatch({ type: "RESET_MERGE" });
-      } else {
-        dispatch({
-          type: "SET_MERGE_ERROR",
-          error: err instanceof Error ? err.message : "Unknown error",
-        });
-      }
-    } finally {
-      abortRef.current = null;
-    }
-  }, [canMerge, readyFiles, options]);
-
-  const handleCancel = useCallback(async () => {
-    abortRef.current?.abort();
-    await abortMerge();
-    dispatch({ type: "RESET_MERGE" });
-  }, []);
-
-  const handleReset = useCallback(() => {
-    dispatch({ type: "RESET_MERGE" });
-  }, []);
-
-  // ── Render: Empty state ─────────────────────────────────────────────────
-
-  if (files.length === 0) {
-    return (
-      <>
-        <div
-          onDrop={handleDrop}
-          onDragOver={handleDragOver}
-          className="cursor-pointer rounded-lg border-2 border-dashed border-border p-12 text-center transition-colors hover:border-brand/50 hover:bg-muted/30"
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <Upload className="mx-auto size-10 text-muted-foreground" />
-          <h3 className="mt-4 text-lg font-semibold">
-            Drop audio files here to merge
-          </h3>
-          <p className="mt-2 text-sm text-muted-foreground">
-            MP3, M4A, WAV, OGG, FLAC, AAC, WebM — drag and drop or click to
-            browse. Supports hundreds of files.
-          </p>
-          <input
-            ref={fileInputRef}
-            type="file"
-            className="hidden"
-            accept={ACCEPTED_AUDIO_TYPES}
-            multiple
-            onChange={handleFileInput}
-          />
-        </div>
-        <ToolGuide sections={GUIDE_SECTIONS} />
-      </>
-    );
-  }
-
-  // ── Render: File queue + controls ───────────────────────────────────────
+  const merge = async () => {
+    const made = await job.run((o) => mergeAudio(present.current, { ...options, title: title.trim() }, o));
+    if (made) addOutput([{ ...made, detail: [formatClock(made.duration), made.detail].filter(Boolean).join(" · ") }]);
+  };
 
   return (
     <>
-      <div className="space-y-4">
-        {/* Drop zone (compact) */}
-        <div
-          onDrop={handleDrop}
-          onDragOver={handleDragOver}
-          className="cursor-pointer rounded-lg border-2 border-dashed border-border px-4 py-3 text-center text-sm text-muted-foreground transition-colors hover:border-brand/50 hover:bg-muted/30"
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <Upload className="mr-1.5 inline-block size-4" />
-          Drop more files here or click to browse
-          <input
-            ref={fileInputRef}
-            type="file"
-            className="hidden"
-            accept={ACCEPTED_AUDIO_TYPES}
-            multiple
-            onChange={handleFileInput}
-          />
-        </div>
-
-        {/* Memory warning */}
-        {showMemoryWarning && (
-          <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-400">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-            <span>
-              Total input size exceeds 1 GB ({(totalSize / (1024 * 1024 * 1024)).toFixed(1)} GB).
-              Your browser may run out of memory during the merge.
+      <Workspace>
+        {items.length > 0 && (
+          <WorkspaceBar>
+            <Button type="button" onClick={merge} disabled={items.length < 2 || job.running}>
+              <Combine />
+              {items.length < 2 ? "Add a second file" : `Merge ${items.length} files`}
+            </Button>
+            <span className="text-sm text-muted-foreground tabular-nums">
+              {formatClock(total)} in total{estimate ? `, about ${formatBytes(estimate)}` : ""}
             </span>
-          </div>
+            <div className="ml-auto flex flex-wrap items-center gap-1">
+              <span className="text-sm text-muted-foreground">Sort by</span>
+              {SORT_ITEMS.map((s) => (
+                <Button key={s.value} type="button" variant="ghost" size="sm" onClick={() => setItems((prev) => {
+                  const sorted = [...prev].sort(SORTS[s.value]);
+                  // Sorting twice reverses the order.
+                  return sorted.every((item, i) => item === prev[i]) ? sorted.reverse() : sorted;
+                })}>
+                  {s.label}
+                </Button>
+              ))}
+              <ConfirmButton variant="ghost" size="sm" title="Remove all files?" description="Your order and chapter names will be lost. Merged files stay below." confirmLabel="Remove all" onConfirm={() => setItems([])}>
+                Clear all
+              </ConfirmButton>
+            </div>
+          </WorkspaceBar>
         )}
-
-        {/* Toolbar */}
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={isMerging}
-          >
-            <Plus className="mr-1.5 size-4" />
-            Add Files
-          </Button>
-
-          {/* Sort controls */}
-          <div className="flex items-center gap-1">
-            <ArrowUpDown className="size-4 text-muted-foreground" />
-            <Select
-              value={sortMode}
-              onValueChange={handleSortModeChange}
-              disabled={isMerging}
-            >
-              <SelectTrigger className="h-8 w-[140px] text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {SORT_OPTIONS.map((opt) => (
-                  <SelectItem key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </SelectItem>
+        <JobProgress job={job} label={copy ? "Joining files" : "Merging files"} onCancel={job.cancel} />
+        {job.error && <Notice tone="error" className="m-4">{job.error}</Notice>}
+        <WorkspaceSplit
+          aside={
+            <>
+              <Choice
+                label="Save as"
+                value={format}
+                onChange={(value) => set({ format: value })}
+                items={MERGE_FORMAT_ITEMS}
+                hint={FORMAT_HINT[format] ?? (codec ? `${AUDIO_FORMATS[codec].hint}.` : undefined)}
+              />
+              {codec && !AUDIO_FORMATS[codec].lossless && <Choice label="Bitrate" value={kbps} onChange={(value) => set({ kbps: value })} items={BITRATES} />}
+              <Field label="Title and file name" htmlFor="merge-title">
+                <Input id="merge-title" value={title} placeholder="merged-audio" onChange={(e) => set({ title: e.target.value })} />
+              </Field>
+              {supportsChapters(format) && (
+                <Toggle label="Add chapters" hint="Each file becomes a chapter. Click a name in the list to change it." checked={chapters} onChange={(value) => set({ chapters: value })} />
+              )}
+              {!copy && (
+                <>
+                  <Field label="Silence between files" value={gap ? `${gap} s` : "None"}>
+                    <Slider aria-label="Silence between files, seconds" min={0} max={10} step={0.5} value={gap} onValueChange={(value) => set({ gap: value })} />
+                  </Field>
+                  <Toggle label="Even out loudness" hint="Brings every file to the same level." checked={normalize} onChange={(value) => set({ normalize: value })} />
+                </>
+              )}
+              {bytes > LARGE_INPUT_BYTES && copy && (
+                <Notice tone="warning">The merged file has to fit in browser memory. Above about 1.5 GB it may fail, so consider two parts.</Notice>
+              )}
+            </>
+          }
+        >
+          {items.length === 0 ? (
+            <FileUpload accept={ACCEPT_AUDIO} multiple maxSizeMB={MAX_INPUT_MB} onFiles={addFiles} title="Drop audio files here, or click to choose" hint="MP3, M4A, WAV, FLAC, OGG and more. Formats can be mixed." />
+          ) : (
+            <>
+              <ol className="space-y-1.5" aria-label="Files in order">
+                {items.map((item, i) => (
+                  <li
+                    key={item.id}
+                    onDragOver={(e) => {
+                      if (!dragged) return;
+                      e.preventDefault();
+                      const from = items.findIndex((x) => x.id === dragged);
+                      if (from !== i) move(from, i);
+                    }}
+                    onDrop={(e) => dragged && e.preventDefault()}
+                    className={cn("flex items-center gap-1.5 rounded-lg border border-border bg-background py-1 pr-1 pl-1.5", dragged === item.id && "border-brand bg-brand/8")}
+                  >
+                    <span
+                      draggable
+                      onDragStart={(e) => {
+                        e.dataTransfer.effectAllowed = "move";
+                        e.dataTransfer.setData("text/plain", item.file.name);
+                        setDragged(item.id);
+                      }}
+                      onDragEnd={() => setDragged(null)}
+                      className="hidden cursor-grab text-muted-foreground sm:block"
+                      title="Drag to reorder"
+                    >
+                      <GripVertical className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="w-6 text-right text-sm text-muted-foreground tabular-nums">{i + 1}</span>
+                    <Input
+                      aria-label={`Chapter name for ${item.file.name}`}
+                      title={item.file.name}
+                      value={item.title}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        setItems((prev) => prev.map((x) => (x.id === item.id ? { ...x, title: value } : x)));
+                      }}
+                      className="min-w-0 flex-1 border-transparent bg-transparent hover:border-input dark:bg-transparent"
+                    />
+                    <span className="hidden text-sm text-muted-foreground tabular-nums sm:inline">
+                      {item.duration ? formatClock(item.duration) : formatBytes(item.file.size)}
+                    </span>
+                    <div className="flex">
+                      <Button type="button" variant="ghost" size="icon-sm" disabled={i === 0} aria-label={`Move ${item.title} up`} onClick={() => move(i, i - 1)}>
+                        <ArrowUp />
+                      </Button>
+                      <Button type="button" variant="ghost" size="icon-sm" disabled={i === items.length - 1} aria-label={`Move ${item.title} down`} onClick={() => move(i, i + 1)}>
+                        <ArrowDown />
+                      </Button>
+                      <Button type="button" variant="ghost" size="icon-sm" aria-label={`Remove ${item.title}`} onClick={() => setItems((prev) => prev.filter((x) => x.id !== item.id))}>
+                        <X />
+                      </Button>
+                    </div>
+                  </li>
                 ))}
-              </SelectContent>
-            </Select>
-            {sortMode !== "manual" && (
-              <Button
-                variant="ghost"
-                size="icon"
-                className="size-8"
-                onClick={toggleSortDirection}
-                disabled={isMerging}
-                title={sortDirection === "asc" ? "Ascending" : "Descending"}
-              >
-                {sortDirection === "asc" ? (
-                  <ArrowUp className="size-4" />
-                ) : (
-                  <ArrowDown className="size-4" />
-                )}
-              </Button>
-            )}
-          </div>
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => dispatch({ type: "CLEAR_FILES" })}
-            disabled={isMerging}
-          >
-            <Trash2 className="mr-1.5 size-4" />
-            Clear All
-          </Button>
-
-          <div className="flex-1" />
-
-          {/* Estimated output size */}
-          {totalDuration > 0 && (
-            <span className="text-xs text-muted-foreground">
-              Est. output: {estimateOutputSize(totalDuration, options.outputBitrate)}
-            </span>
+              </ol>
+              <FileUpload accept={ACCEPT_AUDIO} multiple maxSizeMB={MAX_INPUT_MB} onFiles={addFiles} compact title="Add more files" hint="They go to the end of the list" className="mt-4" />
+            </>
           )}
-
-          <Button
-            size="sm"
-            onClick={handleMerge}
-            disabled={!canMerge}
-          >
-            <Merge className="mr-1.5 size-4" />
-            Merge {readyFiles.length} Files
-          </Button>
-        </div>
-
-        {/* File queue */}
-        <FileQueue
-          files={files}
-          onReorder={(from, to) => {
-            setSortMode("manual");
-            dispatch({ type: "REORDER", fromIndex: from, toIndex: to });
-          }}
-          onRemove={(id) => dispatch({ type: "REMOVE_FILE", id })}
-          disabled={isMerging}
-        />
-
-        {/* Output settings */}
-        <div className="rounded-lg border border-border bg-card p-4">
-          <h3 className="mb-3 text-sm font-semibold">Output Settings</h3>
-          <OutputSettings
-            options={options}
-            onUpdate={(patch) => dispatch({ type: "SET_OPTION", patch })}
-            disabled={isMerging}
-          />
-        </div>
-
-        {/* Merge progress */}
-        <MergeProgress
-          status={mergeStatus}
-          progress={mergeProgress}
-          error={mergeError}
-          outputBlob={outputBlob}
-          outputFilename={options.outputFilename}
-          outputFormat={options.outputFormat}
-          onCancel={handleCancel}
-          onReset={handleReset}
-        />
-      </div>
-      <ToolGuide sections={GUIDE_SECTIONS} />
+        </WorkspaceSplit>
+        <OutputPanel title="Merged files" outputs={outputs} onRemove={removeOutput} zipName="merged-audio.zip" />
+      </Workspace>
+      <ToolGuide sections={GUIDE} />
     </>
   );
 }

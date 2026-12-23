@@ -1,631 +1,249 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import {
-  Upload,
-  Download,
-  Loader2,
-  XCircle,
-  RotateCcw,
-  AlertTriangle,
-  Plus,
-  Trash2,
-  Save,
-  Eraser,
-} from "lucide-react";
+import { useId, useState } from "react";
+import { Eraser, ImagePlus, Plus, Save, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { FileUpload } from "@/components/shared/file-upload";
 import { ToolGuide } from "@/components/shared/tool-guide";
-import type { ToolGuideSection } from "@/components/shared/tool-guide";
-import {
-  probeMetadata,
-  writeMetadata,
-  stripMetadata,
-  abortMetadataEdit,
-} from "@/lib/media-toolkit/metadata-edit";
-import type {
-  MetadataEntry,
-  ProbeResult,
-} from "@/lib/media-toolkit/metadata-edit";
+import { Field, Notice, Workspace, WorkspaceBar, WorkspaceSplit } from "@/components/shared/workspace";
+import { formatBytes } from "@/lib/download";
+import { ACCEPT_MEDIA, LARGE_INPUT_BYTES, MAX_INPUT_MB, channelName, extensionOf, languageName } from "@/lib/media-toolkit/formats";
+import { readInfo, writeMetadata } from "@/lib/media-toolkit/jobs";
+import { COMMON_TAGS, canHaveCover, editableTags, privateTags, splitTags, type CoverChange, type Tag } from "@/lib/media-toolkit/metadata";
+import { videoStream, type ProbeInfo, type ProbeStream } from "@/lib/media-toolkit/probe";
+import { formatClock } from "@/lib/media-toolkit/time";
+import { cn } from "@/lib/utils";
+import { JobProgress } from "../../_components/engine-status";
+import { OutputPanel } from "../../_components/output-panel";
+import { PickFile } from "../../_components/trim-tool";
+import { makeId, useFileUrl, useJob, useOutputs } from "../../_components/use-media";
+import { GUIDE } from "./content";
 
-// ─── Tool Guide ──────────────────────────────────────────────────────────────
-
-const GUIDE_SECTIONS: ToolGuideSection[] = [
-  {
-    title: "Getting Started",
-    content: "Drop a media file to view its metadata, then edit or strip tags.",
-    steps: [
-      "Drop an audio or video file",
-      "Review detected metadata and streams",
-      "Edit existing tags or add new ones",
-      "Save changes or strip all metadata",
-      "Download the modified file",
-    ],
-  },
-  {
-    title: "Viewing Metadata",
-    content:
-      "After loading a file, you'll see format info, duration, bitrate, stream details, and all metadata tags. This information is read-only until you click Edit.",
-  },
-  {
-    title: "Editing Tags",
-    content:
-      "Edit any detected tag value or add new custom tags. Common tags include title, artist, album, date, genre, and track. Changes use stream copy — no re-encoding.",
-  },
-  {
-    title: "Stripping Metadata",
-    content:
-      "Strip All Metadata removes every tag from the file using ffmpeg's -map_metadata -1. Useful for privacy before sharing files publicly.",
-  },
-  {
-    title: "Common Tags",
-    content:
-      "title, artist, album, album_artist, date, genre, track, disc, composer, comment. Not all tags are supported by all formats.",
-  },
-  {
-    title: "Tips",
-    content:
-      "MP3 files use ID3 tags. M4A/MP4 use iTunes-style atoms. MKV uses Matroska tags. The editor writes format-appropriate tags automatically. All processing is local.",
-  },
-];
-
-// ─── Types ───────────────────────────────────────────────────────────────────
-
-type Status = "idle" | "probing" | "saving" | "stripping" | "done" | "error";
-
-const ACCEPTED_MEDIA_TYPES =
-  "audio/mpeg,audio/mp3,audio/mp4,audio/m4a,audio/ogg,audio/wav,audio/flac,audio/aac,audio/webm,video/mp4,video/webm,video/quicktime,video/x-msvideo,video/x-matroska";
-
-const COMMON_TAGS = [
-  "title",
-  "artist",
-  "album",
-  "album_artist",
-  "date",
-  "genre",
-  "track",
-  "disc",
-  "composer",
-  "comment",
-];
-
-// ─── Helpers ─────────────────────────────────────────────────────────────────
-
-function formatSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  if (bytes < 1024 * 1024 * 1024)
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
-}
-
-// ─── Component ───────────────────────────────────────────────────────────────
+type CustomTag = Tag & { id: string };
 
 export function MetadataEditor() {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const abortRef = useRef<AbortController | null>(null);
-
   const [file, setFile] = useState<File | null>(null);
-  const [probeResult, setProbeResult] = useState<ProbeResult | null>(null);
-  const [editEntries, setEditEntries] = useState<MetadataEntry[]>([]);
-  const [isEditing, setIsEditing] = useState(false);
+  const [info, setInfo] = useState<ProbeInfo | null>(null);
+  const [common, setCommon] = useState<Record<string, string>>({});
+  const [custom, setCustom] = useState<CustomTag[]>([]);
+  const [coverChange, setCoverChange] = useState<CoverChange>("keep");
+  const [coverFile, setCoverFile] = useState<File | null>(null);
+  const [coverUrl, setCoverUrl] = useFileUrl();
+  const [task, setTask] = useState("Reading the file");
+  const ids = useId();
+  const job = useJob();
+  const { outputs, add, remove, clear } = useOutputs();
 
-  const [status, setStatus] = useState<Status>("idle");
-  const [statusLabel, setStatusLabel] = useState("");
-  const [progress, setProgress] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  const extension = file ? extensionOf(file.name) : "";
+  const tags: Tag[] = [...COMMON_TAGS.map(({ key }) => ({ key, value: common[key] ?? "" })), ...custom];
+  const revealing = info ? privateTags(editableTags(info)) : [];
+  const isVideo = info ? !!videoStream(info) : false;
+  const showCover = canHaveCover(extension) && !isVideo;
 
-  const [downloadResult, setDownloadResult] = useState<{
-    blob: Blob;
-    filename: string;
-  } | null>(null);
+  const fill = (found: ProbeInfo) => {
+    const parts = splitTags(editableTags(found));
+    setCommon(parts.common);
+    setCustom(parts.custom.map((tag) => ({ ...tag, id: makeId() })));
+  };
 
-  const isBusy =
-    status === "probing" || status === "saving" || status === "stripping";
+  const load = async ([next]: File[]) => {
+    setFile(next);
+    setInfo(null);
+    setCommon({});
+    setCustom([]);
+    setCoverChange("keep");
+    setCoverFile(null);
+    setCoverUrl(null);
+    clear();
+    setTask("Reading the file");
+    const read = await job.run((o) => readInfo(next, o));
+    if (!read) return;
+    setInfo(read.info);
+    fill(read.info);
+    setCoverUrl(read.cover);
+  };
 
-  // ── File handling ───────────────────────────────────────────────────────
-
-  const handleFile = useCallback(async (f: File) => {
-    setFile(f);
-    setStatus("probing");
-    setError(null);
-    setProbeResult(null);
-    setEditEntries([]);
-    setIsEditing(false);
-    setDownloadResult(null);
-    setProgress(0);
-
-    try {
-      const result = await probeMetadata(f, {
-        onStatus: setStatusLabel,
-        onProgress: setProgress,
-      });
-      setProbeResult(result);
-      setEditEntries(result.metadata.map((m) => ({ ...m })));
-      setStatus("idle");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to read file");
-      setStatus("error");
-    }
-  }, []);
-
-  const handleDrop = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (isBusy) return;
-      const f = Array.from(e.dataTransfer.files).find(
-        (f) => f.type.startsWith("audio/") || f.type.startsWith("video/")
-      );
-      if (f) handleFile(f);
-    },
-    [handleFile, isBusy]
-  );
-
-  const handleDragOver = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-  }, []);
-
-  const handleFileInput = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const f = e.target.files?.[0];
-      if (f) handleFile(f);
-      e.target.value = "";
-    },
-    [handleFile]
-  );
-
-  // ── Edit entries ───────────────────────────────────────────────────────
-
-  const updateEntry = useCallback(
-    (index: number, field: "key" | "value", val: string) => {
-      setEditEntries((prev) => {
-        const next = [...prev];
-        next[index] = { ...next[index], [field]: val };
-        return next;
-      });
-    },
-    []
-  );
-
-  const removeEntry = useCallback((index: number) => {
-    setEditEntries((prev) => prev.filter((_, i) => i !== index));
-  }, []);
-
-  const addEntry = useCallback(() => {
-    setEditEntries((prev) => [...prev, { key: "", value: "" }]);
-  }, []);
-
-  const addCommonTag = useCallback(
-    (tag: string) => {
-      if (!editEntries.find((e) => e.key === tag)) {
-        setEditEntries((prev) => [...prev, { key: tag, value: "" }]);
-      }
-    },
-    [editEntries]
-  );
-
-  // ── Save / Strip ──────────────────────────────────────────────────────
-
-  const handleSave = useCallback(async () => {
+  const save = async () => {
     if (!file) return;
-
-    const validEntries = editEntries.filter((e) => e.key.trim());
-    if (validEntries.length === 0) {
-      setError("Add at least one metadata tag to save.");
-      return;
-    }
-
-    const controller = new AbortController();
-    abortRef.current = controller;
-
-    setStatus("saving");
-    setError(null);
-    setDownloadResult(null);
-    setProgress(0);
-
-    try {
-      const result = await writeMetadata(
-        file,
-        validEntries,
-        { onStatus: setStatusLabel, onProgress: setProgress },
-        controller.signal
-      );
-      setDownloadResult(result);
-      setStatus("done");
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") {
-        setStatus("idle");
-      } else {
-        setError(err instanceof Error ? err.message : "Save failed");
-        setStatus("error");
-      }
-    } finally {
-      abortRef.current = null;
-    }
-  }, [file, editEntries]);
-
-  const handleStrip = useCallback(async () => {
+    setTask("Saving tags");
+    const made = await job.run((o) => writeMetadata(file, coverFile, { tags, cover: coverChange, chapters: true }, "-tagged", o));
+    if (made) add([{ ...made, detail: "Your tags" }]);
+  };
+  const strip = async () => {
     if (!file) return;
-
-    const controller = new AbortController();
-    abortRef.current = controller;
-
-    setStatus("stripping");
-    setError(null);
-    setDownloadResult(null);
-    setProgress(0);
-
-    try {
-      const result = await stripMetadata(
-        file,
-        { onStatus: setStatusLabel, onProgress: setProgress },
-        controller.signal
-      );
-      setDownloadResult(result);
-      setStatus("done");
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") {
-        setStatus("idle");
-      } else {
-        setError(err instanceof Error ? err.message : "Strip failed");
-        setStatus("error");
-      }
-    } finally {
-      abortRef.current = null;
-    }
-  }, [file]);
-
-  const handleCancel = useCallback(async () => {
-    abortRef.current?.abort();
-    await abortMetadataEdit();
-  }, []);
-
-  const handleDownload = useCallback(() => {
-    if (!downloadResult) return;
-    const url = URL.createObjectURL(downloadResult.blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = downloadResult.filename;
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [downloadResult]);
-
-  const handleReset = useCallback(() => {
-    setFile(null);
-    setProbeResult(null);
-    setEditEntries([]);
-    setIsEditing(false);
-    setStatus("idle");
-    setError(null);
-    setProgress(0);
-    setDownloadResult(null);
-  }, []);
-
-  // ── Render: Empty state ─────────────────────────────────────────────────
+    setTask("Removing metadata");
+    const made = await job.run((o) => writeMetadata(file, null, { tags: [], cover: "remove", chapters: false }, "-clean", o));
+    if (made) add([{ ...made, detail: "All tags removed" }]);
+  };
 
   if (!file) {
     return (
       <>
-        <div
-          onDrop={handleDrop}
-          onDragOver={handleDragOver}
-          className="cursor-pointer rounded-lg border-2 border-dashed border-border p-12 text-center transition-colors hover:border-brand/50 hover:bg-muted/30"
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <Upload className="mx-auto size-10 text-muted-foreground" />
-          <h3 className="mt-4 text-lg font-semibold">
-            Drop a media file here to view & edit metadata
-          </h3>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Audio (MP3, M4A, OGG, FLAC, WAV) or Video (MP4, WebM, MKV, MOV,
-            AVI).
-          </p>
-          <input
-            ref={fileInputRef}
-            type="file"
-            className="hidden"
-            accept={ACCEPTED_MEDIA_TYPES}
-            onChange={handleFileInput}
-          />
-        </div>
-        <ToolGuide sections={GUIDE_SECTIONS} />
+        <Workspace className="p-4 sm:p-5">
+          <FileUpload accept={ACCEPT_MEDIA} maxSizeMB={MAX_INPUT_MB} onFiles={load} title="Drop an audio or video file here, or click to choose" hint="MP3, M4A, FLAC, OGG, WAV, MP4, MOV, MKV, WebM and more" />
+        </Workspace>
+        <ToolGuide sections={GUIDE} />
       </>
     );
   }
 
-  // ── Render: Editor UI ───────────────────────────────────────────────────
-
   return (
     <>
-      <div className="space-y-4">
-        {/* File info */}
-        <div className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3">
-          <div className="min-w-0 flex-1">
-            <p className="truncate font-medium" title={file.name}>
-              {file.name}
-            </p>
-            <p className="mt-0.5 text-sm text-muted-foreground">
-              {formatSize(file.size)}
-            </p>
-          </div>
-          {!isBusy && (
-            <Button variant="ghost" size="sm" onClick={handleReset}>
-              Change File
-            </Button>
-          )}
-        </div>
-
-        {/* Probing */}
-        {status === "probing" && (
-          <div className="rounded-lg border border-border bg-card p-4">
-            <div className="flex items-center gap-2 text-sm">
-              <Loader2 className="size-4 animate-spin text-brand" />
-              <span className="text-muted-foreground">{statusLabel}</span>
-            </div>
-          </div>
+      <Workspace>
+        <WorkspaceBar>
+          <Button type="button" onClick={save} disabled={!info || job.running}>
+            <Save />
+            Save tags
+          </Button>
+          <Button type="button" variant="outline" onClick={strip} disabled={!info || job.running}>
+            <Eraser />
+            Remove all metadata
+          </Button>
+          <p className="min-w-0 flex-1 basis-40 truncate px-1 text-sm text-muted-foreground" title={file.name}>
+            {file.name}
+          </p>
+          <PickFile accept={ACCEPT_MEDIA} onFile={(f) => load([f])} />
+        </WorkspaceBar>
+        <JobProgress job={job} label={task} onCancel={job.cancel} />
+        {job.error && (
+          <Notice tone="error" className="m-4" action={!info && <Button type="button" variant="outline" size="sm" onClick={() => load([file])}>Try again</Button>}>
+            {job.error}
+          </Notice>
         )}
-
-        {/* File properties */}
-        {probeResult && status !== "probing" && (
-          <>
-            {/* Format info */}
-            <div className="rounded-lg border border-border bg-card p-4">
-              <h3 className="mb-2 text-sm font-semibold">File Properties</h3>
-              <div className="grid gap-2 text-sm sm:grid-cols-3">
-                <div>
-                  <span className="text-muted-foreground">Format:</span>{" "}
-                  <span className="font-medium">
-                    {probeResult.format || "Unknown"}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">Duration:</span>{" "}
-                  <span className="font-medium">
-                    {probeResult.duration || "N/A"}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">Bitrate:</span>{" "}
-                  <span className="font-medium">
-                    {probeResult.bitrate || "N/A"}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Streams */}
-            {probeResult.streams.length > 0 && (
-              <div className="rounded-lg border border-border bg-card p-4">
-                <h3 className="mb-2 text-sm font-semibold">Streams</h3>
-                <div className="space-y-1.5">
-                  {probeResult.streams.map((stream) => (
-                    <div
-                      key={stream.index}
-                      className="flex items-baseline gap-2 text-sm"
-                    >
-                      <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs font-medium">
-                        {stream.type}
-                      </span>
-                      <span className="text-muted-foreground">
-                        {stream.details}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+        {!info && !job.running && !job.error && (
+          <Notice className="m-4" action={<Button type="button" variant="outline" size="sm" onClick={() => load([file])}>Read the file</Button>}>Reading was cancelled.</Notice>
+        )}
+        {info && (
+          <WorkspaceSplit aside={<Facts file={file} info={info} />}>
+            {revealing.length > 0 && (
+              <Notice tone="warning" className="mb-4">
+                This file stores details that can identify you or your device: {revealing.map((t) => t.key.replaceAll("_", " ").replace("com.apple.quicktime.", "")).join(", ")}. Remove all metadata before you share it if that matters.
+              </Notice>
             )}
-
-            {/* Metadata tags */}
-            <div className="rounded-lg border border-border bg-card p-4">
-              <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-sm font-semibold">
-                  Metadata Tags
-                  {probeResult.metadata.length === 0 && !isEditing && (
-                    <span className="ml-2 text-muted-foreground font-normal">
-                      — none found
-                    </span>
-                  )}
-                </h3>
-                {!isEditing && !isBusy && status !== "done" && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setIsEditing(true)}
-                  >
-                    Edit Tags
-                  </Button>
-                )}
-              </div>
-
-              {/* Read-only view */}
-              {!isEditing && editEntries.length > 0 && (
-                <div className="space-y-1.5">
-                  {editEntries.map((entry, i) => (
-                    <div key={i} className="flex gap-2 text-sm">
-                      <span className="w-28 shrink-0 text-muted-foreground">
-                        {entry.key}
-                      </span>
-                      <span>{entry.value}</span>
-                    </div>
-                  ))}
-                </div>
+            <div className={cn("grid gap-6", showCover && "md:grid-cols-[auto_minmax(0,1fr)]")}>
+              {showCover && (
+                <Cover
+                  url={coverChange === "remove" ? null : coverUrl}
+                  onChoose={(image) => {
+                    setCoverFile(image);
+                    setCoverUrl(image);
+                    setCoverChange("replace");
+                  }}
+                  onRemove={() => {
+                    setCoverFile(null);
+                    setCoverChange("remove");
+                  }}
+                />
               )}
-
-              {/* Edit view */}
-              {isEditing && (
-                <>
-                  <div className="space-y-2">
-                    {editEntries.map((entry, i) => (
-                      <div key={i} className="flex items-center gap-2">
-                        <Input
-                          value={entry.key}
-                          onChange={(e) =>
-                            updateEntry(i, "key", e.target.value)
-                          }
-                          placeholder="Tag name"
-                          className="w-32 shrink-0"
-                          disabled={isBusy}
-                        />
-                        <Input
-                          value={entry.value}
-                          onChange={(e) =>
-                            updateEntry(i, "value", e.target.value)
-                          }
-                          placeholder="Value"
-                          className="flex-1"
-                          disabled={isBusy}
-                        />
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => removeEntry(i)}
-                          disabled={isBusy}
-                          className="shrink-0"
-                        >
-                          <Trash2 className="size-4" />
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={addEntry}
-                      disabled={isBusy}
-                    >
-                      <Plus className="mr-1 size-4" />
-                      Custom Tag
-                    </Button>
-                    <span className="text-xs text-muted-foreground">
-                      Quick add:
-                    </span>
-                    {COMMON_TAGS.filter(
-                      (t) => !editEntries.find((e) => e.key === t)
-                    )
-                      .slice(0, 6)
-                      .map((tag) => (
-                        <Button
-                          key={tag}
-                          variant="outline"
-                          size="sm"
-                          className="h-6 px-2 text-xs"
-                          onClick={() => addCommonTag(tag)}
-                          disabled={isBusy}
-                        >
-                          {tag}
-                        </Button>
-                      ))}
-                  </div>
-                </>
-              )}
-            </div>
-          </>
-        )}
-
-        {/* Progress */}
-        {(status === "saving" || status === "stripping") && (
-          <div className="rounded-lg border border-border bg-card p-4">
-            <div className="mb-2 flex items-center gap-2 text-sm">
-              <Loader2 className="size-4 animate-spin text-brand" />
-              <span className="text-muted-foreground">{statusLabel}</span>
-            </div>
-            <div className="mb-3 h-2 overflow-hidden rounded-full bg-muted">
-              <div
-                className="h-full rounded-full bg-brand transition-all duration-300"
-                style={{ width: `${Math.round(progress * 100)}%` }}
-              />
-            </div>
-            <Button variant="outline" size="sm" onClick={handleCancel}>
-              <XCircle className="mr-1.5 size-4" />
-              Cancel
-            </Button>
-          </div>
-        )}
-
-        {/* Error */}
-        {error && (
-          <div className="flex items-start gap-2 rounded-lg border border-pink-500/30 bg-pink-500/10 px-4 py-3 text-sm text-pink-400">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {/* Download result */}
-        {status === "done" && downloadResult && (
-          <div className="rounded-lg border border-border bg-card p-4">
-            <h3 className="mb-2 text-sm font-semibold text-brand">
-              {isEditing ? "Tags Saved" : "Metadata Stripped"}
-            </h3>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium">
-                  {downloadResult.filename}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {formatSize(downloadResult.blob.size)}
-                </p>
+              <div className="grid content-start gap-x-4 gap-y-3 sm:grid-cols-2">
+                {COMMON_TAGS.map(({ key, label, placeholder }) => (
+                  <Field key={key} label={label} htmlFor={`${ids}-${key}`}>
+                    <Input id={`${ids}-${key}`} value={common[key] ?? ""} placeholder={placeholder} onChange={(e) => setCommon((prev) => ({ ...prev, [key]: e.target.value }))} />
+                  </Field>
+                ))}
               </div>
-              <Button size="sm" onClick={handleDownload}>
-                <Download className="mr-1.5 size-4" />
-                Download
-              </Button>
             </div>
-          </div>
+            <div className="mt-6">
+              <div className="flex items-center justify-between">
+                <h2 className="text-base font-semibold">Other tags</h2>
+                <Button type="button" variant="ghost" size="sm" onClick={() => setCustom((prev) => [...prev, { id: makeId(), key: "", value: "" }])}>
+                  <Plus />
+                  Add tag
+                </Button>
+              </div>
+              {custom.length === 0 && <p className="mt-1 text-sm text-muted-foreground">None. You can add your own, but MP4, MOV, M4A and WAV files keep only some names.</p>}
+              <ul className="mt-2 space-y-2">
+                {custom.map((tag, i) => {
+                  const change = (values: Partial<Tag>) => setCustom((prev) => prev.map((t) => (t.id === tag.id ? { ...t, ...values } : t)));
+                  return (
+                    <li key={tag.id} className="flex gap-2">
+                      <Input aria-label={`Name of tag ${i + 1}`} placeholder="name" className="w-2/5" value={tag.key} onChange={(e) => change({ key: e.target.value.replace(/=/g, "") })} />
+                      <Input aria-label={`Value of tag ${i + 1}`} placeholder="value" value={tag.value} onChange={(e) => change({ value: e.target.value })} />
+                      <Button type="button" variant="ghost" size="icon" aria-label={`Remove tag ${tag.key || i + 1}`} onClick={() => setCustom((prev) => prev.filter((t) => t.id !== tag.id))}>
+                        <X />
+                      </Button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <Button type="button" variant="ghost" size="sm" className="mt-4" onClick={() => fill(info)}>
+              Undo tag changes
+            </Button>
+          </WorkspaceSplit>
         )}
+        <OutputPanel title="Saved files" outputs={outputs} onRemove={remove} zipName="tagged-files.zip" />
+      </Workspace>
+      <ToolGuide sections={GUIDE} />
+    </>
+  );
+}
 
-        {/* Action buttons */}
-        <div className="flex items-center gap-2">
-          {isEditing && !isBusy && status !== "done" && (
-            <>
-              <Button size="sm" onClick={handleSave}>
-                <Save className="mr-1.5 size-4" />
-                Save Tags
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setIsEditing(false);
-                  if (probeResult) {
-                    setEditEntries(
-                      probeResult.metadata.map((m) => ({ ...m }))
-                    );
-                  }
-                }}
-              >
-                Cancel Edit
-              </Button>
-            </>
-          )}
-
-          {probeResult && !isEditing && !isBusy && status !== "done" && (
-            <Button variant="outline" size="sm" onClick={handleStrip}>
-              <Eraser className="mr-1.5 size-4" />
-              Strip All Metadata
-            </Button>
-          )}
-
-          {status === "done" && (
-            <Button variant="outline" size="sm" onClick={handleReset}>
-              <RotateCcw className="mr-1.5 size-4" />
-              New File
-            </Button>
-          )}
-
-          {status === "error" && (
-            <Button variant="outline" size="sm" onClick={handleReset}>
-              <RotateCcw className="mr-1.5 size-4" />
-              New File
-            </Button>
-          )}
-        </div>
+function Cover({ url, onChoose, onRemove }: { url: string | null; onChoose: (image: File) => void; onRemove: () => void }) {
+  return (
+    <div className="w-40">
+      <p className="text-sm font-medium">Cover art</p>
+      <div className="mt-1.5">
+        {url ? (
+          // eslint-disable-next-line @next/next/no-img-element -- a local object URL
+          <img src={url} alt="Cover art" className="aspect-square w-40 rounded-lg border border-border bg-muted object-contain" />
+        ) : (
+          <FileUpload accept="image/jpeg,image/png" maxSizeMB={20} onFiles={([image]) => onChoose(image)} className="aspect-square w-40 p-3">
+            <ImagePlus className="size-6 text-muted-foreground" aria-hidden="true" />
+            <span className="mt-2 text-sm">Add a JPG or PNG</span>
+          </FileUpload>
+        )}
       </div>
-      <ToolGuide sections={GUIDE_SECTIONS} />
+      {url && (
+        <Button type="button" variant="ghost" size="sm" className="mt-1" onClick={onRemove}>
+          <Trash2 />
+          Remove cover
+        </Button>
+      )}
+    </div>
+  );
+}
+
+function streamFacts(stream: ProbeStream): string {
+  return [
+    stream.codec.toUpperCase(),
+    stream.width && stream.height && !stream.isCover && `${stream.width} × ${stream.height}`,
+    stream.type === "video" && !stream.isCover && stream.fps && `${Number(stream.fps.toFixed(2))} fps`,
+    stream.sampleRate && `${stream.sampleRate / 1000} kHz`,
+    channelName(stream.channels),
+    stream.bitRate && `${Math.round(stream.bitRate / 1000)} kbps`,
+    languageName(stream.language),
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
+
+const TYPE_LABEL = { video: "Video", audio: "Audio", subtitle: "Subtitles", other: "Data" };
+
+function Facts({ file, info }: { file: File; info: ProbeInfo }) {
+  const rows: [string, string][] = [
+    ["Size", formatBytes(file.size)],
+    ...(info.duration ? [["Length", formatClock(info.duration)] as [string, string]] : []),
+    ...(info.bitRate ? [["Overall bitrate", `${Math.round(info.bitRate / 1000)} kbps`] as [string, string]] : []),
+    ...info.streams.map((s): [string, string] => [s.isCover ? "Cover art" : TYPE_LABEL[s.type], streamFacts(s)]),
+    ...(info.chapters.length ? [["Chapters", String(info.chapters.length)] as [string, string]] : []),
+  ];
+  return (
+    <>
+      <div>
+        <h2 className="text-base font-semibold">About this file</h2>
+        <dl className="mt-2 space-y-2 text-sm">
+          {rows.map(([label, value], i) => (
+            <div key={i} className="flex justify-between gap-4">
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="text-right tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <p className="text-sm text-muted-foreground">Sound and picture are copied as they are. Only the tags change, and your original file stays untouched.</p>
+      {file.size > LARGE_INPUT_BYTES && <Notice tone="warning">This is a large file. The new copy has to fit in browser memory, so saving may fail.</Notice>}
     </>
   );
 }

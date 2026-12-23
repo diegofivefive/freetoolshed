@@ -1,232 +1,155 @@
-import { loadFFmpeg, resetFFmpeg } from "@/lib/ffmpeg";
+import type { ProbeInfo } from "./probe";
+import { audioStream, videoStream, keyframeBefore } from "./probe";
+import { AUDIO_FORMATS, audioEncodeArgs, type AudioFormat } from "./formats";
+import { formatTimestamp } from "./time";
 
-export interface TrimCallbacks {
-  onStatus: (status: string) => void;
-  onProgress: (fraction: number) => void;
+export interface Range {
+  start: number;
+  end: number;
 }
 
-export interface TrimResult {
-  blob: Blob;
-  filename: string;
-}
-
-/**
- * Format seconds to HH:MM:SS.mmm for ffmpeg -ss / -to arguments.
- */
-export function formatTimestamp(seconds: number): string {
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  const s = seconds % 60;
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${s.toFixed(3).padStart(6, "0")}`;
-}
-
-/**
- * Parse a time string (HH:MM:SS, MM:SS, or SS) to seconds.
- */
-export function parseTimestamp(value: string): number | null {
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-
-  // Pure number (seconds)
-  if (/^\d+(\.\d+)?$/.test(trimmed)) {
-    return parseFloat(trimmed);
+/** Cut points inside the file, sorted, without duplicates or slivers. */
+export function cleanMarkers(markers: number[], duration: number, minGap = 0.05): number[] {
+  const result: number[] = [];
+  for (const m of [...markers].sort((a, b) => a - b)) {
+    if (m < minGap || m > duration - minGap) continue;
+    if (result.length > 0 && m - result[result.length - 1] < minGap) continue;
+    result.push(m);
   }
-
-  // MM:SS or HH:MM:SS
-  const parts = trimmed.split(":").map(Number);
-  if (parts.some(isNaN)) return null;
-
-  if (parts.length === 2) {
-    return parts[0] * 60 + parts[1];
-  }
-  if (parts.length === 3) {
-    return parts[0] * 3600 + parts[1] * 60 + parts[2];
-  }
-
-  return null;
+  return result;
 }
 
-/**
- * Format seconds to a human-readable duration (e.g. "1:23" or "1:02:33").
- */
-export function formatDuration(seconds: number): string {
-  if (seconds <= 0) return "0:00";
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  const s = Math.floor(seconds % 60);
-  if (h > 0) {
-    return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-  }
-  return `${m}:${String(s).padStart(2, "0")}`;
+/** Markers to the parts between them. */
+export function segmentsFrom(markers: number[], duration: number): Range[] {
+  const points = [0, ...cleanMarkers(markers, duration), duration];
+  return points.slice(1).map((end, i) => ({ start: points[i], end }));
 }
 
-/**
- * Trim an audio file to a specific time range using ffmpeg.wasm.
- * Uses stream copy when possible for speed.
- */
-export async function trimAudio(
-  file: File,
-  startSec: number,
-  endSec: number,
-  callbacks: TrimCallbacks,
-  signal?: AbortSignal
-): Promise<TrimResult> {
-  callbacks.onStatus("Loading ffmpeg…");
-  callbacks.onProgress(0);
+/** Markers that cut a file into equal parts. */
+export function equalMarkers(parts: number, duration: number): number[] {
+  return Array.from({ length: Math.max(0, parts - 1) }, (_, i) => ((i + 1) * duration) / parts);
+}
 
-  const ffmpeg = await loadFFmpeg();
-  if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+/** Move a range to where a copied cut can really start. */
+export function snapRange(range: Range, keyframes: number[]): Range {
+  return { start: keyframeBefore(keyframes, range.start), end: range.end };
+}
 
-  const progressHandler = ({ progress }: { progress: number }) => {
-    callbacks.onProgress(Math.min(progress, 1));
-  };
-  ffmpeg.on("progress", progressHandler);
+/** Parts snapped to keyframes so that each one starts where the last one ended. */
+export function snapSegments(segments: Range[], keyframes: number[]): Range[] {
+  return segments
+    .map((s, i) => ({
+      start: keyframeBefore(keyframes, s.start),
+      end: i === segments.length - 1 ? s.end : keyframeBefore(keyframes, s.end),
+    }))
+    .filter((s) => s.end - s.start > 0.01);
+}
 
-  const ext = file.name.split(".").pop() || "mp3";
-  const inputName = `input.${ext}`;
-  const baseName = file.name.replace(/\.[^.]+$/, "");
-  const outputName = `${baseName}-trimmed.${ext}`;
+export interface AudioTrimOptions {
+  /** "same" keeps the source format. */
+  format: AudioFormat | "same";
+  kbps: string;
+  fadeIn: number;
+  fadeOut: number;
+}
 
-  try {
-    callbacks.onStatus("Reading file…");
-    const { fetchFile } = await import("@ffmpeg/util");
-    const data = await fetchFile(file);
-    await ffmpeg.writeFile(inputName, data);
+export interface AudioTrimPlan {
+  extension: string;
+  /** True when the audio is copied without re-encoding. */
+  copied: boolean;
+  args: (input: string, output: string) => string[];
+}
 
-    if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
-    callbacks.onStatus("Trimming…");
+const COPYABLE: Record<string, string> = { mp3: "mp3", aac: "m4a", vorbis: "ogg", opus: "opus", alac: "m4a" };
 
-    const args = [
-      "-i", inputName,
-      "-ss", formatTimestamp(startSec),
-      "-to", formatTimestamp(endSec),
-      "-c", "copy",
-      outputName,
-    ];
+function formatForCodec(codec: string): AudioFormat {
+  if (codec.startsWith("pcm_")) return "wav";
+  if (codec === "flac" || codec === "alac") return "flac";
+  if (codec === "mp3") return "mp3";
+  if (codec === "vorbis") return "ogg";
+  if (codec === "opus") return "opus";
+  return "m4a";
+}
 
-    const exitCode = await ffmpeg.exec(args);
-    if (exitCode !== 0) throw new Error(`ffmpeg exited with code ${exitCode}`);
-    if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+/** How to save parts of an audio file. More than one range joins them into one file. */
+export function planAudioTrim(info: ProbeInfo, ranges: Range[], options: AudioTrimOptions): AudioTrimPlan {
+  const source = audioStream(info);
+  const codec = source?.codec ?? "";
+  const index = source?.index ?? 0;
+  const { format, kbps, fadeIn, fadeOut } = options;
+  const copied = format === "same" && fadeIn === 0 && fadeOut === 0 && ranges.length === 1 && codec in COPYABLE;
 
-    callbacks.onStatus("Preparing download…");
-    const outputData = await ffmpeg.readFile(outputName);
-    const bytes =
-      outputData instanceof Uint8Array
-        ? outputData
-        : new TextEncoder().encode(outputData as string);
-    const ab = new ArrayBuffer(bytes.byteLength);
-    new Uint8Array(ab).set(bytes);
-
-    const mimeMap: Record<string, string> = {
-      mp3: "audio/mpeg",
-      m4a: "audio/mp4",
-      wav: "audio/wav",
-      ogg: "audio/ogg",
-      flac: "audio/flac",
-      aac: "audio/aac",
-      webm: "audio/webm",
+  if (copied) {
+    const [{ start, end }] = ranges;
+    return {
+      copied,
+      extension: COPYABLE[codec],
+      // Seeking on the output side reads every packet, so variable-bitrate files cut in the right place.
+      args: (input, output) => [
+        "-i", input, "-map", `0:${index}`, "-ss", formatTimestamp(start), "-t", formatTimestamp(end - start),
+        "-c", "copy", "-map_chapters", "-1", output,
+      ],
     };
-    const blob = new Blob([ab], { type: mimeMap[ext] || "audio/mpeg" });
-
-    callbacks.onProgress(1);
-    callbacks.onStatus("Done");
-    return { blob, filename: outputName };
-  } finally {
-    ffmpeg.off("progress", progressHandler);
-    for (const name of [inputName, outputName]) {
-      try { await ffmpeg.deleteFile(name); } catch { /* ok */ }
-    }
   }
-}
 
-/**
- * Split an audio file at the given time markers (in seconds).
- * Produces N+1 segments from N split points.
- */
-export async function splitAudio(
-  file: File,
-  splitPoints: number[],
-  callbacks: {
-    onSegmentStart: (index: number, total: number) => void;
-    onProgress: (fraction: number) => void;
-  },
-  signal?: AbortSignal
-): Promise<TrimResult[]> {
-  const ffmpeg = await loadFFmpeg();
-  if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
-
-  const ext = file.name.split(".").pop() || "mp3";
-  const inputName = `input.${ext}`;
-  const baseName = file.name.replace(/\.[^.]+$/, "");
-
-  const { fetchFile } = await import("@ffmpeg/util");
-  const data = await fetchFile(file);
-  await ffmpeg.writeFile(inputName, data);
-
-  // Build segments: [0, p1], [p1, p2], ..., [pN, end]
-  const sorted = [...splitPoints].sort((a, b) => a - b);
-  const boundaries = [0, ...sorted];
-  const results: TrimResult[] = [];
-
-  const mimeMap: Record<string, string> = {
-    mp3: "audio/mpeg", m4a: "audio/mp4", wav: "audio/wav",
-    ogg: "audio/ogg", flac: "audio/flac", aac: "audio/aac", webm: "audio/webm",
+  const target = format === "same" ? formatForCodec(codec) : format;
+  const rate = format === "same" ? String(Math.min(320, Math.max(64, Math.round((source?.bitRate ?? 192_000) / 1000)))) : kbps;
+  const total = ranges.reduce((sum, r) => sum + r.end - r.start, 0);
+  const fades = [
+    fadeIn > 0 ? `afade=t=in:d=${Math.min(fadeIn, total)}` : "",
+    fadeOut > 0 ? `afade=t=out:st=${Math.max(0, total - fadeOut).toFixed(3)}:d=${Math.min(fadeOut, total)}` : "",
+  ].filter(Boolean);
+  const cut = (r: Range) => `atrim=${r.start.toFixed(3)}:${r.end.toFixed(3)},asetpts=PTS-STARTPTS`;
+  const graph =
+    ranges.length === 1
+      ? `[0:${index}]${[cut(ranges[0]), ...fades].join(",")}[out]`
+      : [
+          `[0:${index}]asplit=${ranges.length}${ranges.map((_, i) => `[s${i}]`).join("")}`,
+          ...ranges.map((r, i) => `[s${i}]${cut(r)}[p${i}]`),
+          `${ranges.map((_, i) => `[p${i}]`).join("")}concat=n=${ranges.length}:v=0:a=1${fades.map((f) => `,${f}`).join("")}[out]`,
+        ].join(";");
+  return {
+    copied: false,
+    extension: target,
+    args: (input, output) => [
+      "-i", input, "-filter_complex", graph, "-map", "[out]", "-map_chapters", "-1",
+      ...(target === "wav" && format === "same" && codec !== "pcm_u8" ? ["-c:a", codec.endsWith("le") ? codec : "pcm_s16le"] : audioEncodeArgs(target, rate)),
+      output,
+    ],
   };
-
-  for (let i = 0; i < boundaries.length; i++) {
-    if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
-
-    const segNum = i + 1;
-    const total = boundaries.length;
-    callbacks.onSegmentStart(segNum, total);
-
-    const outputName = `${baseName}-part${String(segNum).padStart(3, "0")}.${ext}`;
-    const start = boundaries[i];
-
-    const args = ["-i", inputName, "-ss", formatTimestamp(start)];
-
-    // If not the last segment, add -to for the next boundary
-    if (i < boundaries.length - 1) {
-      args.push("-to", formatTimestamp(boundaries[i + 1]));
-    }
-
-    args.push("-c", "copy", outputName);
-
-    const progressHandler = ({ progress }: { progress: number }) => {
-      const segFraction = (i + Math.min(progress, 1)) / total;
-      callbacks.onProgress(segFraction);
-    };
-    ffmpeg.on("progress", progressHandler);
-
-    const exitCode = await ffmpeg.exec(args);
-    ffmpeg.off("progress", progressHandler);
-
-    if (exitCode !== 0) throw new Error(`Segment ${segNum} failed (code ${exitCode})`);
-
-    const outputData = await ffmpeg.readFile(outputName);
-    const bytes =
-      outputData instanceof Uint8Array
-        ? outputData
-        : new TextEncoder().encode(outputData as string);
-    const ab = new ArrayBuffer(bytes.byteLength);
-    new Uint8Array(ab).set(bytes);
-
-    results.push({
-      blob: new Blob([ab], { type: mimeMap[ext] || "audio/mpeg" }),
-      filename: outputName,
-    });
-
-    try { await ffmpeg.deleteFile(outputName); } catch { /* ok */ }
-  }
-
-  try { await ffmpeg.deleteFile(inputName); } catch { /* ok */ }
-  return results;
 }
 
-export async function abortTrim(): Promise<void> {
-  try {
-    const ffmpeg = await loadFFmpeg();
-    ffmpeg.terminate();
-  } catch { /* ok */ }
-  resetFFmpeg();
+export function audioFormatLabel(format: AudioFormat | "same"): string {
+  return format === "same" ? "Same as original" : AUDIO_FORMATS[format].label;
+}
+
+/** Fast cut: tracks are copied, so the start has to be a keyframe. */
+export function videoCopyArgs(input: string, output: string, range: Range, info: ProbeInfo): string[] {
+  const video = videoStream(info);
+  const audio = audioStream(info);
+  return [
+    "-ss", formatTimestamp(range.start), "-i", input, "-t", formatTimestamp(range.end - range.start),
+    "-map", `0:${video?.index ?? 0}`, ...(audio ? ["-map", `0:${audio.index}`] : []),
+    "-c", "copy", "-avoid_negative_ts", "make_zero", "-map_chapters", "-1",
+    ...(/\.(mp4|mov|m4v)$/.test(output) ? ["-movflags", "+faststart"] : []),
+    output,
+  ];
+}
+
+/** Exact cut: the clip is encoded again as H.264 MP4. */
+export function videoExactArgs(input: string, output: string, range: Range, info: ProbeInfo): string[] {
+  const video = videoStream(info);
+  const audio = audioStream(info);
+  return [
+    "-ss", formatTimestamp(range.start), "-i", input, "-t", formatTimestamp(range.end - range.start),
+    "-map", `0:${video?.index ?? 0}`, ...(audio ? ["-map", `0:${audio.index}`] : []),
+    "-vf", "scale='2*trunc(iw/2)':'2*trunc(ih/2)'", "-pix_fmt", "yuv420p",
+    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
+    "-map_chapters", "-1", "-movflags", "+faststart", output,
+  ];
+}
+
+/** Containers a copied cut can be written to; anything else becomes MKV. */
+export function copyExtension(extension: string): string {
+  return ["mp4", "mov", "m4v", "webm", "mkv", "avi", "ts"].includes(extension) ? extension : "mkv";
 }

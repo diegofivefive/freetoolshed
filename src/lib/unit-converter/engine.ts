@@ -1,473 +1,127 @@
-import type {
-  UnitDefinition,
-  ConversionResult,
-  BatchResult,
-  FormulaStep,
-} from "./types";
+import type { BatchRow, Precision, UnitDefinition } from "./types";
 import { isFunctionUnit } from "./types";
-import {
-  DEFAULT_PRECISION,
-  SCIENTIFIC_NOTATION_THRESHOLD,
-  SCIENTIFIC_NOTATION_SMALL_THRESHOLD,
-} from "./constants";
-import { ALIAS_INDEX, UNIT_MAP } from "./units";
-import { CATEGORIES } from "./categories";
+import { parseInput } from "./parse";
 
-// ─── Core Conversion ───────────────────────────────────────────────────────
-
-/**
- * Convert a value from one unit to another within the same category.
- * Converts input → base unit → output unit.
- */
-export function convert(
-  value: number,
-  fromUnit: UnitDefinition,
-  toUnit: UnitDefinition
-): number {
-  if (fromUnit.id === toUnit.id) return value;
-
-  // Convert to base
-  const baseValue = isFunctionUnit(fromUnit)
-    ? fromUnit.toBase(value)
-    : value * fromUnit.factor;
-
-  // Convert from base to target
-  const result = isFunctionUnit(toUnit)
-    ? toUnit.fromBase(baseValue)
-    : baseValue / toUnit.factor;
-
-  return result;
+export function toBase(value: number, unit: UnitDefinition): number {
+  return isFunctionUnit(unit) ? unit.toBase(value) : value * unit.factor;
 }
 
-/**
- * Full conversion with metadata.
- */
-export function convertFull(
-  value: number,
-  fromUnit: UnitDefinition,
-  toUnit: UnitDefinition
-): ConversionResult {
-  return {
-    inputValue: value,
-    outputValue: convert(value, fromUnit, toUnit),
-    fromUnit,
-    toUnit,
-    formula: getConversionFormula(fromUnit, toUnit),
-  };
+export function fromBase(base: number, unit: UnitDefinition): number {
+  return isFunctionUnit(unit) ? unit.fromBase(base) : base / unit.factor;
 }
 
-// ─── Formula Generation ────────────────────────────────────────────────────
+export function convert(value: number, from: UnitDefinition, to: UnitDefinition): number {
+  if (from.id === to.id) return value;
+  if (!isFunctionUnit(from) && !isFunctionUnit(to)) return value * (from.factor / to.factor);
+  return fromBase(toBase(value, from), to);
+}
 
-/**
- * Returns a human-readable formula string for the conversion.
- */
-export function getConversionFormula(
-  fromUnit: UnitDefinition,
-  toUnit: UnitDefinition
-): string {
-  if (fromUnit.id === toUnit.id) return `${toUnit.symbol} = ${fromUnit.symbol}`;
+const TEMPERATURE_FORMULAS: Record<string, Record<string, string>> = {
+  celsius: {
+    fahrenheit: "°F = °C × 9/5 + 32",
+    kelvin: "K = °C + 273.15",
+    rankine: "°R = (°C + 273.15) × 9/5",
+  },
+  fahrenheit: {
+    celsius: "°C = (°F − 32) × 5/9",
+    kelvin: "K = (°F − 32) × 5/9 + 273.15",
+    rankine: "°R = °F + 459.67",
+  },
+  kelvin: {
+    celsius: "°C = K − 273.15",
+    fahrenheit: "°F = (K − 273.15) × 9/5 + 32",
+    rankine: "°R = K × 9/5",
+  },
+  rankine: {
+    celsius: "°C = (°R − 491.67) × 5/9",
+    fahrenheit: "°F = °R − 459.67",
+    kelvin: "K = °R × 5/9",
+  },
+};
 
-  const fromIsFunction = isFunctionUnit(fromUnit);
-  const toIsFunction = isFunctionUnit(toUnit);
-
-  // Temperature and other function-based: show named formula
-  if (fromIsFunction || toIsFunction) {
-    return getNamedFormula(fromUnit, toUnit);
+/** One line describing how the conversion works. */
+export function getFormula(from: UnitDefinition, to: UnitDefinition): string {
+  if (from.id === to.id) return "Same unit";
+  const known = TEMPERATURE_FORMULAS[from.id]?.[to.id];
+  if (known) return known;
+  if (from.category === "temperature") {
+    // Every temperature scale here is a straight line.
+    const offset = convert(0, from, to);
+    const slope = convert(1, from, to) - offset;
+    const tail = Math.abs(offset) < 1e-9 ? "" : ` ${offset < 0 ? "−" : "+"} ${plain(Math.abs(offset))}`;
+    return `${to.symbol} = ${from.symbol} × ${plain(slope)}${tail}`;
   }
-
-  // Linear: show the combined factor
-  const factor = fromUnit.factor / toUnit.factor;
-  const factorStr = formatNumber(factor, 10);
-  return `${toUnit.symbol} = ${fromUnit.symbol} \u00D7 ${factorStr}`;
+  if (from.category === "fuel-economy") {
+    const inverse = (from.id === "liters-per-100km") !== (to.id === "liters-per-100km");
+    if (inverse) return `${to.symbol} = ${plain(convert(1, from, to))} ÷ ${from.symbol}`;
+  }
+  return `1 ${from.symbol} = ${plain(convert(1, from, to))} ${to.symbol}`;
 }
 
-function getNamedFormula(
-  fromUnit: UnitDefinition,
-  toUnit: UnitDefinition
-): string {
-  // Special-case temperature formulas for readability
-  if (fromUnit.category === "temperature") {
-    return getTemperatureFormula(fromUnit.id, toUnit.id);
-  }
+const SUPERSCRIPTS: Record<string, string> = {
+  "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻",
+};
 
-  // Fuel economy and other function-based
-  return `${toUnit.symbol} = f(${fromUnit.symbol})`;
+/** Digits only, for copying: no grouping, "1.5e-9" for tiny and huge values. */
+export function plain(value: number, precision: Precision = "auto"): string {
+  if (!Number.isFinite(value)) return "";
+  const rounded = round(value, precision);
+  if (precision.startsWith("d") && Math.abs(rounded) < 1e15) return rounded.toFixed(Number(precision.slice(1)));
+  return String(rounded);
 }
 
-function getTemperatureFormula(fromId: string, toId: string): string {
-  const formulas: Record<string, Record<string, string>> = {
-    celsius: {
-      fahrenheit: "\u00B0F = \u00B0C \u00D7 9/5 + 32",
-      kelvin: "K = \u00B0C + 273.15",
-      rankine: "\u00B0R = (\u00B0C + 273.15) \u00D7 9/5",
-    },
-    fahrenheit: {
-      celsius: "\u00B0C = (\u00B0F \u2212 32) \u00D7 5/9",
-      kelvin: "K = (\u00B0F \u2212 32) \u00D7 5/9 + 273.15",
-      rankine: "\u00B0R = \u00B0F + 459.67",
-    },
-    kelvin: {
-      celsius: "\u00B0C = K \u2212 273.15",
-      fahrenheit: "\u00B0F = (K \u2212 273.15) \u00D7 9/5 + 32",
-      rankine: "\u00B0R = K \u00D7 9/5",
-    },
-    rankine: {
-      celsius: "\u00B0C = (\u00B0R \u2212 491.67) \u00D7 5/9",
-      fahrenheit: "\u00B0F = \u00B0R \u2212 459.67",
-      kelvin: "K = \u00B0R \u00D7 5/9",
-    },
-  };
-
-  return formulas[fromId]?.[toId] ?? `Convert via base unit`;
+function round(value: number, precision: Precision): number {
+  if (precision.startsWith("d")) {
+    const decimals = Number(precision.slice(1));
+    return Math.abs(value) < 1e15 ? Number(value.toFixed(decimals)) : value;
+  }
+  const digits = precision === "auto" ? 8 : Number(precision.slice(1));
+  const rounded = Number(value.toPrecision(digits));
+  return Object.is(rounded, -0) ? 0 : rounded;
 }
 
-/**
- * Returns step-by-step math for the formula bar animation.
- */
-export function getConversionSteps(
-  value: number,
-  fromUnit: UnitDefinition,
-  toUnit: UnitDefinition
-): FormulaStep[] {
-  if (fromUnit.id === toUnit.id) {
-    return [{ label: "Same unit", expression: `${value}`, result: value }];
+/** For reading: grouped thousands and "1.5 × 10⁻⁹" for tiny and huge values. */
+export function formatValue(value: number, precision: Precision = "auto"): string {
+  if (Number.isNaN(value)) return "–";
+  if (!Number.isFinite(value)) return "Not defined";
+  const rounded = round(value, precision);
+  const abs = Math.abs(rounded);
+  if (abs !== 0 && (abs >= 1e15 || (abs < 1e-6 && !precision.startsWith("d")))) {
+    const [mantissa, exponent] = rounded.toExponential().split("e");
+    const power = exponent.replace("+", "").replace(/./g, (char) => SUPERSCRIPTS[char] ?? char);
+    return `${mantissa.replace("-", "−")} × 10${power}`;
   }
-
-  const fromIsFunction = isFunctionUnit(fromUnit);
-  const toIsFunction = isFunctionUnit(toUnit);
-
-  if (fromUnit.category === "temperature" && (fromIsFunction || toIsFunction)) {
-    return getTemperatureSteps(value, fromUnit, toUnit);
-  }
-
-  if (fromIsFunction || toIsFunction) {
-    // Generic function-based: just show input → base → output
-    const baseValue = isFunctionUnit(fromUnit)
-      ? fromUnit.toBase(value)
-      : value * fromUnit.factor;
-    const result = isFunctionUnit(toUnit)
-      ? toUnit.fromBase(baseValue)
-      : baseValue / toUnit.factor;
-
-    return [
-      {
-        label: `Convert to base`,
-        expression: `${formatNumber(value)} ${fromUnit.symbol} \u2192 ${formatNumber(baseValue)} base`,
-        result: baseValue,
-      },
-      {
-        label: `Convert to ${toUnit.symbol}`,
-        expression: `${formatNumber(baseValue)} base \u2192 ${formatNumber(result)} ${toUnit.symbol}`,
-        result,
-      },
-    ];
-  }
-
-  // Linear conversion
-  const factor = fromUnit.factor / toUnit.factor;
-  const result = value * factor;
-
-  return [
-    {
-      label: "Apply conversion factor",
-      expression: `${formatNumber(value)} \u00D7 ${formatNumber(factor, 10)}`,
-      result,
-    },
-  ];
+  const decimals = precision.startsWith("d") ? Number(precision.slice(1)) : undefined;
+  return rounded
+    .toLocaleString("en-US", {
+      minimumFractionDigits: decimals ?? 0,
+      maximumFractionDigits: decimals ?? 20,
+    })
+    .replace("-", "−");
 }
 
-function getTemperatureSteps(
-  value: number,
-  fromUnit: UnitDefinition,
-  toUnit: UnitDefinition
-): FormulaStep[] {
-  const steps: FormulaStep[] = [];
+/** A caution for values that can't happen, such as −300 °C. */
+export function getWarning(value: number, from: UnitDefinition): string | undefined {
+  if (from.category === "temperature" && toBase(value, from) < -273.15 - 1e-9) {
+    return "That is below absolute zero (−273.15 °C), so it isn't a real temperature.";
+  }
+  if (from.category === "fuel-economy" && value === 0) {
+    return "Zero can't be converted between distance per fuel and fuel per distance.";
+  }
+  return undefined;
+}
 
-  // Step 1: Convert to Celsius (base)
-  const baseValue = isFunctionUnit(fromUnit)
-    ? fromUnit.toBase(value)
-    : value * fromUnit.factor;
-
-  if (fromUnit.id !== "celsius") {
-    steps.push({
-      label: `${fromUnit.symbol} to \u00B0C`,
-      expression: getTemperatureStepExpression(fromUnit.id, value),
-      result: baseValue,
+/** Convert a pasted column. Each line may use its own unit from the same category. */
+export function convertLines(text: string, from: UnitDefinition, to: UnitDefinition): BatchRow[] {
+  return text
+    .split(/\r?\n|\t|;/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((input) => {
+      const parsed = parseInput(input, from.category);
+      if (!parsed.ok) return { input };
+      const unit = parsed.from ?? from;
+      if (unit.category !== from.category) return { input };
+      return { input, value: parsed.value, result: convert(parsed.value, unit, to) };
     });
-  }
-
-  // Step 2: Convert from Celsius to target
-  const result = isFunctionUnit(toUnit)
-    ? toUnit.fromBase(baseValue)
-    : baseValue / toUnit.factor;
-
-  if (toUnit.id !== "celsius") {
-    steps.push({
-      label: `\u00B0C to ${toUnit.symbol}`,
-      expression: getTemperatureStepExpression(
-        "celsius-to-" + toUnit.id,
-        baseValue
-      ),
-      result,
-    });
-  }
-
-  if (steps.length === 0) {
-    steps.push({
-      label: "Same unit",
-      expression: `${formatNumber(value)}`,
-      result: value,
-    });
-  }
-
-  return steps;
-}
-
-function getTemperatureStepExpression(conversion: string, value: number): string {
-  const v = formatNumber(value);
-  switch (conversion) {
-    case "fahrenheit":
-      return `(${v} \u2212 32) \u00D7 5/9`;
-    case "kelvin":
-      return `${v} \u2212 273.15`;
-    case "rankine":
-      return `(${v} \u2212 491.67) \u00D7 5/9`;
-    case "celsius-to-fahrenheit":
-      return `${v} \u00D7 9/5 + 32`;
-    case "celsius-to-kelvin":
-      return `${v} + 273.15`;
-    case "celsius-to-rankine":
-      return `(${v} + 273.15) \u00D7 9/5`;
-    default:
-      return `f(${v})`;
-  }
-}
-
-// ─── Number Formatting ─────────────────────────────────────────────────────
-
-/**
- * Smart number formatting: integers stay clean, small/large numbers use
- * scientific notation, everything else uses significant figures.
- */
-export function formatNumber(value: number, precision?: number): string {
-  const p = precision ?? DEFAULT_PRECISION;
-
-  if (!Number.isFinite(value)) {
-    if (Number.isNaN(value)) return "NaN";
-    return value > 0 ? "\u221E" : "\u2212\u221E";
-  }
-
-  if (value === 0) return "0";
-
-  const abs = Math.abs(value);
-
-  // Very large or very small: scientific notation
-  if (abs >= SCIENTIFIC_NOTATION_THRESHOLD || (abs > 0 && abs < SCIENTIFIC_NOTATION_SMALL_THRESHOLD)) {
-    return value.toExponential(p - 1);
-  }
-
-  // Check if it's effectively an integer
-  if (Number.isInteger(value) && abs < 1e15) {
-    return value.toString();
-  }
-
-  // Use toPrecision for significant figures, then clean trailing zeros
-  const formatted = value.toPrecision(p);
-  // Remove trailing zeros after decimal point
-  if (formatted.includes(".")) {
-    return formatted.replace(/\.?0+$/, "");
-  }
-  return formatted;
-}
-
-// ─── Batch Conversion ──────────────────────────────────────────────────────
-
-/**
- * Convert an array of values, returning results with validity flags.
- */
-export function batchConvert(
-  values: string[],
-  fromUnit: UnitDefinition,
-  toUnit: UnitDefinition
-): BatchResult[] {
-  return values.map((raw, index) => {
-    const trimmed = raw.trim();
-    const inputValue = Number(trimmed);
-
-    if (trimmed === "" || Number.isNaN(inputValue)) {
-      return {
-        index,
-        inputValue: 0,
-        outputValue: 0,
-        valid: false,
-        error: trimmed === "" ? "Empty value" : `Invalid number: "${trimmed}"`,
-      };
-    }
-
-    return {
-      index,
-      inputValue,
-      outputValue: convert(inputValue, fromUnit, toUnit),
-      valid: true,
-    };
-  });
-}
-
-// ─── Natural Language Parser ───────────────────────────────────────────────
-
-export interface ParsedConversion {
-  value: number;
-  fromUnitId: string;
-  toUnitId: string;
-  categoryId: string;
-}
-
-/**
- * Parse natural language input like "5 miles to km", "100 F in C",
- * "3.5 gallons to liters". Returns null if no match.
- */
-export function parseNaturalLanguage(input: string): ParsedConversion | null {
-  const trimmed = input.trim().toLowerCase();
-
-  // Pattern: {number} {unit} (to|in|into|as|->|=) {unit}
-  const match = trimmed.match(
-    /^(-?[\d.,]+)\s*(.+?)\s+(?:to|in|into|as|->|=|=>)\s+(.+)$/
-  );
-  if (!match) return null;
-
-  const valueStr = match[1].replace(/,/g, "");
-  const value = Number(valueStr);
-  if (Number.isNaN(value)) return null;
-
-  const fromQuery = match[2].trim();
-  const toQuery = match[3].trim();
-
-  const fromMatch = findBestUnitMatch(fromQuery);
-  if (!fromMatch) return null;
-
-  const toMatch = findBestUnitMatch(toQuery, fromMatch.category);
-  if (!toMatch) return null;
-
-  // Ensure same category
-  if (fromMatch.category !== toMatch.category) return null;
-
-  return {
-    value,
-    fromUnitId: fromMatch.unitId,
-    toUnitId: toMatch.unitId,
-    categoryId: fromMatch.category,
-  };
-}
-
-interface UnitMatch {
-  unitId: string;
-  category: string;
-}
-
-function findBestUnitMatch(
-  query: string,
-  preferCategory?: string
-): UnitMatch | null {
-  const lower = query.toLowerCase().trim();
-
-  // Exact match on alias
-  const exactMatches = ALIAS_INDEX.filter(([alias]) => alias === lower);
-  if (exactMatches.length > 0) {
-    // Prefer the category hint if provided
-    if (preferCategory) {
-      const preferred = exactMatches.find(([, , cat]) => cat === preferCategory);
-      if (preferred) return { unitId: preferred[1], category: preferred[2] };
-    }
-    return { unitId: exactMatches[0][1], category: exactMatches[0][2] };
-  }
-
-  // Partial match: check if query starts with or is contained in an alias
-  const partialMatches = ALIAS_INDEX.filter(
-    ([alias]) => alias.startsWith(lower) || lower.startsWith(alias)
-  );
-  if (partialMatches.length > 0) {
-    if (preferCategory) {
-      const preferred = partialMatches.find(
-        ([, , cat]) => cat === preferCategory
-      );
-      if (preferred) return { unitId: preferred[1], category: preferred[2] };
-    }
-    return { unitId: partialMatches[0][1], category: partialMatches[0][2] };
-  }
-
-  return null;
-}
-
-// ─── Unit Search ───────────────────────────────────────────────────────────
-
-export interface UnitSearchResult {
-  unitId: string;
-  categoryId: string;
-  name: string;
-  symbol: string;
-  matchType: "exact" | "prefix" | "contains";
-}
-
-/**
- * Search units by name, symbol, or alias. Returns ranked results.
- */
-export function searchUnits(query: string, limit = 10): UnitSearchResult[] {
-  const lower = query.toLowerCase().trim();
-  if (!lower) return [];
-
-  const results: UnitSearchResult[] = [];
-  const seen = new Set<string>();
-
-  // Pass 1: exact matches
-  for (const [alias, unitId, categoryId] of ALIAS_INDEX) {
-    if (alias === lower && !seen.has(unitId)) {
-      seen.add(unitId);
-      const unit = UNIT_MAP.get(unitId);
-      if (unit) {
-        results.push({
-          unitId,
-          categoryId,
-          name: unit.name,
-          symbol: unit.symbol,
-          matchType: "exact",
-        });
-      }
-    }
-  }
-
-  // Pass 2: prefix matches
-  for (const [alias, unitId, categoryId] of ALIAS_INDEX) {
-    if (alias.startsWith(lower) && !seen.has(unitId)) {
-      seen.add(unitId);
-      const unit = UNIT_MAP.get(unitId);
-      if (unit) {
-        results.push({
-          unitId,
-          categoryId,
-          name: unit.name,
-          symbol: unit.symbol,
-          matchType: "prefix",
-        });
-      }
-    }
-  }
-
-  // Pass 3: contains matches
-  for (const [alias, unitId, categoryId] of ALIAS_INDEX) {
-    if (alias.includes(lower) && !seen.has(unitId)) {
-      seen.add(unitId);
-      const unit = UNIT_MAP.get(unitId);
-      if (unit) {
-        results.push({
-          unitId,
-          categoryId,
-          name: unit.name,
-          symbol: unit.symbol,
-          matchType: "contains",
-        });
-      }
-    }
-  }
-
-  return results.slice(0, limit);
 }

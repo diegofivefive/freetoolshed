@@ -67,6 +67,12 @@ export function scalarMultiply(m: Matrix, s: number): Matrix {
   return m.map((row) => row.map((val) => val * s));
 }
 
+/** Pivots smaller than this are rounding error, not real values. */
+function pivotTolerance(m: Matrix): number {
+  const largest = m.reduce((max, row) => row.reduce((rowMax, v) => Math.max(rowMax, Math.abs(v)), max), 0);
+  return Math.max(largest * 1e-14 * m.length, Number.MIN_VALUE);
+}
+
 // ─── Matrix Multiply ─────────────────────────────────────────────────────────
 
 export function matrixMultiply(a: Matrix, b: Matrix): Matrix {
@@ -121,6 +127,7 @@ export function determinant(m: Matrix): number {
   // Work on a copy
   const a = m.map((row) => [...row]);
   const n = rows;
+  const tolerance = pivotTolerance(m);
   let det = 1;
 
   for (let col = 0; col < n; col++) {
@@ -134,7 +141,7 @@ export function determinant(m: Matrix): number {
       }
     }
 
-    if (maxVal < 1e-15) return 0; // singular
+    if (maxVal < tolerance) return 0; // singular
 
     if (maxRow !== col) {
       [a[col], a[maxRow]] = [a[maxRow], a[col]];
@@ -164,6 +171,7 @@ export function inverse(m: Matrix): Matrix {
   if (rows === 0) return [];
 
   const n = rows;
+  const tolerance = pivotTolerance(m);
 
   // Augment [A | I]
   const aug: Matrix = m.map((row, i) => {
@@ -185,7 +193,7 @@ export function inverse(m: Matrix): Matrix {
       }
     }
 
-    if (maxVal < 1e-15) {
+    if (maxVal < tolerance) {
       throw new Error("Matrix is singular and cannot be inverted");
     }
 
@@ -219,53 +227,33 @@ export function rref(m: Matrix): Matrix {
   if (rows === 0 || cols === 0) return [];
 
   const result = m.map((row) => [...row]);
-  let lead = 0;
+  const tolerance = pivotTolerance(m);
+  let r = 0;
 
-  for (let r = 0; r < rows; r++) {
-    if (lead >= cols) return result;
-
-    // Find pivot row
-    let i = r;
-    while (Math.abs(result[i][lead]) < 1e-15) {
-      i++;
-      if (i === rows) {
-        i = r;
-        lead++;
-        if (lead === cols) return result;
-      }
+  for (let lead = 0; lead < cols && r < rows; lead++) {
+    // Partial pivoting: the largest entry in the column keeps rounding small.
+    let pivotRow = r;
+    for (let i = r + 1; i < rows; i++) {
+      if (Math.abs(result[i][lead]) > Math.abs(result[pivotRow][lead])) pivotRow = i;
     }
+    if (Math.abs(result[pivotRow][lead]) < tolerance) continue;
+    [result[r], result[pivotRow]] = [result[pivotRow], result[r]];
 
-    // Swap rows
-    if (i !== r) {
-      [result[r], result[i]] = [result[i], result[r]];
+    const pivot = result[r][lead];
+    result[r] = result[r].map((v) => v / pivot);
+    for (let i = 0; i < rows; i++) {
+      if (i === r) continue;
+      const factor = result[i][lead];
+      result[i] = result[i].map((v, j) => (j === lead ? 0 : v - factor * result[r][j]));
     }
-
-    // Scale pivot row
-    const pivotVal = result[r][lead];
-    for (let j = 0; j < cols; j++) {
-      result[r][j] /= pivotVal;
-    }
-
-    // Eliminate column
-    for (let i2 = 0; i2 < rows; i2++) {
-      if (i2 === r) continue;
-      const factor = result[i2][lead];
-      for (let j = 0; j < cols; j++) {
-        result[i2][j] -= factor * result[r][j];
-      }
-    }
-
-    lead++;
+    r++;
   }
 
-  // Clean up -0 values
-  for (let i2 = 0; i2 < rows; i2++) {
-    for (let j = 0; j < cols; j++) {
-      if (Math.abs(result[i2][j]) < 1e-12) {
-        result[i2][j] = 0;
-      }
-    }
-  }
-
-  return result;
+  return result.map((row, i) =>
+    row.map((v) => {
+      if (i >= r) return 0;
+      const whole = Math.round(v);
+      return Math.abs(v - whole) < 1e-12 ? whole + 0 : v;
+    }),
+  );
 }

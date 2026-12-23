@@ -1,11 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  evaluateExpression,
-  evaluateAtX,
-  validateExpression,
-  parseExpression,
-  generatePoints,
-} from "@/lib/graphing-calculator/engine";
+import { compile, evaluateExpression, normalizeExpression } from "@/lib/graphing-calculator/engine";
 
 // ─── Basic Arithmetic ────────────────────────────────────────────────────────
 
@@ -154,12 +148,13 @@ describe("evaluateExpression: trig functions (degree)", () => {
 // ─── Logarithms & Exponentials ───────────────────────────────────────────────
 
 describe("evaluateExpression: logarithms and exponentials", () => {
-  it("log(1) = 0 (natural log)", () => {
+  it("log(1) = 0", () => {
     expect(evaluateExpression("log(1)")).toBeCloseTo(0, 10);
   });
 
-  it("log(e) = 1 (natural log)", () => {
-    expect(evaluateExpression("log(e)")).toBeCloseTo(1, 10);
+  it("log is base 10, as on a TI-84", () => {
+    expect(evaluateExpression("log(1000)")).toBeCloseTo(3, 10);
+    expect(evaluateExpression("log(8, 2)")).toBeCloseTo(3, 10);
   });
 
   it("log10(10) = 1", () => {
@@ -242,12 +237,12 @@ describe("evaluateExpression: variables", () => {
     expect(evaluateExpression("a*b + c", { a: 2, b: 3, c: 4 })).toBe(10);
   });
 
-  it("evaluateAtX convenience: sin(x) at x=0 → 0", () => {
-    expect(evaluateAtX("sin(x)", 0)).toBeCloseTo(0, 10);
+  it("sin(x) at x=0 → 0", () => {
+    expect(evaluateExpression("sin(x)", { x: 0 })).toBeCloseTo(0, 10);
   });
 
-  it("evaluateAtX: x^2 - 4 at x=2 → 0", () => {
-    expect(evaluateAtX("x^2 - 4", 2)).toBe(0);
+  it("x^2 - 4 at x=2 → 0", () => {
+    expect(evaluateExpression("x^2 - 4", { x: 2 })).toBe(0);
   });
 });
 
@@ -283,105 +278,6 @@ describe("evaluateExpression: edge cases", () => {
   });
 });
 
-// ─── Validate Expression ─────────────────────────────────────────────────────
-
-describe("validateExpression", () => {
-  it("valid simple expression", () => {
-    expect(validateExpression("2 + 3").valid).toBe(true);
-  });
-
-  it("valid function expression", () => {
-    expect(validateExpression("sin(x)").valid).toBe(true);
-  });
-
-  it("empty string is invalid", () => {
-    const r = validateExpression("");
-    expect(r.valid).toBe(false);
-    expect(r.error).toBeDefined();
-  });
-
-  it("whitespace-only is invalid", () => {
-    expect(validateExpression("   ").valid).toBe(false);
-  });
-
-  it("unmatched parenthesis is invalid", () => {
-    expect(validateExpression("sin(x").valid).toBe(false);
-  });
-
-  it("unknown operator is invalid", () => {
-    expect(validateExpression("2 @ 3").valid).toBe(false);
-  });
-});
-
-// ─── Parse Expression ────────────────────────────────────────────────────────
-
-describe("parseExpression", () => {
-  it("detects variable x in x^2", () => {
-    const result = parseExpression("x^2");
-    expect(result.isValid).toBe(true);
-    expect(result.variables).toContain("x");
-  });
-
-  it("does not include pi as a variable", () => {
-    const result = parseExpression("2 * pi * x");
-    expect(result.variables).not.toContain("pi");
-    expect(result.variables).toContain("x");
-  });
-
-  it("does not include function names as variables", () => {
-    const result = parseExpression("sin(x) + cos(y)");
-    expect(result.variables).not.toContain("sin");
-    expect(result.variables).not.toContain("cos");
-    expect(result.variables).toContain("x");
-    expect(result.variables).toContain("y");
-  });
-
-  it("handles invalid expression", () => {
-    const result = parseExpression("((((");
-    expect(result.isValid).toBe(false);
-  });
-});
-
-// ─── Generate Points ─────────────────────────────────────────────────────────
-
-describe("generatePoints", () => {
-  it("generates correct number of points for x^2", () => {
-    const points = generatePoints("x^2", "x", [-5, 5], 100);
-    // May have extra gap points for discontinuities, but at least 101
-    expect(points.length).toBeGreaterThanOrEqual(101);
-  });
-
-  it("first and last x values match range", () => {
-    const points = generatePoints("x", "x", [-10, 10], 100);
-    expect(points[0].x).toBeCloseTo(-10, 8);
-    const lastReal = points.filter((p) => !isNaN(p.y));
-    expect(lastReal[lastReal.length - 1].x).toBeCloseTo(10, 8);
-  });
-
-  it("y values are correct for x^2", () => {
-    const points = generatePoints("x^2", "x", [0, 3], 3);
-    // Points at x=0,1,2,3
-    const realPoints = points.filter((p) => !isNaN(p.y));
-    expect(realPoints[0]).toEqual({ x: 0, y: 0 });
-    expect(realPoints[1]).toEqual({ x: 1, y: 1 });
-    expect(realPoints[2]).toEqual({ x: 2, y: 4 });
-    expect(realPoints[3]).toEqual({ x: 3, y: 9 });
-  });
-
-  it("inserts NaN gaps for 1/x near x=0", () => {
-    const points = generatePoints("1/x", "x", [-1, 1], 200);
-    const nanPoints = points.filter((p) => isNaN(p.y));
-    expect(nanPoints.length).toBeGreaterThan(0);
-  });
-
-  it("handles sin(x) without discontinuities", () => {
-    const points = generatePoints("sin(x)", "x", [0, 6.28], 100);
-    const nanPoints = points.filter((p) => isNaN(p.y));
-    // sin(x) is continuous — should have no NaN gaps
-    expect(nanPoints.length).toBe(0);
-  });
-});
-
 // ─── Constants ───────────────────────────────────────────────────────────────
 
 describe("evaluateExpression: constants", () => {
@@ -395,5 +291,70 @@ describe("evaluateExpression: constants", () => {
 
   it("2*pi ≈ 6.28318", () => {
     expect(evaluateExpression("2*pi")).toBeCloseTo(2 * Math.PI, 8);
+  });
+});
+
+describe("the ways people write math", () => {
+  const at = (text: string, values = {}, angle: "radian" | "degree" = "radian") => evaluateExpression(text, values, angle);
+
+  it("multiplies without a sign", () => {
+    expect(at("2x", { x: 3 })).toBe(6);
+    expect(at("x(x+1)", { x: 3 })).toBe(12);
+    expect(at("2sin(x)cos(x)", { x: 1 })).toBeCloseTo(Math.sin(2), 12);
+    expect(at("3(x+1)(x-1)", { x: 2 })).toBe(9);
+  });
+
+  it("reads powers of functions", () => {
+    expect(at("sin^2(x) + cos^2(x)", { x: 0.7 })).toBeCloseTo(1, 12);
+    expect(at("sin^-1(1)")).toBeCloseTo(Math.PI / 2, 12);
+    expect(at("arctan(1)")).toBeCloseTo(Math.PI / 4, 12);
+    expect(at("sin^2(cos(x))", { x: 0.3 })).toBeCloseTo(Math.sin(Math.cos(0.3)) ** 2, 12);
+  });
+
+  it("reads symbols and case", () => {
+    expect(at("2π")).toBeCloseTo(2 * Math.PI, 12);
+    expect(at("√(16) + |−3| + x²", { x: 2 })).toBe(11);
+    expect(at("SIN(0) + Abs(-2)")).toBe(2);
+    expect(normalizeExpression("NCR(5, 2)")).toBe("nCr(5, 2)");
+  });
+
+  it("stays on the real line", () => {
+    expect(at("(-8)^(1/3)")).toBeCloseTo(-2, 12);
+    expect(at("x^(2/3)", { x: -8 })).toBeCloseTo(4, 12);
+    expect(at("x^0.5", { x: -4 })).toBeNaN();
+    expect(at("-2^2")).toBe(-4);
+    expect(at("5! + nCr(5, 2) + nPr(5, 2)")).toBe(150);
+  });
+
+  it("converts the whole angle in degree mode", () => {
+    expect(at("sin(x + 30)", { x: 60 }, "degree")).toBeCloseTo(1, 12);
+    expect(at("cos(90)", {}, "degree")).toBe(0);
+    expect(at("tan(90)", {}, "degree")).toBeNaN();
+    expect(at("asin(sin(20 + 10))", {}, "degree")).toBeCloseTo(30, 10);
+  });
+
+  it("handles pieces and comparisons", () => {
+    expect(at("x < 0 ? -x : x^2", { x: -3 })).toBe(3);
+    expect(at("x < 0 ? -x : x^2", { x: 3 })).toBe(9);
+  });
+});
+
+describe("compile errors", () => {
+  it.each([
+    ["sin(x", "closing bracket is missing"],
+    ["x)", "one closing bracket too many"],
+    ["x +", "isn't finished"],
+    ["foo(x)", "isn't a function"],
+    ["xy + 1", "Put * between letters"],
+    ["sin + 1", "needs brackets"],
+    ["nCr(5)", "takes 2 values"],
+    ["2 @ 3", "can't be read"],
+    ["", "Type an expression"],
+  ])("explains %s", (text, message) => {
+    expect(() => compile(text)).toThrow(message);
+  });
+
+  it("collects the names used", () => {
+    expect([...compile("a*x^2 + b + pi").names].sort()).toEqual(["a", "b", "x"]);
   });
 });

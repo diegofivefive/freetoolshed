@@ -1,396 +1,145 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
-import { Activity, Calculator } from "lucide-react";
-import type {
-  DistributionFunction,
-  DistributionParams,
-  DistributionResult,
-} from "@/lib/graphing-calculator/types";
-import {
-  normalpdf,
-  normalcdf,
-  invNorm,
-  tpdf,
-  tcdf,
-  invT,
-  chi2pdf,
-  chi2cdf,
-  binompdf,
-  binomcdf,
-  poissonpdf,
-  poissoncdf,
-} from "@/lib/graphing-calculator/distributions";
+import { useState } from "react";
+import { CopyButton } from "@/components/shared/copy-button";
+import { Field, Notice, Stat, WorkspaceSplit } from "@/components/shared/workspace";
+import { Input } from "@/components/ui/input";
+import { Segmented } from "@/components/ui/segmented";
+import { evaluateExpression } from "@/lib/graphing-calculator/engine";
+import { DISTRIBUTIONS, runDistribution, type DistributionId, type Region } from "@/lib/graphing-calculator/distribution-runs";
+import { formatExact } from "@/lib/graphing-calculator/view";
 
-interface DistributionPanelProps {
-  distributionParams: DistributionParams;
-  distributionResult: DistributionResult | null;
-  onSetDistributionParams: (params: DistributionParams) => void;
-  onSetDistributionResult: (result: DistributionResult | null) => void;
-}
+const REGIONS: Record<Region, string> = {
+  between: "Between",
+  below: "At most",
+  above: "At least",
+  exactly: "Exactly",
+  inverse: "Inverse",
+};
 
-// ─── Distribution Function Definitions ─────────────────────────────────────────
+export function DistributionPanel() {
+  const [id, setId] = useState<DistributionId>("normal");
+  const [region, setRegion] = useState<Region>("between");
+  const [fields, setFields] = useState<Record<string, string>>({
+    mean: "0", sd: "1", df: "10", n: "10", p: "0.5", lambda: "4", low: "-1", high: "1", area: "0.95",
+  });
+  const distribution = DISTRIBUTIONS[id];
+  const activeRegion = distribution.regions.includes(region) ? region : distribution.regions[0];
+  const values = Object.fromEntries(Object.entries(fields).map(([key, text]) => [key, evaluateExpression(text)]));
+  const result = runDistribution(id, activeRegion, values);
 
-interface DistFnDef {
-  value: DistributionFunction;
-  label: string;
-  group: string;
-  params: { key: string; label: string; default: number; step?: number }[];
-}
-
-const DIST_FUNCTIONS: DistFnDef[] = [
-  {
-    value: "normalpdf",
-    label: "normalpdf",
-    group: "Normal",
-    params: [
-      { key: "x", label: "x", default: 0 },
-      { key: "mean", label: "μ", default: 0 },
-      { key: "stdev", label: "σ", default: 1, step: 0.1 },
-    ],
-  },
-  {
-    value: "normalcdf",
-    label: "normalcdf",
-    group: "Normal",
-    params: [
-      { key: "lower", label: "lower", default: -1 },
-      { key: "upper", label: "upper", default: 1 },
-      { key: "mean", label: "μ", default: 0 },
-      { key: "stdev", label: "σ", default: 1, step: 0.1 },
-    ],
-  },
-  {
-    value: "invNorm",
-    label: "invNorm",
-    group: "Normal",
-    params: [
-      { key: "area", label: "area", default: 0.5, step: 0.01 },
-      { key: "mean", label: "μ", default: 0 },
-      { key: "stdev", label: "σ", default: 1, step: 0.1 },
-    ],
-  },
-  {
-    value: "tpdf",
-    label: "tpdf",
-    group: "t-Distribution",
-    params: [
-      { key: "x", label: "x", default: 0 },
-      { key: "df", label: "df", default: 10, step: 1 },
-    ],
-  },
-  {
-    value: "tcdf",
-    label: "tcdf",
-    group: "t-Distribution",
-    params: [
-      { key: "lower", label: "lower", default: -2 },
-      { key: "upper", label: "upper", default: 2 },
-      { key: "df", label: "df", default: 10, step: 1 },
-    ],
-  },
-  {
-    value: "invT",
-    label: "invT",
-    group: "t-Distribution",
-    params: [
-      { key: "area", label: "area", default: 0.975, step: 0.01 },
-      { key: "df", label: "df", default: 10, step: 1 },
-    ],
-  },
-  {
-    value: "chi2pdf",
-    label: "χ²pdf",
-    group: "Chi-Square",
-    params: [
-      { key: "x", label: "x", default: 5 },
-      { key: "df", label: "df", default: 5, step: 1 },
-    ],
-  },
-  {
-    value: "chi2cdf",
-    label: "χ²cdf",
-    group: "Chi-Square",
-    params: [
-      { key: "lower", label: "lower", default: 0 },
-      { key: "upper", label: "upper", default: 10 },
-      { key: "df", label: "df", default: 5, step: 1 },
-    ],
-  },
-  {
-    value: "binompdf",
-    label: "binompdf",
-    group: "Binomial",
-    params: [
-      { key: "n", label: "n (trials)", default: 10, step: 1 },
-      { key: "p", label: "p (prob)", default: 0.5, step: 0.05 },
-      { key: "k", label: "k (successes)", default: 5, step: 1 },
-    ],
-  },
-  {
-    value: "binomcdf",
-    label: "binomcdf",
-    group: "Binomial",
-    params: [
-      { key: "n", label: "n (trials)", default: 10, step: 1 },
-      { key: "p", label: "p (prob)", default: 0.5, step: 0.05 },
-      { key: "k", label: "k (up to)", default: 5, step: 1 },
-    ],
-  },
-  {
-    value: "poissonpdf",
-    label: "poissonpdf",
-    group: "Poisson",
-    params: [
-      { key: "lambda", label: "λ (mean)", default: 5, step: 0.5 },
-      { key: "k", label: "k", default: 3, step: 1 },
-    ],
-  },
-  {
-    value: "poissoncdf",
-    label: "poissoncdf",
-    group: "Poisson",
-    params: [
-      { key: "lambda", label: "λ (mean)", default: 5, step: 0.5 },
-      { key: "k", label: "k (up to)", default: 5, step: 1 },
-    ],
-  },
-];
-
-// Group functions by category
-const DIST_GROUPS = [
-  { name: "Normal", fns: DIST_FUNCTIONS.filter((d) => d.group === "Normal") },
-  { name: "t-Distribution", fns: DIST_FUNCTIONS.filter((d) => d.group === "t-Distribution") },
-  { name: "Chi-Square", fns: DIST_FUNCTIONS.filter((d) => d.group === "Chi-Square") },
-  { name: "Binomial", fns: DIST_FUNCTIONS.filter((d) => d.group === "Binomial") },
-  { name: "Poisson", fns: DIST_FUNCTIONS.filter((d) => d.group === "Poisson") },
-];
-
-export function DistributionPanel({
-  distributionParams,
-  distributionResult,
-  onSetDistributionParams,
-  onSetDistributionResult,
-}: DistributionPanelProps) {
-  const [computeError, setComputeError] = useState<string | null>(null);
-
-  const currentDef = useMemo(
-    () => DIST_FUNCTIONS.find((d) => d.value === distributionParams.fn),
-    [distributionParams.fn]
+  const input = (key: string, label: string, hint?: string) => (
+    <Field key={key} label={label} htmlFor={`dist-${key}`} hint={hint}>
+      <Input
+        id={`dist-${key}`}
+        value={fields[key]}
+        aria-invalid={!Number.isFinite(values[key])}
+        onChange={(event) => setFields({ ...fields, [key]: event.target.value })}
+        className="font-mono"
+      />
+    </Field>
   );
-
-  const handleFnChange = useCallback(
-    (fn: DistributionFunction) => {
-      const def = DIST_FUNCTIONS.find((d) => d.value === fn);
-      if (!def) return;
-      const values: Record<string, number> = {};
-      for (const p of def.params) {
-        values[p.key] = p.default;
-      }
-      onSetDistributionParams({ fn, values });
-      onSetDistributionResult(null);
-      setComputeError(null);
-    },
-    [onSetDistributionParams, onSetDistributionResult]
-  );
-
-  const handleParamChange = useCallback(
-    (key: string, value: number) => {
-      onSetDistributionParams({
-        ...distributionParams,
-        values: { ...distributionParams.values, [key]: value },
-      });
-    },
-    [distributionParams, onSetDistributionParams]
-  );
-
-  const compute = useCallback(() => {
-    setComputeError(null);
-    const v = distributionParams.values;
-
-    try {
-      let result: number;
-
-      switch (distributionParams.fn) {
-        case "normalpdf":
-          result = normalpdf(v.x, v.mean, v.stdev);
-          break;
-        case "normalcdf":
-          result = normalcdf(v.lower, v.upper, v.mean, v.stdev);
-          break;
-        case "invNorm":
-          result = invNorm(v.area, v.mean, v.stdev);
-          break;
-        case "tpdf":
-          result = tpdf(v.x, v.df);
-          break;
-        case "tcdf":
-          result = tcdf(v.lower, v.upper, v.df);
-          break;
-        case "invT":
-          result = invT(v.area, v.df);
-          break;
-        case "chi2pdf":
-          result = chi2pdf(v.x, v.df);
-          break;
-        case "chi2cdf":
-          result = chi2cdf(v.lower, v.upper, v.df);
-          break;
-        case "binompdf":
-          result = binompdf(v.n, v.p, v.k);
-          break;
-        case "binomcdf":
-          result = binomcdf(v.n, v.p, v.k);
-          break;
-        case "poissonpdf":
-          result = poissonpdf(v.lambda, v.k);
-          break;
-        case "poissoncdf":
-          result = poissoncdf(v.lambda, v.k);
-          break;
-        default:
-          throw new Error("Unknown function");
-      }
-
-      onSetDistributionResult({
-        fn: distributionParams.fn,
-        params: { ...v },
-        result,
-      });
-    } catch (e) {
-      setComputeError(e instanceof Error ? e.message : "Computation failed");
-      onSetDistributionResult(null);
-    }
-  }, [distributionParams, onSetDistributionResult]);
 
   return (
-    <div className="space-y-4">
-      {/* ── Function Selector (grouped) ───────────────────────────────── */}
-      <div className="space-y-2">
-        {DIST_GROUPS.map((group) => (
-          <div key={group.name} className="flex flex-wrap items-center gap-2">
-            <span className="w-24 shrink-0 text-xs font-medium text-muted-foreground">
-              {group.name}
-            </span>
-            {group.fns.map((fn) => (
-              <button
-                key={fn.value}
-                onClick={() => handleFnChange(fn.value)}
-                className={`rounded-md border px-2.5 py-1.5 text-xs font-mono font-medium transition-colors ${
-                  distributionParams.fn === fn.value
-                    ? "border-brand bg-brand/10 text-brand"
-                    : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
-              >
-                {fn.label}
-              </button>
-            ))}
-          </div>
-        ))}
+    <WorkspaceSplit
+      className="-m-4 sm:-m-5"
+      aside={
+        <>
+          {distribution.parameters.map((parameter) => input(parameter.key, parameter.label, parameter.hint))}
+          {(activeRegion === "between" || activeRegion === "above") && input("low", activeRegion === "above" ? "x" : "From")}
+          {(activeRegion === "between" || activeRegion === "below") && input("high", activeRegion === "below" ? "x" : "To")}
+          {activeRegion === "exactly" && input("low", "x")}
+          {activeRegion === "inverse" && input("area", "Area to the left", "Between 0 and 1. For a 95% two-sided interval, use 0.975.")}
+        </>
+      }
+    >
+      <div className="space-y-5">
+        <Segmented
+          label="Distribution"
+          value={id}
+          onValueChange={setId}
+          options={(Object.keys(DISTRIBUTIONS) as DistributionId[]).map((value) => ({ value, label: DISTRIBUTIONS[value].name }))}
+        />
+        <div>
+          <Segmented
+            label="What to find"
+            value={activeRegion}
+            onValueChange={setRegion}
+            options={distribution.regions.map((value) => ({ value, label: REGIONS[value] }))}
+          />
+        </div>
+        {"error" in result ? (
+          <Notice tone="error">{result.error}</Notice>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
+              <Stat emphasis label={result.label} value={formatExact(result.value)} />
+              {result.percent && <Stat label="As a percentage" value={`${formatExact(Number((result.value * 100).toPrecision(6)))}%`} />}
+              <CopyButton text={String(result.value)} label="Copy value" />
+            </div>
+            <DistributionPlot points={result.points} discrete={distribution.discrete} />
+            <p className="text-sm text-muted-foreground">On a TI-84: <span className="font-mono">{result.ti}</span></p>
+          </>
+        )}
       </div>
-
-      {/* ── Parameter Inputs ──────────────────────────────────────────── */}
-      {currentDef && (
-        <div className="rounded-md border border-border bg-muted/30 p-4">
-          <div className="mb-3 flex items-center gap-2">
-            <Activity className="h-4 w-4 text-brand" />
-            <h3 className="font-mono text-sm font-semibold">
-              {currentDef.label}(
-              {currentDef.params.map((p) => p.label).join(", ")}
-              )
-            </h3>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
-            {currentDef.params.map((param) => (
-              <div key={param.key} className="space-y-1">
-                <label className="text-xs font-medium text-muted-foreground">
-                  {param.label}
-                </label>
-                <input
-                  type="number"
-                  value={distributionParams.values[param.key] ?? param.default}
-                  onChange={(e) => {
-                    const val = parseFloat(e.target.value);
-                    if (!isNaN(val)) handleParamChange(param.key, val);
-                  }}
-                  step={param.step ?? 1}
-                  className="h-8 w-full rounded-md border border-border bg-background px-2 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-brand"
-                />
-              </div>
-            ))}
-          </div>
-
-          <button
-            onClick={compute}
-            className="mt-4 flex items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand/90"
-          >
-            <Calculator className="h-4 w-4" />
-            Compute
-          </button>
-        </div>
-      )}
-
-      {/* ── Error ─────────────────────────────────────────────────────── */}
-      {computeError && (
-        <div className="rounded-md border border-pink-500/30 bg-pink-500/5 px-4 py-2 text-sm text-pink-400">
-          {computeError}
-        </div>
-      )}
-
-      {/* ── Result ────────────────────────────────────────────────────── */}
-      {distributionResult && (
-        <div className="rounded-md border border-border bg-muted/30 p-4">
-          <div className="flex items-baseline gap-3">
-            <span className="font-mono text-sm text-muted-foreground">
-              {distributionResult.fn}(
-              {Object.values(distributionResult.params).join(", ")}
-              )
-            </span>
-            <span className="text-lg font-bold">=</span>
-            <span className="font-mono text-xl font-bold text-brand">
-              {formatResult(distributionResult.result)}
-            </span>
-          </div>
-
-          {/* Context hint */}
-          <p className="mt-2 text-xs text-muted-foreground">
-            {getResultHint(distributionResult)}
-          </p>
-        </div>
-      )}
-    </div>
+    </WorkspaceSplit>
   );
 }
 
-// ─── Helpers ────────────────────────────────────────────────────────────────────
+function DistributionPlot({
+  points,
+  discrete,
+}: {
+  points: { x: number; y: number; inside: boolean }[];
+  discrete: boolean;
+}) {
+  const width = 640;
+  const height = 260;
+  const base = height - 26;
+  const xMin = points[0].x;
+  const xMax = points[points.length - 1].x;
+  const top = Math.max(...points.map((point) => point.y)) || 1;
+  const px = (x: number) => 16 + ((x - xMin) / (xMax - xMin || 1)) * (width - 32);
+  const py = (y: number) => base - (y / top) * (base - 12);
+  const inside = points.filter((point) => point.inside);
+  const path = (list: typeof points) => list.map((point) => `${px(point.x).toFixed(1)},${py(point.y).toFixed(1)}`).join("L");
+  const labels = [0, 1, 2, 3, 4].map((i) => {
+    const x = xMin + ((xMax - xMin) * i) / 4;
+    return discrete ? Math.round(x) : x;
+  });
+  const bar = Math.max(1, ((width - 32) / points.length) * 0.75);
 
-function formatResult(n: number): string {
-  if (!isFinite(n)) return n.toString();
-  if (Math.abs(n) < 1e-15) return "0";
-  const abs = Math.abs(n);
-  if (abs >= 1e6 || (abs > 0 && abs < 0.00001)) return n.toExponential(8);
-  return parseFloat(n.toPrecision(10)).toString();
-}
-
-function getResultHint(result: DistributionResult): string {
-  const fn = result.fn;
-  const r = result.result;
-
-  if (fn === "normalcdf" || fn === "tcdf" || fn === "chi2cdf") {
-    return `P = ${(r * 100).toFixed(4)}% — probability that the variable falls within the given bounds.`;
-  }
-  if (fn === "binomcdf" || fn === "poissoncdf") {
-    return `P(X ≤ k) = ${(r * 100).toFixed(4)}% — cumulative probability up to k.`;
-  }
-  if (fn === "binompdf" || fn === "poissonpdf") {
-    return `P(X = k) = ${(r * 100).toFixed(4)}% — probability of exactly k.`;
-  }
-  if (fn === "invNorm" || fn === "invT") {
-    return `The critical value for the given tail area.`;
-  }
-  if (fn === "normalpdf" || fn === "tpdf" || fn === "chi2pdf") {
-    return `The probability density at x (not a probability — use cdf for probabilities).`;
-  }
-  return "";
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className="w-full max-w-3xl" role="img" aria-label="The distribution with the chosen area shaded">
+      {discrete ? (
+        points.map((point) => (
+          <rect
+            key={point.x}
+            x={px(point.x) - bar / 2}
+            y={py(point.y)}
+            width={bar}
+            height={base - py(point.y)}
+            fill={point.inside ? "var(--chart-1)" : "var(--border)"}
+          />
+        ))
+      ) : (
+        <>
+          {inside.length > 1 && (
+            <path
+              d={`M${px(inside[0].x)},${base}L${path(inside)}L${px(inside[inside.length - 1].x)},${base}Z`}
+              fill="var(--chart-1)"
+              opacity={0.3}
+            />
+          )}
+          <path d={`M${path(points)}`} fill="none" stroke="var(--chart-1)" strokeWidth={2.5} strokeLinejoin="round" />
+        </>
+      )}
+      <line x1={0} x2={width} y1={base} y2={base} stroke="var(--muted-foreground)" />
+      {[...new Set(labels)].map((x) => (
+        <text key={x} x={px(x)} y={height - 6} textAnchor="middle" fontSize={13} fill="var(--muted-foreground)">
+          {formatExact(Number(x.toPrecision(3)))}
+        </text>
+      ))}
+    </svg>
+  );
 }

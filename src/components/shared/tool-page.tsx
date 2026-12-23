@@ -80,7 +80,7 @@ export function ToolPage({
         </div>
         <p className="ml-auto hidden shrink-0 items-center gap-2 pt-2 text-sm text-muted-foreground xl:flex">
           <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-          Files stay on your device
+          {entry?.category === "calculator" ? "Runs in your browser" : "Files stay on your device"}
         </p>
       </header>
 
