@@ -1,208 +1,122 @@
-import type { jsPDF } from "jspdf";
+/**
+ * Descriptions and bullets are stored as a small piece of HTML that may hold
+ * bold, italic, links and line breaks. Everything else is dropped when read.
+ */
 
-/** Segment of parsed rich text */
-export interface RichTextSegment {
+export interface RichSegment {
+  /** May contain line breaks. */
   text: string;
   bold: boolean;
   italic: boolean;
   link: string | null;
 }
 
-/**
- * Parse simple HTML (only <b>, <strong>, <i>, <em>, <a>) into segments.
- * Falls back gracefully for plain text (no tags = single segment).
- */
-export function parseRichText(html: string): RichTextSegment[] {
-  if (!html) return [];
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 
-  const segments: RichTextSegment[] = [];
-  // Use regex to split on supported tags
-  const tagRegex = /<\/?(b|strong|i|em|a)(\s[^>]*)?>/gi;
-  let bold = false;
-  let italic = false;
+const decode = (text: string): string =>
+  text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name: string) => {
+    if (name[0] !== "#") return ENTITIES[name.toLowerCase()] ?? whole;
+    const code = name[1].toLowerCase() === "x" ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
+    return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
+  });
+
+const encode = (text: string): string =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** A web or mail address that is safe to link to, with https:// added when missing. */
+export function safeLink(value: string): string | null {
+  const text = value.trim();
+  if (!text || /\s/.test(text)) return null;
+  if (/^(https?:\/\/|mailto:)/i.test(text)) return text;
+  if (/^[^@/:]+@[^@/:]+\.[^@/:]+$/.test(text)) return `mailto:${text}`;
+  if (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(text)) return null;
+  return /^[^/]+\.[^/]{2,}/.test(text) ? `https://${text}` : null;
+}
+
+export function parseRichText(html: string): RichSegment[] {
+  const segments: RichSegment[] = [];
+  let bold = 0;
+  let italic = 0;
   let link: string | null = null;
-  let lastIndex = 0;
+  const push = (text: string) => {
+    if (!text) return;
+    const last = segments.at(-1);
+    if (last && last.bold === bold > 0 && last.italic === italic > 0 && last.link === link) last.text += text;
+    else segments.push({ text, bold: bold > 0, italic: italic > 0, link });
+  };
+  const hasText = () => segments.length > 0;
+  const endsWithBreak = () => segments.at(-1)?.text.endsWith("\n") ?? true;
 
-  // Replace <br> and &nbsp; with spaces
-  const cleaned = html.replace(/<br\s*\/?>/gi, " ").replace(/&nbsp;/gi, " ");
-
-  let match: RegExpExecArray | null;
-  while ((match = tagRegex.exec(cleaned)) !== null) {
-    // Add text before this tag
-    const textBefore = cleaned.slice(lastIndex, match.index);
-    if (textBefore) {
-      const decoded = decodeHtmlEntities(textBefore);
-      if (decoded.trim() || decoded.includes(" ")) {
-        segments.push({ text: decoded, bold, italic, link });
+  for (const token of html.match(/<\/?[a-z][^>]*>|[^<]+|</gi) ?? []) {
+    const tag = /^<(\/?)([a-z][a-z0-9]*)([^>]*)>$/i.exec(token);
+    if (!tag) {
+      push(decode(token).replace(/[ \t\r\u00a0]+/g, " "));
+      continue;
+    }
+    const closing = tag[1] === "/";
+    switch (tag[2].toLowerCase()) {
+      case "b":
+      case "strong":
+        bold = Math.max(0, bold + (closing ? -1 : 1));
+        break;
+      case "i":
+      case "em":
+        italic = Math.max(0, italic + (closing ? -1 : 1));
+        break;
+      case "a": {
+        const href = /href\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(tag[3]);
+        link = closing || !href ? null : safeLink(decode(href[1] ?? href[2] ?? ""));
+        break;
       }
-    }
-    lastIndex = match.index + match[0].length;
-
-    const tag = match[1].toLowerCase();
-    const isClosing = match[0].startsWith("</");
-
-    if (tag === "b" || tag === "strong") {
-      bold = !isClosing;
-    } else if (tag === "i" || tag === "em") {
-      italic = !isClosing;
-    } else if (tag === "a") {
-      if (isClosing) {
-        link = null;
-      } else {
-        const hrefMatch = match[0].match(/href=["']([^"']*)["']/i);
-        link = hrefMatch ? hrefMatch[1] : null;
-      }
+      case "br":
+        push("\n");
+        break;
+      case "div":
+      case "p":
+      case "li":
+        if (hasText() && !endsWithBreak()) push("\n");
+        break;
     }
   }
-
-  // Remaining text
-  const remaining = cleaned.slice(lastIndex);
-  if (remaining) {
-    const decoded = decodeHtmlEntities(remaining);
-    if (decoded) {
-      segments.push({ text: decoded, bold, italic, link });
-    }
+  // Editors leave a trailing break behind.
+  while (segments.length > 0) {
+    const last = segments[segments.length - 1];
+    last.text = last.text.replace(/\n+$/, "");
+    if (last.text) break;
+    segments.pop();
   }
-
-  // If no segments, treat as plain text
-  if (segments.length === 0 && html.trim()) {
-    segments.push({ text: decodeHtmlEntities(html), bold: false, italic: false, link: null });
-  }
-
   return segments;
 }
 
-function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+export function toRichHtml(segments: RichSegment[]): string {
+  return segments
+    .map(({ text, bold, italic, link }) => {
+      let out = encode(text).replace(/\n/g, "<br>");
+      if (italic) out = `<i>${out}</i>`;
+      if (bold) out = `<b>${out}</b>`;
+      if (link) out = `<a href="${encode(link)}">${out}</a>`;
+      return out;
+    })
+    .join("");
 }
 
-/** Strip all HTML tags, returning plain text */
-export function stripHtml(html: string): string {
-  return html
-    .replace(/<br\s*\/?>/gi, " ")
-    .replace(/<[^>]*>/g, "")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
+/** The same text with only the supported formatting left in. */
+export const cleanRichText = (html: string): string => toRichHtml(parseRichText(html));
+
+export const richToPlain = (html: string): string =>
+  parseRichText(html)
+    .map((segment) => segment.text)
+    .join("")
     .trim();
-}
 
-/**
- * Render rich text segments using jsPDF.
- * Draws text inline, handling bold/italic/link styling.
- * Returns the final Y position.
- */
-export function renderRichLine(
-  doc: jsPDF,
-  html: string,
-  x: number,
-  y: number,
-  maxW: number,
-  font: string,
-  bodyPt: number,
-  accentRgb: { r: number; g: number; b: number },
-  prefix?: string
-): number {
-  const segments = parseRichText(html);
-  if (segments.length === 0) return y;
-
-  const lineH = bodyPt * 0.4;
-
-  // For simple text (no formatting), use the fast path
-  const hasFormatting = segments.some((s) => s.bold || s.italic || s.link);
-  if (!hasFormatting) {
-    const plainText = prefix ? `${prefix}${stripHtml(html)}` : stripHtml(html);
-    doc.setFont(font, "normal");
-    doc.setFontSize(bodyPt);
-    const lines = doc.splitTextToSize(plainText, maxW);
-    doc.text(lines, x, y);
-    return y + lines.length * lineH;
+/** One list of segments for each line of text, without empty lines. */
+export function richLines(html: string): RichSegment[][] {
+  const lines: RichSegment[][] = [[]];
+  for (const segment of parseRichText(html)) {
+    segment.text.split("\n").forEach((text, i) => {
+      if (i > 0) lines.push([]);
+      if (text) lines[lines.length - 1].push({ ...segment, text });
+    });
   }
-
-  // Build the full plain text for line-wrapping calculation
-  const fullText = prefix
-    ? prefix + segments.map((s) => s.text).join("")
-    : segments.map((s) => s.text).join("");
-
-  // Split into visual lines for word wrapping
-  doc.setFont(font, "normal");
-  doc.setFontSize(bodyPt);
-  const wrappedLines = doc.splitTextToSize(fullText, maxW);
-
-  // For multi-line rich text, render line by line with style tracking
-  // We need to map characters to their segments
-  const allSegments: RichTextSegment[] = prefix
-    ? [{ text: prefix, bold: false, italic: false, link: null }, ...segments]
-    : [...segments];
-
-  let charIndex = 0;
-  for (const line of wrappedLines) {
-    let lineX = x;
-    let remaining = line.length;
-
-    // Walk through segments that overlap with this line
-    let segIdx = 0;
-    let segCharOffset = 0;
-
-    // Find which segment the current charIndex falls in
-    let cumLen = 0;
-    for (let i = 0; i < allSegments.length; i++) {
-      if (cumLen + allSegments[i].text.length > charIndex) {
-        segIdx = i;
-        segCharOffset = charIndex - cumLen;
-        break;
-      }
-      cumLen += allSegments[i].text.length;
-    }
-
-    while (remaining > 0 && segIdx < allSegments.length) {
-      const seg = allSegments[segIdx];
-      const availChars = seg.text.length - segCharOffset;
-      const take = Math.min(remaining, availChars);
-      const chunk = seg.text.slice(segCharOffset, segCharOffset + take);
-
-      // Set font style
-      const style = seg.bold && seg.italic ? "bolditalic" : seg.bold ? "bold" : seg.italic ? "italic" : "normal";
-      doc.setFont(font, style);
-      doc.setFontSize(bodyPt);
-
-      if (seg.link) {
-        doc.setTextColor(accentRgb.r, accentRgb.g, accentRgb.b);
-      } else {
-        doc.setTextColor(50, 50, 50);
-      }
-
-      doc.text(chunk, lineX, y);
-      lineX += doc.getTextWidth(chunk);
-
-      remaining -= take;
-      segCharOffset += take;
-
-      if (segCharOffset >= seg.text.length) {
-        segIdx++;
-        segCharOffset = 0;
-      }
-    }
-
-    charIndex += line.length;
-    // Skip whitespace that was used for line breaking
-    if (charIndex < fullText.length && fullText[charIndex] === " ") {
-      charIndex++;
-    }
-    y += lineH;
-  }
-
-  // Reset font
-  doc.setFont(font, "normal");
-  doc.setTextColor(50, 50, 50);
-
-  return y;
+  return lines.filter((line) => line.some((segment) => segment.text.trim()));
 }

@@ -1,3 +1,5 @@
+import type { PaperSize } from "@/lib/document/paper";
+
 export interface CompanyInfo {
   name: string;
   address: string;
@@ -21,15 +23,21 @@ export interface LineItem {
   quantity: number;
   unitPrice: number;
   taxEnabled: boolean;
+  /** 0 means "use the document's tax rate". */
   taxRate: number;
   unitType: string;
 }
 
+export type DocumentType = "invoice" | "quote" | "estimate" | "receipt";
+
 export type PaymentTerms =
   | "due-on-receipt"
+  | "net-7"
   | "net-15"
   | "net-30"
+  | "net-45"
   | "net-60"
+  | "net-90"
   | "custom";
 
 export type CurrencyCode =
@@ -58,6 +66,8 @@ export type DateFormatPreference =
   | "Month D, YYYY";
 
 export interface InvoiceSettings {
+  documentType: DocumentType;
+  poNumber: string;
   invoiceNumber: string;
   invoiceDate: string;
   dueDate: string;
@@ -65,11 +75,24 @@ export interface InvoiceSettings {
   customTermsDays: number | null;
   currency: CurrencyCode;
   taxRate: number;
+  /** "Tax", "VAT", "GST"... */
+  taxLabel: string;
+  pricesIncludeTax: boolean;
+  /** False only for documents made before this option existed. */
+  discountBeforeTax: boolean;
+  shipping: number;
+  shippingLabel: string;
+  shippingTaxable: boolean;
+  /** On a receipt, 0 means paid in full. */
+  amountPaid: number;
   discountType: DiscountType;
   discountValue: number;
   template: TemplateName;
   accentColor: string;
   dateFormat: DateFormatPreference;
+  paperSize: PaperSize;
+  /** Print the status as a light stamp behind the page. */
+  showStatusStamp: boolean;
 }
 
 export interface InvoiceData {
@@ -92,10 +115,9 @@ export interface SavedInvoice {
 
 export interface InvoiceDefaults {
   company: CompanyInfo;
-  settings: Pick<
-    InvoiceSettings,
-    "currency" | "taxRate" | "template" | "accentColor" | "dateFormat"
-  >;
+  settings: Partial<InvoiceSettings>;
+  terms?: string;
+  paymentLink?: string;
 }
 
 export interface ExportEnvelope {
@@ -109,28 +131,31 @@ export type InvoiceAction =
   | { type: "SET_COMPANY"; payload: Partial<CompanyInfo> }
   | { type: "SET_CLIENT"; payload: Partial<ClientInfo> }
   | { type: "SET_SETTINGS"; payload: Partial<InvoiceSettings> }
-  | { type: "SET_NOTES"; payload: string }
-  | { type: "SET_TERMS"; payload: string }
-  | { type: "ADD_LINE_ITEM" }
+  | { type: "SET_FIELDS"; payload: Partial<Pick<InvoiceData, "notes" | "terms" | "status" | "paymentLink">> }
+  | { type: "ADD_LINE_ITEM"; payload: { id: string; afterId?: string } }
   | { type: "REMOVE_LINE_ITEM"; payload: string }
   | { type: "UPDATE_LINE_ITEM"; payload: { id: string } & Partial<LineItem> }
-  | { type: "REORDER_LINE_ITEMS"; payload: LineItem[] }
-  | { type: "SET_LOGO"; payload: string | null }
-  | { type: "SET_STATUS"; payload: InvoiceStatus }
-  | { type: "SET_PAYMENT_LINK"; payload: string }
-  | { type: "LOAD_DRAFT"; payload: InvoiceData }
-  | { type: "RESET" };
+  | { type: "MOVE_LINE_ITEM"; payload: { from: number; to: number } }
+  | { type: "LOAD"; payload: InvoiceData };
 
 export interface LineItemTotal {
   id: string;
   amount: number;
-  taxAmount: number;
+}
+
+export interface TaxLine {
+  rate: number;
+  amount: number;
 }
 
 export interface InvoiceCalculations {
   lineItemTotals: LineItemTotal[];
   subtotal: number;
-  totalTax: number;
   discountAmount: number;
+  shipping: number;
+  taxLines: TaxLine[];
+  totalTax: number;
   grandTotal: number;
+  amountPaid: number;
+  balanceDue: number;
 }

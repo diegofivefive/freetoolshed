@@ -1,285 +1,334 @@
 "use client";
 
-import { useReducer, useEffect, useRef, useCallback, useState } from "react";
-import { ResumeForm } from "./resume-form";
-import { ResumePreview } from "./resume-preview";
-import type { ResumeData, ResumeAction, ResumeSection } from "@/lib/resume/types";
-import { createDefaultResumeData, createEmptySection, createEmptySectionItem } from "@/lib/resume/constants";
-import { saveDraft, loadDraft, loadDefaults } from "@/lib/resume/storage";
+import { useMemo, useReducer, useState } from "react";
+import { FileOutput, ScanSearch } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Segmented } from "@/components/ui/segmented";
 import { ToolGuide } from "@/components/shared/tool-guide";
-import type { ToolGuideSection } from "@/components/shared/tool-guide";
+import { Notice } from "@/components/shared/workspace";
+import { DocumentShell } from "@/components/shared/document/document-shell";
+import {
+  ColorField,
+  FormSection,
+  SelectField,
+  SwitchField,
+  TextField,
+} from "@/components/shared/document/fields";
+import { HistorySheet } from "@/components/shared/document/history-sheet";
+import { ImageField } from "@/components/shared/document/image-field";
+import { TemplatePicker } from "@/components/shared/document/template-picker";
+import { useAutosave } from "@/components/shared/document/use-autosave";
+import { downloadBlob, downloadText } from "@/lib/download";
+import { todayISO } from "@/lib/document/dates";
+import { PAPER_OPTIONS } from "@/lib/document/paper";
+import { checkAtsMatch } from "@/lib/resume/ats-checker";
+import {
+  ACCENT_PRESETS,
+  DATE_FORMAT_OPTIONS,
+  FONT_OPTIONS,
+  FONT_SIZE_OPTIONS,
+  LINE_SPACING_OPTIONS,
+  MARGIN_OPTIONS,
+  PHOTO_TEMPLATES,
+  SECTION_SPACING_OPTIONS,
+  TEMPLATE_OPTIONS,
+} from "@/lib/resume/constants";
+import { resumeToText } from "@/lib/resume/export-text";
+import { isFilled, resumeReducer } from "@/lib/resume/reducer";
+import { renderResumePdf, resumeFileName } from "@/lib/resume/render";
+import { SAMPLE_RESUME } from "@/lib/resume/sample";
+import { validateResume } from "@/lib/resume/schema";
+import {
+  createNewResume,
+  deleteFromHistory,
+  exportJson,
+  loadDraft,
+  loadHistory,
+  mergeIntoHistory,
+  migrateResumeData,
+  parseImportedJson,
+  saveDefaults,
+  saveDraft,
+  saveToHistory,
+  wrapCurrent,
+} from "@/lib/resume/storage";
+import type { PersonalInfo, ResumeData, ResumeSettings, ResumeTemplateName } from "@/lib/resume/types";
+import { AtsSheet } from "./ats-sheet";
+import { GUIDE_SECTIONS } from "./content";
+import { SectionEditor } from "./section-editor";
+import { SectionOrder } from "./section-order";
 
-const RESUME_GUIDE_SECTIONS: ToolGuideSection[] = [
-  {
-    title: "Getting Started",
-    content:
-      "Start in the Content tab with your personal information — name, title, email, phone, and location. Then fill in each section below. Your resume auto-saves as you type.",
-    steps: [
-      "Fill in your personal details at the top",
-      "Add a professional summary",
-      "Add work experience, education, and skills",
-      "Choose a template and customize in the Style tab",
-      "Download as PDF when ready",
-    ],
-  },
-  {
-    title: "Managing Sections",
-    content:
-      "Use the Sections tab to control which sections appear on your resume. Drag to reorder, toggle visibility, or add new sections. Hidden sections keep their data — just toggle them back on.",
-    steps: [
-      "Drag the handle to reorder sections",
-      "Toggle the eye icon to show/hide a section",
-      "Click \"Add Section\" for optional sections like certifications or languages",
-      "Create custom sections with your own titles",
-      "Core sections (Summary, Experience, Education, Skills) can be hidden but not deleted",
-    ],
-  },
-  {
-    title: "Templates & Styling",
-    content:
-      "Choose from 12 professionally designed templates in the Style tab. Each can be customized with your brand color, font, spacing, and margins.",
-    steps: [
-      "12 templates: Modern, Classic, Professional, Minimal, Executive, Creative, Compact, Elegant, Bold, Technical, Columns, Timeline",
-      "8 accent color presets or custom hex color",
-      "3 font families: Sans-Serif, Serif, Monospace",
-      "Adjustable font size, margins, section spacing, and line spacing",
-    ],
-  },
-  {
-    title: "ATS Keyword Checker",
-    content:
-      "Paste a job description in the ATS tab to see how well your resume matches. The checker extracts keywords and shows which ones you're missing.",
-    steps: [
-      "Paste the full job description text",
-      "Click \"Analyze Match\" to run the check",
-      "Green (70%+) = strong match",
-      "Amber (40-69%) = moderate — add missing keywords",
-      "Pink (<40%) = weak — review missing keywords list",
-      "Results update live as you edit your resume",
-    ],
-  },
-  {
-    title: "Work Experience Tips",
-    content:
-      "Each experience entry supports multiple bullet points. Check \"Current Role\" to auto-set the end date to \"Present\". Use the rich text toolbar for bold, italic, and links.",
-    steps: [
-      "Click \"Add Item\" to add a new position",
-      "Add/remove bullet points within each entry",
-      "Check \"Current Role\" for your present job",
-      "Rich text: bold, italic, underline, and links supported",
-    ],
-  },
-  {
-    title: "Export & Print",
-    content:
-      "Download your resume as a PDF or print directly. Your full name is required to export. The filename auto-generates as Resume-FirstName_LastName.pdf.",
-  },
-  {
-    title: "Saving & History",
-    content:
-      "Your current resume auto-saves every second. Use History to save named snapshots, duplicate resumes for different jobs, or export/import as JSON backups.",
-    steps: [
-      "Auto-saves draft to localStorage continuously",
-      "Save named snapshots in History",
-      "Duplicate a saved resume to tailor for different jobs",
-      "Export/import as JSON for backup or transfer",
-      "\"Save Defaults\" stores your preferred template and style settings",
-    ],
-  },
-];
+const renderSample = (template: ResumeTemplateName) =>
+  renderResumePdf({ ...SAMPLE_RESUME, settings: { ...SAMPLE_RESUME.settings, template } });
 
-function resumeReducer(state: ResumeData, action: ResumeAction): ResumeData {
-  switch (action.type) {
-    case "SET_PERSONAL_INFO":
-      return { ...state, personalInfo: { ...state.personalInfo, ...action.payload } };
-
-    case "SET_PHOTO":
-      return { ...state, personalInfo: { ...state.personalInfo, photoUrl: action.payload } };
-
-    case "SET_SETTINGS":
-      return { ...state, settings: { ...state.settings, ...action.payload } };
-
-    case "SET_SECTION_CONTENT": {
-      return {
-        ...state,
-        sections: state.sections.map((s) =>
-          s.id === action.payload.sectionId && s.type === "summary"
-            ? { ...s, content: action.payload.content }
-            : s
-        ),
-      };
-    }
-
-    case "ADD_SECTION": {
-      const maxOrder = state.sections.reduce((max, s) => Math.max(max, s.sortOrder), 0);
-      const newSection = createEmptySection(action.payload, maxOrder + 1) as unknown as ResumeSection;
-      return { ...state, sections: [...state.sections, newSection] };
-    }
-
-    case "ADD_CUSTOM_SECTION": {
-      const maxOrd = state.sections.reduce((max, s) => Math.max(max, s.sortOrder), 0);
-      const custom = createEmptySection("custom", maxOrd + 1, action.payload) as unknown as ResumeSection;
-      return { ...state, sections: [...state.sections, custom] };
-    }
-
-    case "RENAME_SECTION": {
-      return {
-        ...state,
-        sections: state.sections.map((s) =>
-          s.id === action.payload.sectionId && s.type === "custom"
-            ? { ...s, title: action.payload.title }
-            : s
-        ),
-      };
-    }
-
-    case "REMOVE_SECTION":
-      return { ...state, sections: state.sections.filter((s) => s.id !== action.payload) };
-
-    case "TOGGLE_SECTION_VISIBILITY":
-      return {
-        ...state,
-        sections: state.sections.map((s) =>
-          s.id === action.payload ? { ...s, visible: !s.visible } : s
-        ),
-      };
-
-    case "REORDER_SECTIONS":
-      return { ...state, sections: action.payload };
-
-    case "ADD_ITEM": {
-      return {
-        ...state,
-        sections: state.sections.map((s) => {
-          if (s.id !== action.payload.sectionId || s.type === "summary") return s;
-          const newItem = createEmptySectionItem(s.type);
-          return { ...s, items: [...(s as { items: unknown[] }).items, newItem] } as ResumeSection;
-        }),
-      };
-    }
-
-    case "REMOVE_ITEM": {
-      return {
-        ...state,
-        sections: state.sections.map((s) => {
-          if (s.id !== action.payload.sectionId || s.type === "summary") return s;
-          const items = (s as { items: Array<{ id: string }> }).items.filter(
-            (item) => item.id !== action.payload.itemId
-          );
-          return { ...s, items } as ResumeSection;
-        }),
-      };
-    }
-
-    case "UPDATE_ITEM": {
-      return {
-        ...state,
-        sections: state.sections.map((s) => {
-          if (s.id !== action.payload.sectionId || s.type === "summary") return s;
-          const items = (s as { items: Array<{ id: string }> }).items.map((item) =>
-            item.id === action.payload.itemId ? { ...item, ...action.payload.data } : item
-          );
-          return { ...s, items } as ResumeSection;
-        }),
-      };
-    }
-
-    case "REORDER_ITEMS": {
-      return {
-        ...state,
-        sections: state.sections.map((s) => {
-          if (s.id !== action.payload.sectionId || s.type === "summary") return s;
-          return { ...s, items: action.payload.items } as ResumeSection;
-        }),
-      };
-    }
-
-    case "LOAD_DRAFT":
-      return action.payload;
-
-    case "RESET": {
-      const fresh = createDefaultResumeData();
-      const defaults = loadDefaults();
-      if (defaults) {
-        fresh.settings = { ...fresh.settings, ...defaults.settings };
-      }
-      return fresh;
-    }
-
-    default:
-      return state;
-  }
-}
+const suggestName = ({ personalInfo }: ResumeData) =>
+  [personalInfo.name.trim(), personalInfo.title.trim()].filter(Boolean).join(", ") || "My resume";
 
 export function ResumeBuilder() {
-  const [showPreview, setShowPreview] = useState(true);
-  const [state, dispatch] = useReducer(
-    resumeReducer,
-    null,
-    () => {
-      const draft = loadDraft();
-      if (draft) return draft;
-      const fresh = createDefaultResumeData();
-      const defaults = loadDefaults();
-      if (defaults) {
-        fresh.settings = { ...fresh.settings, ...defaults.settings };
-      }
-      return fresh;
-    }
-  );
+  const [data, dispatch] = useReducer(resumeReducer, null, () => loadDraft() ?? createNewResume());
+  const [history, setHistory] = useState(loadHistory);
+  /** Null follows the name and title on the resume. */
+  const [copyName, setCopyName] = useState<string | null>(null);
+  const [tab, setTab] = useState<"content" | "design">("content");
+  const [atsOpen, setAtsOpen] = useState(false);
+  const [jobAd, setJobAd] = useState("");
+  const [exportFailed, setExportFailed] = useState(false);
+  const [defaultsSaved, setDefaultsSaved] = useState<"yes" | "failed" | null>(null);
+  const saveState = useAutosave(data, saveDraft);
 
-  // Auto-save with 1s debounce
-  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const isFirstRender = useRef(true);
+  const problems = useMemo(() => validateResume(data), [data]);
+  const match = useMemo(() => (jobAd.trim() ? checkAtsMatch(data, jobAd) : null), [data, jobAd]);
+  const inHistory = useMemo(() => {
+    const current = JSON.stringify(migrateResumeData(data));
+    return history.some((entry) => JSON.stringify(entry.data) === current);
+  }, [data, history]);
 
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
-    saveTimerRef.current = setTimeout(() => {
-      saveDraft(state);
-    }, 1000);
-    return () => {
-      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
-    };
-  }, [state]);
+  const { personalInfo, sections, settings } = data;
+  const setInfo = (payload: Partial<PersonalInfo>) => dispatch({ type: "SET_PERSONAL_INFO", payload });
+  const set = (payload: Partial<ResumeSettings>) => dispatch({ type: "SET_SETTINGS", payload });
 
-  const handleNewResume = useCallback(() => {
-    dispatch({ type: "RESET" });
-  }, []);
+  const started = Object.values(personalInfo).some((value) => value?.trim()) || sections.some(isFilled);
+  const hasWork = started && !inHistory;
+  const name = copyName ?? suggestName(data);
+  const keywordCount = match ? match.matched.length + match.missing.length : 0;
+
+  const load = (next: ResumeData, nextName: string | null) => {
+    setCopyName(nextName);
+    dispatch({ type: "LOAD", payload: next });
+  };
 
   return (
     <>
-    <div className="flex gap-6">
-      {/* Form */}
-      <div className="min-w-0 flex-1">
-        <ResumeForm
-          state={state}
-          dispatch={dispatch}
-          onNewResume={handleNewResume}
-          showPreview={showPreview}
-          onTogglePreview={() => setShowPreview((p) => !p)}
-        />
-      </div>
-
-      {/* Preview — visible at xl+ by default, toggle overrides */}
-      <div
-        className={
-          showPreview
-            ? "hidden w-[520px] shrink-0 xl:block"
-            : "hidden"
+      <DocumentShell
+        noun="resume"
+        data={data}
+        render={renderResumePdf}
+        fileName={resumeFileName(data)}
+        problems={problems}
+        saveState={saveState}
+        hasWork={hasWork}
+        newDescription="This clears everything you typed. Save it in History first to keep a copy."
+        onNew={() => {
+          setTab("content");
+          load(createNewResume(), null);
+        }}
+        onFocusField={() => setTab("content")}
+        history={
+          <HistorySheet
+            noun="resume"
+            confirmLoad={hasWork}
+            entries={history.map((entry) => ({
+              id: entry.id,
+              title: entry.name || suggestName(entry.data),
+              detail: suggestName(entry.data),
+              updatedAt: entry.updatedAt,
+            }))}
+            onOpenChange={(open) => {
+              if (open) setHistory(loadHistory());
+            }}
+            onSave={() => {
+              const label = name.trim() || suggestName(data);
+              const result = saveToHistory(data, label);
+              if (!result) return { tone: "error", text: "Browser storage is full. Export a backup, then delete some old resumes." };
+              setCopyName(label);
+              setHistory(loadHistory());
+              return { tone: "success", text: result.updated ? `Updated "${label}".` : `Saved as "${label}".` };
+            }}
+            onLoad={(id) => {
+              const entry = history.find((item) => item.id === id);
+              if (entry) load(entry.data, entry.name || null);
+            }}
+            onDuplicate={(id) => {
+              const entry = history.find((item) => item.id === id);
+              if (entry) load(entry.data, `${entry.name || suggestName(entry.data)} (copy)`);
+            }}
+            onDelete={(id) => {
+              deleteFromHistory(id);
+              setHistory(loadHistory());
+            }}
+            onExport={() =>
+              downloadText(
+                exportJson(history.length > 0 ? history : [wrapCurrent(data, name)]),
+                `resumes-backup-${todayISO()}.json`,
+                "application/json",
+              )
+            }
+            onImport={(json) => {
+              const result = parseImportedJson(json);
+              if (!result.success) return { tone: "error", text: result.error };
+              const merged = mergeIntoHistory(result.resumes);
+              if (!merged) return { tone: "error", text: "Browser storage is full. Delete some old resumes and import again." };
+              setHistory(loadHistory());
+              return { tone: "success", text: `Imported ${merged.added}.${merged.skipped ? ` ${merged.skipped} already here.` : ""}` };
+            }}
+            extraActions={
+              <TextField
+                id="copy-name"
+                label="Save under this name"
+                hint="The same name updates that copy."
+                autoComplete="off"
+                fieldClassName="order-first w-full"
+                value={name}
+                onChange={setCopyName}
+              />
+            }
+          />
+        }
+        actions={
+          <>
+            <Button type="button" variant="outline" onClick={() => setAtsOpen(true)}>
+              <ScanSearch />
+              ATS check
+            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button type="button" variant="outline" />}>
+                <FileOutput />
+                Other formats
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-auto min-w-48">
+                <DropdownMenuItem
+                  onClick={async () => {
+                    setExportFailed(false);
+                    try {
+                      const { resumeToDocx } = await import("@/lib/resume/export-docx");
+                      downloadBlob(await resumeToDocx(data), resumeFileName(data, "docx"));
+                    } catch {
+                      setExportFailed(true);
+                    }
+                  }}
+                >
+                  Word document (.docx)
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => downloadText(resumeToText(data), resumeFileName(data, "txt"))}>
+                  Plain text (.txt)
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => downloadText(exportJson([wrapCurrent(data, name)]), resumeFileName(data, "json"), "application/json")}
+                >
+                  Editable backup (.json)
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </>
+        }
+        previewHeader={
+          <>
+            {exportFailed && <Notice tone="error">The Word file could not be made. Reload the page and try again. Your resume is saved.</Notice>}
+            {match && keywordCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setAtsOpen(true)}
+                className="w-full rounded-lg border border-border bg-card px-3 py-2 text-left text-sm outline-none hover:border-brand/50 focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <span className="font-medium">
+                  {match.matched.length} of {keywordCount} job ad keywords found.
+                </span>{" "}
+                <span className="text-muted-foreground">Show what is missing</span>
+              </button>
+            )}
+          </>
         }
       >
-        <div className="sticky top-20">
-          <div className="overflow-hidden rounded-lg border border-border bg-white shadow-sm">
-            <ResumePreview state={state} />
-          </div>
+        <div className="border-b border-border p-4 sm:px-5">
+          <Segmented
+            label="Part of the resume"
+            value={tab}
+            onValueChange={setTab}
+            options={[
+              { value: "content", label: "Content" },
+              { value: "design", label: "Design" },
+            ]}
+          />
         </div>
-      </div>
-    </div>
-    <ToolGuide sections={RESUME_GUIDE_SECTIONS} />
+
+        <div hidden={tab !== "content"}>
+          <FormSection
+            title="Your details"
+            actions={
+              !started && (
+                <Button type="button" variant="outline" size="sm" onClick={() => load({ ...SAMPLE_RESUME, settings }, null)}>
+                  Fill in an example
+                </Button>
+              )
+            }
+          >
+            <div className="grid gap-3 sm:grid-cols-2">
+              <TextField id="resume-name" label="Full name" autoComplete="name" value={personalInfo.name} onChange={(value) => setInfo({ name: value })} />
+              <TextField id="resume-title" label="Job title" autoComplete="organization-title" value={personalInfo.title} onChange={(title) => setInfo({ title })} />
+              <TextField id="resume-email" label="Email" type="email" autoComplete="email" value={personalInfo.email} onChange={(email) => setInfo({ email })} />
+              <TextField id="resume-phone" label="Phone" type="tel" autoComplete="tel" value={personalInfo.phone} onChange={(phone) => setInfo({ phone })} />
+              <TextField id="resume-location" label="City and state" autoComplete="off" value={personalInfo.location} onChange={(location) => setInfo({ location })} />
+              <TextField id="resume-linkedin" label="LinkedIn" autoComplete="off" placeholder="linkedin.com/in/you" value={personalInfo.linkedin} onChange={(linkedin) => setInfo({ linkedin })} />
+              <TextField id="resume-website" label="Website" autoComplete="url" fieldClassName="sm:col-span-2" value={personalInfo.website} onChange={(website) => setInfo({ website })} />
+            </div>
+          </FormSection>
+          <SectionOrder sections={sections} dispatch={dispatch} />
+          {sections.map((section) => (
+            <SectionEditor key={section.id} section={section} dispatch={dispatch} showSkillLevels={settings.showSkillLevels} />
+          ))}
+        </div>
+
+        <div hidden={tab !== "design"}>
+          <FormSection title="Template" hint="One-column templates are the safest choice for online applications.">
+            <TemplatePicker
+              cacheKey="resume"
+              options={TEMPLATE_OPTIONS}
+              value={settings.template}
+              onChange={(template) => set({ template })}
+              renderSample={renderSample}
+              className="grid-cols-2 sm:grid-cols-3 xl:grid-cols-4"
+            />
+          </FormSection>
+          <FormSection title="Style">
+            <ColorField label="Accent color" presets={ACCENT_PRESETS} value={settings.accentColor} onChange={(accentColor) => set({ accentColor })} />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <SelectField id="resume-font" label="Font" options={FONT_OPTIONS} value={settings.fontFamily} onChange={(fontFamily) => set({ fontFamily })} />
+              <SelectField id="resume-size" label="Text size" options={FONT_SIZE_OPTIONS} value={settings.fontSize} onChange={(fontSize) => set({ fontSize })} />
+              <SelectField id="resume-margins" label="Margins" options={MARGIN_OPTIONS} value={settings.marginSize} onChange={(marginSize) => set({ marginSize })} />
+              <SelectField id="resume-section-gap" label="Space between sections" options={SECTION_SPACING_OPTIONS} value={settings.sectionSpacing} onChange={(sectionSpacing) => set({ sectionSpacing })} />
+              <SelectField id="resume-line-gap" label="Line spacing" options={LINE_SPACING_OPTIONS} value={settings.lineSpacing} onChange={(lineSpacing) => set({ lineSpacing })} />
+              <SelectField id="resume-dates" label="Dates" options={DATE_FORMAT_OPTIONS} value={settings.dateFormat} onChange={(dateFormat) => set({ dateFormat })} />
+              <SelectField id="resume-paper" label="Paper size" options={PAPER_OPTIONS} value={settings.paperSize} onChange={(paperSize) => set({ paperSize })} />
+            </div>
+            <SwitchField label="Show a level after each skill" checked={settings.showSkillLevels} onChange={(showSkillLevels) => set({ showSkillLevels })} />
+          </FormSection>
+          <FormSection title="Photo">
+            <ImageField
+              label="Photo (optional)"
+              hint={
+                personalInfo.photoUrl && !PHOTO_TEMPLATES.has(settings.template)
+                  ? "This template has no place for a photo. Pick Modern or Creative to print it."
+                  : "Printed by the Modern and Creative templates only."
+              }
+              maxSide={480}
+              value={personalInfo.photoUrl}
+              onChange={(photoUrl) => setInfo({ photoUrl })}
+            />
+          </FormSection>
+          <FormSection title="Next time">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button type="button" variant="outline" onClick={() => setDefaultsSaved(saveDefaults(data) ? "yes" : "failed")}>
+                Save as my defaults
+              </Button>
+              <p role="status" className="min-w-0 flex-1 text-xs text-muted-foreground">
+                {defaultsSaved === "yes"
+                  ? "Saved. New resumes start with this design."
+                  : defaultsSaved === "failed"
+                    ? "Could not save. Browser storage is full or turned off."
+                    : "Starts every new resume with this template and style."}
+              </p>
+            </div>
+          </FormSection>
+        </div>
+      </DocumentShell>
+      <AtsSheet open={atsOpen} onOpenChange={setAtsOpen} data={data} jobAd={jobAd} onJobAdChange={setJobAd} result={match} />
+      <ToolGuide sections={GUIDE_SECTIONS} />
     </>
   );
 }

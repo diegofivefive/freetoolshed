@@ -1,20 +1,29 @@
+import { newId } from "@/lib/document/coerce";
+import { defaultPaperSize } from "@/lib/document/paper";
 import type {
-  SectionType,
-  ResumeData,
-  ResumeSettings,
-  ResumeSection,
-  SkillProficiency,
   LanguageProficiency,
+  ListSectionType,
+  ResumeData,
+  ResumeDateFormat,
   ResumeFontFamily,
   ResumeFontSize,
-  ResumeDateFormat,
-  ResumeMarginSize,
-  ResumeSectionSpacing,
+  ResumeItem,
   ResumeLineSpacing,
+  ResumeMarginSize,
+  ResumeSection,
+  ResumeSectionSpacing,
+  ResumeSettings,
+  ResumeTemplateName,
+  SectionType,
+  SkillProficiency,
 } from "./types";
 
-// ── Section metadata ─────────────────────────────────────────
-export const SECTION_TYPE_LABELS: Record<SectionType, string> = {
+export { ACCENT_PRESETS } from "@/lib/invoice/constants";
+
+// ── Sections ─────────────────────────────────────────────────
+
+/** Headings printed on the resume. Hiring software looks for these usual names. */
+export const SECTION_LABELS: Record<SectionType, string> = {
   summary: "Professional Summary",
   experience: "Work Experience",
   education: "Education",
@@ -29,225 +38,101 @@ export const SECTION_TYPE_LABELS: Record<SectionType, string> = {
   custom: "Custom Section",
 };
 
-export const SECTION_TYPE_ICONS: Record<SectionType, string> = {
-  summary: "FileText",
-  experience: "Briefcase",
-  education: "GraduationCap",
-  skills: "Wrench",
-  certifications: "Award",
-  languages: "Globe",
-  projects: "FolderOpen",
-  volunteer: "Heart",
-  awards: "Trophy",
-  publications: "BookOpen",
-  references: "Users",
-  custom: "LayoutList",
-};
+export const SECTION_TYPES = Object.keys(SECTION_LABELS) as SectionType[];
 
-/** Returns the display label for a section — uses the custom title for custom sections. */
-export function getSectionLabel(section: ResumeSection): string {
-  if (section.type === "custom") return section.title || "Custom Section";
-  return SECTION_TYPE_LABELS[section.type];
-}
+export const getSectionLabel = (section: ResumeSection): string =>
+  section.type === "custom" ? section.title.trim() || SECTION_LABELS.custom : SECTION_LABELS[section.type];
 
-// Sections that cannot be deleted (but can be hidden)
-export const CORE_SECTIONS: SectionType[] = [
-  "summary",
-  "experience",
-  "education",
-  "skills",
-];
+// ── Options ──────────────────────────────────────────────────
 
-// Sections available to add
-export const OPTIONAL_SECTIONS: SectionType[] = [
-  "certifications",
-  "languages",
-  "projects",
-  "volunteer",
-  "awards",
-  "publications",
-  "references",
-];
-
-// ── Proficiency levels ───────────────────────────────────────
-export const SKILL_PROFICIENCY_OPTIONS: {
-  label: string;
-  value: SkillProficiency;
-}[] = [
+export const SKILL_LEVELS: { label: string; value: SkillProficiency }[] = [
   { label: "Beginner", value: "beginner" },
   { label: "Intermediate", value: "intermediate" },
   { label: "Advanced", value: "advanced" },
   { label: "Expert", value: "expert" },
 ];
 
-export const LANGUAGE_PROFICIENCY_OPTIONS: {
-  label: string;
-  value: LanguageProficiency;
-}[] = [
+export const LANGUAGE_LEVELS: { label: string; value: LanguageProficiency }[] = [
   { label: "Basic", value: "basic" },
   { label: "Conversational", value: "conversational" },
   { label: "Professional", value: "professional" },
-  { label: "Native / Fluent", value: "native" },
+  { label: "Native / fluent", value: "native" },
 ];
 
-// ── Style options ────────────────────────────────────────────
-export const ACCENT_PRESETS = [
-  { name: "Emerald", hex: "#10b981" },
-  { name: "Blue", hex: "#3b82f6" },
-  { name: "Indigo", hex: "#6366f1" },
-  { name: "Violet", hex: "#8b5cf6" },
-  { name: "Rose", hex: "#f43f5e" },
-  { name: "Amber", hex: "#f59e0b" },
-  { name: "Teal", hex: "#14b8a6" },
-  { name: "Slate", hex: "#64748b" },
+export const TEMPLATE_OPTIONS: { value: ResumeTemplateName; label: string; description: string }[] = [
+  { value: "professional", label: "Professional", description: "One column, contact on the right" },
+  { value: "classic", label: "Classic", description: "One column, centered name" },
+  { value: "minimal", label: "Minimal", description: "One column, no color" },
+  { value: "compact", label: "Compact", description: "One column, small type" },
+  { value: "bold", label: "Bold", description: "One column, large name" },
+  { value: "elegant", label: "Elegant", description: "One column, centered headings" },
+  { value: "executive", label: "Executive", description: "One column, color banner" },
+  { value: "timeline", label: "Timeline", description: "One column, dots and line" },
+  { value: "technical", label: "Technical", description: "Headings in the margin" },
+  { value: "modern", label: "Modern", description: "Color sidebar on the left" },
+  { value: "creative", label: "Creative", description: "Color sidebar on the right" },
+  { value: "columns", label: "Columns", description: "Two equal columns" },
 ];
+
+/** Text in two columns can be read in the wrong order by hiring software. */
+export const TWO_COLUMN_TEMPLATES: ReadonlySet<ResumeTemplateName> = new Set(["modern", "creative", "columns"]);
+
+/** Only the sidebar templates have a place for a photo. */
+export const PHOTO_TEMPLATES: ReadonlySet<ResumeTemplateName> = new Set(["modern", "creative"]);
 
 export const FONT_OPTIONS: { label: string; value: ResumeFontFamily }[] = [
-  { label: "Helvetica (Sans-Serif)", value: "helvetica" },
-  { label: "Times (Serif)", value: "times" },
-  { label: "Courier (Monospace)", value: "courier" },
+  { label: "Helvetica (sans serif)", value: "helvetica" },
+  { label: "Times (serif)", value: "times" },
+  { label: "Courier (monospace)", value: "courier" },
 ];
 
-export const FONT_SIZE_OPTIONS: {
-  label: string;
-  value: ResumeFontSize;
-  bodyPt: number;
-  headingPt: number;
-}[] = [
-  { label: "Compact", value: "compact", bodyPt: 9, headingPt: 12 },
-  { label: "Standard", value: "standard", bodyPt: 10, headingPt: 14 },
-  { label: "Spacious", value: "spacious", bodyPt: 11, headingPt: 16 },
+export const FONT_SIZE_OPTIONS: { label: string; value: ResumeFontSize; bodyPt: number; headingPt: number }[] = [
+  { label: "Small", value: "compact", bodyPt: 9, headingPt: 12 },
+  { label: "Medium", value: "standard", bodyPt: 10, headingPt: 14 },
+  { label: "Large", value: "spacious", bodyPt: 11, headingPt: 16 },
 ];
 
-export const DATE_FORMAT_OPTIONS: {
-  label: string;
-  value: ResumeDateFormat;
-}[] = [
+export const DATE_FORMAT_OPTIONS: { label: string; value: ResumeDateFormat }[] = [
   { label: "Jan 2024", value: "Month YYYY" },
   { label: "01/2024", value: "MM/YYYY" },
   { label: "2024", value: "YYYY" },
 ];
 
-// ── Spacing options ─────────────────────────────────────────
-export const MARGIN_OPTIONS: {
-  label: string;
-  value: ResumeMarginSize;
-  scale: number;
-}[] = [
+export const MARGIN_OPTIONS: { label: string; value: ResumeMarginSize; scale: number }[] = [
   { label: "Narrow", value: "narrow", scale: 0.65 },
-  { label: "Normal", value: "normal", scale: 1.0 },
+  { label: "Normal", value: "normal", scale: 1 },
   { label: "Wide", value: "wide", scale: 1.35 },
 ];
 
-export const SECTION_SPACING_OPTIONS: {
-  label: string;
-  value: ResumeSectionSpacing;
-  scale: number;
-}[] = [
-  { label: "Compact", value: "compact", scale: 0.5 },
-  { label: "Normal", value: "normal", scale: 1.0 },
+export const SECTION_SPACING_OPTIONS: { label: string; value: ResumeSectionSpacing; scale: number }[] = [
+  { label: "Tight", value: "compact", scale: 0.5 },
+  { label: "Normal", value: "normal", scale: 1 },
   { label: "Relaxed", value: "relaxed", scale: 1.6 },
 ];
 
-export const LINE_SPACING_OPTIONS: {
-  label: string;
-  value: ResumeLineSpacing;
-  scale: number;
-}[] = [
-  { label: "Tight", value: "tight", scale: 0.85 },
-  { label: "Normal", value: "normal", scale: 1.0 },
+export const LINE_SPACING_OPTIONS: { label: string; value: ResumeLineSpacing; scale: number }[] = [
+  { label: "Tight", value: "tight", scale: 0.87 },
+  { label: "Normal", value: "normal", scale: 1 },
   { label: "Relaxed", value: "relaxed", scale: 1.2 },
 ];
 
-// ── Defaults ─────────────────────────────────────────────────
-export const DEFAULT_SETTINGS: ResumeSettings = {
-  template: "modern",
-  accentColor: "#3b82f6",
+// ── New resumes ──────────────────────────────────────────────
+
+export const createDefaultSettings = (locale?: string): ResumeSettings => ({
+  template: "professional",
+  accentColor: "#2348dc",
   fontFamily: "helvetica",
   dateFormat: "Month YYYY",
   fontSize: "standard",
   marginSize: "normal",
   sectionSpacing: "normal",
   lineSpacing: "normal",
-};
+  paperSize: defaultPaperSize(undefined, locale),
+  showSkillLevels: false,
+});
 
-export function createDefaultResumeData(): ResumeData {
-  return {
-    personalInfo: {
-      name: "",
-      title: "",
-      email: "",
-      phone: "",
-      location: "",
-      website: "",
-      linkedin: "",
-      photoUrl: null,
-    },
-    sections: [
-      {
-        id: crypto.randomUUID(),
-        type: "summary",
-        visible: true,
-        sortOrder: 0,
-        content: "",
-      },
-      {
-        id: crypto.randomUUID(),
-        type: "experience",
-        visible: true,
-        sortOrder: 1,
-        items: [
-          {
-            id: crypto.randomUUID(),
-            company: "",
-            title: "",
-            startDate: "",
-            endDate: "",
-            isCurrentRole: false,
-            location: "",
-            bullets: [""],
-          },
-        ],
-      },
-      {
-        id: crypto.randomUUID(),
-        type: "education",
-        visible: true,
-        sortOrder: 2,
-        items: [
-          {
-            id: crypto.randomUUID(),
-            school: "",
-            degree: "",
-            field: "",
-            startDate: "",
-            endDate: "",
-            gpa: "",
-            description: "",
-          },
-        ],
-      },
-      {
-        id: crypto.randomUUID(),
-        type: "skills",
-        visible: true,
-        sortOrder: 3,
-        items: [
-          {
-            id: crypto.randomUUID(),
-            name: "",
-            proficiency: "intermediate" as const,
-          },
-        ],
-      },
-    ],
-    settings: { ...DEFAULT_SETTINGS },
-  };
-}
-
-export function createEmptySectionItem(sectionType: SectionType): Record<string, unknown> {
-  const id = crypto.randomUUID();
-  switch (sectionType) {
+export function createItem(type: ListSectionType, id = newId()): ResumeItem {
+  switch (type) {
     case "experience":
       return { id, company: "", title: "", startDate: "", endDate: "", isCurrentRole: false, location: "", bullets: [""] };
     case "education":
@@ -270,18 +155,23 @@ export function createEmptySectionItem(sectionType: SectionType): Record<string,
       return { id, name: "", title: "", company: "", email: "", phone: "" };
     case "custom":
       return { id, title: "", subtitle: "", date: "", description: "" };
-    default:
-      return { id };
   }
 }
 
-export function createEmptySection(sectionType: SectionType, sortOrder: number, customTitle?: string): Record<string, unknown> {
-  const base = { id: crypto.randomUUID(), type: sectionType, visible: true, sortOrder };
-  if (sectionType === "summary") {
-    return { ...base, content: "" };
-  }
-  if (sectionType === "custom") {
-    return { ...base, title: customTitle || "Custom Section", items: [createEmptySectionItem(sectionType)] };
-  }
-  return { ...base, items: [createEmptySectionItem(sectionType)] };
+export function createSection(type: SectionType, title = ""): ResumeSection {
+  const base = { id: newId(), visible: true, sortOrder: 0 };
+  if (type === "summary") return { ...base, type, content: "" };
+  const items = [createItem(type)];
+  return { ...base, type, items, ...(type === "custom" && { title }) } as ResumeSection;
+}
+
+export function createDefaultResumeData(locale?: string): ResumeData {
+  return {
+    personalInfo: { name: "", title: "", email: "", phone: "", location: "", website: "", linkedin: "", photoUrl: null },
+    sections: (["summary", "experience", "education", "skills"] as const).map((type, sortOrder) => ({
+      ...createSection(type),
+      sortOrder,
+    })),
+    settings: createDefaultSettings(locale),
+  };
 }

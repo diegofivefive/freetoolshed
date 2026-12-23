@@ -1,3 +1,5 @@
+import type { PaperSize } from "@/lib/document/paper";
+
 // ── Personal Info ────────────────────────────────────────────
 export interface PersonalInfo {
   name: string;
@@ -229,6 +231,9 @@ export type ResumeSectionSpacing = "compact" | "normal" | "relaxed";
 export type ResumeLineSpacing = "tight" | "normal" | "relaxed";
 
 export interface ResumeSettings {
+  paperSize: PaperSize;
+  /** Print "(advanced)" after each skill. */
+  showSkillLevels: boolean;
   template: ResumeTemplateName;
   accentColor: string;
   fontFamily: ResumeFontFamily;
@@ -266,20 +271,22 @@ export interface ResumeExportEnvelope {
 }
 
 // ── Reducer actions ──────────────────────────────────────────
+export type ListSection = Exclude<ResumeSection, SummarySection>;
+export type ListSectionType = ListSection["type"];
+export type ResumeItem = ListSection["items"][number];
+
 export type ResumeAction =
   | { type: "SET_PERSONAL_INFO"; payload: Partial<PersonalInfo> }
-  | { type: "SET_PHOTO"; payload: string | null }
   | { type: "SET_SETTINGS"; payload: Partial<ResumeSettings> }
-  | { type: "SET_SECTION_CONTENT"; payload: { sectionId: string; content: string } }
-  | { type: "ADD_SECTION"; payload: SectionType }
-  | { type: "ADD_CUSTOM_SECTION"; payload: string }
-  | { type: "RENAME_SECTION"; payload: { sectionId: string; title: string } }
-  | { type: "REMOVE_SECTION"; payload: string }
-  | { type: "TOGGLE_SECTION_VISIBILITY"; payload: string }
-  | { type: "REORDER_SECTIONS"; payload: ResumeSection[] }
-  | { type: "ADD_ITEM"; payload: { sectionId: string } }
-  | { type: "REMOVE_ITEM"; payload: { sectionId: string; itemId: string } }
-  | { type: "UPDATE_ITEM"; payload: { sectionId: string; itemId: string; data: Record<string, unknown> } }
-  | { type: "REORDER_ITEMS"; payload: { sectionId: string; items: ResumeSection["type"] extends "summary" ? never : unknown[] } }
-  | { type: "LOAD_DRAFT"; payload: ResumeData }
-  | { type: "RESET" };
+  | { type: "SET_SUMMARY"; sectionId: string; content: string }
+  | { type: "ADD_SECTION"; section: ResumeSection }
+  | { type: "RENAME_SECTION"; sectionId: string; title: string }
+  | { type: "REMOVE_SECTION"; sectionId: string }
+  | { type: "TOGGLE_SECTION"; sectionId: string }
+  | { type: "MOVE_SECTION"; from: number; to: number }
+  /** Goes to the end, or below the given item. */
+  | { type: "ADD_ITEMS"; sectionId: string; items: ResumeItem[]; afterId?: string }
+  | { type: "REMOVE_ITEM"; sectionId: string; itemId: string }
+  | { type: "UPDATE_ITEM"; sectionId: string; itemId: string; data: Record<string, unknown> }
+  | { type: "MOVE_ITEM"; sectionId: string; from: number; to: number }
+  | { type: "LOAD"; payload: ResumeData };

@@ -2,43 +2,79 @@ import type {
   Currency,
   CurrencyCode,
   DateFormatPreference,
+  DocumentType,
   InvoiceData,
   InvoiceStatus,
+  LineItem,
   PaymentTerms,
+  TemplateName,
 } from "./types";
+import { addDays, todayISO } from "@/lib/document/dates";
+import { defaultPaperSize, localeRegion } from "@/lib/document/paper";
 
 export const CURRENCIES: Currency[] = [
-  { code: "USD", name: "US Dollar", symbol: "$", decimals: 2 },
-  { code: "EUR", name: "Euro", symbol: "\u20AC", decimals: 2 },
-  { code: "GBP", name: "British Pound", symbol: "\u00A3", decimals: 2 },
-  { code: "CAD", name: "Canadian Dollar", symbol: "CA$", decimals: 2 },
-  { code: "AUD", name: "Australian Dollar", symbol: "A$", decimals: 2 },
-  { code: "JPY", name: "Japanese Yen", symbol: "\u00A5", decimals: 0 },
-  { code: "CHF", name: "Swiss Franc", symbol: "CHF", decimals: 2 },
-  { code: "CNY", name: "Chinese Yuan", symbol: "\u00A5", decimals: 2 },
-  { code: "INR", name: "Indian Rupee", symbol: "\u20B9", decimals: 2 },
-  { code: "BRL", name: "Brazilian Real", symbol: "R$", decimals: 2 },
-  { code: "MXN", name: "Mexican Peso", symbol: "MX$", decimals: 2 },
-  { code: "KRW", name: "South Korean Won", symbol: "\u20A9", decimals: 0 },
-  { code: "SEK", name: "Swedish Krona", symbol: "kr", decimals: 2 },
-  { code: "NOK", name: "Norwegian Krone", symbol: "kr", decimals: 2 },
-  { code: "DKK", name: "Danish Krone", symbol: "kr", decimals: 2 },
-  { code: "NZD", name: "New Zealand Dollar", symbol: "NZ$", decimals: 2 },
-  { code: "SGD", name: "Singapore Dollar", symbol: "S$", decimals: 2 },
-  { code: "HKD", name: "Hong Kong Dollar", symbol: "HK$", decimals: 2 },
-  { code: "ZAR", name: "South African Rand", symbol: "R", decimals: 2 },
-  { code: "PLN", name: "Polish Zloty", symbol: "z\u0142", decimals: 2 },
+  { code: "USD", name: "US dollar", symbol: "$", decimals: 2 },
+  { code: "EUR", name: "Euro", symbol: "€", decimals: 2 },
+  { code: "GBP", name: "British pound", symbol: "£", decimals: 2 },
+  { code: "CAD", name: "Canadian dollar", symbol: "CA$", decimals: 2 },
+  { code: "AUD", name: "Australian dollar", symbol: "A$", decimals: 2 },
+  { code: "JPY", name: "Japanese yen", symbol: "¥", decimals: 0 },
+  { code: "CHF", name: "Swiss franc", symbol: "CHF", decimals: 2 },
+  { code: "CNY", name: "Chinese yuan", symbol: "¥", decimals: 2 },
+  { code: "INR", name: "Indian rupee", symbol: "₹", decimals: 2 },
+  { code: "BRL", name: "Brazilian real", symbol: "R$", decimals: 2 },
+  { code: "MXN", name: "Mexican peso", symbol: "MX$", decimals: 2 },
+  { code: "KRW", name: "South Korean won", symbol: "₩", decimals: 0 },
+  { code: "SEK", name: "Swedish krona", symbol: "kr", decimals: 2 },
+  { code: "NOK", name: "Norwegian krone", symbol: "kr", decimals: 2 },
+  { code: "DKK", name: "Danish krone", symbol: "kr", decimals: 2 },
+  { code: "NZD", name: "New Zealand dollar", symbol: "NZ$", decimals: 2 },
+  { code: "SGD", name: "Singapore dollar", symbol: "S$", decimals: 2 },
+  { code: "HKD", name: "Hong Kong dollar", symbol: "HK$", decimals: 2 },
+  { code: "ZAR", name: "South African rand", symbol: "R", decimals: 2 },
+  { code: "PLN", name: "Polish zloty", symbol: "zł", decimals: 2 },
 ];
 
-export const PAYMENT_TERMS_OPTIONS: { label: string; value: PaymentTerms }[] = [
-  { label: "Due on Receipt", value: "due-on-receipt" },
-  { label: "Net 15", value: "net-15" },
-  { label: "Net 30", value: "net-30" },
-  { label: "Net 60", value: "net-60" },
-  { label: "Custom", value: "custom" },
+const REGION_CURRENCY: Record<string, CurrencyCode> = {
+  US: "USD", GB: "GBP", CA: "CAD", AU: "AUD", JP: "JPY", CH: "CHF", CN: "CNY", IN: "INR",
+  BR: "BRL", MX: "MXN", KR: "KRW", SE: "SEK", NO: "NOK", DK: "DKK", NZ: "NZD", SG: "SGD",
+  HK: "HKD", ZA: "ZAR", PL: "PLN",
+  AT: "EUR", BE: "EUR", DE: "EUR", ES: "EUR", FI: "EUR", FR: "EUR", GR: "EUR", IE: "EUR",
+  IT: "EUR", LU: "EUR", NL: "EUR", PT: "EUR",
+};
+
+export function defaultCurrency(locale?: string): CurrencyCode {
+  return REGION_CURRENCY[localeRegion(locale) ?? "US"] ?? "USD";
+}
+
+export const DOCUMENT_TYPES: {
+  value: DocumentType;
+  label: string;
+  prefix: string;
+  /** Label for the second date. Receipts have none. */
+  secondDate: string | null;
+  clientHeading: string;
+}[] = [
+  { value: "invoice", label: "Invoice", prefix: "INV", secondDate: "Due date", clientHeading: "Bill to" },
+  { value: "quote", label: "Quote", prefix: "QUO", secondDate: "Valid until", clientHeading: "Prepared for" },
+  { value: "estimate", label: "Estimate", prefix: "EST", secondDate: "Valid until", clientHeading: "Prepared for" },
+  { value: "receipt", label: "Receipt", prefix: "REC", secondDate: null, clientHeading: "Received from" },
 ];
 
-export const DEFAULT_TAX_RATES = [0, 5, 7.5, 10, 13, 15, 20, 21, 25];
+export function getDocumentType(type: DocumentType) {
+  return DOCUMENT_TYPES.find((entry) => entry.value === type) ?? DOCUMENT_TYPES[0];
+}
+
+export const PAYMENT_TERMS_OPTIONS: { label: string; value: PaymentTerms; days: number | null }[] = [
+  { label: "Due on receipt", value: "due-on-receipt", days: 0 },
+  { label: "Net 7", value: "net-7", days: 7 },
+  { label: "Net 15", value: "net-15", days: 15 },
+  { label: "Net 30", value: "net-30", days: 30 },
+  { label: "Net 45", value: "net-45", days: 45 },
+  { label: "Net 60", value: "net-60", days: 60 },
+  { label: "Net 90", value: "net-90", days: 90 },
+  { label: "Custom date", value: "custom", days: null },
+];
 
 export const UNIT_TYPES = [
   { label: "Item", value: "item" },
@@ -48,113 +84,79 @@ export const UNIT_TYPES = [
   { label: "Service", value: "service" },
 ] as const;
 
-export const STATUS_OPTIONS: {
-  label: string;
-  value: InvoiceStatus;
-  color: string;
-}[] = [
+export const STATUS_OPTIONS: { label: string; value: InvoiceStatus; color: string }[] = [
   { label: "Draft", value: "draft", color: "#a1a1aa" },
   { label: "Sent", value: "sent", color: "#3b82f6" },
   { label: "Paid", value: "paid", color: "#10b981" },
   { label: "Overdue", value: "overdue", color: "#ec4899" },
 ];
 
-export const DATE_FORMAT_OPTIONS: {
-  label: string;
-  value: DateFormatPreference;
-}[] = [
-  { label: "Month D, YYYY", value: "Month D, YYYY" },
-  { label: "MM/DD/YYYY", value: "MM/DD/YYYY" },
-  { label: "DD/MM/YYYY", value: "DD/MM/YYYY" },
-  { label: "YYYY-MM-DD", value: "YYYY-MM-DD" },
+export const TEMPLATE_OPTIONS: { value: TemplateName; label: string; description: string }[] = [
+  { value: "modern", label: "Modern", description: "Open and light" },
+  { value: "classic", label: "Classic", description: "Color band and ruled boxes" },
+  { value: "compact", label: "Compact", description: "Small type for long lists" },
 ];
+
+export const DATE_FORMAT_OPTIONS: { label: string; value: DateFormatPreference }[] = [
+  { label: "July 4, 2026", value: "Month D, YYYY" },
+  { label: "07/04/2026 (month first)", value: "MM/DD/YYYY" },
+  { label: "04/07/2026 (day first)", value: "DD/MM/YYYY" },
+  { label: "2026-07-04", value: "YYYY-MM-DD" },
+];
+
+export const DEFAULT_ACCENT = "#2348dc";
 
 export const ACCENT_PRESETS = [
+  { name: "Cobalt", hex: DEFAULT_ACCENT },
   { name: "Emerald", hex: "#10b981" },
-  { name: "Blue", hex: "#3b82f6" },
-  { name: "Indigo", hex: "#6366f1" },
-  { name: "Violet", hex: "#8b5cf6" },
-  { name: "Pink", hex: "#ec4899" },
-  { name: "Amber", hex: "#f59e0b" },
-  { name: "Teal", hex: "#14b8a6" },
-  { name: "Slate", hex: "#64748b" },
+  { name: "Teal", hex: "#0f766e" },
+  { name: "Violet", hex: "#7c3aed" },
+  { name: "Pink", hex: "#db2777" },
+  { name: "Amber", hex: "#b45309" },
+  { name: "Slate", hex: "#475569" },
+  { name: "Black", hex: "#18181b" },
 ];
 
-export function todayISO(): string {
-  return new Date().toISOString().split("T")[0];
+export function calculateDueDate(invoiceDate: string, terms: PaymentTerms, customDays: number | null): string {
+  const days = PAYMENT_TERMS_OPTIONS.find((option) => option.value === terms)?.days ?? customDays ?? 30;
+  return addDays(invoiceDate, days);
 }
 
-function addDays(isoDate: string, days: number): string {
-  const date = new Date(isoDate);
-  date.setDate(date.getDate() + days);
-  return date.toISOString().split("T")[0];
+export function createLineItem(id: string = crypto.randomUUID()): LineItem {
+  return { id, description: "", quantity: 1, unitPrice: 0, taxEnabled: true, taxRate: 0, unitType: "item" };
 }
 
-export function calculateDueDate(
-  invoiceDate: string,
-  terms: PaymentTerms,
-  customDays: number | null
-): string {
-  switch (terms) {
-    case "due-on-receipt":
-      return invoiceDate;
-    case "net-15":
-      return addDays(invoiceDate, 15);
-    case "net-30":
-      return addDays(invoiceDate, 30);
-    case "net-60":
-      return addDays(invoiceDate, 60);
-    case "custom":
-      return addDays(invoiceDate, customDays ?? 30);
-  }
-}
-
-export function getCurrencyByCode(code: CurrencyCode): Currency {
-  return CURRENCIES.find((c) => c.code === code) ?? CURRENCIES[0];
-}
-
-export function createDefaultInvoiceData(): InvoiceData {
+export function createDefaultInvoiceData(locale?: string): InvoiceData {
   const today = todayISO();
+  const currency = defaultCurrency(locale);
   return {
-    company: {
-      name: "",
-      address: "",
-      phone: "",
-      email: "",
-      website: "",
-      taxId: "",
-      logoUrl: null,
-    },
-    client: {
-      name: "",
-      email: "",
-      address: "",
-      phone: "",
-    },
-    lineItems: [
-      {
-        id: crypto.randomUUID(),
-        description: "",
-        quantity: 1,
-        unitPrice: 0,
-        taxEnabled: false,
-        taxRate: 0,
-        unitType: "item",
-      },
-    ],
+    company: { name: "", address: "", phone: "", email: "", website: "", taxId: "", logoUrl: null },
+    client: { name: "", email: "", address: "", phone: "" },
+    lineItems: [createLineItem()],
     settings: {
+      documentType: "invoice",
       invoiceNumber: "INV-0001",
+      poNumber: "",
       invoiceDate: today,
       dueDate: addDays(today, 30),
       paymentTerms: "net-30",
       customTermsDays: null,
-      currency: "USD",
+      currency,
       taxRate: 0,
+      taxLabel: "Tax",
+      pricesIncludeTax: false,
+      discountBeforeTax: true,
+      shipping: 0,
+      shippingLabel: "Shipping",
+      shippingTaxable: false,
+      amountPaid: 0,
       discountType: "percentage",
       discountValue: 0,
       template: "modern",
-      accentColor: "#10b981",
+      accentColor: DEFAULT_ACCENT,
       dateFormat: "Month D, YYYY",
+      paperSize: defaultPaperSize(currency, locale),
+      showStatusStamp: false,
     },
     notes: "",
     terms: "",

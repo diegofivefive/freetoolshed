@@ -108,8 +108,8 @@ export const TOOLS: Tool[] = [
     name: "Invoice Generator",
     slug: "invoice-generator",
     description:
-      "Create professional invoices with custom templates, tax calculations, and instant PDF export.",
-    short: "Bill a client and download the PDF",
+      "Create invoices, quotes and receipts with your logo, tax and discounts, a live preview, and instant PDF download.",
+    short: "Invoices, quotes and receipts as PDF",
     category: "business",
     icon: "FileText",
     paidAlternative: "FreshBooks",
@@ -119,7 +119,7 @@ export const TOOLS: Tool[] = [
     name: "Pay Stub Generator",
     slug: "pay-stub-generator",
     description:
-      "Generate professional pay stubs with earnings, deductions, YTD tracking, and instant PDF export.",
+      "Make pay stubs from the hours, earnings and deductions you enter, with year-to-date totals and PDF export.",
     short: "Earnings, deductions and year-to-date totals",
     category: "business",
     icon: "Receipt",
@@ -130,7 +130,7 @@ export const TOOLS: Tool[] = [
     name: "Resume Builder",
     slug: "resume-builder",
     description:
-      "Build professional, ATS-friendly resumes with multiple templates and instant PDF export.",
+      "Write a resume with a live preview, 12 templates, an ATS keyword check, and PDF, Word and text export.",
     short: "Templates, live preview and an ATS check",
     category: "business",
     icon: "FileUser",
@@ -319,7 +319,7 @@ export const TOOLS: Tool[] = [
     short: "Plots, statistics and matrices, TI-84 style",
     category: "calculator",
     icon: "LineChart",
-    paidAlternative: "a TI-84",
+    paidAlternative: "TI-84 Plus",
     keywords: ["ti-84", "plot", "math", "statistics", "matrix"],
   },
   {

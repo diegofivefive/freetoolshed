@@ -1,201 +1,63 @@
 import type { jsPDF } from "jspdf";
-import type { InvoiceData, InvoiceCalculations } from "../types";
-import { formatCurrency, formatDate, formatQuantityWithUnit } from "../format";
-import { hexToRgb, renderNotesAndTerms, importAutoTable, renderStatusWatermark } from "./modern";
+import { getDocumentType } from "../constants";
+import { drawImage, drawText, hexToRgb, INK, pageWidth, SOFT, textAccent, tint } from "@/lib/document/pdf";
+import {
+  clientDetails,
+  companyDetails,
+  documentMeta,
+  drawItems,
+  drawNotes,
+  drawStatusStamp,
+  drawTotals,
+  type TemplateInput,
+} from "./shared";
 
-export async function renderCompactTemplate(
-  doc: jsPDF,
-  data: InvoiceData,
-  calculations: InvoiceCalculations
-): Promise<void> {
-  const { company, client, settings, lineItems, notes, terms } = data;
-  const { lineItemTotals, subtotal, totalTax, discountAmount, grandTotal } =
-    calculations;
-  const cur = settings.currency;
+export async function renderCompactTemplate(doc: jsPDF, input: TemplateInput): Promise<void> {
+  const { data } = input;
+  const { company, client, settings } = data;
+  const type = getDocumentType(settings.documentType);
   const accent = hexToRgb(settings.accentColor);
-  const pageWidth = doc.internal.pageSize.getWidth();
+  const accentText = textAccent(accent);
   const margin = 15;
-  const contentWidth = pageWidth - margin * 2;
-  let y = margin;
+  const contentWidth = pageWidth(doc) - margin * 2;
+  const half = (contentWidth - 10) / 2;
 
-  // ── Side-by-side header ──
-  const halfWidth = (contentWidth - 10) / 2;
-
-  // Left: Company
-  if (company.logoUrl) {
-    try {
-      doc.addImage(company.logoUrl, "PNG", margin, y, 14, 14);
-      doc.setFontSize(11);
-      doc.setTextColor(accent.r, accent.g, accent.b);
-      doc.setFont("helvetica", "bold");
-      doc.text(company.name || "Your Company", margin + 17, y + 5);
-    } catch {
-      doc.setFontSize(11);
-      doc.setTextColor(accent.r, accent.g, accent.b);
-      doc.setFont("helvetica", "bold");
-      doc.text(company.name || "Your Company", margin, y + 4);
-    }
-  } else {
-    doc.setFontSize(11);
-    doc.setTextColor(accent.r, accent.g, accent.b);
-    doc.setFont("helvetica", "bold");
-    doc.text(company.name || "Your Company", margin, y + 4);
-  }
-
-  let compY = y + 9;
-  doc.setFontSize(7);
-  doc.setTextColor(100, 100, 100);
-  doc.setFont("helvetica", "normal");
-  [company.address, company.email, company.phone, company.taxId ? `Tax ID: ${company.taxId}` : ""]
-    .filter(Boolean)
-    .forEach((line) => {
-      doc.text(line, margin, compY);
-      compY += 3.5;
-    });
-
-  // Right: Client
-  const rightX = margin + halfWidth + 10;
-  doc.setFontSize(7);
-  doc.setFont("helvetica", "bold");
-  doc.setTextColor(accent.r, accent.g, accent.b);
-  doc.text("BILL TO", rightX, y + 2);
-
-  doc.setFontSize(8);
-  doc.setFont("helvetica", "bold");
-  doc.setTextColor(30, 30, 30);
-  doc.text(client.name || "Client Name", rightX, y + 6);
-
-  let clY = y + 9;
-  doc.setFontSize(7);
-  doc.setFont("helvetica", "normal");
-  doc.setTextColor(100, 100, 100);
-  [client.address, client.email, client.phone].filter(Boolean).forEach((line) => {
-    doc.text(line, rightX, clY);
-    clY += 3.5;
+  // Business beside client
+  const logo = drawImage(doc, company.logoUrl, margin, margin - 1, 24, 14);
+  const nameX = logo ? margin + logo.width + 4 : margin;
+  let leftY = drawText(doc, company.name || "Your business", nameX, margin + 4, {
+    size: 12,
+    color: accentText,
+    bold: true,
+    width: half - (nameX - margin),
   });
+  leftY = drawText(doc, companyDetails(data), nameX, leftY - 0.5, { size: 7.5, color: SOFT, width: half - (nameX - margin) });
+  if (logo) leftY = Math.max(leftY, margin + logo.height + 3);
 
-  y = Math.max(compY, clY) + 4;
+  const rightX = margin + half + 10;
+  let rightY = drawText(doc, type.clientHeading, rightX, margin + 2, { size: 7.5, color: accentText, bold: true, spacing: 1.5 });
+  rightY = drawText(doc, client.name || "Client name", rightX, rightY, { size: 9.5, color: INK, bold: true, width: half });
+  rightY = drawText(doc, clientDetails(data), rightX, rightY, { size: 7.5, color: SOFT, width: half });
 
-  // ── Invoice meta row (8% tint of accent on white) ──
-  const tintR = Math.round(255 + (accent.r - 255) * 0.08);
-  const tintG = Math.round(255 + (accent.g - 255) * 0.08);
-  const tintB = Math.round(255 + (accent.b - 255) * 0.08);
-  doc.setFillColor(tintR, tintG, tintB);
-  doc.rect(margin, y, contentWidth, 8, "F");
-
-  doc.setFontSize(7);
-  doc.setFont("helvetica", "normal");
-  doc.setTextColor(50, 50, 50);
-
-  let metaX = margin + 3;
-  doc.setFont("helvetica", "bold");
-  doc.setTextColor(accent.r, accent.g, accent.b);
-  doc.text("Invoice", metaX, y + 5);
-  doc.setFont("helvetica", "normal");
-  doc.setTextColor(50, 50, 50);
-  doc.text(settings.invoiceNumber, metaX + 14, y + 5);
-
-  metaX += 40;
-  doc.setFont("helvetica", "bold");
-  doc.text("Date:", metaX, y + 5);
-  doc.setFont("helvetica", "normal");
-  doc.text(formatDate(settings.invoiceDate, settings.dateFormat), metaX + 10, y + 5);
-
-  metaX += 50;
-  doc.setFont("helvetica", "bold");
-  doc.text("Due:", metaX, y + 5);
-  doc.setFont("helvetica", "normal");
-  doc.text(formatDate(settings.dueDate, settings.dateFormat), metaX + 10, y + 5);
-
-  y += 12;
-
-  // ── Table — dense ──
-  const tableBody = lineItems.map((item, i) => {
-    const total = lineItemTotals[i];
-    return [
-      item.description || "—",
-      formatQuantityWithUnit(item.quantity, item.unitType),
-      formatCurrency(item.unitPrice, cur),
-      formatCurrency(total?.amount ?? 0, cur),
-    ];
+  // Details strip. Each value sits under its label.
+  let y = Math.max(leftY, rightY) + 1;
+  const meta: [string, string][] = documentMeta(data).map(([label, value]) => [
+    label === "Number" ? `${type.label} number` : label,
+    value,
+  ]);
+  const cell = contentWidth / meta.length;
+  const wash = tint(accent, 0.09);
+  doc.setFillColor(wash.r, wash.g, wash.b);
+  doc.roundedRect(margin, y, contentWidth, 11.5, 1, 1, "F");
+  meta.forEach(([label, value], i) => {
+    const x = margin + 3 + i * cell;
+    drawText(doc, label, x, y + 4.3, { size: 6.8, color: SOFT });
+    drawText(doc, value, x, y + 8.8, { size: 8.5, color: INK, bold: true });
   });
+  y += 15;
 
-  const { default: autoTable } = await importAutoTable();
-  autoTable(doc, {
-    startY: y,
-    margin: { left: margin, right: margin },
-    head: [["Description", "Qty", "Price", "Amount"]],
-    body: tableBody,
-    theme: "plain",
-    headStyles: {
-      fillColor: [accent.r, accent.g, accent.b],
-      textColor: [255, 255, 255],
-      fontStyle: "bold",
-      fontSize: 7,
-      cellPadding: 2,
-    },
-    bodyStyles: {
-      fontSize: 7,
-      cellPadding: 2,
-      textColor: [50, 50, 50],
-    },
-    alternateRowStyles: {
-      fillColor: [248, 248, 248],
-    },
-    columnStyles: {
-      0: { cellWidth: contentWidth - 65 },
-      1: { cellWidth: 18, halign: "right" },
-      2: { cellWidth: 25, halign: "right" },
-      3: { cellWidth: 22, halign: "right", fontStyle: "bold" },
-    },
-  });
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  y = (doc as any).lastAutoTable.finalY + 6;
-
-  // ── Summary ──
-  const summaryX = pageWidth - margin - 50;
-  const valueX = pageWidth - margin;
-
-  doc.setFontSize(7);
-  doc.setTextColor(100, 100, 100);
-  doc.setFont("helvetica", "normal");
-
-  doc.text("Subtotal", summaryX, y);
-  doc.text(formatCurrency(subtotal, cur), valueX, y, { align: "right" });
-  y += 4;
-
-  if (totalTax > 0) {
-    doc.text(`Tax (${settings.taxRate}%)`, summaryX, y);
-    doc.text(formatCurrency(totalTax, cur), valueX, y, { align: "right" });
-    y += 4;
-  }
-
-  if (discountAmount > 0) {
-    doc.setTextColor(200, 50, 50);
-    doc.text("Discount", summaryX, y);
-    doc.text(`-${formatCurrency(discountAmount, cur)}`, valueX, y, { align: "right" });
-    y += 4;
-    doc.setTextColor(100, 100, 100);
-  }
-
-  // Total line
-  doc.setDrawColor(accent.r, accent.g, accent.b);
-  doc.setLineWidth(0.5);
-  doc.line(summaryX - 3, y, valueX, y);
-  y += 4;
-
-  doc.setFontSize(10);
-  doc.setTextColor(accent.r, accent.g, accent.b);
-  doc.setFont("helvetica", "bold");
-  doc.text("Total", summaryX, y);
-  doc.text(formatCurrency(grandTotal, cur), valueX, y, { align: "right" });
-
-  y += 12;
-
-  // ── Notes & Terms ──
-  renderNotesAndTerms(doc, notes, terms, accent, margin, y, contentWidth, data.paymentLink);
-
-  // ── Status Watermark ──
-  renderStatusWatermark(doc, data.status);
+  y = await drawItems(doc, input, y, { margin, size: 7.5, padding: 1.8, look: "plain" });
+  y = drawTotals(doc, input, y - 1, { margin, size: 8, width: 62, bar: false });
+  drawNotes(doc, data, y - 2, margin, 7.5);
+  drawStatusStamp(doc, data);
 }

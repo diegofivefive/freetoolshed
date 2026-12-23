@@ -1,3 +1,6 @@
+import type { PaperSize } from "@/lib/document/paper";
+import type { CurrencyCode } from "@/lib/invoice/types";
+
 // ── Employer ──
 
 export interface EmployerInfo {
@@ -55,7 +58,7 @@ export interface EarningsEntry {
 
 // ── Deductions ──
 
-export type DeductionCategory = "pre-tax" | "post-tax";
+export type DeductionCategory = "tax" | "pre-tax" | "post-tax";
 
 export type DeductionType =
   | "federal-income-tax"
@@ -77,6 +80,8 @@ export interface DeductionEntry {
   label: string;
   category: DeductionCategory;
   type: DeductionType;
+  /** When above 0, the amount follows gross pay. */
+  percent: number;
   currentAmount: number;
   ytdAmount: number;
 }
@@ -93,16 +98,22 @@ export type DateFormatPreference =
 
 export interface PayStubSettings {
   payType: PayType;
+  /** Used to work out a salaried period. 0 when not used. */
+  annualSalary: number;
+  currency: CurrencyCode;
   template: TemplateName;
   accentColor: string;
   dateFormat: DateFormatPreference;
   showSsnLast4: boolean;
+  showYtd: boolean;
+  paperSize: PaperSize;
 }
 
 // ── Calculations (derived, never persisted) ──
 
 export interface PayStubCalculations {
   grossPay: number;
+  totalTaxes: number;
   totalPreTaxDeductions: number;
   totalPostTaxDeductions: number;
   totalDeductions: number;
@@ -134,10 +145,7 @@ export interface SavedPayStub {
 
 export interface PayStubDefaults {
   employer: EmployerInfo;
-  settings: Pick<
-    PayStubSettings,
-    "template" | "accentColor" | "dateFormat" | "payType"
-  >;
+  settings: Partial<PayStubSettings>;
 }
 
 export interface ExportEnvelope {
@@ -153,6 +161,8 @@ export interface DeductionTemplate {
   label: string;
   category: DeductionCategory;
   type: DeductionType;
+  percent: number;
+  currentAmount: number;
 }
 
 export interface RosterEmployee {
@@ -163,13 +173,6 @@ export interface RosterEmployee {
   updatedAt: string;
 }
 
-// ── Validation ──
-
-export interface PayStubValidationError {
-  field: string;
-  message: string;
-}
-
 // ── Reducer Actions ──
 
 export type PayStubAction =
@@ -177,17 +180,14 @@ export type PayStubAction =
   | { type: "SET_EMPLOYEE"; payload: Partial<EmployeeInfo> }
   | { type: "SET_PAY_PERIOD"; payload: Partial<PayPeriod> }
   | { type: "SET_SETTINGS"; payload: Partial<PayStubSettings> }
-  | { type: "ADD_EARNING" }
+  | { type: "ADD_EARNING"; payload: { id: string; afterId?: string; earningType?: EarningType } }
   | { type: "REMOVE_EARNING"; payload: string }
   | { type: "UPDATE_EARNING"; payload: { id: string } & Partial<EarningsEntry> }
-  | { type: "ADD_DEDUCTION"; payload?: { category: DeductionCategory } }
+  | { type: "MOVE_EARNING"; payload: { from: number; to: number } }
+  | { type: "ADD_DEDUCTION"; payload: { id: string; afterId?: string } }
   | { type: "REMOVE_DEDUCTION"; payload: string }
-  | {
-      type: "UPDATE_DEDUCTION";
-      payload: { id: string } & Partial<DeductionEntry>;
-    }
-  | { type: "SET_LOGO"; payload: string | null }
-  | { type: "APPLY_PRESET_DEDUCTIONS" }
+  | { type: "UPDATE_DEDUCTION"; payload: { id: string } & Partial<DeductionEntry> }
+  | { type: "MOVE_DEDUCTION"; payload: { from: number; to: number } }
+  | { type: "ADD_USUAL_DEDUCTIONS" }
   | { type: "APPLY_ROSTER_EMPLOYEE"; payload: RosterEmployee }
-  | { type: "LOAD_DRAFT"; payload: PayStubData }
-  | { type: "RESET" };
+  | { type: "LOAD"; payload: PayStubData };
