@@ -86,8 +86,8 @@ export const UNIT_TYPES = [
 
 export const STATUS_OPTIONS: { label: string; value: InvoiceStatus; color: string }[] = [
   { label: "Draft", value: "draft", color: "#a1a1aa" },
-  { label: "Sent", value: "sent", color: "#3b82f6" },
-  { label: "Paid", value: "paid", color: "#10b981" },
+  { label: "Sent", value: "sent", color: "#a8772a" },
+  { label: "Paid", value: "paid", color: "#27587c" },
   { label: "Overdue", value: "overdue", color: "#ec4899" },
 ];
 
@@ -104,15 +104,15 @@ export const DATE_FORMAT_OPTIONS: { label: string; value: DateFormatPreference }
   { label: "2026-07-04", value: "YYYY-MM-DD" },
 ];
 
-export const DEFAULT_ACCENT = "#2348dc";
+export const DEFAULT_ACCENT = "#27587c";
 
 export const ACCENT_PRESETS = [
-  { name: "Cobalt", hex: DEFAULT_ACCENT },
-  { name: "Emerald", hex: "#10b981" },
-  { name: "Teal", hex: "#0f766e" },
-  { name: "Violet", hex: "#7c3aed" },
-  { name: "Pink", hex: "#db2777" },
-  { name: "Amber", hex: "#b45309" },
+  { name: "Steel blue", hex: DEFAULT_ACCENT },
+  { name: "Navy", hex: "#1f2f4a" },
+  { name: "Oxblood", hex: "#7a2323" },
+  { name: "Walnut", hex: "#6a3b26" },
+  { name: "Copper", hex: "#a84e1c" },
+  { name: "Plum", hex: "#6b3a55" },
   { name: "Slate", hex: "#475569" },
   { name: "Black", hex: "#18181b" },
 ];

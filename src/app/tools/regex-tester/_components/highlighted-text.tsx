@@ -42,10 +42,10 @@ export function HighlightedText({
             className={cn(
               "rounded-xs text-transparent",
               i === current
-                ? "bg-marigold/70 ring-2 ring-marigold"
+                ? "bg-brass/70 ring-2 ring-brass"
                 : i % 2
                   ? "bg-brand/20 dark:bg-brand/35"
-                  : "bg-emerald-500/25 dark:bg-emerald-500/35",
+                  : "bg-success/25",
             )}
           >
             {value.slice(match.start, end)}

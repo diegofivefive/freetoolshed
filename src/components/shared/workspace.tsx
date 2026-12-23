@@ -86,7 +86,7 @@ export function Field({
 
 const NOTICE = {
   info: { Icon: Info, className: "border-brand/30 bg-brand/8", icon: "text-brand" },
-  success: { Icon: CircleCheck, className: "border-emerald-500/35 bg-emerald-500/10", icon: "text-emerald-600 dark:text-emerald-400" },
+  success: { Icon: CircleCheck, className: "border-success/35 bg-success/10", icon: "text-success" },
   warning: { Icon: TriangleAlert, className: "border-amber-500/40 bg-amber-500/10", icon: "text-amber-600 dark:text-amber-400" },
   error: { Icon: CircleAlert, className: "border-pink-500/40 bg-pink-500/10", icon: "text-pink-600 dark:text-pink-400" },
 };

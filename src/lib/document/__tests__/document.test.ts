@@ -63,7 +63,7 @@ describe("numbers and color", () => {
   });
   it("picks readable text and survives bad colors", () => {
     expect(readableOn(hexToRgb("#fde047"))).toBe(INK);
-    expect(readableOn(hexToRgb("#2348dc"))).toBe(WHITE);
-    expect(hexToRgb("nope")).toEqual(hexToRgb("#2348dc"));
+    expect(readableOn(hexToRgb("#27587c"))).toBe(WHITE);
+    expect(hexToRgb("nope")).toEqual(hexToRgb("#27587c"));
   });
 });

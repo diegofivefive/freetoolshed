@@ -87,7 +87,7 @@ export function AtsSheet({ open, onOpenChange, data, jobAd, onJobAdChange, resul
               {checks.map(({ ok, text }) => (
                 <li key={text} className="flex gap-2">
                   {ok ? (
-                    <Check className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-label="Good" />
+                    <Check className="mt-0.5 size-4 shrink-0 text-success" aria-label="Good" />
                   ) : (
                     <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" aria-label="Check this" />
                   )}

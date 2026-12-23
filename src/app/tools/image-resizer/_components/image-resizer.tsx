@@ -384,7 +384,7 @@ export function ImageResizer() {
             {fresh.length > 0 && (
               <p className="text-sm text-muted-foreground tabular-nums">
                 {formatBytes(before)} before, {formatBytes(after)} after
-                {after < before && <span className="font-medium text-emerald-700 dark:text-emerald-400"> ({Math.round((1 - after / before) * 100)}% smaller)</span>}
+                {after < before && <span className="font-medium text-success"> ({Math.round((1 - after / before) * 100)}% smaller)</span>}
               </p>
             )}
             <ConfirmButton
@@ -510,7 +510,7 @@ function Row({
                     {shown.width} × {shown.height}, {formatBytes(shown.blob.size)}
                   </span>
                   {change !== 0 && (
-                    <span className={change > 0 ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}>
+                    <span className={change > 0 ? "text-success" : "text-amber-700 dark:text-amber-400"}>
                       {" "}
                       {Math.abs(change)}% {change > 0 ? "smaller" : "larger"}
                     </span>

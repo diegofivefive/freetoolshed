@@ -33,7 +33,7 @@ export function MicMeter({ stream, muted = false }: { stream: MediaStream; muted
       <div
         ref={barRef}
         data-testid="mic-level"
-        className={`h-full origin-left rounded-full ${muted ? "bg-muted-foreground" : "bg-emerald-500"}`}
+        className={`h-full origin-left rounded-full ${muted ? "bg-muted-foreground" : "bg-success"}`}
         style={{ transform: "scaleX(0)" }}
       />
     </div>

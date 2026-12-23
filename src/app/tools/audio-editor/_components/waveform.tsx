@@ -222,7 +222,7 @@ export function Waveform({ clip, view, selection, playhead, onView, onSelect, on
         {selection && (
           <div
             data-testid="selection"
-            className="pointer-events-none absolute bottom-0 border-x-2 border-marigold bg-marigold/25"
+            className="pointer-events-none absolute bottom-0 border-x-2 border-brass bg-brass/25"
             style={{ top: RULER, left: inView(selection.start), width: `${((selection.end - selection.start) / view.span) * 100}%` }}
           />
         )}

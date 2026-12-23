@@ -41,15 +41,15 @@ export interface ShapePreset {
 }
 
 export const SHAPES: ShapePreset[] = [
-  { type: "terminal", label: "Start or end", meaning: "Where the process starts or stops", width: 160, height: 60, fill: "#d1fae5" },
+  { type: "terminal", label: "Start or end", meaning: "Where the process starts or stops", width: 160, height: 60, fill: "#e6dccb" },
   { type: "process", label: "Step", meaning: "Something that is done", width: 160, height: 80, fill: WHITE },
-  { type: "decision", label: "Decision", meaning: "A question with two or more answers", width: 160, height: 120, fill: "#fef9c3" },
-  { type: "io", label: "Input or output", meaning: "Information going in or out", width: 160, height: 80, fill: "#dbeafe" },
-  { type: "document", label: "Document", meaning: "A form, letter or report", width: 160, height: 80, fill: "#fce7f3" },
-  { type: "predefined-process", label: "Subprocess", meaning: "A process described elsewhere", width: 160, height: 80, fill: "#ede9fe" },
-  { type: "manual-input", label: "Manual input", meaning: "Information typed in by hand", width: 160, height: 80, fill: "#ccfbf1" },
-  { type: "preparation", label: "Preparation", meaning: "Setup before the next step", width: 160, height: 80, fill: "#fef3c7" },
-  { type: "database", label: "Database", meaning: "Stored information", width: 120, height: 100, fill: "#e0f2fe" },
+  { type: "decision", label: "Decision", meaning: "A question with two or more answers", width: 160, height: 120, fill: "#f6e3b4" },
+  { type: "io", label: "Input or output", meaning: "Information going in or out", width: 160, height: 80, fill: "#d5e1ea" },
+  { type: "document", label: "Document", meaning: "A form, letter or report", width: 160, height: 80, fill: "#eed9d6" },
+  { type: "predefined-process", label: "Subprocess", meaning: "A process described elsewhere", width: 160, height: 80, fill: "#e6dae1" },
+  { type: "manual-input", label: "Manual input", meaning: "Information typed in by hand", width: 160, height: 80, fill: "#dfe3e6" },
+  { type: "preparation", label: "Preparation", meaning: "Setup before the next step", width: 160, height: 80, fill: "#f3dcc4" },
+  { type: "database", label: "Database", meaning: "Stored information", width: 120, height: 100, fill: "#c9d8e4" },
   { type: "connector", label: "Connector", meaning: "A jump to another part of the chart", width: 40, height: 40, fill: WHITE },
   { type: "comment", label: "Note", meaning: "A remark beside the chart", width: 160, height: 80, fill: "transparent" },
 ];
@@ -82,25 +82,28 @@ export const ROUTES: { label: string; value: RouteType }[] = [
 export const FILL_COLORS: [string, string][] = [
   [WHITE, "White"],
   ["#f3f4f6", "Gray"],
-  ["#d1fae5", "Green"],
-  ["#ccfbf1", "Teal"],
-  ["#dbeafe", "Blue"],
-  ["#ede9fe", "Purple"],
-  ["#fce7f3", "Pink"],
-  ["#ffedd5", "Orange"],
-  ["#fef9c3", "Yellow"],
+  ["#e6dccb", "Oak"],
+  ["#f6e3b4", "Brass"],
+  ["#f3dcc4", "Copper"],
+  ["#eed9d6", "Rose"],
+  ["#e6dae1", "Plum"],
+  ["#d5e1ea", "Light blue"],
+  ["#c9d8e4", "Steel blue"],
+  ["#dfe3e6", "Zinc"],
+  ["#d9e3d0", "Green"],
 ];
 
 export const LINE_COLORS: [string, string][] = [
   ["#111827", "Black"],
   ["#374151", "Dark gray"],
   ["#9ca3af", "Gray"],
-  ["#059669", "Green"],
-  ["#0891b2", "Teal"],
-  ["#2563eb", "Blue"],
-  ["#7c3aed", "Purple"],
-  ["#db2777", "Pink"],
-  ["#d97706", "Orange"],
+  ["#27587c", "Blue"],
+  ["#7a2323", "Oxblood"],
+  ["#6a3b26", "Walnut"],
+  ["#a8772a", "Brass"],
+  ["#b8561f", "Copper"],
+  ["#6b3a55", "Plum"],
+  ["#48653a", "Green"],
 ];
 
 export function newId(): string {

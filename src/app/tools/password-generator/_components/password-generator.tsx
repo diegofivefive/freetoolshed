@@ -379,7 +379,7 @@ export function PasswordGenerator() {
                             ? "bg-pink-500"
                             : strength.level === 3
                               ? "bg-amber-500"
-                              : "bg-emerald-500",
+                              : "bg-success",
                       )}
                     />
                   ))}

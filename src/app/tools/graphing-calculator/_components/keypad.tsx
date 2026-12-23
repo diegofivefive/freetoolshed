@@ -22,8 +22,8 @@ const TONE: Record<KeyTone, string> = {
   fn: "bg-secondary text-foreground",
   body: "bg-foreground/85 text-background",
   num: "bg-card text-foreground border border-border",
-  second: "bg-marigold text-marigold-foreground",
-  alpha: "bg-emerald-700 text-white",
+  second: "bg-brass text-brass-foreground",
+  alpha: "bg-success text-background",
   enter: "bg-primary text-primary-foreground",
 };
 
@@ -65,7 +65,7 @@ export function Keypad({ onInsert, onCommand }: KeypadProps) {
       <div key={key.id} className="min-w-0">
         <div className="flex h-4 justify-between gap-1 px-0.5 text-[0.7rem] leading-4 whitespace-nowrap" aria-hidden="true">
           <span className="text-amber-700 dark:text-amber-400">{!isModifier && key.secondLabel}</span>
-          <span className="text-emerald-700 dark:text-emerald-400">{key.alphaLabel}</span>
+          <span className="text-success">{key.alphaLabel}</span>
         </div>
         <button
           type="button"

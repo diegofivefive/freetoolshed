@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const PAGE = 1000;
 
 const VALUE_COLOR: Record<JsonNode["type"], string> = {
-  string: "text-emerald-700 dark:text-emerald-400",
+  string: "text-success",
   number: "text-brand",
   boolean: "text-amber-700 dark:text-amber-400",
   null: "text-muted-foreground italic",
@@ -130,7 +130,7 @@ export function JsonTree({ root }: { root: JsonNode }) {
               data-path={row.path}
               className={cn(
                 "flex min-w-0 items-start",
-                matches.has(row.path) && "bg-marigold/25",
+                matches.has(row.path) && "bg-brass/25",
                 row.path === selectedRow?.path && "bg-accent",
               )}
               style={{ paddingLeft: `${Math.min(row.depth, 24) * 1}rem` }}

@@ -17,7 +17,7 @@ export const WHITE: Rgb = { r: 255, g: 255, b: 255 };
 export function hexToRgb(hex: string): Rgb {
   let h = hex.replace("#", "").trim();
   if (h.length === 3) h = [...h].map((c) => c + c).join("");
-  if (!/^[0-9a-f]{6}$/i.test(h)) h = "2348dc";
+  if (!/^[0-9a-f]{6}$/i.test(h)) h = "27587c";
   return {
     r: parseInt(h.slice(0, 2), 16),
     g: parseInt(h.slice(2, 4), 16),

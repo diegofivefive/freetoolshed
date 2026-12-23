@@ -10,7 +10,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     content:
       "The orange line is the whole loop, ridden counter-clockwise from El Dorado, Kansas. Each circle is an overnight town, and the diamond is the start and finish.",
     steps: [
-      "Click any part of the route, or any day in the list, to highlight that day in green.",
+      "Click any part of the route, or any day in the list, to highlight that day in blue.",
       "Use the region buttons above the map to show one part of the country; the rest of the loop fades out.",
       "Use Full screen or Open in new tab for a bigger map.",
     ],

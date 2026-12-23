@@ -159,7 +159,7 @@ function Row({
               {formatBytes(file.size)}
               <ArrowRight className="size-3.5" aria-label="to" />
               <span className="font-medium text-foreground">{formatBytes(result.blob.size)}</span>
-              <span className={change.smaller ? "text-emerald-700 dark:text-emerald-400" : undefined}>{change.text}</span>
+              <span className={change.smaller ? "text-success" : undefined}>{change.text}</span>
               {result.detail && <span>· {result.detail}</span>}
               {stale && <span>· made with earlier settings</span>}
             </p>

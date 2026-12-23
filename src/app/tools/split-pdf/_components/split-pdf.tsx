@@ -249,7 +249,7 @@ function SplitWorkspace({ view, onClose }: { view: PdfView; onClose: () => void 
             const group = groupOfPage.get(page);
             return cn(
               mode !== "ranges" && "cursor-default",
-              group === undefined ? "opacity-45" : group % 2 === 0 ? "bg-brand/10" : "bg-marigold/20",
+              group === undefined ? "opacity-45" : group % 2 === 0 ? "bg-brand/10" : "bg-brass/20",
             );
           }}
           note={(page) => {

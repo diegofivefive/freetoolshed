@@ -99,7 +99,7 @@ export function ContrastPanel({ color, onChange }: { color: Rgb; onChange: (colo
               <span
                 className={cn(
                   "flex w-16 items-center gap-1 font-medium",
-                  passes ? "text-emerald-700 dark:text-emerald-400" : "text-pink-600 dark:text-pink-400",
+                  passes ? "text-success" : "text-pink-600 dark:text-pink-400",
                 )}
               >
                 {passes ? <Check className="size-4" /> : <X className="size-4" />}

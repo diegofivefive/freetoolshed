@@ -295,7 +295,7 @@ export function UnitConverter() {
                 aria-pressed={isFavorite}
                 onClick={() => setFavorites((list) => toggleFavorite(list, pair))}
               >
-                <Star className={cn(isFavorite && "fill-marigold text-marigold")} />
+                <Star className={cn(isFavorite && "fill-brass text-brass")} />
                 {isFavorite ? "Favorite" : "Add to favorites"}
               </Button>
               <Select items={PRECISIONS} value={precision} onValueChange={(next) => next && setPrecision(next as Precision)}>

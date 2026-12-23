@@ -17,11 +17,11 @@
 `/`, `/tools` (directory), `/tools/[slug]`, `/tools/media-toolkit/[slug]`, `/simulators`, `/adventures`, `/about`, `/contact`, `/privacy`, `/terms`.
 
 ## Design system: the shed
-- **Color:** cool workshop grey surfaces, cobalt "pegboard" blue as brand and primary, marigold (tool-handle yellow) as a sparing accent. Tokens are oklch variables in `src/app/globals.css`. Never hardcode colors in site UI (document templates and canvas output may).
+- **Color:** plaster grey surfaces, walnut as brand and primary (brass in dark mode), brass as a sparing accent, blued steel for success and data. Tokens are oklch variables in `src/app/globals.css`. **No green, teal, cobalt or violet in site UI**: the owner finds them AI-looking. Never hardcode colors in site UI (the tool wall drawings, document templates and canvas output may).
 - **Category tints:** `--cat-pdf`, `--cat-business`, `--cat-image`, `--cat-media`, `--cat-calculator`, `--cat-text`. `<ToolIcon icon category>` applies them.
-- **Type:** Gabarito (`font-heading`, automatic on h1/h2) for headings, Geist Sans for everything else, Geist Mono for code only.
-- **Status colors:** errors pink-400/500/600 (never red or rose), success emerald, caution amber. Prefer `<Notice tone>`.
-- **Signature:** the pegboard (`.pegboard`, homepage hero). Keep it to branded surfaces; tool workspaces stay quiet.
+- **Type:** Besley, a Clarendon like old tool catalogs (`font-heading`, automatic on h1/h2) for headings, Geist Sans for everything else, Geist Mono for code only.
+- **Status colors:** errors pink-400/500/600 (never red or rose), success `text-success` (steel blue), caution amber. Prefer `<Notice tone>`.
+- **Signature:** the tool wall (`.pegboard`, homepage hero): realistic joiner's hand tools on a walnut-framed pegboard, never cartoon icons. Keep it to branded surfaces; tool workspaces stay quiet.
 - Sentence case. No all-caps labels, no eyebrow text above headings, no gradients as decoration.
 - Page width is `max-w-[108rem]` so tools can use wide monitors. Cap line length on text, not on workspaces.
 - Layout is designed for 1024px and up, and must work at 390px with no sideways scrolling.

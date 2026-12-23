@@ -338,7 +338,7 @@ export function RegexTester() {
                             aria-current={i === current || undefined}
                             className={cn(
                               "w-full px-4 py-2 text-left outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset",
-                              i === current && "bg-marigold/15",
+                              i === current && "bg-brass/15",
                             )}
                           >
                             <span className="flex items-baseline justify-between gap-3">

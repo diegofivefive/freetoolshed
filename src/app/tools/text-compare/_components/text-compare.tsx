@@ -297,7 +297,7 @@ export function TextCompare() {
           )}
           {ready && result && !equal && (
             <p className="text-sm" data-testid="summary">
-              <span className="text-emerald-700 dark:text-emerald-400">{plural(result.added, "line", "lines")} added</span>
+              <span className="text-success">{plural(result.added, "line", "lines")} added</span>
               {", "}
               <span className="text-pink-700 dark:text-pink-400">{plural(result.removed, "line", "lines")} removed</span>
               {`, ${plural(result.changed, "line", "lines")} edited, ${result.same.toLocaleString("en-US")} unchanged`}

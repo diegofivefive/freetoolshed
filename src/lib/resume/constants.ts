@@ -120,7 +120,7 @@ export const LINE_SPACING_OPTIONS: { label: string; value: ResumeLineSpacing; sc
 
 export const createDefaultSettings = (locale?: string): ResumeSettings => ({
   template: "professional",
-  accentColor: "#2348dc",
+  accentColor: "#27587c",
   fontFamily: "helvetica",
   dateFormat: "Month YYYY",
   fontSize: "standard",

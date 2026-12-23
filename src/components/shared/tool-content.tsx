@@ -40,7 +40,7 @@ export function ToolContent({
         <ol className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
             <li key={step.title}>
-              <span className="flex size-8 items-center justify-center rounded-full bg-marigold font-heading font-bold text-marigold-foreground">
+              <span className="flex size-8 items-center justify-center rounded-full bg-brass font-heading font-bold text-brass-foreground">
                 {i + 1}
               </span>
               <h3 className="mt-3 font-semibold">{step.title}</h3>
@@ -87,7 +87,7 @@ export function ToolContent({
       {limits && limits.length > 0 && (
         <section>
           <h2 className="text-2xl font-semibold tracking-tight">Good to know</h2>
-          <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-muted-foreground marker:text-marigold">
+          <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-muted-foreground marker:text-brass">
             {limits.map((limit) => (
               <li key={limit}>{limit}</li>
             ))}

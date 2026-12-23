@@ -13,7 +13,7 @@ export type KeyTone =
   | "num"     // number pad keys
   | "second"  // 2nd modifier key (amber)
   | "alpha"   // alpha modifier key (sky)
-  | "enter";  // enter key accent (emerald)
+  | "enter";  // enter key, primary color
 
 export interface KeyDef {
   id: string;

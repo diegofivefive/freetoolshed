@@ -90,7 +90,7 @@ describe("saved resumes", () => {
   });
 
   it("starts new resumes in cobalt, or with the saved design", () => {
-    expect(createNewResume().settings).toMatchObject({ accentColor: "#2348dc", showSkillLevels: false });
+    expect(createNewResume().settings).toMatchObject({ accentColor: "#27587c", showSkillLevels: false });
     saveDefaults(migrateResumeData(LEGACY));
     expect(createNewResume().settings.template).toBe("elegant");
     expect(createNewResume().personalInfo.name).toBe("");

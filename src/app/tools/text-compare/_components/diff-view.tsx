@@ -13,7 +13,7 @@ const PAGE = 2000;
 
 const TONE = {
   removed: { cell: "bg-pink-500/10", mark: "bg-pink-500/30", sign: "-", name: "Removed" },
-  added: { cell: "bg-emerald-500/10", mark: "bg-emerald-500/30", sign: "+", name: "Added" },
+  added: { cell: "bg-success/10", mark: "bg-success/30", sign: "+", name: "Added" },
   same: { cell: "", mark: "", sign: "", name: "" },
 };
 type Tone = keyof typeof TONE;

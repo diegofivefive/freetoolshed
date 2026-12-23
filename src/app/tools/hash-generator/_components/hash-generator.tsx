@@ -76,7 +76,7 @@ function Digest({
 }) {
   const text = bytes ? formatDigest(bytes, format) : "";
   return (
-    <div className={cn("flex items-start gap-3 py-1.5 pr-1.5 pl-3", matched && "bg-emerald-500/10")}>
+    <div className={cn("flex items-start gap-3 py-1.5 pr-1.5 pl-3", matched && "bg-success/10")}>
       <dt className="w-20 shrink-0 pt-1 text-sm font-medium">{name}</dt>
       <dd className="min-w-0 flex-1 pt-1 font-mono text-xs leading-5 break-all" data-hash={name}>
         {text}

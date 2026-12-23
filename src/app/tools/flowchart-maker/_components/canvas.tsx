@@ -661,7 +661,7 @@ export function Canvas(props: CanvasProps) {
               {...(axis === "x"
                 ? { x1: at, x2: at, y1: -view.panY * px, y2: (-view.panY + 4000) * px }
                 : { y1: at, y2: at, x1: -view.panX * px, x2: (-view.panX + 4000) * px })}
-              stroke="var(--color-marigold)"
+              stroke="var(--color-brass)"
               strokeWidth={1.5 * px}
               pointerEvents="none"
             />
@@ -753,7 +753,7 @@ function NodeHandles({ node, px }: { node: FlowchartNode; px: number }) {
         cy={y - 22 * px}
         r={6 * px}
         strokeWidth={1.5 * px}
-        className="cursor-grab fill-marigold stroke-card"
+        className="cursor-grab fill-brass stroke-card"
       >
         <title>Drag to rotate</title>
       </circle>

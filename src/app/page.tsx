@@ -24,7 +24,7 @@ const PROMISES = [
 export default function HomePage() {
   return (
     <main className="flex-1">
-      <section className="mx-auto grid w-full max-w-[108rem] items-center gap-10 px-4 pt-8 pb-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16 lg:px-8 lg:pt-14 2xl:grid-cols-[minmax(0,1fr)_minmax(0,54rem)]">
+      <section className="mx-auto grid w-full max-w-[108rem] items-center gap-10 px-4 pt-8 pb-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] lg:gap-16 lg:px-8 lg:pt-14 2xl:grid-cols-[minmax(0,1fr)_minmax(0,54rem)]">
         <div>
           <h1 className="max-w-[13ch] text-5xl leading-[0.98] font-extrabold tracking-tight sm:text-6xl xl:text-7xl">
             Borrow any tool. Keep your files.
@@ -93,7 +93,7 @@ export default function HomePage() {
         <h2 className="text-3xl font-bold tracking-tight">How it stays simple</h2>
         <div className="mt-6 grid gap-8 md:grid-cols-3">
           {PROMISES.map((promise) => (
-            <div key={promise.title} className="border-t-4 border-marigold pt-4">
+            <div key={promise.title} className="border-t-4 border-brass pt-4">
               <h3 className="font-heading text-xl font-semibold">{promise.title}</h3>
               <p className="mt-2 leading-relaxed text-muted-foreground">{promise.body}</p>
             </div>

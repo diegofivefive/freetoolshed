@@ -315,7 +315,7 @@ export function OcrScanner() {
                     <span
                       className={cn(
                         "size-1.5 rounded-full",
-                        item.status === "done" && "bg-emerald-500",
+                        item.status === "done" && "bg-success",
                         item.status === "error" && "bg-pink-500",
                         item.status === "reading" && "animate-pulse bg-brand",
                         (item.status === "waiting" || item.status === "idle") && "bg-muted-foreground/40",

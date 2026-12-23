@@ -117,7 +117,7 @@ export function TrimTimeline({
           )}
           {mode === "remove" && shade(range.start, range.end, "border-y-2 border-pink-500 bg-background/75")}
           {visibleKeys.length <= 150 &&
-            visibleKeys.map((t) => <span key={t} className="pointer-events-none absolute bottom-0 h-2 w-px bg-marigold" style={{ left: left(t) }} />)}
+            visibleKeys.map((t) => <span key={t} className="pointer-events-none absolute bottom-0 h-2 w-px bg-brass" style={{ left: left(t) }} />)}
 
           {mode === "split"
             ? markers.map(

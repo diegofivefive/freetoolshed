@@ -129,7 +129,7 @@ export function FileUpload({
         {children ?? (
           <>
             {!compact && (
-              <span className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-marigold text-marigold-foreground">
+              <span className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-brass text-brass-foreground">
                 <FolderOpen className="size-7" aria-hidden="true" />
               </span>
             )}

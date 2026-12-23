@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Gabarito, Geist, Geist_Mono } from "next/font/google";
+import { Besley, Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteNav } from "@/components/layout/site-nav";
@@ -12,8 +12,8 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const gabarito = Gabarito({
-  variable: "--font-gabarito",
+const besley = Besley({
+  variable: "--font-besley",
   subsets: ["latin"],
 });
 
@@ -62,7 +62,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${gabarito.variable} h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} ${besley.variable} h-full`}
     >
       <head>
         {/*
@@ -89,7 +89,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col antialiased">
         <a
           href="#main"
-          className="sr-only z-[60] rounded-lg bg-marigold px-4 py-2 font-medium text-marigold-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-[60] rounded-lg bg-brass px-4 py-2 font-medium text-brass-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>

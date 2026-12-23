@@ -54,12 +54,12 @@ export const MAX_ROWS = 20;
 /** CSS variables, so curves follow the light or dark theme. */
 export const CURVE_COLORS = [
   { name: "Blue", token: "--chart-1" },
-  { name: "Pink", token: "--chart-5" },
-  { name: "Teal", token: "--chart-3" },
-  { name: "Yellow", token: "--chart-2" },
-  { name: "Purple", token: "--chart-4" },
-  { name: "Green", token: "--cat-text" },
-  { name: "Brown", token: "--cat-calculator" },
+  { name: "Copper", token: "--chart-5" },
+  { name: "Oxblood", token: "--chart-3" },
+  { name: "Brass", token: "--chart-2" },
+  { name: "Plum", token: "--chart-4" },
+  { name: "Slate", token: "--cat-text" },
+  { name: "Walnut", token: "--cat-business" },
   { name: "Grey", token: "--muted-foreground" },
 ] as const;
 
