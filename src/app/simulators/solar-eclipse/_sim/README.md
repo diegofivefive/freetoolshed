@@ -15,7 +15,9 @@ in the repo's CLAUDE.md for how simulators are organized and built.
 | `src/gl.js` | WebGL2 sky, Sun, Moon, corona and camera exposure (`GL`) |
 | `src/sky.js` | Turns a place and time into a scene for `GL` (`SKY`) |
 | `src/globe.js` | Map globe with the path (`GLOBE`) |
-| `src/app.js` | Time, timeline, the Watch, Photograph and Plan views |
+| `src/space.js` | Earth from space with the shadow, and the side view of the cone (`SPACE`) |
+| `src/lab.js` | The seven experiments: words and demos (`LAB`) |
+| `src/app.js` | Time, timeline, panels and the five views |
 | `engine.test.ts` | Vitest tests against published values |
 
 Rules that are easy to break:

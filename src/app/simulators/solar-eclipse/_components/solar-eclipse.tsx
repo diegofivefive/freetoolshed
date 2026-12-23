@@ -46,6 +46,21 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     ],
   },
   {
+    title: "See it from space",
+    content:
+      "From space shows the Moon's shadow crossing Earth. Its timeline covers the shadow's whole trip, in Universal Time.",
+    steps: [
+      "Above Earth follows the shadow. Drag to look elsewhere, and use + and - to zoom.",
+      "From the Moon looks back at a full Earth with the shadow on it.",
+      "Side view draws the shadow cone to scale. Move the Moon nearer or farther to turn a total eclipse into a ring.",
+    ],
+  },
+  {
+    title: "Try the experiments",
+    content:
+      "Experiments has seven things to do on the day, from a kitchen colander to a diffraction grating. Each has a demo, a gear list and steps. The demos follow the timeline, so drag it to see how they change.",
+  },
+  {
     title: "Stay safe",
     content:
       "The two labels in the corner say when eclipse glasses and the camera filter must be on. Glasses come off only while the Moon completely covers the Sun, and never for a partial or annular eclipse. Never look through a camera, binoculars or a telescope while wearing eclipse glasses. The filter goes on the front of the lens.",

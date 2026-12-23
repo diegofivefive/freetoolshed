@@ -72,5 +72,5 @@ var GLOBE = (function () {
     dotAt(place, place.name.split(",")[0], true);
     places.forEach(function (z) { if (z[0] !== place.name) dotAt({ lat: z[1], lon: z[2] }, z[0].split(",")[0].replace(" (partial)", ""), false); });
   }
-  return { init: init, draw: draw, zoom: zoom, lookAt: lookAt, pathOf: pathOf };
+  return { init: init, draw: draw, zoom: zoom, lookAt: lookAt, pathOf: pathOf, decode: decode };
 })();

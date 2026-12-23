@@ -12,7 +12,9 @@
   <header class="bar">
     <div class="tabs" role="group" aria-label="View">
       <button type="button" data-mode="watch">Watch</button>
-      <button type="button" data-mode="photo">Photograph</button>
+      <button type="button" data-mode="space"><span class="wide">From space</span><span class="slim">Space</span></button>
+      <button type="button" data-mode="photo"><span class="wide">Photograph</span><span class="slim">Photo</span></button>
+      <button type="button" data-mode="lab">Experiments</button>
       <button type="button" data-mode="plan">Plan</button>
     </div>
     <div class="tabs level" role="group" aria-label="Explanation level">
@@ -29,6 +31,8 @@
   <section class="stage" id="stage" aria-label="Simulated view">
     <canvas id="view" tabindex="0" role="img" aria-label="Simulated sky"></canvas>
     <canvas id="globe" tabindex="0" role="img" aria-label="Globe with the eclipse path. Select a point to stand there." hidden></canvas>
+    <canvas id="space" tabindex="0" role="img" aria-label="Earth from space with the Moon's shadow" hidden></canvas>
+    <canvas id="flat" role="img" aria-label="Demonstration" hidden></canvas>
     <div id="labels" aria-hidden="true"></div>
     <div id="noGl" class="nogl" hidden>This browser can't draw the sky (it needs WebGL 2). Times, calculators and planning still work.</div>
     <div class="clock" id="clock"><span id="clockTime"></span><span id="clockSub"></span></div>
@@ -53,6 +57,8 @@
   <aside class="panel" id="panel" aria-label="Explanations and controls">
     <div id="paneWatch"></div>
     <div id="panePhoto" hidden></div>
+    <div id="paneSpace" hidden></div>
+    <div id="paneLab" hidden></div>
     <div id="panePlan" hidden></div>
   </aside>
 </div>
@@ -64,6 +70,8 @@
 <script src="gl.js"></script>
 <script src="sky.js"></script>
 <script src="globe.js"></script>
+<script src="space.js"></script>
+<script src="lab.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

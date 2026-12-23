@@ -2,9 +2,9 @@
 "use strict";
 (function () {
   var $ = function (id) { return document.getElementById(id); }, D = Math.PI / 180, clamp = ENGINE.clamp;
-  var S = { ecl: ECLIPSES.list[0], place: null, loc: null, t: 0, mode: "watch", level: "plain", playing: false, look: { az: 0, alt: 0 }, fov: 0, dirty: true, cmp: null, custom: null };
+  var S = { ecl: ECLIPSES.list[0], place: null, loc: null, t: 0, mode: "watch", level: "plain", playing: false, look: { az: 0, alt: 0 }, fov: 0, dirty: true, cmp: null, custom: null, cam: "above", follow: true, dist: 0, exp: "pinhole" };
   var CAM = { sensor: "ff", focal: 400, f: 8, iso: 400, t: 1 / 30, filter: "none", mount: "fixed", wide: false, portrait: false, dx: 0, dy: 0, merged: false, setup: "tele", gap: 5 };
-  var hasGl = GL.init($("view")), quality = 1, tnodes = [], scene = null, camNow = null, stageId = "";
+  var hasGl = GL.init($("view")), hasSpace = SPACE.init($("space"), function (moved) { if (moved) { S.follow = false; var f = $("sFollow"); if (f) f.checked = false; } S.dirty = true; }), quality = 1, tnodes = [], scene = null, camNow = null, stageId = "";
   var FNUMS = [1.4, 1.8, 2, 2.8, 4, 5.6, 6.3, 8, 11, 16, 22], ISOS = [50, 100, 200, 400, 800, 1600, 3200, 6400];
 
   try { var sv = JSON.parse(localStorage.getItem("eclipse-sim") || "{}"); if (sv.level === "tech") S.level = "tech"; } catch (x) { /* private mode */ }
@@ -26,8 +26,16 @@
   function pct(x) { var v = x * 100; return v >= 99 && v < 100 ? (Math.floor(v * 10) / 10) + "%" : Math.round(v) + "%"; }
   function central() { return S.loc.kind === "total" || S.loc.kind === "annular"; }
 
+  // In the space view the timeline covers the shadow's whole trip across Earth.
+  var trips = {};
+  function trip() {
+    var e = S.ecl; if (trips[e.id]) return trips[e.id];
+    var P = GLOBE.pathOf(e), hit = [], n; for (n = -4; n <= 4; n += 1 / 60) { var f = SPACE.frame(e, n); if (Math.hypot(f.ax, f.ay) < 1 + f.l1) hit.push(n); }
+    return (trips[e.id] = { a: P[0].t, b: P[P.length - 1].t, p1: hit[0], p2: hit[hit.length - 1] });
+  }
   function buildTime() {
     var L = S.loc, m = 1 / 60;
+    if (S.mode === "space") { var T = trip(); tnodes = [[T.p1 - 0.05, 0], [T.p2 + 0.05, 1]]; return; }
     if (L.kind === "none") { tnodes = [[-1.5, 0], [1.5, 1]]; return; }
     if (central()) { var e = Math.min(3 * m, (L.c2 - L.c1) / 3); tnodes = [[L.c1 - 0.12, 0], [L.c1, 0.04], [L.c2 - e, 0.3], [L.c2 - 20 / 3600, 0.39], [L.c2 + 8 / 3600, 0.45], [L.c3 - 8 / 3600, 0.55], [L.c3 + 20 / 3600, 0.61], [L.c3 + e, 0.7], [L.c4, 0.96], [L.c4 + 0.12, 1]]; if (L.c3 - L.c2 < 40 / 3600) { tnodes.splice(4, 2, [L.max, 0.5]); } }
     else tnodes = [[L.c1 - 0.12, 0], [L.c1, 0.04], [L.max, 0.5], [L.c4, 0.96], [L.c4 + 0.12, 1]];
@@ -37,7 +45,7 @@
 
   function setTime(t) { S.t = clamp(t, tnodes[0][0], tnodes[tnodes.length - 1][0]); S.dirty = true; }
   function autoSpeed() {
-    var L = S.loc; if (!central()) return 400;
+    var L = S.loc; if (S.mode === "space") return 600; if (!central()) return 400;
     var d = Math.min(Math.abs(S.t - L.c2), Math.abs(S.t - L.c3)) * 3600;
     return d < 15 ? 2.5 : d < 40 ? 6 : S.t > L.c2 && S.t < L.c3 ? 24 : d < 180 ? 22 : 420;
   }
@@ -120,6 +128,19 @@
     var cam = photoCam(CAM, scene); camNow = cam; camNow.f = PHOTO.fov(s.h, CAM.focal); camNow.hpx = h;
     GL.render(scene, cam, { x: 0, y: 0, w: cv.width, h: cv.height }, photoDev(CAM, scene, cam, cv.width)); $("labels").innerHTML = "";
   }
+  function flatCanvas() { var st = $("stage"), k = Math.min(window.devicePixelRatio || 1, 2), cv = $("flat"); size(cv, st.clientWidth * k, st.clientHeight * k); return { cv: cv, k: k, w: st.clientWidth, h: st.clientHeight }; }
+  function drawSpace() {
+    var st = $("stage"), w = st.clientWidth, h = st.clientHeight; $("labels").innerHTML = "";
+    if (S.cam === "side") { var f = flatCanvas(), g = f.cv.getContext("2d"); g.setTransform(f.k, 0, 0, f.k, 0, 0); SPACE.side(g, f.w, f.h, S.dist || realDist(), sunDist()); return; }
+    if (!hasSpace) return; var cv = $("space"), k = dpr(); size(cv, w * k, h * k);
+    var T = trip(), ax = ENGINE.axis(S.ecl, clamp(S.t, T.a + 0.002, T.b - 0.002)); if (S.follow && ax) SPACE.turn(ax.lat, ax.lon);
+    SPACE.draw(S.ecl, S.t, S.cam, true); var p = SPACE.project(S.place.lat, S.place.lon);
+    if (p && Math.abs(p[0]) < 0.97 && Math.abs(p[1]) < 0.97) $("labels").innerHTML = '<span class="here" style="left:' + ((p[0] + 1) / 2 * w).toFixed(1) + "px;top:" + ((1 - p[1]) / 2 * h).toFixed(1) + 'px">' + esc(S.place.name.split(",")[0].replace(" (partial)", "")) + "</span>";
+  }
+  function sunDist() { return 696000 / Math.sin(SKY.sunRadius(ENGINE.msOf(S.ecl, 0)) * D); }
+  function realDist() { var T = trip(), best = null; for (var i = 0; i <= 10; i++) { var t = T.a + (T.b - T.a) * i / 10, a = ENGINE.axis(S.ecl, t), z = a ? ENGINE.at(S.ecl, t, a.lat, a.lon).zeta : -1; if (!best || z > best[1]) best = [t, z]; } return SPACE.moonDistance(S.ecl, best[0]); }
+  var labCap = "";
+  function drawLab() { $("labels").innerHTML = ""; var f = flatCanvas(); labCap = LAB.draw(S.exp, f.cv, f.k, { scene: scene, loc: S.loc, t: S.t, ecl: S.ecl, place: S.place }); }
   function moment(id) { var L = S.loc; if (id === "c2" && L.kind === "total") return L.c2 - 1.5 / 3600; if (id === "p") return central() ? L.c1 + (L.c2 - L.c1) * 0.62 : L.c1 + (L.max - L.c1) * 0.75; return L.max; }
   function setupOf(d) { return S.loc.kind === "total" ? d.total : d.part; }
   function drawThumbs() {
@@ -135,6 +156,13 @@
   function drawChart() {
     var cv = $("chart"), k = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight, g = cv.getContext("2d"); if (!w) return; size(cv, w * k, h * k); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
     var L = S.loc, y0 = h - 20;
+    if (S.mode === "space") {
+      var T = trip(), nr = w < 520; g.fillStyle = "#2a4459"; g.fillRect(uOf(T.a) * w, 0, (uOf(T.b) - uOf(T.a)) * w, y0); g.beginPath(); g.moveTo(0, y0);
+      for (var j = 0; j <= 160; j++) { var F = SPACE.frame(S.ecl, tAt(j / 160)), q0 = clamp((1 + F.l1 - Math.hypot(F.ax, F.ay)) / (1 + F.l1), 0, 1); g.lineTo(j / 160 * w, y0 - q0 * (y0 - 8)); }
+      g.lineTo(w, y0); g.closePath(); g.fillStyle = "#dcae5c40"; g.fill(); g.strokeStyle = "#dcae5c"; g.lineWidth = 1.5; g.stroke();
+      if (L.kind !== "none") { g.fillStyle = "#ff7650"; g.fillRect(uOf(L.max) * w - 1, 0, 2, y0); }
+      $("ticks").innerHTML = [[T.a, nr ? "Lands" : "Shadow lands"], [T.b, nr ? "Leaves" : "Shadow leaves"]].map(function (q) { return '<span class="mid" style="left:' + (uOf(q[0]) * 100).toFixed(2) + '%">' + q[1] + "</span>"; }).join(""); return;
+    }
     if (central()) { g.fillStyle = L.kind === "total" ? "#2a4459" : "#4a3a1e"; g.fillRect(uOf(L.c2) * w, 0, (uOf(L.c3) - uOf(L.c2)) * w, y0); }
     g.beginPath(); g.moveTo(0, y0);
     for (var i = 0; i <= 240; i++) { var a = ENGINE.at(S.ecl, tAt(i / 240), S.place.lat, S.place.lon), f = a.alt > -0.8 ? ENGINE.uncovered(a.sep, a.k) : 0, v = clamp(1 + Math.log2(Math.max(f, 1e-5)) / 14, 0.03, 1); g.lineTo(i / 240 * w, y0 - v * (y0 - 8)); }
@@ -145,7 +173,7 @@
     if (narrow && central()) tick.splice(1, 2, [L.max, L.kind === "total" ? "Totality" : "Ring", "C2–C3"]);
     $("ticks").innerHTML = tick.map(function (q) { return '<span style="left:' + (uOf(q[0]) * 100).toFixed(2) + '%">' + (S.level === "tech" ? q[2] : q[1]) + "</span>"; }).join("");
   }
-  function drawCursor() { $("track").style.setProperty("--at", (uOf(S.t) * 100).toFixed(3) + "%"); var u = Math.round(uOf(S.t) * 10000), r = $("scrub"); if (document.activeElement !== r || S.playing) r.value = u; r.setAttribute("aria-valuetext", clockAt(S.t, true) + ", " + CONTENT.STAGES[stageOf(S.t)].name); }
+  function drawCursor() { $("track").style.setProperty("--at", (uOf(S.t) * 100).toFixed(3) + "%"); var u = Math.round(uOf(S.t) * 10000), r = $("scrub"); if (document.activeElement !== r || S.playing) r.value = u; r.setAttribute("aria-valuetext", clockAt(S.t, true) + ", " + (S.mode === "space" ? "shadow over Earth" : CONTENT.STAGES[stageOf(S.t)].name)); }
 
   // ---- Panels ------------------------------------------------------------------------------------------
   function summary() {
@@ -170,6 +198,42 @@
     el.innerHTML = r("Magnitude now", a.sep < 1 + a.k ? ((1 + a.k - a.sep) / 2 > a.k ? a.k : (1 + a.k - a.sep) / 2).toFixed(4) : "0") + r("Disc covered", (100 * (1 - scene.unc)).toFixed(2) + "%") + r("Light lost", scene.unc > 0 ? (-Math.log2(scene.unc)).toFixed(1) + " stops" : "All direct light") + r("Moon to Sun diameter", a.k.toFixed(4)) + r("Center separation", (a.sep * scene.sd * 3600).toFixed(0) + "″") + r("Sun altitude, azimuth", scene.alt.toFixed(1) + "°, " + scene.az.toFixed(1) + "°") + r("Sun diameter", (scene.sd * 120).toFixed(2) + "′") + r("Universal Time", dateParts(scene.ms, "UTC", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }));
   }
   function sources() { return '<p class="src">Sources: ' + CONTENT.SOURCES.map(function (s, i) { return '<a target="_blank" rel="noopener" href="' + (s[1] || S.ecl.page) + '">' + (i ? s[0] : "Eclipse Predictions by Fred Espenak, www.EclipseWise.com") + "</a>"; }).join("; ") + ".</p>"; }
+
+  function km(x) { return Math.round(x).toLocaleString("en-US") + " km"; }
+  function spaceFacts() {
+    var e = S.ecl, T = trip(), on = S.t > T.a && S.t < T.b, el = $("sFacts"); if (!el) return; var r = function (a, b) { return "<tr><th>" + a + '</th><td class="n">' + b + "</td></tr>"; };
+    if (S.cam === "side") {
+      var d = S.dist || realDist(), c = SPACE.cone(d, sunDist()); $("sDistOut").textContent = km(d);
+      el.innerHTML = r("What people see", c.total ? "Total eclipse" : "Annular eclipse") + r("Shadow length", km(c.length)) + r("Moon to the ground", km(c.gap)) + r(c.total ? "Full shadow on the ground" : "Ring zone on the ground", Math.round(c.width) + " km wide") + (S.level === "tech" ? r("Moon to Sun diameter", c.k.toFixed(4)) + r("Sun distance", (sunDist() / 1e6).toFixed(1) + " million km") : ""); return;
+    }
+    if (!on) { el.innerHTML = r("Full shadow", "Not on Earth now"); return; }
+    var a = ENGINE.axis(e, S.t), dt = 1 / 240, b = ENGINE.axis(e, Math.min(T.b, S.t + dt)), c0 = ENGINE.axis(e, Math.max(T.a, S.t - dt)), P = GLOBE.pathOf(e).reduce(function (x, y) { return Math.abs(y.t - S.t) < Math.abs(x.t - S.t) ? y : x; }), l = ENGINE.local(e, a.lat, a.lon), sp = 0;
+    if (b && c0) { var v1 = Math.acos(clamp(Math.sin(b.lat * D) * Math.sin(c0.lat * D) + Math.cos(b.lat * D) * Math.cos(c0.lat * D) * Math.cos((b.lon - c0.lon) * D), -1, 1)) * 6371 / (Math.min(T.b, S.t + dt) - Math.max(T.a, S.t - dt)); sp = v1; }
+    el.innerHTML = r("Shadow speed over the ground", Math.round(sp / 10) * 10 >= 10000 ? "Over 10,000 km/h" : (Math.round(sp / 10) * 10).toLocaleString("en-US") + " km/h") + r("Path width here", Math.round(P.l.km + P.r.km) + " km") + r((e.kind === "total" ? "Totality" : "Ring") + " at the center", span(l.dur)) + r("Sun height there", Math.round(ENGINE.at(e, S.t, a.lat, a.lon).alt) + "°") + (S.level === "tech" ? r("Center of the shadow", Math.abs(a.lat).toFixed(2) + "°" + (a.lat < 0 ? "S" : "N") + " " + Math.abs(a.lon).toFixed(2) + "°" + (a.lon < 0 ? "W" : "E")) : "");
+  }
+  var SPACE_TEXT = {
+    above: ["The shadow crosses Earth", "The wide gray smudge is where the Sun is partly covered. The small black spot in it is the full shadow, and only people under that spot see totality. It races east because the Moon moves faster than the ground turns.", "The penumbra is about 7,000 km across, the umbra at most a few hundred. Near sunrise and sunset the umbra strikes at a slant, so it stretches out and its ground speed soars."],
+    moon: ["Looking back from the Moon", "This is Earth as you'd see it standing on the Moon during the eclipse. You see no eclipse of the Sun from there, just a full Earth with a dark smudge crossing it.", "The view is along the shadow axis, so the Sun is directly behind you and Earth is full. Earth spans about 2° from here, nearly four times the Moon's width in our sky."],
+    side: ["Why the shadow is so small", "The Moon's full shadow is a cone that comes to a point close to Earth's distance. When the Moon is near, the tip reaches the ground and the eclipse is total. When it is far, the tip falls short and you see a ring. Move the Moon and watch it change.", "Umbra length is the Moon to Sun distance × Moon radius ÷ (Sun radius − Moon radius), about 374,000 km on average. The Moon's distance runs from about 356,400 to 406,700 km, so both outcomes occur. Figures are for a shadow falling straight down."]
+  };
+  function paneSpace() {
+    var x = SPACE_TEXT[S.cam], T = trip(), tech = S.level === "tech", side = S.cam === "side", d = S.dist || realDist(), body = x[tech ? 2 : 1]; if (S.ecl.kind === "annular" && !side) body = body.replace("The small black spot in it is the full shadow, and only people under that spot see totality.", "The darkest patch in it is where people see the ring.").replace("the umbra at most a few hundred. Near sunrise and sunset the umbra strikes", "the antumbra a few hundred. Near sunrise and sunset it strikes");
+    $("paneSpace").innerHTML = '<div class="seg" role="group" aria-label="Camera">' + [["above", "Above Earth"], ["moon", "From the Moon"], ["side", "Side view"]].map(function (c) { return '<button type="button" data-cam="' + c[0] + '" aria-pressed="' + (c[0] === S.cam) + '">' + c[1] + "</button>"; }).join("") + "</div><h2>" + x[0] + '</h2><p class="body">' + body + "</p>" +
+      (side ? '<label class="field"><span>Earth to Moon distance <output id="sDistOut"></output></span><input type="range" id="sDist" min="356400" max="406700" step="100" value="' + Math.round(d) + '"></label><div class="jumps"><button type="button" data-dist="356400">Closest</button><button type="button" data-dist="0">' + S.ecl.name + '</button><button type="button" data-dist="406700">Farthest</button></div>' :
+        (S.cam === "above" ? '<label class="sw"><input type="checkbox" id="sFollow"' + (S.follow ? " checked" : "") + "><span>Follow the shadow</span></label>" : "") + '<div class="jumps" role="group" aria-label="Jump to a moment">' + [["Shadow lands", T.a + 0.01], ["Halfway", (T.a + T.b) / 2]].concat(S.loc.kind === "none" ? [] : [["Over " + esc(S.place.name.split(",")[0].replace(" (partial)", "")), S.loc.max]], [["Shadow leaves", T.b - 0.01]]).map(function (j) { return '<button type="button" data-time="' + j[1] + '">' + j[0] + "</button>"; }).join("") + "</div>") +
+      '<table class="nums"><tbody id="sFacts"></tbody></table>' + (side ? "" : '<p class="note">The brass lines are the center and edges of the path. The shadow is calculated. Clouds and ground colors are illustrative.</p>') + sources();
+    spaceFacts();
+  }
+  function labMoment(id) {
+    var L = S.loc, s = 1 / 3600, c = central(), k = LAB.byId(id).jump; if (L.kind === "none") return S.t; if (!c) return k === "after" ? L.max + 0.25 : L.c1 + (L.max - L.c1) * 0.9;
+    return { deep: L.c1 + (L.c2 - L.c1) * 0.72, thin: L.c2 - 150 * s, total: L.max, after: L.c3 + 0.2, last: L.c2 - 30 * s, flash: L.kind === "total" ? L.c2 + 1 * s : L.max }[k];
+  }
+  function paneLab() {
+    var x = LAB.byId(S.exp), tech = S.level === "tech", need = { colors: 1, bands: 1, flash: 1 }[x.id] && S.loc.kind !== "total";
+    $("paneLab").innerHTML = '<div class="picks" role="group" aria-label="Experiment">' + LAB.LIST.map(function (e) { return '<button type="button" data-exp="' + e.id + '" aria-pressed="' + (e.id === x.id) + '">' + e.name + "<small>" + e.level + "</small></button>"; }).join("") + "</div><h2>" + x.name + '</h2><p class="body">' + (tech ? x.t : x.p) + "</p>" + (need ? '<p class="msg">This one needs totality, and there is none from this place.</p>' : "") + LAB.controls(x.id) +
+      "<h3>What you need</h3><ul class='plain'>" + x.gear.map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ul><p class='note'><b>When</b> " + x.when + ".</p><h3>How to do it</h3><ol class='plain'>" + x.steps.map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ol>" + (x.warn ? '<p class="msg bad"><b>Safety</b> ' + x.warn + "</p>" : "") +
+      '<p class="src">Source: ' + [x.src, x.src2].filter(Boolean).map(function (s) { return '<a target="_blank" rel="noopener" href="' + s[1] + '">' + s[0] + "</a>"; }).join("; ") + ".</p>" + (x.id === "radio" ? '<p class="note">Einstein\'s light bending, measured at the 1919 eclipse, is left out on purpose. Shifts that small are beyond nearly all visitors\' gear.</p>' : "");
+  }
 
   var WORD = { blown: "Burned out", bright: "Too bright", good: "Good", dim: "Too dark", dark: "Black" };
   function panePhoto() {
@@ -265,52 +329,59 @@
   // ---- Refresh -----------------------------------------------------------------------------------------
   function overlay() {
     var L = S.loc, m = S.mode; $("clockTime").textContent = clockAt(S.t, true); var sub = zoneName();
-    if (L.kind !== "none" && m !== "plan") { var n = central2(L) ? (S.t < L.c2 ? [L.c2, L.kind === "total" ? "to totality" : "to the ring"] : S.t < L.c3 ? [L.c3, L.kind === "total" ? "of totality left" : "of ring left"] : null) : S.t < L.max ? [L.max, "to the deepest point"] : null; if (n) sub = span((n[0] - S.t) * 3600) + " " + n[1]; }
+    if (m === "space") { $("clockTime").textContent = dateParts(scene.ms, "UTC", { hour: "numeric", minute: "2-digit", hour12: false }); sub = "Universal Time"; }
+    if (L.kind !== "none" && m !== "plan" && m !== "space") { var n = central2(L) ? (S.t < L.c2 ? [L.c2, L.kind === "total" ? "to totality" : "to the ring"] : S.t < L.c3 ? [L.c3, L.kind === "total" ? "of totality left" : "of ring left"] : null) : S.t < L.max ? [L.max, "to the deepest point"] : null; if (n) sub = span((n[0] - S.t) * 3600) + " " + n[1]; }
     $("clockSub").textContent = sub;
     var up = scene.alt > -0.4 && L.kind !== "none", cues = "";
-    if (up && m !== "plan") cues = '<span class="cue ' + (eyeOk() ? "ok" : "stop") + '"><b>Eyes</b> ' + (eyeOk() ? "Glasses off<i>, only until the first bead</i>" : "Eclipse glasses on") + '</span><span class="cue ' + (filterOff() ? "ok" : "stop") + '"><b>Camera</b> ' + (filterOff() ? "Filter off" : "Filter on") + "</span>";
+    if (up && m !== "plan" && m !== "space") cues = '<span class="cue ' + (eyeOk() ? "ok" : "stop") + '"><b>Eyes</b> ' + (eyeOk() ? "Glasses off<i>, only until the first bead</i>" : "Eclipse glasses on") + '</span><span class="cue ' + (filterOff() ? "ok" : "stop") + '"><b>Camera</b> ' + (filterOff() ? "Filter off" : "Filter on") + "</span>";
     if ($("cues").innerHTML !== cues) $("cues").innerHTML = cues;
-    var cap = ""; if (m === "watch") cap = CONTENT.STAGES[stageOf(S.t)].name; if (m === "photo") cap = CAM.focal + " mm, f/" + CAM.f + ", " + PHOTO.fmtShutter(CAM.t) + ", ISO " + CAM.iso + (CAM.filter === "none" ? "" : ", filter on") + (CAM.merged ? ", merged bracket" : ""); $("caption").textContent = cap;
+    var cap = ""; if (m === "watch") cap = CONTENT.STAGES[stageOf(S.t)].name; if (m === "photo") cap = CAM.focal + " mm, f/" + CAM.f + ", " + PHOTO.fmtShutter(CAM.t) + ", ISO " + CAM.iso + (CAM.filter === "none" ? "" : ", filter on") + (CAM.merged ? ", merged bracket" : ""); if (m === "lab") cap = labCap; $("caption").textContent = cap; $("clock").hidden = m === "space" && S.cam === "side";
   }
   function refresh() {
     scene = SKY.scene(S.ecl, S.place, S.t); var m = S.mode;
     if (m === "plan") { GLOBE.draw(S.ecl, S.t, S.place, S.ecl.places); $("labels").innerHTML = ""; }
+    else if (m === "space") { drawSpace(); if (!S.playing || Math.random() < 0.15) spaceFacts(); } else if (m === "lab") drawLab();
     else if (hasGl) { if (m === "watch") drawWatch(); else drawPhoto(); }
     overlay(); drawCursor();
     if (m === "watch") { if (stageOf(S.t) !== stageId) paneWatch(); else if (S.level === "tech") nums(); }
     if (m === "photo" && (!S.playing || Math.random() < 0.12)) photoInfo();
   }
-  var VIEW = { watch: [["zin", "+", "Zoom in"], ["zout", "−", "Zoom out"], ["sun", "Sun", "Close up of the Sun"], ["whole", "Whole sky", "Whole sky"]], photo: [["center", "Center Sun", "Center the Sun"], ["scene", "Show horizon", "Include the horizon"]], plan: [["gin", "+", "Zoom in"], ["gout", "−", "Zoom out"]] };
+  var VIEW = { watch: [["zin", "+", "Zoom in"], ["zout", "−", "Zoom out"], ["sun", "Sun", "Close up of the Sun"], ["whole", "Whole sky", "Whole sky"]], photo: [["center", "Center Sun", "Center the Sun"], ["scene", "Show horizon", "Include the horizon"]], space: [["sin", "+", "Zoom in"], ["sout", "−", "Zoom out"]], lab: [], plan: [["gin", "+", "Zoom in"], ["gout", "−", "Zoom out"]] };
   function setMode(m) {
-    S.mode = m; document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === m); });
-    $("app").dataset.mode = m; $("paneWatch").hidden = m !== "watch"; $("panePhoto").hidden = m !== "photo"; $("panePlan").hidden = m !== "plan"; $("view").hidden = m === "plan"; $("globe").hidden = m !== "plan"; $("loupe").style.display = "none"; $("noGl").hidden = hasGl || m === "plan";
+    var was = S.mode; S.mode = m; if ((was === "space") !== (m === "space") && S.loc) { play(false); buildTime(); if (m === "space" && (S.t <= tnodes[0][0] || S.loc.kind === "none")) S.t = (trip().a + trip().b) / 2; setTime(S.t); drawChart(); } if (m !== was && m === "lab" && S.loc) setTime(labMoment(S.exp));
+    document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === m); });
+    $("app").dataset.mode = m; $("paneWatch").hidden = m !== "watch"; $("panePhoto").hidden = m !== "photo"; $("panePlan").hidden = m !== "plan"; ["Space", "Lab"].forEach(function (n) { $("pane" + n).hidden = m !== n.toLowerCase(); }); $("view").hidden = m !== "watch" && m !== "photo"; showCanvas(); $("globe").hidden = m !== "plan"; $("loupe").style.display = "none"; 
     $("viewctl").innerHTML = VIEW[m].map(function (v) { return '<button type="button" data-v="' + v[0] + '" aria-label="' + v[2] + '">' + v[1] + "</button>"; }).join("");
     if (m === "photo" && S.loc.kind !== "none" && !S.seenPhoto) { S.seenPhoto = true; applySetup(CAM.setup || "tele"); }
     panes(); S.dirty = true; $("panel").scrollTop = 0;
   }
-  function panes() { scene = SKY.scene(S.ecl, S.place, S.t); if (S.mode === "watch") paneWatch(); if (S.mode === "photo") panePhoto(); if (S.mode === "plan") panePlan(); }
+  function showCanvas() { var m = S.mode, side = S.cam === "side"; $("space").hidden = m !== "space" || side; $("flat").hidden = !(m === "lab" || m === "space" && side); $("noGl").hidden = !((m === "watch" || m === "photo") && !hasGl || m === "space" && !side && !hasSpace); $("viewctl").hidden = m === "space" && S.cam !== "above"; }
+  function panes() { scene = SKY.scene(S.ecl, S.place, S.t); if (S.mode === "watch") paneWatch(); if (S.mode === "photo") panePhoto(); if (S.mode === "plan") panePlan(); if (S.mode === "space") paneSpace(); if (S.mode === "lab") paneLab(); }
   function setLevel(l) { S.level = l; document.querySelectorAll("[data-level]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.level === l); }); try { localStorage.setItem("eclipse-sim", JSON.stringify({ level: l })); } catch (x) { /* private mode */ } if (S.place) { panes(); drawChart(); S.dirty = true; } }
   function fillPlaces() { $("place").innerHTML = S.ecl.places.map(function (p, i) { return opt(i, p[0], S.place && p[0] === S.place.name); }).join("") + (S.custom ? opt("custom", S.custom.name, S.place === S.custom) : "") + opt("map", "Pick on the map…"); }
   function setPlace(p, keepT) {
     var u = S.loc ? uOf(S.t) : null, sameKind = S.loc && S.loc.kind; S.place = p; S.loc = ENGINE.local(S.ecl, p.lat, p.lon); buildTime(); fillPlaces();
     S.look = { az: 0, alt: 0 }; S.fov = 0; CAM.dx = CAM.dy = 0;
-    S.t = keepT && u !== null && sameKind === S.loc.kind ? tAt(u) : S.loc.kind === "none" ? 0 : S.loc.kind === "partial" ? S.loc.max : central() ? S.loc.max : 0; stageId = "";
+    S.t = keepT && u !== null && sameKind === S.loc.kind ? tAt(u) : S.loc.kind === "none" ? 0 : S.loc.kind === "partial" ? S.loc.max : central() ? S.loc.max : 0; stageId = ""; if (S.mode === "space") S.t = S.loc.kind === "none" ? (trip().a + trip().b) / 2 : S.loc.max; if (S.mode === "lab") S.t = labMoment(S.exp); setTime(S.t);
     if (S.mode === "photo" && S.loc.kind !== "none") applySetup(CAM.setup || "tele"); panes(); drawChart(); S.dirty = true;
   }
-  function setEclipse(id) { S.ecl = ECLIPSES.byId(id); S.custom = null; var p = S.ecl.places[0]; S.loc = null; var g = S.ecl.check; GLOBE.lookAt(g.lat, g.lon, 1.5); setPlace({ name: p[0], lat: p[1], lon: p[2], tz: p[3] }); }
+  function setEclipse(id) { S.ecl = ECLIPSES.byId(id); S.custom = null; S.dist = 0; var p = S.ecl.places[0]; S.loc = null; var g = S.ecl.check; GLOBE.lookAt(g.lat, g.lon, 1.5); setPlace({ name: p[0], lat: p[1], lon: p[2], tz: p[3] }); }
   function pick(lat, lon, tz) { S.custom = { name: Math.abs(lat).toFixed(2) + "°" + (lat < 0 ? "S" : "N") + " " + Math.abs(lon).toFixed(2) + "°" + (lon < 0 ? "W" : "E"), lat: lat, lon: lon, tz: tz === undefined ? Math.round(lon / 15) : tz }; setPlace(S.custom, true); }
   function applySetup(id) { var d = CONTENT.SETUPS.find(function (x) { return x.id === id; }); Object.assign(CAM, { wide: false, portrait: false, dx: 0, dy: 0, merged: false }, setupOf(d), { mount: d.mount, setup: id }); setTime(moment(CAM.when)); syncCam(); }
 
   // ---- Events ------------------------------------------------------------------------------------------
   document.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; var d = b.dataset;
-    if (d.mode) setMode(d.mode); else if (d.level) setLevel(d.level); else if (d.jump) { play(false); setTime(jumps()[+d.jump][1]); }
+    if (d.cam) { S.cam = d.cam; if (d.cam === "side") play(false); showCanvas(); paneSpace(); S.dirty = true; $("panel").querySelector('[data-cam="' + d.cam + '"]').focus(); }
+    else if (d.time) { play(false); setTime(+d.time); } else if (d.dist) { S.dist = +d.dist; $("sDist").value = Math.round(S.dist || realDist()); S.dirty = true; }
+    else if (d.exp) { play(false); S.exp = d.exp; setTime(labMoment(d.exp)); paneLab(); $("panel").querySelector('[data-exp="' + d.exp + '"]').focus({ preventScroll: true }); if (window.innerWidth < 768) $("stage").scrollIntoView({ behavior: "smooth", block: "start" }); } else if (d.labdo) { LAB.act(d.labdo); S.dirty = true; }
+    else if (d.mode) setMode(d.mode); else if (d.level) setLevel(d.level); else if (d.jump) { play(false); setTime(jumps()[+d.jump][1]); }
     else if (d.setup) { play(false); applySetup(d.setup); if (window.innerWidth < 768) $("stage").scrollIntoView({ behavior: "smooth", block: "start" }); } else if (d.expose) { CAM.t = PHOTO.nearest(PHOTO.shutter(+d.expose, CAM.f, CAM.iso)); syncCam(); S.dirty = true; }
     else if (b.id === "play") play(!S.playing); else if (b.id === "doPrint") window.print();
     else if (b.id === "doCopy") copy(b);
     else if (d.v) { var f = camNow ? camNow.f : 60;
       if (d.v === "zin") S.fov = Math.max(0.6, f / 1.5); if (d.v === "zout") S.fov = Math.min(150, f * 1.5); if (d.v === "sun") { S.fov = filterOff() ? 3.2 : 0.9; S.look = { az: 0, alt: 0 }; } if (d.v === "whole") { S.fov = 0; S.look = { az: 0, alt: 0 }; }
-      if (d.v === "center") { CAM.wide = false; CAM.dx = CAM.dy = 0; } if (d.v === "scene") { CAM.wide = true; CAM.dx = CAM.dy = 0; } if (d.v === "gin") GLOBE.zoom(1.5); if (d.v === "gout") GLOBE.zoom(1 / 1.5); if (S.mode === "photo") photoInfo(); S.dirty = true; }
+      if (d.v === "center") { CAM.wide = false; CAM.dx = CAM.dy = 0; } if (d.v === "scene") { CAM.wide = true; CAM.dx = CAM.dy = 0; } if (d.v === "sin") SPACE.cam.dist = Math.max(1.35, 1 + (SPACE.cam.dist - 1) / 1.35); if (d.v === "sout") SPACE.cam.dist = Math.min(7, 1 + (SPACE.cam.dist - 1) * 1.35); if (d.v === "gin") GLOBE.zoom(1.5); if (d.v === "gout") GLOBE.zoom(1 / 1.5); if (S.mode === "photo") photoInfo(); S.dirty = true; }
   });
   function copy(b) { var txt = $("sheet").querySelector(".sheethead").textContent + "\n\n" + shots().map(function (r) { return clockAt(r[0], true) + "  " + r[1]; }).join("\n"), ok = function (w) { b.textContent = w; setTimeout(function () { b.textContent = "Copy as text"; }, 2000); }; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { ok("Copied"); }, function () { ok("Copying was blocked"); }); else ok("Copying isn't supported"); }
   document.addEventListener("change", function (e) {
@@ -319,10 +390,12 @@
     else if (id === "pCmp") { S.cmp = v; panePlan(); }
     else if (id === "pLat" || id === "pLon") { var la = clamp(+$("pLat").value || 0, -90, 90), lo = clamp(+$("pLon").value || 0, -180, 180); pick(la, lo); GLOBE.lookAt(la, lo); }
     else if (id === "pTz") { var z = isNaN(+v) ? v : +v; S.place.tz = z; panePlan(); S.dirty = true; }
+    else if (id === "sFollow") { S.follow = e.target.checked; S.dirty = true; } else if (e.target.dataset.lab && e.target.type !== "range") { LAB.set(e.target.dataset.lab, e.target.type === "checkbox" ? e.target.checked : isNaN(+v) ? v : +v); S.dirty = true; }
     else if (id === "cGap") { CAM.gap = +v; photoInfo(); }
     else if (/^c[A-Z]/.test(id) && id !== "cFocal") { if (id === "cSensor") CAM.sensor = v; if (id === "cMount") CAM.mount = v; if (id === "cF") CAM.f = +v; if (id === "cIso") CAM.iso = +v; if (id === "cT") CAM.t = +v; if (id === "cFilter") CAM.filter = v; if (id === "cPortrait") CAM.portrait = e.target.checked; if (id === "cMerged") CAM.merged = e.target.checked; photoInfo(); S.dirty = true; }
   });
-  document.addEventListener("input", function (e) { if (e.target.id === "scrub") { play(false); setTime(tAt(e.target.value / 10000)); } if (e.target.id === "cFocal") { CAM.focal = focalOf(+e.target.value); photoInfo(); S.dirty = true; } });
+  document.addEventListener("input", function (e) { if (e.target.id === "scrub") { play(false); setTime(tAt(e.target.value / 10000)); } if (e.target.id === "sDist") { S.dist = +e.target.value; S.dirty = true; } if (e.target.dataset.lab && e.target.type === "range") { LAB.set(e.target.dataset.lab, +e.target.value); e.target.parentNode.querySelector("output").textContent = e.target.value + " " + e.target.dataset.unit; S.dirty = true; }
+    if (e.target.id === "cFocal") { CAM.focal = focalOf(+e.target.value); photoInfo(); S.dirty = true; } });
   document.addEventListener("keydown", function (e) { if (e.key === " " && !/INPUT|SELECT|BUTTON|SUMMARY|A/.test(e.target.tagName)) { e.preventDefault(); play(!S.playing); } });
   var dr = null, vw = $("view");
   vw.addEventListener("pointerdown", function (e) { dr = { x: e.clientX, y: e.clientY, a: S.look.az, b: S.look.alt, dx: CAM.dx, dy: CAM.dy }; vw.setPointerCapture(e.pointerId); });
@@ -334,10 +407,11 @@
   vw.addEventListener("keydown", function (e) { var m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!m || !camNow) return; e.preventDefault(); var k = camNow.f * 0.06; if (S.mode === "photo") { CAM.dx += m[0] * k; CAM.dy += m[1] * k; } else { S.look.az += m[0] * k; S.look.alt += m[1] * k; } S.dirty = true; });
   function play(on) { if (on && uOf(S.t) > 0.995) S.t = tnodes[0][0]; S.playing = on; $("play").classList.toggle("on", on); $("play").setAttribute("aria-label", on ? "Pause" : "Play"); if (!on) S.dirty = true; }
 
-  var lastMs = 0, slow = 0;
+  var lastMs = 0, slow = 0, still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function frame(ms) {
     var dt = Math.min(0.1, (ms - lastMs) / 1000); lastMs = ms;
     if (S.playing) { var sp = $("speed").value; setTime(S.t + dt * (sp === "auto" ? autoSpeed() : +sp) / 3600); if (uOf(S.t) >= 1) play(false); slow = dt > 0.045 ? slow + 1 : Math.max(0, slow - 1); if (slow > 25 && quality > 0.5) { quality *= 0.8; slow = 0; } }
+    if (S.mode === "lab" && S.exp === "bands" && !still) S.dirty = true;
     if (S.dirty) { S.dirty = false; refresh(); }
     requestAnimationFrame(frame);
   }

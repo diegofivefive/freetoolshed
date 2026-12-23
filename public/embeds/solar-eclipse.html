@@ -54,6 +54,13 @@ p { margin: 0; }
 .jumps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
 .jumps button { border: 1px solid var(--line); background: var(--raise); border-radius: 5px; padding: 7px 11px; font-size: 13.5px; }
 .jumps button:hover { border-color: var(--steel); }
+.seg { display: grid; grid-template-columns: repeat(3, auto); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: none; padding: 9px 6px; font-size: 14px; color: var(--dim); white-space: nowrap; } .seg button[aria-pressed="true"] { background: var(--steel-deep); color: var(--text); } .seg button:focus-visible { outline-offset: -2px; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.picks button { border: 1px solid var(--line); background: var(--raise); border-radius: 6px; padding: 8px 10px; text-align: left; font-size: 14px; line-height: 1.3; } .picks small { display: block; font-size: 12.5px; color: var(--dim); }
+.picks button:hover { border-color: var(--dim); } .picks button[aria-pressed="true"] { border-color: var(--brass); box-shadow: 0 0 0 1px var(--brass); }
+.plain { margin: 0; padding-left: 20px; font-size: 14.5px; } .plain li + li { margin-top: 6px; } .panel .note b, .msg b { margin-right: 4px; }
+.slim { display: none; }
 .nav { display: flex; gap: 8px; margin-top: 16px; }
 .btn { border: 1px solid var(--line); background: var(--raise); border-radius: 6px; padding: 9px 15px; font-weight: 500; min-height: 42px; }
 .btn:hover { border-color: var(--dim); }
@@ -91,8 +98,8 @@ details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; pad
 
 /* Stage */
 .stage { grid-area: stage; position: relative; overflow: hidden; min-height: 0; background: #060505; }
-#view, #globe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
-#globe { cursor: crosshair; }
+#view, #globe, #space, #flat { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#globe { cursor: crosshair; } #flat { cursor: default; touch-action: auto; }
 #view:active { cursor: grabbing; } #view:focus-visible, #globe:focus-visible { outline-offset: -3px; }
 [data-mode="photo"] .stage { background: #1b1917; } [data-mode="photo"] #view { box-shadow: 0 0 0 1px #000, 0 6px 30px #0008; }
 .nogl { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 40px; color: var(--dim); }
@@ -109,6 +116,8 @@ details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; pad
 #labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 #labels span { position: absolute; font-size: 13px; text-shadow: 0 1px 3px #000, 0 0 2px #000; transform: translate(-50%, -50%); } #labels .star { transform: translate(8px, -50%); color: #dfe7ee; }
 
+#labels .here { transform: translate(9px, -50%); font-weight: 500; } #labels .here::before { content: ""; position: absolute; left: -14px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; background: var(--ember); border: 1.5px solid #fff; }
+
 /* Timeline */
 .time { grid-area: time; display: flex; gap: 12px; align-items: center; background: #000; border-top: 1px solid var(--line); padding: 8px 14px 8px 12px; }
 .play { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--brass); position: relative; }
@@ -116,7 +125,7 @@ details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; pad
 .play.on::before { left: 17px; top: 16px; width: 14px; height: 16px; border: 0; border-left: 5px solid #1c1306; border-right: 5px solid #1c1306; }
 .track { position: relative; flex: 1; height: 66px; min-width: 0; } .track::after { content: ""; position: absolute; left: var(--at, 0); top: 0; bottom: 18px; width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
 #chart { position: absolute; inset: 0; width: 100%; height: 100%; }
-#ticks span { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 12px; line-height: 16px; color: var(--dim); white-space: nowrap; } #ticks span:first-child { transform: translateX(-20%); } #ticks span:last-child { transform: translateX(-80%); }
+#ticks span { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 12px; line-height: 16px; color: var(--dim); white-space: nowrap; } #ticks span:first-child { transform: translateX(-20%); } #ticks .mid.mid { transform: translateX(-50%); } #ticks span:last-child { transform: translateX(-80%); }
 #scrub { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .track:focus-within { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 3px; }
 .speed { flex: none; width: 104px; font-size: 12.5px; color: var(--dim); } .speed select { color: var(--text); padding: 6px; font-size: 13.5px; }
 
@@ -124,10 +133,10 @@ details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; pad
 @media (max-width: 767px) {
   html, body { height: auto; }
   .app { display: flex; flex-direction: column; height: auto; min-height: 0; }
-  .bar { padding: 6px 8px; gap: 4px; } .tabs button { padding: 7px 8px; font-size: 14px; }
+  .bar { padding: 4px 8px 8px; gap: 6px; flex-wrap: wrap; } .tabs { width: 100%; justify-content: space-between; } .tabs button { padding: 7px 7px; font-size: 14px; } .level button { flex: 1; padding: 4px; } .wide { display: none; } .slim { display: inline; } [data-mode="lab"] .caption, [data-mode="space"] .caption { font-size: 13px; white-space: normal; width: max-content; max-width: calc(100% - 20px); bottom: 8px; padding: 4px 10px; text-align: center; } [data-mode="lab"] #clockSub { display: none; } [data-mode="lab"] .cue i { display: none; }
   .where { padding: 8px 10px 10px; border-right: 0; } .stage { height: 440px; flex: none; } [data-mode="photo"] .stage { height: 366px; } [data-mode="photo"] .cue i { display: none; }
   .panel { border: 0; overflow: visible; padding: 16px 16px 28px; } .panel h2 { font-size: 24px; }
-  #view { touch-action: pan-y; } #globe { touch-action: pan-y; }
+  #view, #space { touch-action: pan-y; } #globe { touch-action: pan-y; }
   .clock { left: 8px; top: 8px; padding: 4px 9px 5px; } #clockTime { font-size: 20px; } #clockSub { font-size: 12.5px; } .cues { right: 8px; top: 8px; } .cue { font-size: 12px; padding: 3px 7px; max-width: 170px; } [data-mode="photo"] #clockSub { display: none; } [data-mode="photo"] #clockTime { font-size: 15px; } [data-mode="photo"] .clock { padding: 3px 8px; }
   [data-mode="watch"] .caption { bottom: auto; top: 74px; left: 8px; transform: none; font-size: 13px; padding: 3px 9px; } [data-mode="photo"] .caption { font-size: 12.5px; bottom: 42px; left: 8px; transform: none; padding: 5px 8px; }
   .viewctl { right: 8px; bottom: 6px; } [data-mode="watch"] .viewctl { flex-direction: column; } [data-mode="photo"] .viewctl button { padding: 0 7px; font-size: 12px; height: 28px; } [data-mode="photo"] .viewctl button { white-space: nowrap; }
@@ -146,7 +155,9 @@ details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; pad
   <header class="bar">
     <div class="tabs" role="group" aria-label="View">
       <button type="button" data-mode="watch">Watch</button>
-      <button type="button" data-mode="photo">Photograph</button>
+      <button type="button" data-mode="space"><span class="wide">From space</span><span class="slim">Space</span></button>
+      <button type="button" data-mode="photo"><span class="wide">Photograph</span><span class="slim">Photo</span></button>
+      <button type="button" data-mode="lab">Experiments</button>
       <button type="button" data-mode="plan">Plan</button>
     </div>
     <div class="tabs level" role="group" aria-label="Explanation level">
@@ -163,6 +174,8 @@ details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; pad
   <section class="stage" id="stage" aria-label="Simulated view">
     <canvas id="view" tabindex="0" role="img" aria-label="Simulated sky"></canvas>
     <canvas id="globe" tabindex="0" role="img" aria-label="Globe with the eclipse path. Select a point to stand there." hidden></canvas>
+    <canvas id="space" tabindex="0" role="img" aria-label="Earth from space with the Moon's shadow" hidden></canvas>
+    <canvas id="flat" role="img" aria-label="Demonstration" hidden></canvas>
     <div id="labels" aria-hidden="true"></div>
     <div id="noGl" class="nogl" hidden>This browser can't draw the sky (it needs WebGL 2). Times, calculators and planning still work.</div>
     <div class="clock" id="clock"><span id="clockTime"></span><span id="clockSub"></span></div>
@@ -187,6 +200,8 @@ details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; pad
   <aside class="panel" id="panel" aria-label="Explanations and controls">
     <div id="paneWatch"></div>
     <div id="panePhoto" hidden></div>
+    <div id="paneSpace" hidden></div>
+    <div id="paneLab" hidden></div>
     <div id="panePlan" hidden></div>
   </aside>
 </div>
@@ -937,7 +952,310 @@ var GLOBE = (function () {
     dotAt(place, place.name.split(",")[0], true);
     places.forEach(function (z) { if (z[0] !== place.name) dotAt({ lat: z[1], lon: z[2] }, z[0].split(",")[0].replace(" (partial)", ""), false); });
   }
-  return { init: init, draw: draw, zoom: zoom, lookAt: lookAt, pathOf: pathOf };
+  return { init: init, draw: draw, zoom: zoom, lookAt: lookAt, pathOf: pathOf, decode: decode };
+})();
+</script>
+<script>
+// Views from space: Earth with the Moon's shadow on it, and a side view of the shadow cone to scale.
+"use strict";
+var SPACE = (function () {
+  var D = Math.PI / 180, RE = 6378.137, FLAT = 0.99664719, RS = 696000, RM = 1737.4;
+  var gl, cv, prog, u = {}, tex, texFor = "", ok = false, lost = false, land = null, cam = { lat: 20, lon: 20, dist: 3.2 }, drag = null;
+
+  var FS = `#version 300 es
+precision highp float; in vec2 v; out vec4 o;
+uniform vec3 uC,uR,uU,uF,uX,uY,uZ; uniform vec2 uTan,uAxis; uniform vec4 uL; uniform sampler2D uT; uniform float uPx,uGrid,uSeed,uBoost;
+const float PI=3.14159265;
+float h2(vec3 p){ p=fract(p*.1031); p+=dot(p,p.yzx+33.33); return fract((p.x+p.y)*p.z); }
+float n3(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f);
+  return mix(mix(mix(h2(i),h2(i+vec3(1,0,0)),f.x),mix(h2(i+vec3(0,1,0)),h2(i+vec3(1,1,0)),f.x),f.y),mix(mix(h2(i+vec3(0,0,1)),h2(i+vec3(1,0,1)),f.x),mix(h2(i+vec3(0,1,1)),h2(i+vec3(1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ float s=0.,a=.5; for(int i=0;i<6;i++){ s+=a*n3(p); p=p*2.07+3.1; a*=.5; } return s; }
+float uncovered(float s,float k){ if(s>=1.+k) return 1.; if(s<=abs(k-1.)) return k>=1.?0.:1.-k*k;
+  float a=acos(clamp((s*s+1.-k*k)/(2.*s),-1.,1.)),b=acos(clamp((s*s+k*k-1.)/(2.*s*k),-1.,1.));
+  return clamp(1.-(a+k*k*b-.5*sqrt(max(0.,(-s+1.+k)*(s+1.-k)*(s-1.+k)*(s+1.+k))))/PI,0.,1.); }
+void main(){
+  vec3 d=normalize(uF+v.x*uTan.x*uR+v.y*uTan.y*uU), c=vec3(0.);
+  float b=dot(uC,d), q=dot(uC,uC)-b*b, r=sqrt(max(q,0.)), h=1.-q;
+  if(b<0.){ float e=smoothstep(1.035,1.,r)*step(1.,r); vec3 m=normalize(uC-b*d); float s=smoothstep(-.12,.35,dot(m,uZ)); c+=vec3(.25,.42,.72)*pow(e,3.)*.55*s; }
+  if(b<0.&&h>0.){
+    vec3 n=normalize(uC+d*(-b-sqrt(h)));
+    float lat=asin(clamp(n.z,-1.,1.)), lon=atan(n.y,n.x);
+    vec4 t=textureLod(uT,vec2(lon/(2.*PI)+.5,.5-lat/PI),0.);
+    // ellipsoid point under this spot, then its place in the shadow
+    float C=1./sqrt(1.-${(1 - 0.99664719 * 0.99664719).toFixed(8)}*n.z*n.z); vec3 P=vec3(n.xy*C,n.z*C*${(0.99664719 * 0.99664719).toFixed(8)});
+    float ze=dot(P,uZ); vec2 w=vec2(dot(P,uX),dot(P,uY)); float L1=uL.x-ze*uL.z, L2=uL.y-ze*uL.w, sum=L1+L2, mu=dot(n,uZ);
+    float un=mu>-.05?uncovered(2.*length(w-uAxis)/sum,(L1-L2)/sum):1.;
+    float day=smoothstep(-.10,.16,mu)*(.22+.78*max(mu,0.)), view=max(dot(n,-d),0.);
+    vec3 sea=vec3(.008,.026,.058)+vec3(.010,.016,.022)*n3(n*9.);
+    float dry=smoothstep(.12,.30,abs(lat))*smoothstep(.72,.42,abs(lat)), v1=fbm(n*11.+2.);
+    vec3 ground=mix(vec3(.135,.125,.085),vec3(.42,.32,.20),dry*smoothstep(.36,.60,v1+.12)); ground=mix(ground,vec3(.62,.66,.70),smoothstep(1.08,1.28,abs(lat)+.12*(v1-.5)));
+    ground*=.75+.5*n3(n*46.);
+    vec3 a=mix(sea,ground,t.r);
+    vec3 hv=normalize(uZ-d); a+=(1.-t.r)*vec3(1.,.9,.72)*pow(max(dot(n,hv),0.),70.)*.22;
+    vec3 cp=n*vec3(3.2,3.2,5.2)+uSeed; float cw=fbm(cp+1.6*fbm(cp*1.3+5.)); float cl=smoothstep(.56,.80,cw)*(.75+.25*fbm(n*30.));
+    a=mix(a,vec3(.80,.82,.84),cl*.82);
+    vec3 lit=a*day*un*2.1+a*vec3(.10,.15,.26)*.10+vec3(.12,.20,.36)*pow(1.-view,3.)*day*(.25+.75*un);
+    c=mix(c,lit,smoothstep(0.,uPx*2.,1.-r));
+    c=mix(c,vec3(.72,.42,.10),t.g*(.55+.2*day)*uGrid); c=mix(c,vec3(.85,.50,.12),t.b*.45*uGrid);
+  } else if(b<0.||true){ vec3 g=floor(d*260.); float s=h2(g); c+=step(.9985,s)*vec3(.5)*fract(s*7919.)*step(1.04,b<0.?r:9.); }
+  c=1.-exp(-c*1.9); c=pow(c,vec3(1./2.2)); o=vec4(c+(h2(vec3(gl_FragCoord.xy,1.))-.5)/255.,1.);
+}`;
+  var VS = "#version 300 es\nin vec2 a; out vec2 v; void main(){ v=a; gl_Position=vec4(a,0.,1.); }";
+
+  function init(canvas, onMove) {
+    cv = canvas; gl = cv.getContext("webgl2", { antialias: false, alpha: false }); if (!gl) return false;
+    build(); ok = true;
+    cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; });
+    cv.addEventListener("webglcontextrestored", function () { build(); lost = false; onMove(); });
+    cv.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, lat: cam.lat, lon: cam.lon }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", function (e) { if (!drag) return; var k = 180 / Math.PI * (cam.dist - 1) * 2 * Math.tan(17 * D) / cv.clientHeight; turn(drag.lat + (e.clientY - drag.y) * k, drag.lon - (e.clientX - drag.x) * k / Math.max(0.3, Math.cos(drag.lat * D))); onMove(true); });
+    ["pointerup", "pointercancel"].forEach(function (n) { cv.addEventListener(n, function () { drag = null; }); });
+    cv.addEventListener("keydown", function (e) { var m = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [1, 0], ArrowDown: [-1, 0] }[e.key]; if (!m) return; e.preventDefault(); turn(cam.lat + m[0] * 5, cam.lon + m[1] * 5); onMove(true); });
+    return true;
+  }
+  function turn(lat, lon) { cam.lat = ENGINE.clamp(lat, -85, 85); cam.lon = ENGINE.wrap(lon); }
+  function build() {
+    prog = gl.createProgram();
+    [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); });
+    gl.bindAttribLocation(prog, 0, "a"); gl.linkProgram(prog); u = {};
+    for (var i = 0, n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i < n; i++) { var nm = gl.getActiveUniform(prog, i).name; u[nm] = gl.getUniformLocation(prog, nm); }
+    gl.bindVertexArray(gl.createVertexArray()); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    tex = gl.createTexture(); texFor = "";
+  }
+  // Red: land. Green: the path's edges. Blue: the center line.
+  function paint(e) {
+    if (texFor === e.id) return; texFor = e.id;
+    var W = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)), H = W / 2, c = document.createElement("canvas"), g = c.getContext("2d"); c.width = W; c.height = H;
+    var X = function (l) { return (l + 180) / 360 * W; }, Y = function (l) { return (90 - l) / 180 * H; };
+    land = land || GLOBE.decode(DATA.land);
+    g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.fillStyle = "#f00"; land.forEach(function (l) { g.beginPath(); l.forEach(function (p, i) { if (i) g.lineTo(X(p[0]), Y(p[1])); else g.moveTo(X(p[0]), Y(p[1])); }); g.fill(); });
+    g.globalCompositeOperation = "lighter"; var P = GLOBE.pathOf(e);
+    var line = function (key, color, w) { g.strokeStyle = color; g.lineWidth = w; [-360, 0, 360].forEach(function (s) { g.beginPath(); var last = null; P.forEach(function (q) { var p = key ? q[key] : q.c, lo = p.lon; if (last !== null) { while (lo - last > 180) lo -= 360; while (lo - last < -180) lo += 360; g.lineTo(X(lo + s), Y(p.lat)); } else g.moveTo(X(lo + s), Y(p.lat)); last = lo; }); g.stroke(); }); };
+    line("l", "#0f0", W / 1700); line("r", "#0f0", W / 1700); line(null, "#00f", W / 2600);
+    gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  // The shadow axis in Earth-fixed coordinates, and where it passes the center of Earth.
+  function frame(e, t) {
+    var P = function (c) { var r = 0; for (var i = c.length - 1; i >= 0; i--) r = r * t + c[i]; return r; };
+    var d = P(e.d) * D, l = (-P(e.mu) + 0.00417807 * ENGINE.CLOCK_DT) * D, cd = Math.cos(d), sd = Math.sin(d), cl = Math.cos(l), sl = Math.sin(l);
+    return { z: [cd * cl, cd * sl, sd], x: [-sl, cl, 0], y: [-sd * cl, -sd * sl, cd], ax: P(e.x), ay: P(e.y), l1: P(e.l1), l2: P(e.l2), lat: d / D, lon: ENGINE.wrap(l / D) };
+  }
+  function dirOf(lat, lon) { return [Math.cos(lat * D) * Math.cos(lon * D), Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D)]; }
+  var view = null;
+  // mode: "above" (free camera) or "moon" (from the Moon, looking back)
+  function draw(e, t, mode, path) {
+    if (!ok || lost) return; paint(e);
+    var w = cv.width, h = cv.height, F = frame(e, t), asp = w / h, lat = cam.lat, lon = cam.lon, dist = cam.dist, ty = Math.tan(17 * D);
+    if (mode === "moon") { lat = F.lat; lon = F.lon; dist = 60; ty = 1.16 / 60 / Math.min(1, asp); }
+    else if (asp < 1) ty /= Math.max(asp, 0.7);
+    var n = dirOf(lat, lon), R = [-Math.sin(lon * D), Math.cos(lon * D), 0], U = [-Math.sin(lat * D) * Math.cos(lon * D), -Math.sin(lat * D) * Math.sin(lon * D), Math.cos(lat * D)];
+    view = { n: n, R: R, U: U, dist: dist, tx: ty * asp, ty: ty };
+    gl.viewport(0, 0, w, h); gl.useProgram(prog);
+    gl.uniform3f(u.uC, n[0] * dist, n[1] * dist, n[2] * dist); gl.uniform3fv(u.uR, R); gl.uniform3fv(u.uU, U); gl.uniform3f(u.uF, -n[0], -n[1], -n[2]);
+    gl.uniform3fv(u.uX, F.x); gl.uniform3fv(u.uY, F.y); gl.uniform3fv(u.uZ, F.z); gl.uniform2f(u.uAxis, F.ax, F.ay); gl.uniform4f(u.uL, F.l1, F.l2, e.f1, e.f2);
+    gl.uniform2f(u.uTan, view.tx, ty); gl.uniform1f(u.uPx, 2 * ty / h * dist); gl.uniform1f(u.uGrid, path ? 1 : 0); gl.uniform1f(u.uSeed, e.look.seed % 50);
+    gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.uT, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  // Screen position (-1..1) of a place, or null when it's behind Earth.
+  function project(lat, lon) {
+    var p = dirOf(lat, lon), v = view, dt = function (a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }, c = dt(p, v.n); if (c < 1 / v.dist) return null;
+    var z = v.dist - c; return [dt(p, v.R) / z / v.tx, dt(p, v.U) / z / v.ty];
+  }
+
+  // ---- Shadow cone ----------------------------------------------------------------------------------
+  // Real Earth to Moon distance (center to center) at time t, from the Moon's apparent size.
+  function moonDistance(e, t) {
+    var a = ENGINE.axis(e, t); if (!a) return null; var q = ENGINE.at(e, t, a.lat, a.lon);
+    return RM / Math.sin(q.k * SKY.sunRadius(ENGINE.msOf(e, t)) * D) + RE * Math.max(0, q.zeta);
+  }
+  // Shadow where the axis comes straight down: d is Earth to Moon, s is Earth to Sun, center to center, in km.
+  function cone(d, s) {
+    var sm = s - d, len = sm * RM / (RS - RM), gap = d - RE;
+    return { length: len, gap: gap, width: 2 * RM * Math.abs(1 - gap / len), total: len > gap, k: Math.asin(RM / gap) / Math.asin(RS / (s - RE)) };
+  }
+  function side(g, w, h, d, s, now) {
+    var c = cone(d, s), m = w < 600, x0 = m ? 26 : 60, x1 = w - (m ? 26 : 70), y = h * (m ? 0.25 : 0.27), k = (x1 - x0) / 406700, ex = x1, mx = x1 - d * k, X = function (km) { return mx + km * k; };
+    g.fillStyle = "#060505"; g.fillRect(0, 0, w, h);
+    var gr = g.createLinearGradient(0, 0, mx, 0); gr.addColorStop(0, "#dcae5c38"); gr.addColorStop(1, "#dcae5c0c"); g.fillStyle = gr; g.fillRect(0, y - 70, mx, 140);
+    // penumbra and umbra, with heights in proportion too
+    var rm = RM * k, spread = (RS + RM) / (s - d), pe = (RM + spread * d) * k; g.fillStyle = "#93b7d41c"; g.beginPath(); g.moveTo(mx, y - rm); g.lineTo(ex, y - pe); g.lineTo(ex, y + pe); g.lineTo(mx, y + rm); g.fill();
+    g.fillStyle = "#93b7d4cc"; g.beginPath(); g.moveTo(mx, y - rm); g.lineTo(X(c.length), y); g.lineTo(mx, y + rm); g.fill();
+    var ball = function (x, yy, r, a, b) { g.fillStyle = a; g.beginPath(); g.arc(x, yy, r, 0, 7); g.fill(); g.fillStyle = b; g.beginPath(); g.arc(x, yy, r, -Math.PI / 2, Math.PI / 2); g.fill(); };
+    ball(mx, y, Math.max(rm, 2), "#d8d0c4", "#3a3632"); ball(ex, y, RE * k, "#5f86a6", "#16212b");
+    g.font = "14px Geist, sans-serif"; g.textAlign = "center"; g.textBaseline = "top"; g.fillStyle = "#f0ebe3"; g.fillText("Moon", mx, y + 24); g.fillText("Earth", ex - 4, y + 24 + RE * k * 0.5);
+    g.textAlign = "left"; g.fillStyle = "#b3aaa0"; g.fillText(m ? "True to scale" : "Sizes and distance here are true to scale. The Sun is " + Math.round((s - d) * k / w) + " screens to the left.", m ? 14 : 20, y - 92);
+    // close-up of the cone's tip at Earth
+    var by = h * (m ? 0.62 : 0.66), bw = m ? w * 0.56 : w * 0.6, bx = m ? 12 : 60, span = 90000, kk = bw / span, gx = bx + bw * 0.62, tip = gx + (c.length - c.gap) * kk, vy = (m ? 5.5 : 7) * kk;
+    var ey = m ? 80 : 105; g.save(); g.beginPath(); g.rect(bx, by - ey, bw, ey * 2); g.clip(); g.fillStyle = "#0f0d0c"; g.fillRect(bx, by - ey, bw, ey * 2);
+    var half = function (km) { return RM * (1 - km / c.length) * vy; }, startKm = c.gap - 0.62 * span, endKm = c.gap + 0.38 * span;
+    g.fillStyle = "#93b7d4cc"; g.beginPath(); g.moveTo(bx, by - half(startKm)); g.lineTo(tip, by); g.lineTo(bx, by + half(startKm)); g.fill();
+    if (tip < bx + bw) { g.fillStyle = "#dcae5c55"; g.beginPath(); g.moveTo(tip, by); g.lineTo(bx + bw, by + half(endKm)); g.lineTo(bx + bw, by - half(endKm)); g.fill(); }
+    var er = RE * 2 * kk * 2.2; g.fillStyle = "#1d2c38"; g.beginPath(); g.ellipse(gx + er, by, er, ey * 1.5, 0, 0, 7); g.fill(); g.strokeStyle = "#93b7d4"; g.lineWidth = 1.5; g.stroke();
+    g.globalAlpha = 0.45; g.fillStyle = c.total ? "#93b7d4" : "#dcae5c"; if (c.total) { g.beginPath(); g.moveTo(gx, by - half(c.gap)); g.lineTo(tip, by); g.lineTo(gx, by + half(c.gap)); g.fill(); } g.globalAlpha = 1;
+    g.restore(); g.strokeStyle = "#38322c"; g.lineWidth = 1; g.strokeRect(bx + 0.5, by - ey + 0.5, bw, ey * 2);
+    g.textAlign = "left"; g.fillStyle = "#f0ebe3"; g.fillText(c.total ? (m ? "Shadow reaches the ground" : "The full shadow reaches the ground") : (m ? "Shadow ends " : "The full shadow ends ") + (Math.round((c.gap - c.length) / 100) * 100).toLocaleString("en-US") + (m ? " km up" : " km above the ground"), bx, by + ey + 9);
+    if (!m) { g.fillStyle = "#b3aaa0"; g.fillText("Close-up, with heights stretched", bx, by - ey - 24); }
+    // what someone in the middle sees
+    var sx = m ? bx + bw + (w - bx - bw) / 2 : bx + bw + (w - bx - bw) * 0.5, r = Math.min(m ? 44 : 78, (w - bx - bw) * 0.36);
+    if (c.total) { var co = g.createRadialGradient(sx, by, r * c.k * 0.96, sx, by, r * 1.9); co.addColorStop(0, "#f4efe6"); co.addColorStop(0.16, "#c9c3b999"); co.addColorStop(1, "#c9c3b900"); g.fillStyle = co; g.beginPath(); g.arc(sx, by, r * 1.9, 0, 7); g.fill(); }
+    else { g.fillStyle = "#f0b65a"; g.beginPath(); g.arc(sx, by, r, 0, 7); g.fill(); }
+    g.fillStyle = "#060505"; g.beginPath(); g.arc(sx, by, r * c.k, 0, 7); g.fill();
+    g.textAlign = "center"; g.fillStyle = "#f0ebe3"; g.fillText(c.total ? "Total" : "Ring of fire", sx, by + ey + 9); if (!m) { g.fillStyle = "#b3aaa0"; g.fillText("Seen from the center", sx, by - ey - 24); }
+    void now; return c;
+  }
+  return { init: init, draw: draw, project: project, frame: frame, cam: cam, turn: turn, cone: cone, moonDistance: moonDistance, side: side, ready: function () { return ok && !lost; }, RE: RE };
+})();
+</script>
+<script>
+// Experiments: the instructions, and a demo of each drawn from the Sun's shape at the moment on the timeline.
+"use strict";
+var LAB = (function () {
+  var D = Math.PI / 180, SUN = 0.0093; // the Sun's image is this fraction of the distance
+  var LIST = [
+    { id: "pinhole", name: "Crescent Suns", level: "Easy", gear: ["A colander, or card with small holes", "Pale ground or paper"], when: "Any time in the partial phases", jump: "deep",
+      p: "Every small gap projects its own picture of the Sun. As the Moon covers the Sun, each spot of light turns into a crescent.", t: "The image is about 1/107 of the hole-to-ground distance. Blur equals the hole's own width, so a hole much smaller than the image gives a sharp but dim crescent. The image is upside down.",
+      steps: ["Hold the colander so its shadow falls on pale ground.", "Move it farther away for larger crescents, or use smaller holes for sharper ones.", "Look under a leafy tree too. The gaps between leaves do the same.", "Punch holes in card to spell a name or the date, and photograph the result."], warn: "Look at the ground, never through the holes at the Sun.", src: ["NPR, eclipse light and shadows", "https://www.npr.org/sections/solar-eclipse/2024/04/06/1243056499/solar-eclipse-light-colors-shadows-vision-visual-effects"] },
+    { id: "shadows", name: "Razor-sharp shadows", level: "Easy", gear: ["Your own shadow, a comb or a leaf"], when: "The last 10 minutes before totality", jump: "thin",
+      p: "Shadows normally have soft edges because the Sun is a wide disc. When only a thin sliver is left, edges sharpen, and you may see single hairs in your shadow.", t: "Penumbral blur is the object's height times the Sun's apparent width. A crescent is thin across but still long end to end, so only edges that run along the crescent sharpen.",
+      steps: ["Stand so your head's shadow falls on smooth, pale ground.", "Turn your head or a comb slowly. Find the angle where the shadow is sharpest.", "Turn it a quarter turn. It blurs again.", "Photograph the same shadow an hour earlier for comparison."], warn: "Keep your back to the Sun.", src: ["NPR, citing the European Space Agency", "https://www.npr.org/sections/solar-eclipse/2024/04/06/1243056499/solar-eclipse-light-colors-shadows-vision-visual-effects"] },
+    { id: "colors", name: "Reds go dark", level: "Easy", gear: ["Red and green clothing, on several people"], when: "From the last minutes into totality", jump: "total",
+      p: "In dim light your eyes swap from color vision to night vision. Reds sink toward black while blue-greens hold their brightness.", t: "This is the Purkinje shift: from cones, most sensitive near 555 nm, to rods, near 507 nm. It is mainly a totality effect. The amount shown here is illustrative.",
+      steps: ["Ask your group to wear red and green. One shirt isn't enough to notice it.", "Stand together and look at the colors half an hour before totality.", "Look again just before totality and during it.", "Don't rely on a photo. The effect is in your eyes, and a camera doesn't have it."], warn: "", src: ["NPR, on the Purkinje effect", "https://www.npr.org/sections/solar-eclipse/2024/04/06/1243056499/solar-eclipse-light-colors-shadows-vision-visual-effects"] },
+    { id: "temp", name: "Two thermometers", level: "Medium", gear: ["Two matching digital thermometers", "Shade for both", "A pole at least 1.5 m tall", "Notebook or logger"], when: "An hour before first contact to an hour after the end", jump: "after",
+      p: "The air cools as sunlight fades, but it lags behind. Air near the ground reacts differently from air higher up.", t: "The surface loses its heating first, so the lowest air responds soonest and can become colder than the air above it: an inversion. Compare the two sensors with each other rather than trusting either reading alone.",
+      steps: ["Put both thermometers side by side for ten minutes and note any difference.", "Fix one near the ground and one at 1.5 m or higher. Keep both in shade.", "Write down both readings every five minutes, and every minute near totality.", "Find when each reached its lowest point, and how long that was after mid-eclipse."], warn: "", src: ["Eclipse-Chasers, eclipse weather experiments", "https://www.eclipse-chasers.com/article/papers/tseWeather.shtml"] },
+    { id: "bands", name: "Shadow bands", level: "Medium, may not appear", gear: ["White sheet or board about 1 m wide", "Ruler or tape laid on it", "Phone or camera shooting video"], when: "The last minute before totality and the first after it", jump: "last",
+      p: "Faint, wavy lines of light and dark can race across pale surfaces just before and after totality. Many people never notice them, and at some eclipses they don't appear.", t: "The leading explanation is turbulent air bending light from the thin crescent, much as it makes stars twinkle. The cause is still debated. A 2024 balloon study found no sign of them high up, which fits an origin in the lower air but doesn't prove it.",
+      steps: ["Lay the sheet flat with the ruler on it. Mark which way is north and the direction to the Sun.", "Start the video five minutes before totality, with fixed focus and exposure.", "Glance at the sheet in the last minute, then forget it and look up.", "Afterward, measure the gap between bands and how far one moves between frames."], warn: "", src: ["NASA, exploring shadow bands", "https://science.gsfc.nasa.gov/attic/eclipse2017.gsfc.nasa.gov/exploring-shadow-bands.html"], src2: ["2024 balloon study", "https://arxiv.org/pdf/2601.13335"] },
+    { id: "flash", name: "Flash spectrum", level: "Hard", gear: ["Camera with a telephoto lens or small telescope", "Transmission grating, 100 or 200 lines/mm", "Tripod or tracking mount"], when: "A few seconds at second and third contact", jump: "flash",
+      p: "Spread sunlight into colors and you get a smooth rainbow. For a few seconds, as the last of the Sun's surface vanishes, it breaks into separate colored arcs. Each one is a gas glowing at the Sun's edge.", t: "With the photosphere covered, the chromosphere's emission lines stand alone, and each line forms its own image of the arc. The spread on the sensor is roughly focal length × wavelength × lines per mm when the grating is on the front of the lens.",
+      steps: ["Test the whole setup on the Moon or a bright star weeks before.", "Turn the grating so the spectrum spreads across the crescent, not along it.", "Use the calculator here to check that the spectrum fits your sensor.", "Shoot a burst from a few seconds before second contact until a few seconds after."], warn: "A grating is not a solar filter. Keep a solar filter on the front until the diamond ring, and never look through the lens.", src: ["Astroshop, the flash spectrum of the chromosphere", "https://www.astroshop.eu/magazine/practical-tips/weigand-s-technical-tips/the-flash-spectrum-of-the-chromosphere/i,1526"] },
+    { id: "radio", name: "Listen to the ionosphere", level: "Hard", gear: ["AM or shortwave radio", "Amateur radio license, only if you want to transmit"], when: "An hour before to an hour after mid-eclipse", jump: "total",
+      p: "Sunlight keeps the upper air electrically charged. When the Moon's shadow passes, it behaves more like night, and distant stations can come in that you normally hear only after dark.", t: "In 2017, HamSCI volunteers found signals traveling farther and night-time frequencies becoming usable. Absorption in the lowest layer drops quickly once sunlight goes. The path drawn here is a sketch, not a prediction.",
+      steps: ["In the evenings before, list distant AM stations you can hear only at night.", "On the day, tune to one from an hour before mid-eclipse and note its strength every five minutes.", "Keep the radio and antenna in the same place throughout.", "HamSCI runs organized projects that anyone can join."], warn: "", src: ["NASA, tuning in to eclipse radio", "https://science.nasa.gov/solar-system/skywatching/nasa-funded-science-projects-tuning-in-to-eclipse-radio"] }
+  ];
+  var O = { pinhole: { hole: 4, dist: 100, shape: "colander" }, shadows: { height: 100 }, bands: { boost: true, seed: 1, show: false }, flash: { lines: 200, focal: 500 } };
+  function tmp(w, h) { var c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+  function rnd(s) { return function () { s = (s * 16807) % 2147483647; return (s & 0xfffff) / 0x100000; }; }
+
+  // Moon's center from the Sun's, in Sun radii: x to the right and y up as you face the Sun.
+  function moon(sc) { var a = (sc.at.pa - sc.at.q) * D; return { x: -sc.at.sep * Math.sin(a), y: sc.at.sep * Math.cos(a), k: sc.at.k }; }
+  function samples(m, n) { // points spread evenly over the uncovered part, where the Sun has radius 1
+    var out = [], N = n; for (var pass = 0; pass < 5 && out.length < n * 0.6; pass++, N *= 4) { out = []; for (var i = 0; i < N; i++) { var r = Math.sqrt((i + 0.5) / N), a = i * 2.399963, x = r * Math.cos(a), y = r * Math.sin(a); if (Math.hypot(x - m.x, y - m.y) > m.k) out.push([x, y]); } }
+    if (out.length > n * 1.5) { var st = out.length / n, o = []; for (i = 0; i < n; i++) o.push(out[Math.floor(i * st)]); out = o; }
+    return out;
+  }
+  function crescent(g, x, y, r, m, flip) { // fills the uncovered Sun
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.save(); g.clip(); g.beginPath(); g.rect(x - r * 2, y - r * 2, r * 4, r * 4); g.moveTo(x + m.x * r + m.k * r, y + (flip ? 1 : -1) * m.y * r); g.arc(x + m.x * r, y + (flip ? 1 : -1) * m.y * r, m.k * r, 0, 7, true); g.fill("evenodd"); g.restore();
+  }
+  function label(g, s, x, y, al, c) { g.font = "14px Geist, sans-serif"; g.textAlign = al || "left"; g.textBaseline = "middle"; g.lineWidth = 3; g.lineJoin = "round"; g.strokeStyle = "#0b0a09b0"; g.strokeText(s, x, y); g.fillStyle = c || "#f0ebe3"; g.fillText(s, x, y); }
+  function ground(g, w, h, a, b) { var q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, a); q.addColorStop(1, b); g.fillStyle = q; g.fillRect(0, 0, w, h); }
+  var top = 66;
+
+  var DIGITS = { 0: "0110100110011001100101100000", 1: "0010011000100010001000100111", 2: "0110100100010010010010001111", 3: "1110000100010110000100011110", 4: "0010011010101010111100100010", 6: "0110100010001110100110010110", 7: "1111000100010010001001000100", 8: "0110100110010110100110010110" };
+  DIGITS[0] = "0110100110011001100110010110";
+  function pinhole(g, w, h, c) {
+    var o = O.pinhole, m = moon(c.scene), mm = Math.min(w, h * 1.5) / 420, img = o.dist * 10 * SUN * mm, hole = o.hole * mm, r = img / 2, R = r + hole / 2 + 3, s = tmp(R * 2, R * 2), q = s.getContext("2d");
+    ground(g, w, h, "#3d3833", "#2c2825");
+    q.globalCompositeOperation = "lighter"; q.fillStyle = "rgba(255,236,196," + 1 / 36 + ")"; for (var i = 0; i < 36; i++) { var a = i * 2.399963, d = hole / 2 * Math.sqrt((i + 0.5) / 36); crescent(q, R + d * Math.cos(a), R + d * Math.sin(a), r, m, true); }
+    g.globalCompositeOperation = "lighter"; var put = function (x, y, z) { g.globalAlpha = z; g.drawImage(s, x - R, y - R); }, cx = w / 2, cy = h / 2 + 14, step = Math.max(hole + 9 * mm, img * 1.12);
+    if (o.shape === "colander") { for (var y = -7; y <= 7; y++) for (var x = -9; x <= 9; x++) { var px = (x + (y & 1) / 2) * step, py = y * step * 0.87; if (Math.hypot(px, py) < Math.min(w, h) * 0.4) put(cx + px, cy + py, 0.9); } }
+    else if (o.shape === "leaves") { var f = rnd(77); for (i = 0; i < 150; i++) put(f() * w, top + f() * (h - top), 0.2 + 0.6 * f() * f()); }
+    else { var str = String(c.ecl.date[0]), st = Math.min(w / 21, h / 9, 34); str.split("").forEach(function (ch, n) { for (var j = 0; j < 28; j++) if (DIGITS[ch] && DIGITS[ch][j] === "1") put(cx + (n * 5 + j % 4 - 9) * st, cy + (Math.floor(j / 4) - 3) * st, 0.9); }); }
+    g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+    return c.scene.unc < 1e-4 ? "No sunlight, so no images" : "Each image is " + (o.dist * 10 * SUN).toFixed(1) + " mm wide" + (o.hole > o.dist * 10 * SUN * 0.6 ? ", and the holes are too big for sharp ones" : "");
+  }
+  function shadows(g, w, h, c) {
+    var o = O.shadows, wide = w > 560, n = wide ? 2 : 1, cw = w / n, pxmm = cw / 150, blur = o.height * 10 * SUN / 2 * pxmm, now = moon(c.scene), full = { x: 9, y: 9, k: 1 }, H = wide ? h : h / 2;
+    [full, now].forEach(function (m, i) {
+      var x0 = wide ? i * cw : 0, y0 = wide ? 0 : i * H, pts = samples(m, 60), dark = i && c.scene.unc < 1e-4, L = tmp(cw, H), q = L.getContext("2d"), cx = cw / 2, cy = H * (wide ? 0.88 : 0.93), len = Math.min(cw * 0.46, H * 0.66);
+      g.fillStyle = dark ? "#1a1816" : i ? "#a89f92" : "#cdc3b4"; g.fillRect(x0, y0, cw, H);
+      if (!dark) { q.globalCompositeOperation = "lighter"; q.strokeStyle = "rgba(0,0,0," + 0.8 / pts.length + ")"; q.lineCap = "round";
+        pts.forEach(function (p) { var dx = p[0] * blur, dy = p[1] * blur; q.beginPath(); for (var j = 0; j <= 12; j++) { var a = (-90 + (j - 6) * 14.5) * D; q.moveTo(cx + dx + Math.cos(a) * len * 0.1, cy + dy + Math.sin(a) * len * 0.1); q.lineTo(cx + dx + Math.cos(a) * len, cy + dy + Math.sin(a) * len); } q.lineWidth = Math.max(1, 1.1 * pxmm); q.stroke(); });
+        g.drawImage(L, x0, y0); g.save(); g.translate(x0 + cw - (wide ? 62 : 44), y0 + (wide ? 150 : H * 0.62)); g.fillStyle = "#fff3d2"; g.shadowColor = "#0006"; g.shadowBlur = 6; crescent(g, 0, 0, wide ? 26 : 18, m); g.restore(); }
+      label(g, dark ? "No direct sunlight" : i ? "At this moment" : "Ordinary Sun", x0 + 18, y0 + (wide ? 150 : H * 0.62));
+    });
+    g.fillStyle = "#0b0a09"; if (wide) g.fillRect(cw - 1, 0, 2, h); else g.fillRect(0, H - 1, w, 2);
+    return "Shadows of thin wires held " + o.height + " cm above the ground";
+  }
+  function rods(sc) { var q = Math.log2(Math.max(sc.unc, 1e-6)); return ENGINE.clamp((-4 - q) / 10, 0, 1) * 0.85; }
+  function colors(g, w, h, c) {
+    var sw = [["Red", 0.50, 0.03, 0.03], ["Orange", 0.62, 0.20, 0.03], ["Yellow", 0.62, 0.46, 0.06], ["Green", 0.09, 0.27, 0.07], ["Blue-green", 0.04, 0.27, 0.27], ["Blue", 0.05, 0.10, 0.42]], k = rods(c.scene), pad = 14, y0 = top + 26, rh = (h - y0 - 56) / sw.length, cw = (w - pad * 2 - 6) / 2;
+    g.fillStyle = "#12100f"; g.fillRect(0, 0, w, h); var css = function (v) { return "rgb(" + v.map(function (x) { return Math.round(255 * Math.pow(ENGINE.clamp(x, 0, 1), 1 / 2.2)); }).join(",") + ")"; };
+    sw.forEach(function (s, i) {
+      var rgb = [s[1], s[2], s[3]], rod = 0.02 * rgb[0] + 0.62 * rgb[1] + 0.5 * rgb[2], night = [rod * 0.55, rod * 0.68, rod * 0.85], dim = 1 - 0.55 * k, now = rgb.map(function (v, j) { return (v * (1 - k) * (j ? 1 : 1 - 0.5 * k) + night[j] * k) * dim; }), y = y0 + i * rh;
+      [rgb, now].forEach(function (col, j) { var x = pad + j * (cw + 6); g.fillStyle = css(col); g.fillRect(x, y, cw, rh - 6); for (var z = 0; z < cw; z += 7) { g.fillStyle = z % 14 ? "#ffffff0a" : "#00000014"; g.fillRect(x + z, y, 3.5, rh - 6); } }); label(g, s[0], pad + 12, y + rh / 2 - 3);
+    });
+    label(g, "Daylight", pad + cw - 8, y0 - 14, "right"); label(g, "At this moment", pad + cw + 14, y0 - 14);
+    return k < 0.05 ? "Still too bright for the effect" : k < 0.5 ? "The shift is starting" : "Reds have sunk, blue-greens hold up";
+  }
+  var tcache = {};
+  function curve(c) {
+    var L = c.loc, key = c.ecl.id + c.place.lat + "," + c.place.lon; if (tcache.key === key) return tcache;
+    var a = L.c1 - 1, b = L.c4 + 1, n = 260, light = [], low = [], high = [], x = 1, y = 1, dt = (b - a) / n;
+    for (var i = 0; i <= n; i++) { var q = ENGINE.at(c.ecl, a + dt * i, c.place.lat, c.place.lon), f = ENGINE.uncovered(q.sep, q.k); x += (f - x) * dt / 0.22; y += (f * 0.6 + 0.4 - y) * dt / 0.42; light.push(f); low.push(x); high.push(y); }
+    return (tcache = { key: key, a: a, b: b, light: light, low: low, high: high });
+  }
+  function temp(g, w, h, c) {
+    g.fillStyle = "#12100f"; g.fillRect(0, 0, w, h); if (c.loc.kind === "none") return "";
+    var q = curve(c), m = w < 600, x0 = m ? 18 : 60, x1 = w - (m ? 18 : 150), y0 = top + 40, y1 = h - 70, X = function (i) { return x0 + (x1 - x0) * i / (q.light.length - 1); }, Y = function (v) { return y1 - (y1 - y0) * v; };
+    if (c.loc.c2) { g.fillStyle = "#2a4459"; var a = x0 + (x1 - x0) * (c.loc.c2 - q.a) / (q.b - q.a), b = x0 + (x1 - x0) * (c.loc.c3 - q.a) / (q.b - q.a); g.fillRect(a, y0, Math.max(2, b - a), y1 - y0); }
+    g.strokeStyle = "#38322c"; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y1 + 0.5); g.lineTo(x1, y1 + 0.5); g.stroke();
+    [["light", "#dcae5c", "Sunlight"], ["low", "#ff7650", "Near the ground"], ["high", "#93b7d4", "Air at 1.5 m"]].forEach(function (s, n) {
+      var v = q[s[0]]; g.strokeStyle = s[1]; g.lineWidth = 2; g.beginPath(); v.forEach(function (z, i) { if (i) g.lineTo(X(i), Y(z)); else g.moveTo(X(i), Y(z)); }); g.stroke();
+      var lo = v.indexOf(Math.min.apply(null, v)); if (n) { g.fillStyle = s[1]; g.beginPath(); g.arc(X(lo), Y(v[lo]), 5, 0, 7); g.fill(); }
+      if (m) { g.fillStyle = s[1]; g.fillRect(18 + n * 112, y1 + 20, 12, 3); g.font = "12px Geist, sans-serif"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#f0ebe3"; g.fillText(s[2], 34 + n * 112, y1 + 22); }
+      else { g.fillStyle = s[1]; g.fillRect(x1 + 14, y0 + 8 + n * 26, 14, 3); label(g, s[2], x1 + 36, y0 + 10 + n * 26); }
+    });
+    var cur = x0 + (x1 - x0) * ENGINE.clamp((c.t - q.a) / (q.b - q.a), 0, 1); g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cur, y0 - 8); g.lineTo(cur, y1); g.stroke();
+    label(g, "Warmer and brighter", x0, y0 - 16, "left", "#b3aaa0"); if (!m) label(g, "Dots mark the lowest point", x0, y1 + 22, "left", "#b3aaa0");
+    return "Shape only: real drops vary with weather and place";
+  }
+  function bandSet() { var f = rnd(O.bands.seed * 7919 + 3); return { gap: 5 + Math.round(f() * 9), speed: 0.8 + Math.round(f() * 24) / 10, tilt: -35 + f() * 70, ph: f() * 9 }; }
+  function bands(g, w, h) {
+    var b = bandSet(), k = Math.min(w, 900) / 100, img = tmp(w / 3, h / 3), q = img.getContext("2d"), id = q.createImageData(img.width, img.height), T = performance.now() / 1000, ca = Math.cos(b.tilt * D), sa = Math.sin(b.tilt * D), amp = O.bands.boost ? 0.24 : 0.022, d = id.data;
+    // k: pixels per cm. Slowed so that the eye can follow: the real speed is given when revealed.
+    for (var y = 0, i = 0; y < img.height; y++) for (var x = 0; x < img.width; x++, i += 4) { var X = x * 3 / k, Y = y * 3 / k, u = (X * ca + Y * sa) - b.speed * 10 * T, v = -X * sa + Y * ca, z = u / b.gap + 0.32 * Math.sin(v / 13 + b.ph + T * 0.7) + 0.2 * Math.sin(v / 5.3 + u / 31 + b.ph * 2), s = Math.sin(z * 6.2832) * (0.62 + 0.38 * Math.sin(u / 17 + v / 19 + T)), l = 0.56 * (1 + amp * s); d[i] = 255 * l * 0.99; d[i + 1] = 255 * l * 0.96; d[i + 2] = 255 * l * 0.92; d[i + 3] = 255; }
+    q.putImageData(id, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(img, 0, 0, w, h);
+    var ry = h - 96, x0 = Math.max(16, (w - 100 * k) / 2), n = Math.floor((w - x0 * 2) / k); g.fillStyle = "#c79a58"; g.fillRect(x0, ry, n * k, 34); g.strokeStyle = "#2b1c0c"; g.lineWidth = 1; g.fillStyle = "#2b1c0c"; g.font = "12px Geist, sans-serif"; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.beginPath(); for (i = 0; i <= n; i++) { g.moveTo(x0 + i * k + 0.5, ry); g.lineTo(x0 + i * k + 0.5, ry + (i % 10 ? i % 5 ? 6 : 10 : 15)); if (i % 10 === 0 && i && i < n) g.fillText(i, x0 + i * k, ry + 29); } g.stroke();
+    return O.bands.show ? b.gap + " cm apart, moving " + b.speed.toFixed(1) + " m/s (slowed 10 times here)" : "How far apart are they? The ruler is in centimeters";
+  }
+  function wave(l) { var r = 0, gg = 0, b = 0; if (l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { gg = (l - 440) / 50; b = 1; } else if (l < 510) { gg = 1; b = (510 - l) / 20; } else if (l < 580) { r = (l - 510) / 70; gg = 1; } else if (l < 645) { r = 1; gg = (645 - l) / 65; } else r = 1; var f = l < 420 ? 0.35 + 0.65 * (l - 380) / 40 : l > 680 ? 0.3 : 1; return [r * f, gg * f, b * f]; }
+  var LINES = [[656.3, "Hydrogen", 1], [587.6, "Helium", 0.55], [486.1, "Hydrogen", 0.6], [434.0, "Hydrogen", 0.45], [396.8, "Calcium", 0.6], [393.4, "", 0.6]];
+  function flash(g, w, h, c) {
+    var o = O.flash, W = 36, k = (w - 30) / W, H = Math.min(h - top - 110, 24 * k), y0 = top + 10 + (h - top - 110 - H) / 2, m = moon(c.scene), cy = y0 + H / 2, pos = function (l) { return o.focal * l * 1e-6 * o.lines; }, a = pos(385), b = pos(670), fit = b - a + o.focal * SUN <= W, mid = (a + b) / 2, X = function (l) { return w / 2 + (pos(l) - mid) * k; }, r = o.focal * SUN / 2 * k;
+    g.fillStyle = "#1b1917"; g.fillRect(0, 0, w, h); g.save(); g.beginPath(); g.rect(15, y0, W * k, H); g.clip(); g.fillStyle = "#030303"; g.fillRect(15, y0, W * k, H); g.globalCompositeOperation = "lighter";
+    var unc = c.scene.left.f, tot = c.scene.unc < 1e-5; if (!tot || unc > 0) { var br = ENGINE.clamp(1.1 + Math.log2(Math.max(unc, 1e-7)) / 26, 0, 1), st = 2.5; if (br > 0) for (var l = 388; l < 672; l += st) { var q = wave(l).map(function (v) { return Math.round(255 * v * br * Math.min(1, 1.8 * st * (pos(l + 1) - pos(l)) * k / Math.max(3, r * 0.25))); }); g.fillStyle = "rgb(" + q + ")"; if (tot) { g.beginPath(); g.arc(X(l) + c.scene.left.x * -r, cy - c.scene.left.y * r, 1.5, 0, 7); g.fill(); } else crescent(g, X(l), cy, r, m); } }
+    var arcs = 0; if (c.scene.unc < 0.003) LINES.forEach(function (L) { var col = wave(L[0]).map(function (v) { return Math.round(255 * Math.min(1, v * 0.9 + 0.12)); }); g.strokeStyle = "rgb(" + col + ")"; g.lineWidth = Math.max(2, r * 0.04); g.globalAlpha = 0.4 + 0.6 * L[2]; g.beginPath(); var pen = false; for (var i = 0; i <= 240; i++) { var t = i / 240 * 2 * Math.PI, x = 1.012 * Math.cos(t), y = 1.012 * Math.sin(t), vis = Math.hypot(x - m.x, y - m.y) > m.k; if (vis) { arcs++; if (pen) g.lineTo(X(L[0]) + x * r, cy - y * r); else g.moveTo(X(L[0]) + x * r, cy - y * r); } pen = vis; } g.stroke(); });
+    g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.restore(); g.strokeStyle = "#38322c"; g.lineWidth = 1; g.strokeRect(15.5, y0 + 0.5, W * k, H);
+    var prev = 1e4; if (arcs) LINES.forEach(function (L) { if (L[1] && X(L[0]) > 30 && X(L[0]) < w - 30 && prev - X(L[0]) > 68 && (prev = X(L[0]))) label(g, L[1], X(L[0]), y0 + H + 14, "center"); });
+    return (arcs ? "The flash spectrum" : c.scene.unc < 1e-5 ? "Too late: the Moon has covered the glowing layer" : "A continuous rainbow") + (fit ? "" : ". The spectrum is wider than the sensor");
+  }
+  function radio(g, w, h, c) {
+    var cov = 1 - c.scene.unc, R = w * 1.5, cx = w / 2, cy = h * 0.8 + R, layer = function (hh, th, col, a) { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = th; g.beginPath(); g.arc(cx, cy, R + hh, -Math.PI, 0); g.stroke(); g.globalAlpha = 1; };
+    ground(g, w, h, "#07080a", "#121a22"); var hF = h * 0.52, hD = h * 0.22; layer(hF, h * 0.09, "#93b7d4", 0.30); layer(hD, h * 0.09, "#dcae5c", 0.42 * (1 - 0.9 * cov));
+    g.fillStyle = "#2b2521"; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill(); var at = function (x, hh) { var a = Math.asin((x - cx) / R); return [cx + (R + hh) * Math.sin(a), cy - (R + hh) * Math.cos(a)]; };
+    var A = at(w * 0.14, 0), B = at(w * 0.86, 0), F = at(w * 0.5, hF - h * 0.045), s = ENGINE.clamp(cov * 1.15 - 0.15, 0, 1), dash = function (p, q, a) { g.globalAlpha = a; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); g.globalAlpha = 1; };
+    g.strokeStyle = "#fff"; g.lineWidth = 2; var mid = function (p, q, u) { return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]; }, c1 = mid(A, F, 0.45); dash(A, c1, 0.95); dash(c1, F, 0.12 + 0.8 * s); dash(F, B, 0.06 + 0.8 * s);
+    [A, B].forEach(function (p, i) { g.strokeStyle = "#dcae5c"; g.lineWidth = 3; g.beginPath(); g.moveTo(p[0], p[1] + 4); g.lineTo(p[0], p[1] - 34); g.stroke(); label(g, i ? "You" : "Station", p[0], p[1] + 22, "center"); });
+    label(g, "Upper layer, bends signals back", w / 2, Math.max(cy - R - hF - 2, 66), "center"); label(g, "Lower layer, absorbs signals in daylight", w / 2, cy - R - hD, "center");
+    return s < 0.2 ? "Daylight: the lower layer soaks up the signal" : s < 0.8 ? "The lower layer is fading" : "Like night: the distant station gets through";
+  }
+  var DRAW = { pinhole: pinhole, shadows: shadows, colors: colors, temp: temp, bands: bands, flash: flash, radio: radio };
+  function draw(id, cv, k, ctx) { var g = cv.getContext("2d"); g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; return DRAW[id](g, cv.width / k, cv.height / k, ctx); }
+  function range(key, name, unit, a, b, st) { var p = key.split("."), v = O[p[0]][p[1]]; return '<label class="field"><span>' + name + " <output>" + v + " " + unit + '</output></span><input type="range" data-lab="' + key + '" data-unit="' + unit + '" min="' + a + '" max="' + b + '" step="' + st + '" value="' + v + '"></label>'; }
+  function controls(id) {
+    if (id === "pinhole") return '<label class="field"><span>Holes</span><select data-lab="pinhole.shape">' + [["colander", "Colander"], ["leaves", "Gaps between leaves"], ["year", "Punched to spell the year"]].map(function (s) { return '<option value="' + s[0] + '"' + (O.pinhole.shape === s[0] ? " selected" : "") + ">" + s[1] + "</option>"; }).join("") + "</select></label>" + range("pinhole.hole", "Hole width", "mm", 1, 12, 1) + range("pinhole.dist", "Distance to the ground", "cm", 30, 300, 10);
+    if (id === "shadows") return range("shadows.height", "Height above the ground", "cm", 10, 200, 10);
+    if (id === "bands") return '<label class="sw"><input type="checkbox" data-lab="bands.boost"' + (O.bands.boost ? " checked" : "") + '><span>Boost the contrast<small>Real bands are faint. Switch this off to see how easy they are to miss</small></span></label><div class="nav"><button type="button" class="btn" data-labdo="new">New bands</button><button type="button" class="btn" data-labdo="show">Show the answer</button></div><p class="note">The spacing and speed here are made up for practice.</p>';
+    if (id === "flash") { var o = O.flash, x = o.focal * 285e-6 * o.lines + o.focal * SUN; return '<label class="field"><span>Grating</span><select data-lab="flash.lines">' + [100, 200, 300, 600].map(function (n) { return '<option value="' + n + '"' + (n === o.lines ? " selected" : "") + ">" + n + " lines/mm</option>"; }).join("") + "</select></label>" + range("flash.focal", "Focal length", "mm", 50, 600, 10) + '<p class="msg' + (x > 36 ? " bad" : "") + '" id="labFit">' + fit(x) + "</p>"; }
+    return "";
+  }
+  function fit(x) { return "The spectrum is about " + x.toFixed(0) + " mm wide. A full-frame sensor is 36 mm, so it " + (x > 36 ? "doesn't fit." : "fits."); }
+  function set(key, v) { var p = key.split("."); O[p[0]][p[1]] = v; if (p[0] === "flash" && document.getElementById("labFit")) { var o = O.flash, x = o.focal * 285e-6 * o.lines + o.focal * SUN, el = document.getElementById("labFit"); el.textContent = fit(x); el.classList.toggle("bad", x > 36); } }
+  function act(a) { if (a === "new") { O.bands.seed++; O.bands.show = false; } else O.bands.show = true; }
+  return { LIST: LIST, O: O, draw: draw, controls: controls, set: set, act: act, byId: function (id) { return LIST.find(function (x) { return x.id === id; }); } };
 })();
 </script>
 <script>
@@ -945,9 +1263,9 @@ var GLOBE = (function () {
 "use strict";
 (function () {
   var $ = function (id) { return document.getElementById(id); }, D = Math.PI / 180, clamp = ENGINE.clamp;
-  var S = { ecl: ECLIPSES.list[0], place: null, loc: null, t: 0, mode: "watch", level: "plain", playing: false, look: { az: 0, alt: 0 }, fov: 0, dirty: true, cmp: null, custom: null };
+  var S = { ecl: ECLIPSES.list[0], place: null, loc: null, t: 0, mode: "watch", level: "plain", playing: false, look: { az: 0, alt: 0 }, fov: 0, dirty: true, cmp: null, custom: null, cam: "above", follow: true, dist: 0, exp: "pinhole" };
   var CAM = { sensor: "ff", focal: 400, f: 8, iso: 400, t: 1 / 30, filter: "none", mount: "fixed", wide: false, portrait: false, dx: 0, dy: 0, merged: false, setup: "tele", gap: 5 };
-  var hasGl = GL.init($("view")), quality = 1, tnodes = [], scene = null, camNow = null, stageId = "";
+  var hasGl = GL.init($("view")), hasSpace = SPACE.init($("space"), function (moved) { if (moved) { S.follow = false; var f = $("sFollow"); if (f) f.checked = false; } S.dirty = true; }), quality = 1, tnodes = [], scene = null, camNow = null, stageId = "";
   var FNUMS = [1.4, 1.8, 2, 2.8, 4, 5.6, 6.3, 8, 11, 16, 22], ISOS = [50, 100, 200, 400, 800, 1600, 3200, 6400];
 
   try { var sv = JSON.parse(localStorage.getItem("eclipse-sim") || "{}"); if (sv.level === "tech") S.level = "tech"; } catch (x) { /* private mode */ }
@@ -969,8 +1287,16 @@ var GLOBE = (function () {
   function pct(x) { var v = x * 100; return v >= 99 && v < 100 ? (Math.floor(v * 10) / 10) + "%" : Math.round(v) + "%"; }
   function central() { return S.loc.kind === "total" || S.loc.kind === "annular"; }
 
+  // In the space view the timeline covers the shadow's whole trip across Earth.
+  var trips = {};
+  function trip() {
+    var e = S.ecl; if (trips[e.id]) return trips[e.id];
+    var P = GLOBE.pathOf(e), hit = [], n; for (n = -4; n <= 4; n += 1 / 60) { var f = SPACE.frame(e, n); if (Math.hypot(f.ax, f.ay) < 1 + f.l1) hit.push(n); }
+    return (trips[e.id] = { a: P[0].t, b: P[P.length - 1].t, p1: hit[0], p2: hit[hit.length - 1] });
+  }
   function buildTime() {
     var L = S.loc, m = 1 / 60;
+    if (S.mode === "space") { var T = trip(); tnodes = [[T.p1 - 0.05, 0], [T.p2 + 0.05, 1]]; return; }
     if (L.kind === "none") { tnodes = [[-1.5, 0], [1.5, 1]]; return; }
     if (central()) { var e = Math.min(3 * m, (L.c2 - L.c1) / 3); tnodes = [[L.c1 - 0.12, 0], [L.c1, 0.04], [L.c2 - e, 0.3], [L.c2 - 20 / 3600, 0.39], [L.c2 + 8 / 3600, 0.45], [L.c3 - 8 / 3600, 0.55], [L.c3 + 20 / 3600, 0.61], [L.c3 + e, 0.7], [L.c4, 0.96], [L.c4 + 0.12, 1]]; if (L.c3 - L.c2 < 40 / 3600) { tnodes.splice(4, 2, [L.max, 0.5]); } }
     else tnodes = [[L.c1 - 0.12, 0], [L.c1, 0.04], [L.max, 0.5], [L.c4, 0.96], [L.c4 + 0.12, 1]];
@@ -980,7 +1306,7 @@ var GLOBE = (function () {
 
   function setTime(t) { S.t = clamp(t, tnodes[0][0], tnodes[tnodes.length - 1][0]); S.dirty = true; }
   function autoSpeed() {
-    var L = S.loc; if (!central()) return 400;
+    var L = S.loc; if (S.mode === "space") return 600; if (!central()) return 400;
     var d = Math.min(Math.abs(S.t - L.c2), Math.abs(S.t - L.c3)) * 3600;
     return d < 15 ? 2.5 : d < 40 ? 6 : S.t > L.c2 && S.t < L.c3 ? 24 : d < 180 ? 22 : 420;
   }
@@ -1063,6 +1389,19 @@ var GLOBE = (function () {
     var cam = photoCam(CAM, scene); camNow = cam; camNow.f = PHOTO.fov(s.h, CAM.focal); camNow.hpx = h;
     GL.render(scene, cam, { x: 0, y: 0, w: cv.width, h: cv.height }, photoDev(CAM, scene, cam, cv.width)); $("labels").innerHTML = "";
   }
+  function flatCanvas() { var st = $("stage"), k = Math.min(window.devicePixelRatio || 1, 2), cv = $("flat"); size(cv, st.clientWidth * k, st.clientHeight * k); return { cv: cv, k: k, w: st.clientWidth, h: st.clientHeight }; }
+  function drawSpace() {
+    var st = $("stage"), w = st.clientWidth, h = st.clientHeight; $("labels").innerHTML = "";
+    if (S.cam === "side") { var f = flatCanvas(), g = f.cv.getContext("2d"); g.setTransform(f.k, 0, 0, f.k, 0, 0); SPACE.side(g, f.w, f.h, S.dist || realDist(), sunDist()); return; }
+    if (!hasSpace) return; var cv = $("space"), k = dpr(); size(cv, w * k, h * k);
+    var T = trip(), ax = ENGINE.axis(S.ecl, clamp(S.t, T.a + 0.002, T.b - 0.002)); if (S.follow && ax) SPACE.turn(ax.lat, ax.lon);
+    SPACE.draw(S.ecl, S.t, S.cam, true); var p = SPACE.project(S.place.lat, S.place.lon);
+    if (p && Math.abs(p[0]) < 0.97 && Math.abs(p[1]) < 0.97) $("labels").innerHTML = '<span class="here" style="left:' + ((p[0] + 1) / 2 * w).toFixed(1) + "px;top:" + ((1 - p[1]) / 2 * h).toFixed(1) + 'px">' + esc(S.place.name.split(",")[0].replace(" (partial)", "")) + "</span>";
+  }
+  function sunDist() { return 696000 / Math.sin(SKY.sunRadius(ENGINE.msOf(S.ecl, 0)) * D); }
+  function realDist() { var T = trip(), best = null; for (var i = 0; i <= 10; i++) { var t = T.a + (T.b - T.a) * i / 10, a = ENGINE.axis(S.ecl, t), z = a ? ENGINE.at(S.ecl, t, a.lat, a.lon).zeta : -1; if (!best || z > best[1]) best = [t, z]; } return SPACE.moonDistance(S.ecl, best[0]); }
+  var labCap = "";
+  function drawLab() { $("labels").innerHTML = ""; var f = flatCanvas(); labCap = LAB.draw(S.exp, f.cv, f.k, { scene: scene, loc: S.loc, t: S.t, ecl: S.ecl, place: S.place }); }
   function moment(id) { var L = S.loc; if (id === "c2" && L.kind === "total") return L.c2 - 1.5 / 3600; if (id === "p") return central() ? L.c1 + (L.c2 - L.c1) * 0.62 : L.c1 + (L.max - L.c1) * 0.75; return L.max; }
   function setupOf(d) { return S.loc.kind === "total" ? d.total : d.part; }
   function drawThumbs() {
@@ -1078,6 +1417,13 @@ var GLOBE = (function () {
   function drawChart() {
     var cv = $("chart"), k = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight, g = cv.getContext("2d"); if (!w) return; size(cv, w * k, h * k); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
     var L = S.loc, y0 = h - 20;
+    if (S.mode === "space") {
+      var T = trip(), nr = w < 520; g.fillStyle = "#2a4459"; g.fillRect(uOf(T.a) * w, 0, (uOf(T.b) - uOf(T.a)) * w, y0); g.beginPath(); g.moveTo(0, y0);
+      for (var j = 0; j <= 160; j++) { var F = SPACE.frame(S.ecl, tAt(j / 160)), q0 = clamp((1 + F.l1 - Math.hypot(F.ax, F.ay)) / (1 + F.l1), 0, 1); g.lineTo(j / 160 * w, y0 - q0 * (y0 - 8)); }
+      g.lineTo(w, y0); g.closePath(); g.fillStyle = "#dcae5c40"; g.fill(); g.strokeStyle = "#dcae5c"; g.lineWidth = 1.5; g.stroke();
+      if (L.kind !== "none") { g.fillStyle = "#ff7650"; g.fillRect(uOf(L.max) * w - 1, 0, 2, y0); }
+      $("ticks").innerHTML = [[T.a, nr ? "Lands" : "Shadow lands"], [T.b, nr ? "Leaves" : "Shadow leaves"]].map(function (q) { return '<span class="mid" style="left:' + (uOf(q[0]) * 100).toFixed(2) + '%">' + q[1] + "</span>"; }).join(""); return;
+    }
     if (central()) { g.fillStyle = L.kind === "total" ? "#2a4459" : "#4a3a1e"; g.fillRect(uOf(L.c2) * w, 0, (uOf(L.c3) - uOf(L.c2)) * w, y0); }
     g.beginPath(); g.moveTo(0, y0);
     for (var i = 0; i <= 240; i++) { var a = ENGINE.at(S.ecl, tAt(i / 240), S.place.lat, S.place.lon), f = a.alt > -0.8 ? ENGINE.uncovered(a.sep, a.k) : 0, v = clamp(1 + Math.log2(Math.max(f, 1e-5)) / 14, 0.03, 1); g.lineTo(i / 240 * w, y0 - v * (y0 - 8)); }
@@ -1088,7 +1434,7 @@ var GLOBE = (function () {
     if (narrow && central()) tick.splice(1, 2, [L.max, L.kind === "total" ? "Totality" : "Ring", "C2–C3"]);
     $("ticks").innerHTML = tick.map(function (q) { return '<span style="left:' + (uOf(q[0]) * 100).toFixed(2) + '%">' + (S.level === "tech" ? q[2] : q[1]) + "</span>"; }).join("");
   }
-  function drawCursor() { $("track").style.setProperty("--at", (uOf(S.t) * 100).toFixed(3) + "%"); var u = Math.round(uOf(S.t) * 10000), r = $("scrub"); if (document.activeElement !== r || S.playing) r.value = u; r.setAttribute("aria-valuetext", clockAt(S.t, true) + ", " + CONTENT.STAGES[stageOf(S.t)].name); }
+  function drawCursor() { $("track").style.setProperty("--at", (uOf(S.t) * 100).toFixed(3) + "%"); var u = Math.round(uOf(S.t) * 10000), r = $("scrub"); if (document.activeElement !== r || S.playing) r.value = u; r.setAttribute("aria-valuetext", clockAt(S.t, true) + ", " + (S.mode === "space" ? "shadow over Earth" : CONTENT.STAGES[stageOf(S.t)].name)); }
 
   // ---- Panels ------------------------------------------------------------------------------------------
   function summary() {
@@ -1113,6 +1459,42 @@ var GLOBE = (function () {
     el.innerHTML = r("Magnitude now", a.sep < 1 + a.k ? ((1 + a.k - a.sep) / 2 > a.k ? a.k : (1 + a.k - a.sep) / 2).toFixed(4) : "0") + r("Disc covered", (100 * (1 - scene.unc)).toFixed(2) + "%") + r("Light lost", scene.unc > 0 ? (-Math.log2(scene.unc)).toFixed(1) + " stops" : "All direct light") + r("Moon to Sun diameter", a.k.toFixed(4)) + r("Center separation", (a.sep * scene.sd * 3600).toFixed(0) + "″") + r("Sun altitude, azimuth", scene.alt.toFixed(1) + "°, " + scene.az.toFixed(1) + "°") + r("Sun diameter", (scene.sd * 120).toFixed(2) + "′") + r("Universal Time", dateParts(scene.ms, "UTC", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }));
   }
   function sources() { return '<p class="src">Sources: ' + CONTENT.SOURCES.map(function (s, i) { return '<a target="_blank" rel="noopener" href="' + (s[1] || S.ecl.page) + '">' + (i ? s[0] : "Eclipse Predictions by Fred Espenak, www.EclipseWise.com") + "</a>"; }).join("; ") + ".</p>"; }
+
+  function km(x) { return Math.round(x).toLocaleString("en-US") + " km"; }
+  function spaceFacts() {
+    var e = S.ecl, T = trip(), on = S.t > T.a && S.t < T.b, el = $("sFacts"); if (!el) return; var r = function (a, b) { return "<tr><th>" + a + '</th><td class="n">' + b + "</td></tr>"; };
+    if (S.cam === "side") {
+      var d = S.dist || realDist(), c = SPACE.cone(d, sunDist()); $("sDistOut").textContent = km(d);
+      el.innerHTML = r("What people see", c.total ? "Total eclipse" : "Annular eclipse") + r("Shadow length", km(c.length)) + r("Moon to the ground", km(c.gap)) + r(c.total ? "Full shadow on the ground" : "Ring zone on the ground", Math.round(c.width) + " km wide") + (S.level === "tech" ? r("Moon to Sun diameter", c.k.toFixed(4)) + r("Sun distance", (sunDist() / 1e6).toFixed(1) + " million km") : ""); return;
+    }
+    if (!on) { el.innerHTML = r("Full shadow", "Not on Earth now"); return; }
+    var a = ENGINE.axis(e, S.t), dt = 1 / 240, b = ENGINE.axis(e, Math.min(T.b, S.t + dt)), c0 = ENGINE.axis(e, Math.max(T.a, S.t - dt)), P = GLOBE.pathOf(e).reduce(function (x, y) { return Math.abs(y.t - S.t) < Math.abs(x.t - S.t) ? y : x; }), l = ENGINE.local(e, a.lat, a.lon), sp = 0;
+    if (b && c0) { var v1 = Math.acos(clamp(Math.sin(b.lat * D) * Math.sin(c0.lat * D) + Math.cos(b.lat * D) * Math.cos(c0.lat * D) * Math.cos((b.lon - c0.lon) * D), -1, 1)) * 6371 / (Math.min(T.b, S.t + dt) - Math.max(T.a, S.t - dt)); sp = v1; }
+    el.innerHTML = r("Shadow speed over the ground", Math.round(sp / 10) * 10 >= 10000 ? "Over 10,000 km/h" : (Math.round(sp / 10) * 10).toLocaleString("en-US") + " km/h") + r("Path width here", Math.round(P.l.km + P.r.km) + " km") + r((e.kind === "total" ? "Totality" : "Ring") + " at the center", span(l.dur)) + r("Sun height there", Math.round(ENGINE.at(e, S.t, a.lat, a.lon).alt) + "°") + (S.level === "tech" ? r("Center of the shadow", Math.abs(a.lat).toFixed(2) + "°" + (a.lat < 0 ? "S" : "N") + " " + Math.abs(a.lon).toFixed(2) + "°" + (a.lon < 0 ? "W" : "E")) : "");
+  }
+  var SPACE_TEXT = {
+    above: ["The shadow crosses Earth", "The wide gray smudge is where the Sun is partly covered. The small black spot in it is the full shadow, and only people under that spot see totality. It races east because the Moon moves faster than the ground turns.", "The penumbra is about 7,000 km across, the umbra at most a few hundred. Near sunrise and sunset the umbra strikes at a slant, so it stretches out and its ground speed soars."],
+    moon: ["Looking back from the Moon", "This is Earth as you'd see it standing on the Moon during the eclipse. You see no eclipse of the Sun from there, just a full Earth with a dark smudge crossing it.", "The view is along the shadow axis, so the Sun is directly behind you and Earth is full. Earth spans about 2° from here, nearly four times the Moon's width in our sky."],
+    side: ["Why the shadow is so small", "The Moon's full shadow is a cone that comes to a point close to Earth's distance. When the Moon is near, the tip reaches the ground and the eclipse is total. When it is far, the tip falls short and you see a ring. Move the Moon and watch it change.", "Umbra length is the Moon to Sun distance × Moon radius ÷ (Sun radius − Moon radius), about 374,000 km on average. The Moon's distance runs from about 356,400 to 406,700 km, so both outcomes occur. Figures are for a shadow falling straight down."]
+  };
+  function paneSpace() {
+    var x = SPACE_TEXT[S.cam], T = trip(), tech = S.level === "tech", side = S.cam === "side", d = S.dist || realDist(), body = x[tech ? 2 : 1]; if (S.ecl.kind === "annular" && !side) body = body.replace("The small black spot in it is the full shadow, and only people under that spot see totality.", "The darkest patch in it is where people see the ring.").replace("the umbra at most a few hundred. Near sunrise and sunset the umbra strikes", "the antumbra a few hundred. Near sunrise and sunset it strikes");
+    $("paneSpace").innerHTML = '<div class="seg" role="group" aria-label="Camera">' + [["above", "Above Earth"], ["moon", "From the Moon"], ["side", "Side view"]].map(function (c) { return '<button type="button" data-cam="' + c[0] + '" aria-pressed="' + (c[0] === S.cam) + '">' + c[1] + "</button>"; }).join("") + "</div><h2>" + x[0] + '</h2><p class="body">' + body + "</p>" +
+      (side ? '<label class="field"><span>Earth to Moon distance <output id="sDistOut"></output></span><input type="range" id="sDist" min="356400" max="406700" step="100" value="' + Math.round(d) + '"></label><div class="jumps"><button type="button" data-dist="356400">Closest</button><button type="button" data-dist="0">' + S.ecl.name + '</button><button type="button" data-dist="406700">Farthest</button></div>' :
+        (S.cam === "above" ? '<label class="sw"><input type="checkbox" id="sFollow"' + (S.follow ? " checked" : "") + "><span>Follow the shadow</span></label>" : "") + '<div class="jumps" role="group" aria-label="Jump to a moment">' + [["Shadow lands", T.a + 0.01], ["Halfway", (T.a + T.b) / 2]].concat(S.loc.kind === "none" ? [] : [["Over " + esc(S.place.name.split(",")[0].replace(" (partial)", "")), S.loc.max]], [["Shadow leaves", T.b - 0.01]]).map(function (j) { return '<button type="button" data-time="' + j[1] + '">' + j[0] + "</button>"; }).join("") + "</div>") +
+      '<table class="nums"><tbody id="sFacts"></tbody></table>' + (side ? "" : '<p class="note">The brass lines are the center and edges of the path. The shadow is calculated. Clouds and ground colors are illustrative.</p>') + sources();
+    spaceFacts();
+  }
+  function labMoment(id) {
+    var L = S.loc, s = 1 / 3600, c = central(), k = LAB.byId(id).jump; if (L.kind === "none") return S.t; if (!c) return k === "after" ? L.max + 0.25 : L.c1 + (L.max - L.c1) * 0.9;
+    return { deep: L.c1 + (L.c2 - L.c1) * 0.72, thin: L.c2 - 150 * s, total: L.max, after: L.c3 + 0.2, last: L.c2 - 30 * s, flash: L.kind === "total" ? L.c2 + 1 * s : L.max }[k];
+  }
+  function paneLab() {
+    var x = LAB.byId(S.exp), tech = S.level === "tech", need = { colors: 1, bands: 1, flash: 1 }[x.id] && S.loc.kind !== "total";
+    $("paneLab").innerHTML = '<div class="picks" role="group" aria-label="Experiment">' + LAB.LIST.map(function (e) { return '<button type="button" data-exp="' + e.id + '" aria-pressed="' + (e.id === x.id) + '">' + e.name + "<small>" + e.level + "</small></button>"; }).join("") + "</div><h2>" + x.name + '</h2><p class="body">' + (tech ? x.t : x.p) + "</p>" + (need ? '<p class="msg">This one needs totality, and there is none from this place.</p>' : "") + LAB.controls(x.id) +
+      "<h3>What you need</h3><ul class='plain'>" + x.gear.map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ul><p class='note'><b>When</b> " + x.when + ".</p><h3>How to do it</h3><ol class='plain'>" + x.steps.map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ol>" + (x.warn ? '<p class="msg bad"><b>Safety</b> ' + x.warn + "</p>" : "") +
+      '<p class="src">Source: ' + [x.src, x.src2].filter(Boolean).map(function (s) { return '<a target="_blank" rel="noopener" href="' + s[1] + '">' + s[0] + "</a>"; }).join("; ") + ".</p>" + (x.id === "radio" ? '<p class="note">Einstein\'s light bending, measured at the 1919 eclipse, is left out on purpose. Shifts that small are beyond nearly all visitors\' gear.</p>' : "");
+  }
 
   var WORD = { blown: "Burned out", bright: "Too bright", good: "Good", dim: "Too dark", dark: "Black" };
   function panePhoto() {
@@ -1208,52 +1590,59 @@ var GLOBE = (function () {
   // ---- Refresh -----------------------------------------------------------------------------------------
   function overlay() {
     var L = S.loc, m = S.mode; $("clockTime").textContent = clockAt(S.t, true); var sub = zoneName();
-    if (L.kind !== "none" && m !== "plan") { var n = central2(L) ? (S.t < L.c2 ? [L.c2, L.kind === "total" ? "to totality" : "to the ring"] : S.t < L.c3 ? [L.c3, L.kind === "total" ? "of totality left" : "of ring left"] : null) : S.t < L.max ? [L.max, "to the deepest point"] : null; if (n) sub = span((n[0] - S.t) * 3600) + " " + n[1]; }
+    if (m === "space") { $("clockTime").textContent = dateParts(scene.ms, "UTC", { hour: "numeric", minute: "2-digit", hour12: false }); sub = "Universal Time"; }
+    if (L.kind !== "none" && m !== "plan" && m !== "space") { var n = central2(L) ? (S.t < L.c2 ? [L.c2, L.kind === "total" ? "to totality" : "to the ring"] : S.t < L.c3 ? [L.c3, L.kind === "total" ? "of totality left" : "of ring left"] : null) : S.t < L.max ? [L.max, "to the deepest point"] : null; if (n) sub = span((n[0] - S.t) * 3600) + " " + n[1]; }
     $("clockSub").textContent = sub;
     var up = scene.alt > -0.4 && L.kind !== "none", cues = "";
-    if (up && m !== "plan") cues = '<span class="cue ' + (eyeOk() ? "ok" : "stop") + '"><b>Eyes</b> ' + (eyeOk() ? "Glasses off<i>, only until the first bead</i>" : "Eclipse glasses on") + '</span><span class="cue ' + (filterOff() ? "ok" : "stop") + '"><b>Camera</b> ' + (filterOff() ? "Filter off" : "Filter on") + "</span>";
+    if (up && m !== "plan" && m !== "space") cues = '<span class="cue ' + (eyeOk() ? "ok" : "stop") + '"><b>Eyes</b> ' + (eyeOk() ? "Glasses off<i>, only until the first bead</i>" : "Eclipse glasses on") + '</span><span class="cue ' + (filterOff() ? "ok" : "stop") + '"><b>Camera</b> ' + (filterOff() ? "Filter off" : "Filter on") + "</span>";
     if ($("cues").innerHTML !== cues) $("cues").innerHTML = cues;
-    var cap = ""; if (m === "watch") cap = CONTENT.STAGES[stageOf(S.t)].name; if (m === "photo") cap = CAM.focal + " mm, f/" + CAM.f + ", " + PHOTO.fmtShutter(CAM.t) + ", ISO " + CAM.iso + (CAM.filter === "none" ? "" : ", filter on") + (CAM.merged ? ", merged bracket" : ""); $("caption").textContent = cap;
+    var cap = ""; if (m === "watch") cap = CONTENT.STAGES[stageOf(S.t)].name; if (m === "photo") cap = CAM.focal + " mm, f/" + CAM.f + ", " + PHOTO.fmtShutter(CAM.t) + ", ISO " + CAM.iso + (CAM.filter === "none" ? "" : ", filter on") + (CAM.merged ? ", merged bracket" : ""); if (m === "lab") cap = labCap; $("caption").textContent = cap; $("clock").hidden = m === "space" && S.cam === "side";
   }
   function refresh() {
     scene = SKY.scene(S.ecl, S.place, S.t); var m = S.mode;
     if (m === "plan") { GLOBE.draw(S.ecl, S.t, S.place, S.ecl.places); $("labels").innerHTML = ""; }
+    else if (m === "space") { drawSpace(); if (!S.playing || Math.random() < 0.15) spaceFacts(); } else if (m === "lab") drawLab();
     else if (hasGl) { if (m === "watch") drawWatch(); else drawPhoto(); }
     overlay(); drawCursor();
     if (m === "watch") { if (stageOf(S.t) !== stageId) paneWatch(); else if (S.level === "tech") nums(); }
     if (m === "photo" && (!S.playing || Math.random() < 0.12)) photoInfo();
   }
-  var VIEW = { watch: [["zin", "+", "Zoom in"], ["zout", "−", "Zoom out"], ["sun", "Sun", "Close up of the Sun"], ["whole", "Whole sky", "Whole sky"]], photo: [["center", "Center Sun", "Center the Sun"], ["scene", "Show horizon", "Include the horizon"]], plan: [["gin", "+", "Zoom in"], ["gout", "−", "Zoom out"]] };
+  var VIEW = { watch: [["zin", "+", "Zoom in"], ["zout", "−", "Zoom out"], ["sun", "Sun", "Close up of the Sun"], ["whole", "Whole sky", "Whole sky"]], photo: [["center", "Center Sun", "Center the Sun"], ["scene", "Show horizon", "Include the horizon"]], space: [["sin", "+", "Zoom in"], ["sout", "−", "Zoom out"]], lab: [], plan: [["gin", "+", "Zoom in"], ["gout", "−", "Zoom out"]] };
   function setMode(m) {
-    S.mode = m; document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === m); });
-    $("app").dataset.mode = m; $("paneWatch").hidden = m !== "watch"; $("panePhoto").hidden = m !== "photo"; $("panePlan").hidden = m !== "plan"; $("view").hidden = m === "plan"; $("globe").hidden = m !== "plan"; $("loupe").style.display = "none"; $("noGl").hidden = hasGl || m === "plan";
+    var was = S.mode; S.mode = m; if ((was === "space") !== (m === "space") && S.loc) { play(false); buildTime(); if (m === "space" && (S.t <= tnodes[0][0] || S.loc.kind === "none")) S.t = (trip().a + trip().b) / 2; setTime(S.t); drawChart(); } if (m !== was && m === "lab" && S.loc) setTime(labMoment(S.exp));
+    document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === m); });
+    $("app").dataset.mode = m; $("paneWatch").hidden = m !== "watch"; $("panePhoto").hidden = m !== "photo"; $("panePlan").hidden = m !== "plan"; ["Space", "Lab"].forEach(function (n) { $("pane" + n).hidden = m !== n.toLowerCase(); }); $("view").hidden = m !== "watch" && m !== "photo"; showCanvas(); $("globe").hidden = m !== "plan"; $("loupe").style.display = "none"; 
     $("viewctl").innerHTML = VIEW[m].map(function (v) { return '<button type="button" data-v="' + v[0] + '" aria-label="' + v[2] + '">' + v[1] + "</button>"; }).join("");
     if (m === "photo" && S.loc.kind !== "none" && !S.seenPhoto) { S.seenPhoto = true; applySetup(CAM.setup || "tele"); }
     panes(); S.dirty = true; $("panel").scrollTop = 0;
   }
-  function panes() { scene = SKY.scene(S.ecl, S.place, S.t); if (S.mode === "watch") paneWatch(); if (S.mode === "photo") panePhoto(); if (S.mode === "plan") panePlan(); }
+  function showCanvas() { var m = S.mode, side = S.cam === "side"; $("space").hidden = m !== "space" || side; $("flat").hidden = !(m === "lab" || m === "space" && side); $("noGl").hidden = !((m === "watch" || m === "photo") && !hasGl || m === "space" && !side && !hasSpace); $("viewctl").hidden = m === "space" && S.cam !== "above"; }
+  function panes() { scene = SKY.scene(S.ecl, S.place, S.t); if (S.mode === "watch") paneWatch(); if (S.mode === "photo") panePhoto(); if (S.mode === "plan") panePlan(); if (S.mode === "space") paneSpace(); if (S.mode === "lab") paneLab(); }
   function setLevel(l) { S.level = l; document.querySelectorAll("[data-level]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.level === l); }); try { localStorage.setItem("eclipse-sim", JSON.stringify({ level: l })); } catch (x) { /* private mode */ } if (S.place) { panes(); drawChart(); S.dirty = true; } }
   function fillPlaces() { $("place").innerHTML = S.ecl.places.map(function (p, i) { return opt(i, p[0], S.place && p[0] === S.place.name); }).join("") + (S.custom ? opt("custom", S.custom.name, S.place === S.custom) : "") + opt("map", "Pick on the map…"); }
   function setPlace(p, keepT) {
     var u = S.loc ? uOf(S.t) : null, sameKind = S.loc && S.loc.kind; S.place = p; S.loc = ENGINE.local(S.ecl, p.lat, p.lon); buildTime(); fillPlaces();
     S.look = { az: 0, alt: 0 }; S.fov = 0; CAM.dx = CAM.dy = 0;
-    S.t = keepT && u !== null && sameKind === S.loc.kind ? tAt(u) : S.loc.kind === "none" ? 0 : S.loc.kind === "partial" ? S.loc.max : central() ? S.loc.max : 0; stageId = "";
+    S.t = keepT && u !== null && sameKind === S.loc.kind ? tAt(u) : S.loc.kind === "none" ? 0 : S.loc.kind === "partial" ? S.loc.max : central() ? S.loc.max : 0; stageId = ""; if (S.mode === "space") S.t = S.loc.kind === "none" ? (trip().a + trip().b) / 2 : S.loc.max; if (S.mode === "lab") S.t = labMoment(S.exp); setTime(S.t);
     if (S.mode === "photo" && S.loc.kind !== "none") applySetup(CAM.setup || "tele"); panes(); drawChart(); S.dirty = true;
   }
-  function setEclipse(id) { S.ecl = ECLIPSES.byId(id); S.custom = null; var p = S.ecl.places[0]; S.loc = null; var g = S.ecl.check; GLOBE.lookAt(g.lat, g.lon, 1.5); setPlace({ name: p[0], lat: p[1], lon: p[2], tz: p[3] }); }
+  function setEclipse(id) { S.ecl = ECLIPSES.byId(id); S.custom = null; S.dist = 0; var p = S.ecl.places[0]; S.loc = null; var g = S.ecl.check; GLOBE.lookAt(g.lat, g.lon, 1.5); setPlace({ name: p[0], lat: p[1], lon: p[2], tz: p[3] }); }
   function pick(lat, lon, tz) { S.custom = { name: Math.abs(lat).toFixed(2) + "°" + (lat < 0 ? "S" : "N") + " " + Math.abs(lon).toFixed(2) + "°" + (lon < 0 ? "W" : "E"), lat: lat, lon: lon, tz: tz === undefined ? Math.round(lon / 15) : tz }; setPlace(S.custom, true); }
   function applySetup(id) { var d = CONTENT.SETUPS.find(function (x) { return x.id === id; }); Object.assign(CAM, { wide: false, portrait: false, dx: 0, dy: 0, merged: false }, setupOf(d), { mount: d.mount, setup: id }); setTime(moment(CAM.when)); syncCam(); }
 
   // ---- Events ------------------------------------------------------------------------------------------
   document.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; var d = b.dataset;
-    if (d.mode) setMode(d.mode); else if (d.level) setLevel(d.level); else if (d.jump) { play(false); setTime(jumps()[+d.jump][1]); }
+    if (d.cam) { S.cam = d.cam; if (d.cam === "side") play(false); showCanvas(); paneSpace(); S.dirty = true; $("panel").querySelector('[data-cam="' + d.cam + '"]').focus(); }
+    else if (d.time) { play(false); setTime(+d.time); } else if (d.dist) { S.dist = +d.dist; $("sDist").value = Math.round(S.dist || realDist()); S.dirty = true; }
+    else if (d.exp) { play(false); S.exp = d.exp; setTime(labMoment(d.exp)); paneLab(); $("panel").querySelector('[data-exp="' + d.exp + '"]').focus({ preventScroll: true }); if (window.innerWidth < 768) $("stage").scrollIntoView({ behavior: "smooth", block: "start" }); } else if (d.labdo) { LAB.act(d.labdo); S.dirty = true; }
+    else if (d.mode) setMode(d.mode); else if (d.level) setLevel(d.level); else if (d.jump) { play(false); setTime(jumps()[+d.jump][1]); }
     else if (d.setup) { play(false); applySetup(d.setup); if (window.innerWidth < 768) $("stage").scrollIntoView({ behavior: "smooth", block: "start" }); } else if (d.expose) { CAM.t = PHOTO.nearest(PHOTO.shutter(+d.expose, CAM.f, CAM.iso)); syncCam(); S.dirty = true; }
     else if (b.id === "play") play(!S.playing); else if (b.id === "doPrint") window.print();
     else if (b.id === "doCopy") copy(b);
     else if (d.v) { var f = camNow ? camNow.f : 60;
       if (d.v === "zin") S.fov = Math.max(0.6, f / 1.5); if (d.v === "zout") S.fov = Math.min(150, f * 1.5); if (d.v === "sun") { S.fov = filterOff() ? 3.2 : 0.9; S.look = { az: 0, alt: 0 }; } if (d.v === "whole") { S.fov = 0; S.look = { az: 0, alt: 0 }; }
-      if (d.v === "center") { CAM.wide = false; CAM.dx = CAM.dy = 0; } if (d.v === "scene") { CAM.wide = true; CAM.dx = CAM.dy = 0; } if (d.v === "gin") GLOBE.zoom(1.5); if (d.v === "gout") GLOBE.zoom(1 / 1.5); if (S.mode === "photo") photoInfo(); S.dirty = true; }
+      if (d.v === "center") { CAM.wide = false; CAM.dx = CAM.dy = 0; } if (d.v === "scene") { CAM.wide = true; CAM.dx = CAM.dy = 0; } if (d.v === "sin") SPACE.cam.dist = Math.max(1.35, 1 + (SPACE.cam.dist - 1) / 1.35); if (d.v === "sout") SPACE.cam.dist = Math.min(7, 1 + (SPACE.cam.dist - 1) * 1.35); if (d.v === "gin") GLOBE.zoom(1.5); if (d.v === "gout") GLOBE.zoom(1 / 1.5); if (S.mode === "photo") photoInfo(); S.dirty = true; }
   });
   function copy(b) { var txt = $("sheet").querySelector(".sheethead").textContent + "\n\n" + shots().map(function (r) { return clockAt(r[0], true) + "  " + r[1]; }).join("\n"), ok = function (w) { b.textContent = w; setTimeout(function () { b.textContent = "Copy as text"; }, 2000); }; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { ok("Copied"); }, function () { ok("Copying was blocked"); }); else ok("Copying isn't supported"); }
   document.addEventListener("change", function (e) {
@@ -1262,10 +1651,12 @@ var GLOBE = (function () {
     else if (id === "pCmp") { S.cmp = v; panePlan(); }
     else if (id === "pLat" || id === "pLon") { var la = clamp(+$("pLat").value || 0, -90, 90), lo = clamp(+$("pLon").value || 0, -180, 180); pick(la, lo); GLOBE.lookAt(la, lo); }
     else if (id === "pTz") { var z = isNaN(+v) ? v : +v; S.place.tz = z; panePlan(); S.dirty = true; }
+    else if (id === "sFollow") { S.follow = e.target.checked; S.dirty = true; } else if (e.target.dataset.lab && e.target.type !== "range") { LAB.set(e.target.dataset.lab, e.target.type === "checkbox" ? e.target.checked : isNaN(+v) ? v : +v); S.dirty = true; }
     else if (id === "cGap") { CAM.gap = +v; photoInfo(); }
     else if (/^c[A-Z]/.test(id) && id !== "cFocal") { if (id === "cSensor") CAM.sensor = v; if (id === "cMount") CAM.mount = v; if (id === "cF") CAM.f = +v; if (id === "cIso") CAM.iso = +v; if (id === "cT") CAM.t = +v; if (id === "cFilter") CAM.filter = v; if (id === "cPortrait") CAM.portrait = e.target.checked; if (id === "cMerged") CAM.merged = e.target.checked; photoInfo(); S.dirty = true; }
   });
-  document.addEventListener("input", function (e) { if (e.target.id === "scrub") { play(false); setTime(tAt(e.target.value / 10000)); } if (e.target.id === "cFocal") { CAM.focal = focalOf(+e.target.value); photoInfo(); S.dirty = true; } });
+  document.addEventListener("input", function (e) { if (e.target.id === "scrub") { play(false); setTime(tAt(e.target.value / 10000)); } if (e.target.id === "sDist") { S.dist = +e.target.value; S.dirty = true; } if (e.target.dataset.lab && e.target.type === "range") { LAB.set(e.target.dataset.lab, +e.target.value); e.target.parentNode.querySelector("output").textContent = e.target.value + " " + e.target.dataset.unit; S.dirty = true; }
+    if (e.target.id === "cFocal") { CAM.focal = focalOf(+e.target.value); photoInfo(); S.dirty = true; } });
   document.addEventListener("keydown", function (e) { if (e.key === " " && !/INPUT|SELECT|BUTTON|SUMMARY|A/.test(e.target.tagName)) { e.preventDefault(); play(!S.playing); } });
   var dr = null, vw = $("view");
   vw.addEventListener("pointerdown", function (e) { dr = { x: e.clientX, y: e.clientY, a: S.look.az, b: S.look.alt, dx: CAM.dx, dy: CAM.dy }; vw.setPointerCapture(e.pointerId); });
@@ -1277,10 +1668,11 @@ var GLOBE = (function () {
   vw.addEventListener("keydown", function (e) { var m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!m || !camNow) return; e.preventDefault(); var k = camNow.f * 0.06; if (S.mode === "photo") { CAM.dx += m[0] * k; CAM.dy += m[1] * k; } else { S.look.az += m[0] * k; S.look.alt += m[1] * k; } S.dirty = true; });
   function play(on) { if (on && uOf(S.t) > 0.995) S.t = tnodes[0][0]; S.playing = on; $("play").classList.toggle("on", on); $("play").setAttribute("aria-label", on ? "Pause" : "Play"); if (!on) S.dirty = true; }
 
-  var lastMs = 0, slow = 0;
+  var lastMs = 0, slow = 0, still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function frame(ms) {
     var dt = Math.min(0.1, (ms - lastMs) / 1000); lastMs = ms;
     if (S.playing) { var sp = $("speed").value; setTime(S.t + dt * (sp === "auto" ? autoSpeed() : +sp) / 3600); if (uOf(S.t) >= 1) play(false); slow = dt > 0.045 ? slow + 1 : Math.max(0, slow - 1); if (slow > 25 && quality > 0.5) { quality *= 0.8; slow = 0; } }
+    if (S.mode === "lab" && S.exp === "bands" && !still) S.dirty = true;
     if (S.dirty) { S.dirty = false; refresh(); }
     requestAnimationFrame(frame);
   }

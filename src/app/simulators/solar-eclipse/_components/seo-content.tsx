@@ -36,6 +36,14 @@ export const ECLIPSE_FAQS: { q: string; a: string }[] = [
     a: "Even 1% of the Sun is thousands of times brighter than the corona, so at 99% you don't see the corona, the dark sky or the glowing horizon. Try Madrid for August 2026: the city missed totality by a sliver. Then compare it with Burgos.",
   },
   {
+    q: "Why are some solar eclipses total and others annular?",
+    a: "The Moon's distance changes. When it is near, its full shadow reaches the ground and it covers the whole Sun. When it is far, the shadow's tip ends above the ground and a bright ring stays visible. The side view in From space lets you move the Moon and see the switch.",
+  },
+  {
+    q: "What experiments can I do during a solar eclipse?",
+    a: "Easy ones are projecting crescent Suns through a colander, watching shadows sharpen, and seeing red clothes go dark near totality. With some preparation you can log the temperature at two heights or film shadow bands. The hardest here are the flash spectrum and listening for distant radio stations.",
+  },
+  {
     q: "Is it free? Do I need an account?",
     a: "It's free, with no sign-up and nothing to install. It runs entirely in your browser and sends no data anywhere.",
   },
@@ -55,6 +63,10 @@ export const ECLIPSE_SOURCES: { label: string; url: string }[] = [
   { label: "NASA, Solar Eclipse Exposure Guide (NASA/TP-2004-212762, table 23)", url: "https://eclipse.gsfc.nasa.gov/SEpubs/20060329/tables/table_23.html" },
   { label: "NASA, Eclipse viewing safety", url: "https://science.nasa.gov/eclipses/safety/" },
   { label: "American Astronomical Society, How to shoot solar eclipse images and videos", url: "https://eclipse.aas.org/imaging-video/images-videos" },
+  { label: "NASA, Exploring shadow bands", url: "https://science.gsfc.nasa.gov/attic/eclipse2017.gsfc.nasa.gov/exploring-shadow-bands.html" },
+  { label: "NASA, Tuning in to eclipse radio", url: "https://science.nasa.gov/solar-system/skywatching/nasa-funded-science-projects-tuning-in-to-eclipse-radio" },
+  { label: "NPR, How an eclipse changes light, colors and shadows", url: "https://www.npr.org/sections/solar-eclipse/2024/04/06/1243056499/solar-eclipse-light-colors-shadows-vision-visual-effects" },
+  { label: "Eclipse-Chasers, Eclipse weather experiments", url: "https://www.eclipse-chasers.com/article/papers/tseWeather.shtml" },
   { label: "Jay Anderson, Eclipsophile, site notes for August 2027", url: "https://eclipsophile.com/tse2027/" },
 ];
 
@@ -62,7 +74,8 @@ const STEPS: { title: string; desc: string }[] = [
   { title: "1. Choose an eclipse and a place", desc: "Pick from the lists, or open Plan and select any point on the globe." },
   { title: "2. Play it", desc: "Watch the sky change, or jump straight to a stage. Technical adds the numbers behind it." },
   { title: "3. Try a camera setup", desc: "Open Photograph, choose a setup and see the frame it would give. Then change the settings." },
-  { title: "4. Take the plan with you", desc: "In Plan, print the shot list with local times and your own shutter speeds." },
+  { title: "4. Explore further", desc: "Follow the shadow in From space, and pick something to try on the day in Experiments." },
+  { title: "5. Take the plan with you", desc: "In Plan, print the shot list with local times and your own shutter speeds." },
 ];
 
 export function SeoContent() {
@@ -114,6 +127,9 @@ export function SeoContent() {
           <li>Local contact times with the Sun&apos;s height and direction</li>
           <li>Two places compared side by side</li>
           <li>Shot list to print or copy</li>
+          <li>The Moon&apos;s shadow on Earth, seen from above and from the Moon</li>
+          <li>Shadow cone to scale, with an adjustable Moon distance</li>
+          <li>Seven experiments with interactive demos</li>
         </ul>
       </section>
 

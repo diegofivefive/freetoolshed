@@ -8,15 +8,15 @@ import vm from "node:vm";
 const SRC = path.resolve(process.cwd(), "src/app/simulators/solar-eclipse/_sim/src");
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-function load(): { ECLIPSES: any; ENGINE: any; PHOTO: any; CONTENT: any } {
+function load(): { ECLIPSES: any; ENGINE: any; PHOTO: any; CONTENT: any; SPACE: any } {
   const ctx = vm.createContext({});
-  for (const f of ["eclipses.js", "engine.js", "photo.js", "content.js"]) {
+  for (const f of ["eclipses.js", "engine.js", "photo.js", "content.js", "space.js"]) {
     vm.runInContext(readFileSync(path.join(SRC, f), "utf8"), ctx, { filename: f });
   }
-  return vm.runInContext("({ ECLIPSES, ENGINE, PHOTO, CONTENT })", ctx);
+  return vm.runInContext("({ ECLIPSES, ENGINE, PHOTO, CONTENT, SPACE })", ctx);
 }
 
-const { ECLIPSES, ENGINE, PHOTO, CONTENT } = load();
+const { ECLIPSES, ENGINE, PHOTO, CONTENT, SPACE } = load();
 const at = (id: string, name: string) => {
   const e = ECLIPSES.byId(id);
   const p = e.places.find((x: any) => x[0].startsWith(name));
@@ -82,5 +82,29 @@ describe("photography", () => {
     for (const s of CONTENT.SETUPS) {
       if (!s.part.wide) expect(s.part.filter, s.id).not.toBe("none");
     }
+  });
+});
+
+describe("shadow cone", () => {
+  const SUN = 149_597_871;
+
+  it("is total with a near Moon and annular with a far one", () => {
+    expect(SPACE.cone(356_400, SUN).total).toBe(true);
+    expect(SPACE.cone(406_700, SUN).total).toBe(false);
+  });
+
+  it("has the textbook umbra length", () => {
+    const { length } = SPACE.cone(384_400, SUN);
+    expect(length).toBeGreaterThan(372_000);
+    expect(length).toBeLessThan(376_000);
+  });
+
+  it("puts the axis where the engine does", () => {
+    const e = ECLIPSES.byId("2027");
+    const f = SPACE.frame(e, 0);
+    const a = ENGINE.axis(e, 0);
+    const p = ENGINE.at(e, 0, a.lat, a.lon);
+    expect(p.m).toBeLessThan(1e-3);
+    expect(Math.hypot(f.ax, f.ay)).toBeLessThan(1);
   });
 });
