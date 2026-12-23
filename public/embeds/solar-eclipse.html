@@ -138,7 +138,7 @@ details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; pad
   .panel { border: 0; overflow: visible; padding: 16px 16px 28px; } .panel h2 { font-size: 24px; }
   #view, #space { touch-action: pan-y; } #globe { touch-action: pan-y; }
   .clock { left: 8px; top: 8px; padding: 4px 9px 5px; } #clockTime { font-size: 20px; } #clockSub { font-size: 12.5px; } .cues { right: 8px; top: 8px; } .cue { font-size: 12px; padding: 3px 7px; max-width: 170px; } [data-mode="photo"] #clockSub { display: none; } [data-mode="photo"] #clockTime { font-size: 15px; } [data-mode="photo"] .clock { padding: 3px 8px; }
-  [data-mode="watch"] .caption { bottom: auto; top: 74px; left: 8px; transform: none; font-size: 13px; padding: 3px 9px; } [data-mode="photo"] .caption { font-size: 12.5px; bottom: 42px; left: 8px; transform: none; padding: 5px 8px; }
+  [data-mode="watch"] .caption { bottom: auto; top: 74px; left: 8px; transform: none; white-space: normal; max-width: 122px; line-height: 1.35; font-size: 13px; padding: 3px 9px; } [data-mode="photo"] .caption { font-size: 12.5px; bottom: 42px; left: 8px; transform: none; padding: 5px 8px; }
   .viewctl { right: 8px; bottom: 6px; } [data-mode="watch"] .viewctl { flex-direction: column; } [data-mode="photo"] .viewctl button { padding: 0 7px; font-size: 12px; height: 28px; } [data-mode="photo"] .viewctl button { white-space: nowrap; }
   .time { padding: 6px 8px; gap: 8px; } .play { width: 44px; height: 44px; } .play::before { left: 17px; top: 13px; } .play.on::before { left: 15px; top: 14px; } .speed { width: 76px; } .speed span { display: none; }
   .shots li { grid-template-columns: 88px 1fr; }
@@ -1342,11 +1342,23 @@ var LAB = (function () {
     if (filterOff()) return { mode: 1, scale: 1 / 60 / 0.64, noise: 0.004, spikes: 1 };
     return { mode: 1, scale: 7 * Math.pow(2, -PHOTO.SUN_Q) / Math.max(0.05, scene.tsun[1]), noise: 0, tint: [1.2, 0.82, 0.42] };
   }
+  // One lens and one aim per place, so the horizon keeps its shape and height from start to end. A Sun
+  // higher than 62 degrees doesn't fit above the horizon in a straight-line view, so those places get
+  // the curved wide view the whole time.
+  function lens() {
+    var slim = $("stage").clientWidth < 600; if (S.lens && S.lens.loc === S.loc && S.lens.slim === slim) return S.lens;
+    var L = S.loc, hi = 0, a = L.kind === "none" ? L.max - 1 : L.c1, b = L.kind === "none" ? L.max + 1 : L.c4;
+    for (var i = 0; i <= 24; i++) hi = Math.max(hi, ENGINE.at(S.ecl, a + (b - a) * i / 24, S.place.lat, S.place.lon).alt);
+    var wide = hi > 62, f = wide ? slim ? 112 : 104 : Math.max(56, hi + 18);
+    return (S.lens = { loc: L, slim: slim, wide: wide, f: f, alt: wide ? slim ? 43 : clamp(hi - 44, 34, 40) : f / 2 - 9, az: L.atMax.az });
+  }
   function drawWatch() {
     var st = $("stage"), w = st.clientWidth, h = st.clientHeight, cv = $("view"), k = dpr(); cv.style.cssText = ""; size(cv, w * k, h * k);
-    var asp = w / h, high = scene.alt > 38, f = S.fov || (high ? 104 : asp < 1 ? 72 : 60), close = f < 9;
-    var alt0 = close ? scene.alt : high ? Math.min(scene.alt, 43) : Math.max(f * 0.36, scene.alt - f * 0.24);
-    var cam = GL.camera(scene.az + S.look.az, clamp(alt0 + S.look.alt, -20, 89.5), f, asp, !close && (high || f > 80)); camNow = cam; camNow.f = f;
+    var asp = w / h, L = lens(), f = S.fov || L.f, close = f < 9;
+    // Zooming in turns smoothly from the fixed view toward the Sun.
+    var z = clamp((L.f - f) / (L.f - 9), 0, 1), half = Math.atan(Math.tan(L.f * D / (L.wide ? 4 : 2)) * asp) / D * (L.wide ? 2 : 1);
+    var off = ENGINE.wrap(scene.az - L.az), room = half * 0.33 / Math.max(0.15, Math.cos(scene.alt * D)) * (1 - z), turn = off - clamp(off, -room, room);
+    var cam = GL.camera(L.az + turn + S.look.az, clamp(L.alt + (scene.alt - L.alt) * z + S.look.alt, -20, 89.5), f, asp, L.wide); camNow = cam; camNow.f = f;
     GL.render(scene, cam, { x: 0, y: 0, w: cv.width, h: cv.height }, close ? sunDev() : EYE);
     var lp = $("loupe"), show = !close && scene.alt > -0.5; lp.style.display = show ? "" : "none";
     if (show) {
@@ -1363,7 +1375,11 @@ var LAB = (function () {
       if (scene.unc < 0.004) scene.stars.filter(function (s) { return s.planet ? s.mag < 1.5 : s.mag < 0.3; }).forEach(function (s) { var p = GL.project(cam, s.d); if (p && Math.abs(p[0]) < 0.94 && Math.abs(p[1]) < 0.94) out.push([p, s.name, "star"]); });
     }
     if (box) out = out.filter(function (o) { return (o[0][0] + 1) / 2 * w > box[0] || (1 - o[0][1]) / 2 * h < box[1]; });
-    $("labels").innerHTML = out.map(function (o) { return '<span class="' + o[2] + '" style="left:' + ((o[0][0] + 1) / 2 * w).toFixed(1) + "px;top:" + ((1 - o[0][1]) / 2 * h).toFixed(1) + 'px">' + esc(o[1]) + "</span>"; }).join("");
+    var put = []; out.forEach(function (o) { // nudge names that would land on each other
+      if (o[2] !== "star") return; var x = (o[0][0] + 1) / 2 * w, y = (1 - o[0][1]) / 2 * h; o.dy = 0;
+      while (o.dy < 60 && put.some(function (q) { return Math.abs(q[0] - x) < 62 && Math.abs(q[1] - y - o.dy) < 16; })) o.dy += 8; put.push([x, y + o.dy]);
+    });
+    $("labels").innerHTML = out.map(function (o) { return '<span class="' + o[2] + '" style="left:' + ((o[0][0] + 1) / 2 * w).toFixed(1) + "px;top:" + ((1 - o[0][1]) / 2 * h + (o.dy || 0)).toFixed(1) + 'px">' + esc(o[1]) + "</span>"; }).join("");
   }
 
   function sensor(c) { var s = PHOTO.SENSORS[c.sensor]; return c.portrait ? { w: s.h, h: s.w, px: s.px * s.h / s.w, name: s.name } : s; }
@@ -1641,7 +1657,7 @@ var LAB = (function () {
     else if (b.id === "play") play(!S.playing); else if (b.id === "doPrint") window.print();
     else if (b.id === "doCopy") copy(b);
     else if (d.v) { var f = camNow ? camNow.f : 60;
-      if (d.v === "zin") S.fov = Math.max(0.6, f / 1.5); if (d.v === "zout") S.fov = Math.min(150, f * 1.5); if (d.v === "sun") { S.fov = filterOff() ? 3.2 : 0.9; S.look = { az: 0, alt: 0 }; } if (d.v === "whole") { S.fov = 0; S.look = { az: 0, alt: 0 }; }
+      if (d.v === "zin") S.fov = Math.max(0.6, f / 1.5); if (d.v === "zout") S.fov = Math.min(lens().wide ? 150 : 95, f * 1.5); if (d.v === "sun") { S.fov = filterOff() ? 3.2 : 0.9; S.look = { az: 0, alt: 0 }; } if (d.v === "whole") { S.fov = 0; S.look = { az: 0, alt: 0 }; }
       if (d.v === "center") { CAM.wide = false; CAM.dx = CAM.dy = 0; } if (d.v === "scene") { CAM.wide = true; CAM.dx = CAM.dy = 0; } if (d.v === "sin") SPACE.cam.dist = Math.max(1.35, 1 + (SPACE.cam.dist - 1) / 1.35); if (d.v === "sout") SPACE.cam.dist = Math.min(7, 1 + (SPACE.cam.dist - 1) * 1.35); if (d.v === "gin") GLOBE.zoom(1.5); if (d.v === "gout") GLOBE.zoom(1 / 1.5); if (S.mode === "photo") photoInfo(); S.dirty = true; }
   });
   function copy(b) { var txt = $("sheet").querySelector(".sheethead").textContent + "\n\n" + shots().map(function (r) { return clockAt(r[0], true) + "  " + r[1]; }).join("\n"), ok = function (w) { b.textContent = w; setTimeout(function () { b.textContent = "Copy as text"; }, 2000); }; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { ok("Copied"); }, function () { ok("Copying was blocked"); }); else ok("Copying isn't supported"); }
