@@ -1,0 +1,7 @@
+# Floor Plan Maker was retired and replaced by the Starmind simulator.
+/tools/floor-plan-maker /simulators/starmind-night-sky 308
+# Moved from Tools into the Simulators section.
+/tools/starmind-sky-simulator /simulators/starmind-night-sky 308
+/tools/periodic-table /simulators/periodic-table 308
+/embeds/starmind-sky-simulator.html /embeds/starmind-night-sky.html 308
+/embeds/starmind-sky-simulator /embeds/starmind-night-sky.html 308

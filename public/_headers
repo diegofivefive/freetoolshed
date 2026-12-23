@@ -1,0 +1,16 @@
+# Every route except the embeddable simulators may never be framed.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
+
+# Standalone simulators shown in our own pages in an iframe.
+/embeds/*
+  ! X-Frame-Options
+  ! Permissions-Policy
+  Content-Security-Policy: frame-ancestors 'self'
+
+# File names here change whenever the content does.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

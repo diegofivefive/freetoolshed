@@ -33,3 +33,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/terms", "monthly", 0.3),
   ];
 }
+
+export const dynamic = "force-static";

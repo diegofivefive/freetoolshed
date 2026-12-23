@@ -9,7 +9,8 @@
 - `next-themes` for light/dark
 - Also: qrcode-generator, diff, marked, yaml (text tools)
 - Work happens in the browser: Canvas, Web Audio, pdf-lib, pdfjs-dist, jsPDF, ffmpeg.wasm (from unpkg), tesseract.js (from jsdelivr), fflate for ZIP
-- Hosting: Cloudflare Workers through OpenNext. **A push to `main` goes live.**
+- Hosting: static files only (`output: "export"` writes `out/`, `wrangler.jsonc` uploads it to Cloudflare). **A push to `main` goes live.** Don't add API routes, middleware, server actions or `next/image` optimization: server rendering went over Cloudflare's CPU limit and took pages down.
+- Response headers are in `public/_headers`, redirects in `public/_redirects` (not in `next.config.ts`).
 - Package manager: pnpm. Commit `pnpm-lock.yaml` with any dependency change.
 
 ## Routes
@@ -104,9 +105,9 @@ Standalone HTML build:
 - `pnpm build:sims` (also run by `pnpm build`) runs `scripts/build-sims.mjs`. It finds every `_sim/src/index.html` under `src/app/simulators/*` (and `src/app/tools/*`), inlines its local scripts and styles into `public/embeds/[slug].html`, and adds `noindex` + a canonical link to its page. Slugs must be unique across both sections. Commit the built file along with the source.
 - `src/index.html` opens directly in a browser for development; the built embed is also a standalone file that runs offline.
 - `<SimulatorEmbed>` (`src/components/shared/simulator-embed.tsx`) provides the frame plus Full screen and Open in new tab buttons.
-- `/embeds/*` is allowed in same-origin iframes via `next.config.ts` headers; everything else stays `X-Frame-Options: DENY`.
+- `/embeds/*` is allowed in same-origin iframes via `public/_headers`; everything else stays `X-Frame-Options: DENY`.
 - `_sim/` is excluded from ESLint and Tailwind class scanning. Simulators must not load anything from the network.
-- Moving or renaming a simulator: add permanent redirects in `next.config.ts` for the old page URL and the old `/embeds/` file.
+- Moving or renaming a simulator: add permanent redirects in `public/_redirects` for the old page URL and the old `/embeds/` file.
 
 Adding a simulator: add the `SIMULATORS` entry and the folder above. The sitemap, index, homepage and search pick it up automatically.
 

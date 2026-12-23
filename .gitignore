@@ -50,3 +50,6 @@ next-env.d.ts
 /src/app/tools/*/_sim/raw-data/
 /src/app/simulators/*/_sim/raw-data/
 /src/app/adventures/*/_sim/raw-data/
+
+# wrangler
+.wrangler

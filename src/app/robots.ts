@@ -10,3 +10,5 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: "https://freetoolshed.com/sitemap.xml",
   };
 }
+
+export const dynamic = "force-static";
