@@ -7,6 +7,15 @@ import type { Simulator } from "@/types";
  */
 export const SIMULATORS: Simulator[] = [
   {
+    name: "Solar Eclipse Simulator",
+    slug: "solar-eclipse",
+    short: "Watch it, photograph it, plan it",
+    description:
+      "See a solar eclipse from any place, preview the photo your camera would take, and plan your shots with local times and exposure settings.",
+    topic: "Astronomy",
+    icon: "Eclipse",
+  },
+  {
     name: "Starmind Night Sky Simulator",
     slug: "starmind-night-sky",
     short: "A million satellites over your sky",

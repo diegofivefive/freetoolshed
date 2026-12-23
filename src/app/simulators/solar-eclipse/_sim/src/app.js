@@ -1,0 +1,350 @@
+// The app: state, time, the three views and their panels.
+"use strict";
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, D = Math.PI / 180, clamp = ENGINE.clamp;
+  var S = { ecl: ECLIPSES.list[0], place: null, loc: null, t: 0, mode: "watch", level: "plain", playing: false, look: { az: 0, alt: 0 }, fov: 0, dirty: true, cmp: null, custom: null };
+  var CAM = { sensor: "ff", focal: 400, f: 8, iso: 400, t: 1 / 30, filter: "none", mount: "fixed", wide: false, portrait: false, dx: 0, dy: 0, merged: false, setup: "tele", gap: 5 };
+  var hasGl = GL.init($("view")), quality = 1, tnodes = [], scene = null, camNow = null, stageId = "";
+  var FNUMS = [1.4, 1.8, 2, 2.8, 4, 5.6, 6.3, 8, 11, 16, 22], ISOS = [50, 100, 200, 400, 800, 1600, 3200, 6400];
+
+  try { var sv = JSON.parse(localStorage.getItem("eclipse-sim") || "{}"); if (sv.level === "tech") S.level = "tech"; } catch (x) { /* private mode */ }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function opt(v, n, sel) { return '<option value="' + esc(v) + '"' + (sel ? " selected" : "") + ">" + esc(n) + "</option>"; }
+
+  // ---- Time --------------------------------------------------------------------------------------------
+  function dateParts(ms, tz, o) {
+    if (typeof tz === "number") return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: "UTC" }, o)).format(new Date(ms + tz * 3600e3));
+    return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: tz }, o)).format(new Date(ms));
+  }
+  function clockAt(t, sec) { var o = { hour: "numeric", minute: "2-digit" }; if (sec) o.second = "2-digit"; return dateParts(ENGINE.msOf(S.ecl, t), S.place.tz, o); }
+  function zoneName(p) {
+    p = p || S.place;
+    if (typeof p.tz === "number") return "UTC" + (p.tz < 0 ? "−" : "+") + Math.abs(p.tz);
+    var a = new Intl.DateTimeFormat("en-US", { timeZone: p.tz, timeZoneName: "short" }).formatToParts(new Date(ENGINE.msOf(S.ecl, 0))).find(function (x) { return x.type === "timeZoneName"; }); return a ? a.value.replace("GMT", "UTC").replace("-", "−") : "";
+  }
+  function span(sec) { sec = Math.round(Math.abs(sec)); var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return h ? h + " h " + m + " min" : m ? m + " min" + (m < 10 && s ? " " + s + " s" : "") : s + " s"; }
+  function pct(x) { var v = x * 100; return v >= 99 && v < 100 ? (Math.floor(v * 10) / 10) + "%" : Math.round(v) + "%"; }
+  function central() { return S.loc.kind === "total" || S.loc.kind === "annular"; }
+
+  function buildTime() {
+    var L = S.loc, m = 1 / 60;
+    if (L.kind === "none") { tnodes = [[-1.5, 0], [1.5, 1]]; return; }
+    if (central()) { var e = Math.min(3 * m, (L.c2 - L.c1) / 3); tnodes = [[L.c1 - 0.12, 0], [L.c1, 0.04], [L.c2 - e, 0.3], [L.c2 - 20 / 3600, 0.39], [L.c2 + 8 / 3600, 0.45], [L.c3 - 8 / 3600, 0.55], [L.c3 + 20 / 3600, 0.61], [L.c3 + e, 0.7], [L.c4, 0.96], [L.c4 + 0.12, 1]]; if (L.c3 - L.c2 < 40 / 3600) { tnodes.splice(4, 2, [L.max, 0.5]); } }
+    else tnodes = [[L.c1 - 0.12, 0], [L.c1, 0.04], [L.max, 0.5], [L.c4, 0.96], [L.c4 + 0.12, 1]];
+  }
+  function interp(x, a, b) { for (var i = 1; i < tnodes.length; i++) if (x <= tnodes[i][a] || i === tnodes.length - 1) { var p = tnodes[i - 1], q = tnodes[i]; return p[b] + (q[b] - p[b]) * clamp((x - p[a]) / (q[a] - p[a]), 0, 1); } }
+  function uOf(t) { return interp(t, 0, 1); } function tAt(u) { return interp(u, 1, 0); }
+
+  function setTime(t) { S.t = clamp(t, tnodes[0][0], tnodes[tnodes.length - 1][0]); S.dirty = true; }
+  function autoSpeed() {
+    var L = S.loc; if (!central()) return 400;
+    var d = Math.min(Math.abs(S.t - L.c2), Math.abs(S.t - L.c3)) * 3600;
+    return d < 15 ? 2.5 : d < 40 ? 6 : S.t > L.c2 && S.t < L.c3 ? 24 : d < 180 ? 22 : 420;
+  }
+
+  // ---- Stages ------------------------------------------------------------------------------------------
+  function stageOf(t) {
+    var L = S.loc, sec = 1 / 3600;
+    if (L.kind === "none") return "before";
+    if (scene && scene.alt < -0.4) return "down";
+    if (t < L.c1) return "before"; if (t > L.c4) return "fourth"; if (t < L.c1 + 0.12) return "first";
+    if (L.kind === "partial") return Math.abs(t - L.max) < 0.08 ? "partialMax" : t < L.max ? "partial" : "after";
+    if (t < L.c2 - 0.25) return "partial";
+    if (L.kind === "annular") { if (t < L.c2 - 25 * sec) return "partial"; if (t < L.c2 + 5 * sec || Math.abs(t - L.c3) < 10 * sec) return "ringEdge"; return t < L.c3 ? "ring" : "after"; }
+    if (t < L.c2 - 120 * sec) return "deep"; if (t < L.c2 - 15 * sec) return "last"; if (t < L.c2) return "diamond";
+    if (t < L.c2 + Math.min(10 * sec, (L.c3 - L.c2) / 4)) return "second"; if (t < L.c3 - Math.min(12 * sec, (L.c3 - L.c2) / 4)) return "total"; if (t < L.c3) return "ending"; if (t < L.c3 + 60 * sec) return "third";
+    return "after";
+  }
+  function jumps() {
+    var L = S.loc, s = 1 / 3600; if (L.kind === "none") return [];
+    if (L.kind === "partial") return [["Start", L.c1 + 0.02], ["Halfway in", (L.c1 + L.max) / 2], ["Deepest", L.max], ["Halfway out", (L.c4 + L.max) / 2], ["End", L.c4 - 0.02]];
+    if (L.kind === "annular") return [["Start", L.c1 + 0.02], ["Half covered", (L.c1 + L.c2) / 2], ["Ring closes", L.c2 - 1 * s], ["Mid-ring", L.max], ["Ring breaks", L.c3 + 1 * s], ["End", L.c4 - 0.02]];
+    return [["Start", L.c1 + 0.02], ["Half covered", (L.c1 + L.c2) / 2], ["Strange light", L.c2 - 0.08], ["Shadow arrives", L.c2 - 40 * s], ["Diamond ring", L.c2 - 5 * s], ["Pink arc", L.c2 + 2.5 * s], ["Mid-totality", L.max], ["Sun returns", L.c3 + 4 * s], ["End", L.c4 - 0.02]];
+  }
+  function eyeOk() { var L = S.loc; return L.kind === "total" && S.t > L.c2 && S.t < L.c3; }
+  function filterOff() { var L = S.loc; return L.kind === "total" && S.t > L.c2 - 10 / 3600 && S.t < L.c3 + 5 / 3600; }
+
+  // ---- Drawing -----------------------------------------------------------------------------------------
+  function dpr() { return Math.min(window.devicePixelRatio || 1, 2) * quality; }
+  function size(cv, w, h) { w = Math.max(2, Math.round(w)); h = Math.max(2, Math.round(h)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
+  var EYE = { mode: 0, scale: 1 };
+  function sunDev() { // how the magnified Sun is shown
+    if (eyeOk()) return { mode: 2, scale: 1, spikes: 0 };
+    if (filterOff()) return { mode: 1, scale: 1 / 60 / 0.64, noise: 0.004, spikes: 1 };
+    return { mode: 1, scale: 7 * Math.pow(2, -PHOTO.SUN_Q) / Math.max(0.05, scene.tsun[1]), noise: 0, tint: [1.2, 0.82, 0.42] };
+  }
+  function drawWatch() {
+    var st = $("stage"), w = st.clientWidth, h = st.clientHeight, cv = $("view"), k = dpr(); cv.style.cssText = ""; size(cv, w * k, h * k);
+    var asp = w / h, high = scene.alt > 38, f = S.fov || (high ? 104 : asp < 1 ? 72 : 60), close = f < 9;
+    var alt0 = close ? scene.alt : high ? Math.min(scene.alt, 43) : Math.max(f * 0.36, scene.alt - f * 0.24);
+    var cam = GL.camera(scene.az + S.look.az, clamp(alt0 + S.look.alt, -20, 89.5), f, asp, !close && (high || f > 80)); camNow = cam; camNow.f = f;
+    GL.render(scene, cam, { x: 0, y: 0, w: cv.width, h: cv.height }, close ? sunDev() : EYE);
+    var lp = $("loupe"), show = !close && scene.alt > -0.5; lp.style.display = show ? "" : "none";
+    if (show) {
+      var s = Math.round(Math.min(210, w * 0.31, h * 0.42)), pad = w < 600 ? 10 : 16, cap = 26; lp.style.width = s + "px"; lp.style.left = pad + "px"; lp.style.bottom = pad + "px";
+      var free = filterOff(); GL.render(scene, GL.camera(scene.az, scene.alt, free ? 2.7 : 0.78, 1, false), { x: Math.round(pad * k), y: Math.round((pad + cap) * k), w: Math.round(s * k), h: Math.round(s * k) }, Object.assign({ round: true }, sunDev()));
+      $("loupeCap").textContent = eyeOk() ? "Sun, magnified" : free ? "As a camera sees it" : "Through a solar filter";
+    }
+    labels(cam, w, h, show ? [pad + s + 10, h - pad - cap - s - 14] : null);
+  }
+  function labels(cam, w, h, box) {
+    var out = [];
+    if (cam.f > 25) {
+      [["N", 0], ["NE", 45], ["E", 90], ["SE", 135], ["S", 180], ["SW", 225], ["W", 270], ["NW", 315]].forEach(function (c) { var p = GL.project(cam, GL.dirOf(c[1], -3.4)); if (p && Math.abs(p[0]) < 0.96 && Math.abs(p[1]) < 0.97) out.push([p, c[0], "dir"]); });
+      if (scene.unc < 0.004) scene.stars.filter(function (s) { return s.planet ? s.mag < 1.5 : s.mag < 0.3; }).forEach(function (s) { var p = GL.project(cam, s.d); if (p && Math.abs(p[0]) < 0.94 && Math.abs(p[1]) < 0.94) out.push([p, s.name, "star"]); });
+    }
+    if (box) out = out.filter(function (o) { return (o[0][0] + 1) / 2 * w > box[0] || (1 - o[0][1]) / 2 * h < box[1]; });
+    $("labels").innerHTML = out.map(function (o) { return '<span class="' + o[2] + '" style="left:' + ((o[0][0] + 1) / 2 * w).toFixed(1) + "px;top:" + ((1 - o[0][1]) / 2 * h).toFixed(1) + 'px">' + esc(o[1]) + "</span>"; }).join("");
+  }
+
+  function sensor(c) { var s = PHOTO.SENSORS[c.sensor]; return c.portrait ? { w: s.h, h: s.w, px: s.px * s.h / s.w, name: s.name } : s; }
+  function photoCam(c, sc) {
+    var s = sensor(c), fy = PHOTO.fov(s.h, c.focal), hv = fy / 2, alt = sc.alt;
+    if (c.wide) alt = Math.min(sc.alt, Math.max(hv * 0.72, sc.alt - hv * 0.78));
+    return GL.camera(sc.az + c.dx / Math.max(0.15, Math.cos(alt * D)), clamp(alt + c.dy, -30, 89.8), fy, s.w / s.h, false);
+  }
+  function photoDev(c, sc, cam, wpx) {
+    var tint = c.filter === "none" ? null : [1.15, 0.86, 0.5];
+    if (c.merged) return { mode: 2, scale: Math.pow(2, -PHOTO.FILTERS[c.filter]), tint: tint, spikes: 0 };
+    var dev = { mode: 1, scale: c.t * c.iso / (c.f * c.f) * Math.pow(2, -PHOTO.FILTERS[c.filter]), noise: 0.0035 * Math.sqrt(c.iso / 100), spikes: c.f >= 4 ? 1 : 0.4, tint: tint };
+    if (c.mount === "fixed") {
+      var a = SKYAT(S.t - c.t / 7200), b = SKYAT(S.t + c.t / 7200), p = GL.project(cam, a), q = GL.project(cam, b);
+      if (p && q) { dev.drift = [(p[0] - q[0]) / 2, (p[1] - q[1]) / 2]; dev.taps = clamp(Math.ceil(Math.hypot(dev.drift[0], dev.drift[1]) * wpx / 1.5), 1, 48); }
+    }
+    return dev;
+  }
+  function SKYAT(t) { var a = ENGINE.at(S.ecl, t, S.place.lat, S.place.lon); return GL.dirOf(a.az, a.alt + SKY.refraction(a.alt)); }
+  function drawPhoto() {
+    var st = $("stage"), W = st.clientWidth, H = st.clientHeight, pad = W < 600 ? 8 : 22, top = W < 600 ? 44 : 58, s = sensor(CAM), a = s.w / s.h, w = W - pad * 2, h = H - top - (W < 600 ? 74 : 54); if (w / h > a) w = h * a; else h = w / a;
+    var cv = $("view"), k = dpr(); cv.style.cssText = "width:" + w + "px;height:" + h + "px;left:" + (W - w) / 2 + "px;top:" + (top + (H - top - (W < 600 ? 74 : 54) - h) / 2) + "px"; size(cv, w * k, h * k);
+    var cam = photoCam(CAM, scene); camNow = cam; camNow.f = PHOTO.fov(s.h, CAM.focal); camNow.hpx = h;
+    GL.render(scene, cam, { x: 0, y: 0, w: cv.width, h: cv.height }, photoDev(CAM, scene, cam, cv.width)); $("labels").innerHTML = "";
+  }
+  function moment(id) { var L = S.loc; if (id === "c2" && L.kind === "total") return L.c2 - 1.5 / 3600; if (id === "p") return central() ? L.c1 + (L.c2 - L.c1) * 0.62 : L.c1 + (L.max - L.c1) * 0.75; return L.max; }
+  function setupOf(d) { return S.loc.kind === "total" ? d.total : d.part; }
+  function drawThumbs() {
+    if (!hasGl || S.loc.kind === "none") return; var keepT = S.t, keepS = scene, cv = $("view"), ow = cv.width, oh = cv.height; cv.width = 300; cv.height = 200;
+    CONTENT.SETUPS.forEach(function (d) {
+      var el = document.querySelector('[data-thumb="' + d.id + '"]'); if (!el) return; var c = Object.assign({}, CAM, { portrait: false, dx: 0, dy: 0, merged: false, wide: false }, setupOf(d), { mount: d.mount });
+      S.t = moment(c.when); scene = SKY.scene(S.ecl, S.place, S.t); var cam = photoCam(c, scene); GL.render(scene, cam, { x: 0, y: 0, w: 300, h: 200 }, photoDev(c, scene, cam, 300)); el.getContext("2d").drawImage(cv, 0, 0);
+    });
+    S.t = keepT; scene = keepS; cv.width = ow; cv.height = oh; S.dirty = true;
+  }
+
+  // ---- Timeline ----------------------------------------------------------------------------------------
+  function drawChart() {
+    var cv = $("chart"), k = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight, g = cv.getContext("2d"); if (!w) return; size(cv, w * k, h * k); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
+    var L = S.loc, y0 = h - 20;
+    if (central()) { g.fillStyle = L.kind === "total" ? "#2a4459" : "#4a3a1e"; g.fillRect(uOf(L.c2) * w, 0, (uOf(L.c3) - uOf(L.c2)) * w, y0); }
+    g.beginPath(); g.moveTo(0, y0);
+    for (var i = 0; i <= 240; i++) { var a = ENGINE.at(S.ecl, tAt(i / 240), S.place.lat, S.place.lon), f = a.alt > -0.8 ? ENGINE.uncovered(a.sep, a.k) : 0, v = clamp(1 + Math.log2(Math.max(f, 1e-5)) / 14, 0.03, 1); g.lineTo(i / 240 * w, y0 - v * (y0 - 8)); }
+    g.lineTo(w, y0); g.closePath(); g.fillStyle = "#dcae5c40"; g.fill(); g.strokeStyle = "#dcae5c"; g.lineWidth = 1.5; g.stroke();
+    var tick = [], narrow = w < 520;
+    if (L.kind !== "none") tick = central() ? [[L.c1, "Starts", "C1"], [L.c2, narrow ? "" : L.kind === "total" ? "Totality" : "Ring", "C2"], [L.c3, narrow ? "" : "Sun returns", "C3"], [L.c4, "Ends", "C4"]] : [[L.c1, "Starts", "C1"], [L.max, "Deepest", "Max"], [L.c4, "Ends", "C4"]];
+    if (L.kind === "annular" && !narrow) tick[2][1] = "Ring ends";
+    if (narrow && central()) tick.splice(1, 2, [L.max, L.kind === "total" ? "Totality" : "Ring", "C2–C3"]);
+    $("ticks").innerHTML = tick.map(function (q) { return '<span style="left:' + (uOf(q[0]) * 100).toFixed(2) + '%">' + (S.level === "tech" ? q[2] : q[1]) + "</span>"; }).join("");
+  }
+  function drawCursor() { $("track").style.setProperty("--at", (uOf(S.t) * 100).toFixed(3) + "%"); var u = Math.round(uOf(S.t) * 10000), r = $("scrub"); if (document.activeElement !== r || S.playing) r.value = u; r.setAttribute("aria-valuetext", clockAt(S.t, true) + ", " + CONTENT.STAGES[stageOf(S.t)].name); }
+
+  // ---- Panels ------------------------------------------------------------------------------------------
+  function summary() {
+    var L = S.loc, n = esc(S.place.name.replace(" (partial)", ""));
+    if (L.kind === "none" || !L.up) return "This eclipse can't be seen from " + n + ".";
+    if (L.kind === "total") return "Total eclipse in " + n + ", with <b>" + span(L.dur) + "</b> of totality.";
+    if (L.kind === "annular") return "Annular eclipse in " + n + ", with the ring visible for <b>" + span(L.dur) + "</b>.";
+    return "Partial eclipse in " + n + ". At most <b>" + pct(L.obsc) + "</b> of the Sun is covered.";
+  }
+  function paneWatch() {
+    var id = stageOf(S.t), C = CONTENT.STAGES[id], tech = S.level === "tech"; stageId = id;
+    var none = S.loc.kind === "none";
+    $("paneWatch").innerHTML = '<p class="sum">' + summary() + "</p>" + (none ? "<p class='body'>Choose another place, or open Plan and pick a spot on the map.</p>" :
+      "<h2>" + C.name + '</h2><p class="body">' + (tech ? C.t : C.p) + '</p><p class="look"><b>Look for</b> ' + C.look + "</p>" +
+      '<div class="jumps" role="group" aria-label="Jump to a stage">' + jumps().map(function (j, i) { return '<button type="button" data-jump="' + i + '">' + j[0] + "</button>"; }).join("") + "</div>" +
+      (tech ? '<table class="nums"><tbody id="nums"></tbody></table>' : "") +
+      '<p class="note">Calculated times can be off by several seconds, mostly because the Moon\'s edge is uneven. The corona, prominences and beads are illustrative: their real shapes can\'t be known ahead of time. The view assumes a clear sky.</p>' + sources());
+    if (tech && !none) nums();
+  }
+  function nums() {
+    var a = scene.at, el = $("nums"); if (!el) return; var r = function (n, v) { return "<tr><th>" + n + '</th><td class="n">' + v + "</td></tr>"; };
+    el.innerHTML = r("Magnitude now", a.sep < 1 + a.k ? ((1 + a.k - a.sep) / 2 > a.k ? a.k : (1 + a.k - a.sep) / 2).toFixed(4) : "0") + r("Disc covered", (100 * (1 - scene.unc)).toFixed(2) + "%") + r("Light lost", scene.unc > 0 ? (-Math.log2(scene.unc)).toFixed(1) + " stops" : "All direct light") + r("Moon to Sun diameter", a.k.toFixed(4)) + r("Center separation", (a.sep * scene.sd * 3600).toFixed(0) + "″") + r("Sun altitude, azimuth", scene.alt.toFixed(1) + "°, " + scene.az.toFixed(1) + "°") + r("Sun diameter", (scene.sd * 120).toFixed(2) + "′") + r("Universal Time", dateParts(scene.ms, "UTC", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }));
+  }
+  function sources() { return '<p class="src">Sources: ' + CONTENT.SOURCES.map(function (s, i) { return '<a target="_blank" rel="noopener" href="' + (s[1] || S.ecl.page) + '">' + (i ? s[0] : "Eclipse Predictions by Fred Espenak, www.EclipseWise.com") + "</a>"; }).join("; ") + ".</p>"; }
+
+  var WORD = { blown: "Burned out", bright: "Too bright", good: "Good", dim: "Too dark", dark: "Black" };
+  function panePhoto() {
+    if (S.loc.kind === "none") { $("panePhoto").innerHTML = '<p class="sum">' + summary() + "</p>"; return; }
+    var tot = S.loc.kind === "total";
+    $("panePhoto").innerHTML = '<h2>What will my photo look like?</h2><p class="body">Start from a setup, then change anything. The frame above the timeline shows the photo you would get at that moment.</p>' +
+      '<div class="setups">' + CONTENT.SETUPS.map(function (d) { return '<button type="button" data-setup="' + d.id + '"><canvas width="300" height="200" data-thumb="' + d.id + '" aria-hidden="true"></canvas><span>' + d.name + "</span></button>"; }).join("") + "</div>" +
+      '<div id="guide"></div><h3>Camera</h3><div class="grid2">' +
+      field("Sensor", '<select id="cSensor">' + Object.keys(PHOTO.SENSORS).map(function (k) { return opt(k, PHOTO.SENSORS[k].name); }).join("") + "</select>") +
+      field("Mount", '<select id="cMount">' + opt("fixed", "Fixed tripod") + opt("track", "Tracks the Sun") + "</select>") + "</div>" +
+      '<label class="field"><span>Focal length <output id="oFocal"></output></span><input type="range" id="cFocal" min="0" max="1000"></label>' +
+      '<div class="grid2">' + field("Aperture", '<select id="cF">' + FNUMS.map(function (f) { return opt(f, "f/" + f); }).join("") + "</select>") + field("ISO", '<select id="cIso">' + ISOS.map(function (f) { return opt(f, f); }).join("") + "</select>") +
+      field("Shutter", '<select id="cT">' + PHOTO.SHUTTERS.map(function (f) { return opt(f, PHOTO.fmtShutter(f)); }).join("") + "</select>") +
+      field("Solar filter", '<select id="cFilter">' + opt("nd5", "On (ND 5, visual)") + opt("nd4", "On (ND 3.8–4, photo only)") + opt("none", "Off") + "</select>") + "</div>" +
+      '<label class="sw"><input type="checkbox" id="cPortrait"><span>Portrait frame</span></label><label class="sw"><input type="checkbox" id="cMerged"><span>Show a merged bracket<small>Many exposures combined, so the whole range shows</small></span></label>' +
+      '<div id="verdict"></div><div id="calc"></div>' + (tot ? "" : '<p class="note">There is no totality from here, so the solar filter stays on for every photo that includes the Sun close up.</p>') + sources();
+    syncCam(); setTimeout(drawThumbs, 30);
+  }
+  function field(n, c) { return '<label class="field"><span>' + n + "</span>" + c + "</label>"; }
+  function focalPos(f) { return Math.round(1000 * Math.log(f / 12) / Math.log(3000 / 12)); }
+  function focalOf(p) { var f = 12 * Math.pow(250, p / 1000); return f < 40 ? Math.round(f) : f < 200 ? Math.round(f / 5) * 5 : f < 1000 ? Math.round(f / 10) * 10 : Math.round(f / 50) * 50; }
+  function syncCam() {
+    var c = CAM; if (!$("cFocal")) return;
+    $("cSensor").value = c.sensor; $("cMount").value = c.mount; $("cF").value = c.f; $("cIso").value = c.iso; $("cT").value = c.t; $("cFilter").value = c.filter; $("cPortrait").checked = c.portrait; $("cMerged").checked = c.merged; $("cFocal").value = focalPos(c.focal);
+    document.querySelectorAll("[data-setup]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.setup === c.setup); });
+    var d = CONTENT.SETUPS.find(function (x) { return x.id === c.setup; });
+    $("guide").innerHTML = d ? '<div class="guide"><h3>' + d.name + "</h3><ul>" + d.gear.map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ul><p><b>You get</b> " + d.good + "</p><p><b>The catch</b> " + d.bad + "</p><p><b>Tip</b> " + d.tip + "</p></div>" : "";
+    photoInfo();
+  }
+  function photoInfo() {
+    if (!$("verdict") || !scene) return; var c = CAM, s = sensor(c), sd = scene.sd, z = PHOTO.sunSize(s, c.focal, sd), dec = scene.at.dec, on = c.filter !== "none", off = filterOff(), tech = S.level === "tech";
+    $("oFocal").textContent = c.focal + " mm";
+    var drift = c.mount === "fixed" ? PHOTO.drift(s, c.focal, dec, c.t) : 0, maxT = PHOTO.maxShutter(s, c.focal, dec, 3), out = "", up = scene.alt > -0.4;
+    var red = Math.log2(Math.max(scene.tsun[1], 1e-3)), partialNow = scene.unc > 0.0008, list = PHOTO.SUBJECTS.filter(function (x) { return x.id !== "land" || c.wide; });
+    if (!up) out = '<p class="msg">The Sun is below the horizon at this moment.</p>';
+    else if (partialNow && !on) out = c.wide ? '<p class="msg">The Sun burns out in the frame, which is normal for a landscape. ' + (S.loc.kind === "total" ? "The dark sky comes only in totality." : "") + "</p>" : '<p class="msg bad"><b>Put the solar filter on.</b> The bare Sun is far too bright for any setting, and through a long lens it can damage the camera and your eyes.</p>';
+    else if (!partialNow && on && S.loc.kind === "total") out = '<p class="msg bad"><b>The filter is still on.</b> In totality it blocks everything, and the frame is black. This is a common way to lose the shot.</p>';
+    var rows = partialNow ? (on ? ["partial"] : []) : on ? [] : ["prom", "c01", "c02", "c05", "c1", "c2", "c4", "land"]; if (off && !on && (partialNow || Math.min(Math.abs(S.t - S.loc.c2), Math.abs(S.t - S.loc.c3)) < 10 / 3600)) rows = ["beads", "chromo"].concat(partialNow ? ["c02"] : rows.filter(function (r) { return r !== "c4"; }));
+    if (up && rows.length && !c.merged) out += '<h3>Exposure check</h3><table class="ver"><tbody>' + list.filter(function (x) { return rows.indexOf(x.id) >= 0; }).map(function (x) { var q = x.filter ? PHOTO.SUN_Q : x.q, st = PHOTO.stops(q, c) + (x.id === "land" ? 0 : red), v = PHOTO.verdict(st); return "<tr><th>" + x.name + '</th><td><span class="v ' + v + '">' + WORD[v] + "</span>" + (tech ? " <small>" + (st >= 0 ? "+" : "−") + Math.abs(st).toFixed(1) + " stops</small>" : "") + '</td><td class="n"><button type="button" class="link" data-expose="' + (q - PHOTO.FILTERS[c.filter] + (x.id === "land" ? 0 : red)) + '" data-name="' + x.name + '">Expose for this</button></td></tr>'; }).join("") + "</tbody></table>";
+    if (c.merged) out += '<p class="msg">A merged bracket combines frames from about ' + PHOTO.fmtShutter(PHOTO.nearest(PHOTO.shutter(9, c.f, c.iso))) + " to " + PHOTO.fmtShutter(PHOTO.nearest(PHOTO.shutter(-1, c.f, c.iso))) + " at f/" + c.f + ", ISO " + c.iso + ".</p>";
+    if (c.mount === "fixed" && !c.merged) out += '<p class="msg' + (drift > 6 ? " bad" : "") + '">' + (drift < 1.5 ? "Drift is under 2 pixels, so the Sun stays sharp." : "The Sun drifts " + drift.toFixed(drift < 10 ? 1 : 0) + " pixels during this exposure" + (drift > 6 ? ", which smears it. " : ". ") + "Keep the shutter at " + PHOTO.fmtShutter(maxT) + " or faster, or use a tracking mount.") + "</p>";
+    $("verdict").innerHTML = out;
+    var open = {}; document.querySelectorAll("#calc details").forEach(function (d) { open[d.dataset.k] = d.open; });
+    var arc = central() || S.loc.kind === "partial" ? arcLen() : 0, fmax = PHOTO.focalForArc(s, arc + 3), n = Math.floor((S.loc.c4 - S.loc.c1) * 60 / c.gap) + 1, gapDeg = 15.041 * Math.cos(dec * D) * c.gap / 60, det = function (k, t, b) { return "<details data-k='" + k + "'" + (open[k] ? " open" : "") + "><summary>" + t + "</summary><div>" + b + "</div></details>"; }, row = function (a, b) { return "<tr><th>" + a + '</th><td class="n">' + b + "</td></tr>"; };
+    $("calc").innerHTML = "<h3>Calculators</h3>" +
+      det("size", "Sun size and field of view", "<table><tbody>" + row("Sun on the sensor", z.mm.toFixed(2) + " mm, " + Math.round(z.px) + " px") + row("Share of the short side", Math.round(z.ofHeight * 100) + "%") + row("Field of view", PHOTO.fov(s.w, c.focal).toFixed(1) + "° × " + PHOTO.fov(s.h, c.focal).toFixed(1) + "°") + row("Room for the corona", (Math.min(s.w, s.h) / 2 / (z.mm / 2) - 1).toFixed(1) + " Sun radii each side") + "</tbody></table><p class='note'>Pixels assume a " + Math.round(Math.max(s.px, s.px * s.h / s.w) / 100) / 10 + "K-wide sensor.</p>") +
+      det("exp", "Shutter for every stage", "<table><thead><tr><th>At f/" + c.f + ", ISO " + c.iso + '</th><th class="n">Shutter</th></tr></thead><tbody>' + PHOTO.SUBJECTS.map(function (x) { var q = x.q - (x.filter && c.filter === "nd4" ? -(PHOTO.FILTERS.nd5 - PHOTO.FILTERS.nd4) : 0), t = PHOTO.shutter(q + (x.id === "land" ? 0 : red), c.f, c.iso); return row(x.name + (x.filter ? " (filter on)" : ""), (t < 1 / 8000 ? "Faster than 1/8000 s" : PHOTO.fmtShutter(PHOTO.nearest(t)))); }).join("") + "</tbody></table><p class='note'>From NASA's exposure guide, corrected for the Sun's height. The landscape value is our estimate. Bracket at least one stop each way.</p>") +
+      det("blur", "Longest sharp shutter, no tracking", "<table><tbody>" + row("Critical (1 pixel)", PHOTO.fmtShutter(maxT / 3)) + row("Good (3 pixels)", PHOTO.fmtShutter(maxT)) + row("Acceptable online (8 pixels)", PHOTO.fmtShutter(maxT * 8 / 3)) + "</tbody></table>") +
+      det("seq", "Sequence composite", field("One frame every", '<select id="cGap">' + [2, 3, 5, 10, 15].map(function (m) { return opt(m, m + " minutes", m === c.gap); }).join("") + "</select>") + "<table><tbody>" + row("Frames, start to end", n) + row("Gap between Suns", gapDeg < 2 * sd ? "They overlap" : (gapDeg / (2 * sd) - 1).toFixed(1) + " Sun widths") + row("Path across the sky", arc.toFixed(0) + "°") + row("Longest lens for the whole path", fmax < 10 ? "Use a panorama" : Math.floor(fmax) + " mm") + "</tbody></table>");
+  }
+  function arcLen() { var sum = 0, p = null; for (var i = 0; i <= 20; i++) { var d = SKYAT(S.loc.c1 + (S.loc.c4 - S.loc.c1) * i / 20); if (p) sum += Math.acos(clamp(d[0] * p[0] + d[1] * p[1] + d[2] * p[2], -1, 1)) / D; p = d; } return sum; }
+
+  function rowsFor(L, place) {
+    if (L.kind === "none") return []; var e = S.ecl, at = function (n, t) { var a = ENGINE.at(e, t, place.lat, place.lon); return [n, t, a.alt + SKY.refraction(a.alt), a.az]; };
+    return [at("Partial phase starts", L.c1)].concat(central2(L) ? [at(L.kind === "total" ? "Totality starts" : "Ring starts", L.c2)] : [], [at("Mid-eclipse", L.max)], central2(L) ? [at(L.kind === "total" ? "Totality ends" : "Ring ends", L.c3)] : [], [at("Partial phase ends", L.c4)]);
+  }
+  function central2(L) { return L.kind === "total" || L.kind === "annular"; }
+  function compass(az) { return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(az / 45) % 8]; }
+  function panePlan() {
+    var L = S.loc, p = S.place, note = S.ecl.id === "2027" ? CONTENT.NOTES[p.name] : null, others = S.ecl.places.filter(function (q) { return q[0] !== p.name; });
+    if (!S.cmp || !others.some(function (q) { return q[0] === S.cmp; })) S.cmp = others[0][0];
+    var o = others.find(function (q) { return q[0] === S.cmp; }), op = { name: o[0], lat: o[1], lon: o[2], tz: o[3] }, ol = ENGINE.local(S.ecl, op.lat, op.lon);
+    var len = function (l) { return central2(l) ? span(l.dur) : l.kind === "none" || !l.up ? "Not visible" : pct(l.obsc) + " covered"; };
+    var tm = function (l, q) { return l.kind === "none" ? "–" : dateParts(ENGINE.msOf(S.ecl, l.max), q.tz, { hour: "numeric", minute: "2-digit" }); };
+    $("panePlan").innerHTML = '<p class="sum">' + summary() + '</p><p class="note">Select any point on the globe to stand there. The brass band is where the eclipse is ' + S.ecl.kind + ": " + S.ecl.where + ".</p>" +
+      (L.kind === "none" ? "" : "<h3>Times in " + esc(p.name.split(",")[0]) + " (" + zoneName() + ')</h3><table><thead><tr><th>Moment</th><th class="n">Time</th><th class="n">Sun</th></tr></thead><tbody>' + rowsFor(L, p).map(function (r) { return "<tr><th>" + r[0] + '</th><td class="n">' + clockAt(r[1], true) + '</td><td class="n">' + (r[2] < -0.4 ? "Set" : Math.round(r[2]) + "° " + compass(r[3])) + "</td></tr>"; }).join("") + "</tbody></table><p class='note'>Allow several seconds of error. The Sun column gives height above the horizon and direction.</p>") +
+      (note ? "<h3>On the ground</h3><p class='body sm'>" + note + " <a target='_blank' rel='noopener' href='https://eclipsophile.com/tse2027/'>Eclipsophile</a></p>" : "") +
+      '<h3>Exact position</h3><div class="grid3">' + field("Latitude", '<input id="pLat" type="number" step="0.0001" min="-90" max="90" value="' + p.lat.toFixed(4) + '">') + field("Longitude", '<input id="pLon" type="number" step="0.0001" min="-180" max="180" value="' + p.lon.toFixed(4) + '">') + field("Time zone", '<select id="pTz">' + tzOptions() + "</select>") + "</div>" +
+      "<h3>Compare</h3>" + field("Other place", '<select id="pCmp">' + others.map(function (q) { return opt(q[0], q[0], q[0] === S.cmp); }).join("") + "</select>") +
+      '<table class="cmp"><thead><tr><th></th><th class="n">' + esc(p.name.split(",")[0]) + '</th><th class="n">' + esc(op.name.split(",")[0]) + "</th></tr></thead><tbody>" + [["You see", len(L), len(ol)], ["Middle, local time", tm(L, p), tm(ol, op)], ["Sun height then", Math.round(L.atMax.alt) + "°", Math.round(ol.atMax.alt) + "°"]].map(function (r) { return "<tr><th>" + r[0] + '</th><td class="n">' + r[1] + '</td><td class="n">' + r[2] + "</td></tr>"; }).join("") + "</tbody></table>" +
+      (L.kind === "none" ? "" : '<h3>Shot list</h3><p class="body sm">Uses the aperture, ISO and focal length from Photograph. Print it, because the phone network may be overloaded.</p><div id="sheet">' + sheet() + '</div><div class="nav"><button type="button" class="btn main" id="doPrint">Print</button><button type="button" class="btn" id="doCopy">Copy as text</button></div>') + sources();
+  }
+  function tzOptions() {
+    var p = S.place, l = Math.round(p.lon / 15), me = Intl.DateTimeFormat().resolvedOptions().timeZone, o = [];
+    if (typeof p.tz === "string" && p.tz !== "UTC") o.push([p.tz, p.tz.split("/").pop().replace(/_/g, " ") + " time"]); if (typeof p.tz === "number") o.push([p.tz, zoneName() + " (estimate)"]);
+    [["UTC", "UTC"], [me, "This device"]].concat([-8, -7, -6, -5, -4, -3, 0, 1, 2, 3, 4, 5, 8, 9.5, 10, 12, l].map(function (x) { return [x, "UTC" + (x < 0 ? "−" : "+") + Math.abs(x)]; })).forEach(function (x) { if (x[0] && !o.some(function (y) { return String(y[0]) === String(x[0]); })) o.push(x); });
+    return o.map(function (x) { return opt(x[0], x[1], String(x[0]) === String(p.tz)); }).join("");
+  }
+  function shots() {
+    var L = S.loc, c = CAM, X = function (q) { return PHOTO.fmtShutter(PHOTO.nearest(PHOTO.shutter(q, c.f, c.iso))); }, s = 1 / 3600, r = [], P = X(PHOTO.SUN_Q - PHOTO.FILTERS.nd5);
+    r.push([L.c1 - 0.5, "Set up, focus on the Sun's edge with the filter on, tape the focus ring"]); r.push([L.c1, "Filter on. First bite. " + P + ", then every " + c.gap + " minutes"]);
+    if (L.kind === "total") {
+      r.push([L.c2 - 300 * s, "Recenter. Check focus, battery and card. Wide camera or phone video running"]); r.push([L.c2 - 30 * s, "Hand on the filter. Watch the light, not the screen"]); r.push([L.c2 - 8 * s, "FILTER OFF as the diamond ring appears. Beads: " + X(12) + ", diamond ring: " + X(5)]);
+      r.push([L.c2, "Pink arc and prominences: " + X(11) + " to " + X(9)]); r.push([L.c2 + 12 * s, "Corona bracket: " + X(7) + " to " + X(-1) + ". Repeat"]); r.push([L.max, "Stop. Look up with your own eyes for at least 30 seconds"]); r.push([L.c3 - 15 * s, "Fast shutter again: " + X(9)]); r.push([L.c3, "GLASSES ON. Second diamond ring: " + X(5) + ", then FILTER ON at once"]);
+    } else if (L.kind === "annular") { r.push([L.c2 - 20 * s, "Filter stays on. Burst as the ring closes, " + P]); r.push([L.max, "Centered ring, " + P + ", bracket one stop each way"]); r.push([L.c3, "Burst as the ring breaks. Filter stays on"]); }
+    else r.push([L.max, "Deepest point, " + P + ". Filter stays on"]);
+    r.push([L.c4, "Last bite. Filter on until you have packed the lens"]);
+    if (L.kind === "total" && L.c3 - L.c2 < 60 * s) r = r.filter(function (x) { return x[0] !== L.max; });
+    return r;
+  }
+  function sheet() { return '<p class="sheethead">' + S.ecl.name + ", " + esc(S.place.name) + ". Times in " + zoneName() + ". f/" + CAM.f + ", ISO " + CAM.iso + ", " + CAM.focal + ' mm.</p><ol class="shots">' + shots().map(function (r) { return "<li><b>" + clockAt(r[0], true) + "</b><span>" + r[1] + "</span></li>"; }).join("") + "</ol><p class='note'>Never look through an optical viewfinder without a filter on the front of the lens, except in totality.</p>"; }
+
+  // ---- Refresh -----------------------------------------------------------------------------------------
+  function overlay() {
+    var L = S.loc, m = S.mode; $("clockTime").textContent = clockAt(S.t, true); var sub = zoneName();
+    if (L.kind !== "none" && m !== "plan") { var n = central2(L) ? (S.t < L.c2 ? [L.c2, L.kind === "total" ? "to totality" : "to the ring"] : S.t < L.c3 ? [L.c3, L.kind === "total" ? "of totality left" : "of ring left"] : null) : S.t < L.max ? [L.max, "to the deepest point"] : null; if (n) sub = span((n[0] - S.t) * 3600) + " " + n[1]; }
+    $("clockSub").textContent = sub;
+    var up = scene.alt > -0.4 && L.kind !== "none", cues = "";
+    if (up && m !== "plan") cues = '<span class="cue ' + (eyeOk() ? "ok" : "stop") + '"><b>Eyes</b> ' + (eyeOk() ? "Glasses off<i>, only until the first bead</i>" : "Eclipse glasses on") + '</span><span class="cue ' + (filterOff() ? "ok" : "stop") + '"><b>Camera</b> ' + (filterOff() ? "Filter off" : "Filter on") + "</span>";
+    if ($("cues").innerHTML !== cues) $("cues").innerHTML = cues;
+    var cap = ""; if (m === "watch") cap = CONTENT.STAGES[stageOf(S.t)].name; if (m === "photo") cap = CAM.focal + " mm, f/" + CAM.f + ", " + PHOTO.fmtShutter(CAM.t) + ", ISO " + CAM.iso + (CAM.filter === "none" ? "" : ", filter on") + (CAM.merged ? ", merged bracket" : ""); $("caption").textContent = cap;
+  }
+  function refresh() {
+    scene = SKY.scene(S.ecl, S.place, S.t); var m = S.mode;
+    if (m === "plan") { GLOBE.draw(S.ecl, S.t, S.place, S.ecl.places); $("labels").innerHTML = ""; }
+    else if (hasGl) { if (m === "watch") drawWatch(); else drawPhoto(); }
+    overlay(); drawCursor();
+    if (m === "watch") { if (stageOf(S.t) !== stageId) paneWatch(); else if (S.level === "tech") nums(); }
+    if (m === "photo" && (!S.playing || Math.random() < 0.12)) photoInfo();
+  }
+  var VIEW = { watch: [["zin", "+", "Zoom in"], ["zout", "−", "Zoom out"], ["sun", "Sun", "Close up of the Sun"], ["whole", "Whole sky", "Whole sky"]], photo: [["center", "Center Sun", "Center the Sun"], ["scene", "Show horizon", "Include the horizon"]], plan: [["gin", "+", "Zoom in"], ["gout", "−", "Zoom out"]] };
+  function setMode(m) {
+    S.mode = m; document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === m); });
+    $("app").dataset.mode = m; $("paneWatch").hidden = m !== "watch"; $("panePhoto").hidden = m !== "photo"; $("panePlan").hidden = m !== "plan"; $("view").hidden = m === "plan"; $("globe").hidden = m !== "plan"; $("loupe").style.display = "none"; $("noGl").hidden = hasGl || m === "plan";
+    $("viewctl").innerHTML = VIEW[m].map(function (v) { return '<button type="button" data-v="' + v[0] + '" aria-label="' + v[2] + '">' + v[1] + "</button>"; }).join("");
+    if (m === "photo" && S.loc.kind !== "none" && !S.seenPhoto) { S.seenPhoto = true; applySetup(CAM.setup || "tele"); }
+    panes(); S.dirty = true; $("panel").scrollTop = 0;
+  }
+  function panes() { scene = SKY.scene(S.ecl, S.place, S.t); if (S.mode === "watch") paneWatch(); if (S.mode === "photo") panePhoto(); if (S.mode === "plan") panePlan(); }
+  function setLevel(l) { S.level = l; document.querySelectorAll("[data-level]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.level === l); }); try { localStorage.setItem("eclipse-sim", JSON.stringify({ level: l })); } catch (x) { /* private mode */ } if (S.place) { panes(); drawChart(); S.dirty = true; } }
+  function fillPlaces() { $("place").innerHTML = S.ecl.places.map(function (p, i) { return opt(i, p[0], S.place && p[0] === S.place.name); }).join("") + (S.custom ? opt("custom", S.custom.name, S.place === S.custom) : "") + opt("map", "Pick on the map…"); }
+  function setPlace(p, keepT) {
+    var u = S.loc ? uOf(S.t) : null, sameKind = S.loc && S.loc.kind; S.place = p; S.loc = ENGINE.local(S.ecl, p.lat, p.lon); buildTime(); fillPlaces();
+    S.look = { az: 0, alt: 0 }; S.fov = 0; CAM.dx = CAM.dy = 0;
+    S.t = keepT && u !== null && sameKind === S.loc.kind ? tAt(u) : S.loc.kind === "none" ? 0 : S.loc.kind === "partial" ? S.loc.max : central() ? S.loc.max : 0; stageId = "";
+    if (S.mode === "photo" && S.loc.kind !== "none") applySetup(CAM.setup || "tele"); panes(); drawChart(); S.dirty = true;
+  }
+  function setEclipse(id) { S.ecl = ECLIPSES.byId(id); S.custom = null; var p = S.ecl.places[0]; S.loc = null; var g = S.ecl.check; GLOBE.lookAt(g.lat, g.lon, 1.5); setPlace({ name: p[0], lat: p[1], lon: p[2], tz: p[3] }); }
+  function pick(lat, lon, tz) { S.custom = { name: Math.abs(lat).toFixed(2) + "°" + (lat < 0 ? "S" : "N") + " " + Math.abs(lon).toFixed(2) + "°" + (lon < 0 ? "W" : "E"), lat: lat, lon: lon, tz: tz === undefined ? Math.round(lon / 15) : tz }; setPlace(S.custom, true); }
+  function applySetup(id) { var d = CONTENT.SETUPS.find(function (x) { return x.id === id; }); Object.assign(CAM, { wide: false, portrait: false, dx: 0, dy: 0, merged: false }, setupOf(d), { mount: d.mount, setup: id }); setTime(moment(CAM.when)); syncCam(); }
+
+  // ---- Events ------------------------------------------------------------------------------------------
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; var d = b.dataset;
+    if (d.mode) setMode(d.mode); else if (d.level) setLevel(d.level); else if (d.jump) { play(false); setTime(jumps()[+d.jump][1]); }
+    else if (d.setup) { play(false); applySetup(d.setup); if (window.innerWidth < 768) $("stage").scrollIntoView({ behavior: "smooth", block: "start" }); } else if (d.expose) { CAM.t = PHOTO.nearest(PHOTO.shutter(+d.expose, CAM.f, CAM.iso)); syncCam(); S.dirty = true; }
+    else if (b.id === "play") play(!S.playing); else if (b.id === "doPrint") window.print();
+    else if (b.id === "doCopy") copy(b);
+    else if (d.v) { var f = camNow ? camNow.f : 60;
+      if (d.v === "zin") S.fov = Math.max(0.6, f / 1.5); if (d.v === "zout") S.fov = Math.min(150, f * 1.5); if (d.v === "sun") { S.fov = filterOff() ? 3.2 : 0.9; S.look = { az: 0, alt: 0 }; } if (d.v === "whole") { S.fov = 0; S.look = { az: 0, alt: 0 }; }
+      if (d.v === "center") { CAM.wide = false; CAM.dx = CAM.dy = 0; } if (d.v === "scene") { CAM.wide = true; CAM.dx = CAM.dy = 0; } if (d.v === "gin") GLOBE.zoom(1.5); if (d.v === "gout") GLOBE.zoom(1 / 1.5); if (S.mode === "photo") photoInfo(); S.dirty = true; }
+  });
+  function copy(b) { var txt = $("sheet").querySelector(".sheethead").textContent + "\n\n" + shots().map(function (r) { return clockAt(r[0], true) + "  " + r[1]; }).join("\n"), ok = function (w) { b.textContent = w; setTimeout(function () { b.textContent = "Copy as text"; }, 2000); }; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { ok("Copied"); }, function () { ok("Copying was blocked"); }); else ok("Copying isn't supported"); }
+  document.addEventListener("change", function (e) {
+    var v = e.target.value, id = e.target.id;
+    if (id === "eclipse") { play(false); setEclipse(v); } else if (id === "place") { if (v === "map") { fillPlaces(); setMode("plan"); } else if (v === "custom") setPlace(S.custom, true); else { var p = S.ecl.places[+v]; setPlace({ name: p[0], lat: p[1], lon: p[2], tz: p[3] }, true); if (S.mode === "plan") GLOBE.lookAt(p[1], p[2]); } }
+    else if (id === "pCmp") { S.cmp = v; panePlan(); }
+    else if (id === "pLat" || id === "pLon") { var la = clamp(+$("pLat").value || 0, -90, 90), lo = clamp(+$("pLon").value || 0, -180, 180); pick(la, lo); GLOBE.lookAt(la, lo); }
+    else if (id === "pTz") { var z = isNaN(+v) ? v : +v; S.place.tz = z; panePlan(); S.dirty = true; }
+    else if (id === "cGap") { CAM.gap = +v; photoInfo(); }
+    else if (/^c[A-Z]/.test(id) && id !== "cFocal") { if (id === "cSensor") CAM.sensor = v; if (id === "cMount") CAM.mount = v; if (id === "cF") CAM.f = +v; if (id === "cIso") CAM.iso = +v; if (id === "cT") CAM.t = +v; if (id === "cFilter") CAM.filter = v; if (id === "cPortrait") CAM.portrait = e.target.checked; if (id === "cMerged") CAM.merged = e.target.checked; photoInfo(); S.dirty = true; }
+  });
+  document.addEventListener("input", function (e) { if (e.target.id === "scrub") { play(false); setTime(tAt(e.target.value / 10000)); } if (e.target.id === "cFocal") { CAM.focal = focalOf(+e.target.value); photoInfo(); S.dirty = true; } });
+  document.addEventListener("keydown", function (e) { if (e.key === " " && !/INPUT|SELECT|BUTTON|SUMMARY|A/.test(e.target.tagName)) { e.preventDefault(); play(!S.playing); } });
+  var dr = null, vw = $("view");
+  vw.addEventListener("pointerdown", function (e) { dr = { x: e.clientX, y: e.clientY, a: S.look.az, b: S.look.alt, dx: CAM.dx, dy: CAM.dy }; vw.setPointerCapture(e.pointerId); });
+  vw.addEventListener("pointermove", function (e) {
+    if (!dr || !camNow) return; var h = S.mode === "photo" ? camNow.hpx : vw.clientHeight, k = camNow.f / h, x = (e.clientX - dr.x) * k, y = (e.clientY - dr.y) * k;
+    if (S.mode === "photo") { CAM.dx = dr.dx - x; CAM.dy = dr.dy + y; } else { S.look.az = dr.a - x / Math.max(0.3, Math.cos(scene.alt * D * 0.6)); S.look.alt = dr.b + y; } S.dirty = true;
+  });
+  ["pointerup", "pointercancel"].forEach(function (n) { vw.addEventListener(n, function () { dr = null; }); });
+  vw.addEventListener("keydown", function (e) { var m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!m || !camNow) return; e.preventDefault(); var k = camNow.f * 0.06; if (S.mode === "photo") { CAM.dx += m[0] * k; CAM.dy += m[1] * k; } else { S.look.az += m[0] * k; S.look.alt += m[1] * k; } S.dirty = true; });
+  function play(on) { if (on && uOf(S.t) > 0.995) S.t = tnodes[0][0]; S.playing = on; $("play").classList.toggle("on", on); $("play").setAttribute("aria-label", on ? "Pause" : "Play"); if (!on) S.dirty = true; }
+
+  var lastMs = 0, slow = 0;
+  function frame(ms) {
+    var dt = Math.min(0.1, (ms - lastMs) / 1000); lastMs = ms;
+    if (S.playing) { var sp = $("speed").value; setTime(S.t + dt * (sp === "auto" ? autoSpeed() : +sp) / 3600); if (uOf(S.t) >= 1) play(false); slow = dt > 0.045 ? slow + 1 : Math.max(0, slow - 1); if (slow > 25 && quality > 0.5) { quality *= 0.8; slow = 0; } }
+    if (S.dirty) { S.dirty = false; refresh(); }
+    requestAnimationFrame(frame);
+  }
+  new ResizeObserver(function () { drawChart(); S.dirty = true; }).observe($("stage"));
+
+  $("eclipse").innerHTML = ECLIPSES.list.slice().sort(function (a, b) { return a.date[0] - b.date[0] || a.date[1] - b.date[1]; }).map(function (e) { return opt(e.id, e.name.replace(/^(\w{3})\w*/, "$1") + ", " + e.kind, e.id === "2027"); }).join("");
+  GLOBE.init($("globe"), function (la, lo) { pick(la, lo); });
+  setLevel(S.level); setEclipse("2027"); setMode("watch"); requestAnimationFrame(frame);
+  window.ECLIPSE_SIM = { S: S, CAM: CAM, setTime: setTime, setMode: setMode, setEclipse: setEclipse, applySetup: applySetup };
+})();

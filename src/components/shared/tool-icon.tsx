@@ -1,7 +1,7 @@
 import type { ComponentType, CSSProperties } from "react";
 import {
   ArrowLeftRight, Atom, AudioLines, Bike, Binary, Bot, Braces, Calculator, Clapperboard, Combine,
-  Crop, Diff, FileArchive, FileImage, FilePen, FileStack, FileText, FileUser, Film, Fingerprint,
+  Crop, Diff, Eclipse, FileArchive, FileImage, FilePen, FileStack, FileText, FileUser, Film, Fingerprint,
   GitBranch, Globe, Images, KeyRound, Landmark, LayoutGrid, LineChart, Merge, Minimize2, Music,
   NotebookPen, Orbit, Palette, Percent, QrCode, Receipt, Regex, Ruler, Satellite, Scaling, ScanText,
   Scissors, ScissorsLineDashed, Split, Subtitles, Tags, TextCursorInput, Timer, Video, Wrench,
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /** Lucide icons by the name stored on TOOLS, SIMULATORS and ADVENTURES entries. */
 const ICONS: Record<string, ComponentType<{ className?: string }>> = {
   ArrowLeftRight, Atom, AudioLines, Bike, Binary, Bot, Braces, Calculator, Clapperboard, Combine,
-  Crop, Diff, FileArchive, FileImage, FilePen, FileStack, FileText, FileUser, Film, Fingerprint,
+  Crop, Diff, Eclipse, FileArchive, FileImage, FilePen, FileStack, FileText, FileUser, Film, Fingerprint,
   GitBranch, Globe, Images, KeyRound, Landmark, LayoutGrid, LineChart, Merge, Minimize2, Music,
   NotebookPen, Orbit, Palette, Percent, QrCode, Receipt, Regex, Ruler, Satellite, Scaling, ScanText,
   Scissors, ScissorsLineDashed, Split, Subtitles, Tags, TextCursorInput, Timer, Video,
