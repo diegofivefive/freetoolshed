@@ -166,6 +166,16 @@
   .rtab th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11.5px; padding: 4px 4px; border-bottom: 1px solid var(--line); }
   .rtab td { padding: 5px 4px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; vertical-align: top; }
   .rtab td.num, .rtab th.num { text-align: right; white-space: nowrap; }
+  /* The column that follows the timeline. */
+  .rtab .now { background: var(--panel2); }
+  .rtab td.now { font-weight: 600; }
+  .rtab th.now { color: var(--text); }
+  .rtab td.now small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+  /* Fixed columns, so the table holds still while the years run. */
+  .rtab.run { table-layout: fixed; }
+  .rtab.run th:nth-child(2), .rtab.run th:nth-child(5) { width: 47px; }
+  .rtab.run th:nth-child(3) { width: 52px; }
+  .rtab.run th:nth-child(4) { width: 62px; }
   .rtab.places { table-layout: fixed; }
   .rtab.places th { vertical-align: bottom; }
   .rtab.places th.num { white-space: normal; }
@@ -210,7 +220,9 @@
     .app { grid-template: "top top" auto "map side" 1fr "time side" auto / minmax(0, 1fr) 320px; }
   }
   @media (max-width: 767px) {
-    .app { grid-template: "top" auto "map" auto "time" auto "side" auto / minmax(0, 1fr); height: auto; }
+    .app { display: flex; flex-direction: column; height: auto; }
+    /* The timeline stays in reach while the numbers below it scroll. */
+    .time { position: sticky; top: 0; z-index: 6; background: var(--bg); border-bottom: 1px solid var(--line); }
     .mapbox { flex: none; height: 250px; }
     .bubwrap { flex: none; height: 320px; }
     .legend { position: static; margin: 0 10px 8px; max-width: none; }
@@ -285,6 +297,7 @@
     <div id="popPanel">
     <div class="big"><span class="pop" id="pPop"></span><span class="gr" id="pGrowth"></span></div>
     <div class="sub" id="pSub"></div>
+    <div class="sub" id="pSince"></div>
     <div class="scenline" id="pScen"></div>
 
     <h2>Population, 1950–2100</h2>
@@ -302,6 +315,7 @@
       <span><i style="background:var(--women)"></i>Women</span>
       <span id="keyPyrScen" hidden><i style="background:none;border:1px solid var(--un);height:8px"></i>UN projection</span>
     </div>
+    <table class="rtab run" id="ageTab" style="margin-top:8px"></table>
 
     <h2 id="statsTitle">Numbers</h2>
     <div class="stats" id="stats"></div>
@@ -386,8 +400,9 @@
       <h2 id="rTitle">Religious makeup</h2>
       <div class="rbars" id="rBars"></div>
       <div class="rkey" id="rKey"></div>
-      <h2>Change, 2020 to 2070</h2>
-      <table class="rtab" id="rTab"></table>
+      <h2>Year by year</h2>
+      <table class="rtab run" id="rTab"></table>
+      <div class="note" id="rTabNote" style="margin-top:4px"></div>
 
       <h2>Why the shares change</h2>
       <div class="note rwhy">

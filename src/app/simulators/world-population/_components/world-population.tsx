@@ -24,7 +24,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
       "Type in \"Find a country or region\", or click a country on the map.",
       "Use the path at the top of the panel (World › Asia › Eastern Asia › Japan) to step back out to a region.",
       "The chart shows population from 1950 to 2100, with the UN's projection and its 95% range shaded.",
-      "The pyramid shows how many men and women there are at each age in the year you're looking at.",
+      "The pyramid shows how many men and women there are at each age in the year you're looking at, and the table under it compares three age groups with this year.",
     ],
   },
   {
@@ -43,7 +43,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
     title: "Religion Tab",
     content:
-      "Press Religion at the top to see Pew Research Center's projection of each country's religious makeup from 2020 to 2070. Color the map by the largest group or by one group's share, and select a country or region to see how its makeup changes and why: age and births, people switching religion, and migration. Pew's own what-if comparisons show how much each of these matters.",
+      "Press Religion at the top to see Pew Research Center's projection of each country's religious makeup from 2020 to 2070. Color the map by the largest group or by one group's share, and select a country or region to see how its makeup changes and why. The table's highlighted column follows the timeline, with each group's share, number of people and change since 2020. The reasons: age and births, people switching religion, and migration. Pew's own what-if comparisons show how much each of these matters.",
   },
   {
     title: "Race and Ethnicity Tab",

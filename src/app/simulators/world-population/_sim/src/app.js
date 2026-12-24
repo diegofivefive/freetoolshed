@@ -268,6 +268,9 @@
     }
     if (y > M.BASE) sub += useScen ? " Your scenario." : " UN projection.";
     $("pSub").textContent = sub;
+    var t = TODAY - M.FIRST, more = main[i] - cur[t];
+    $("pSince").textContent = y === TODAY ? "" : fmtPop(Math.abs(more)) + (more >= 0 ? " more" : " fewer") + " people than in " + TODAY +
+      " (" + signed((main[i] / cur[t] - 1) * 100, 1) + "%).";
     if (useScen) {
       var diff = (s.scen[i] / s.un[i] - 1) * 100;
       $("pScen").textContent = "UN projection: " + fmtPop(s.un[i]) + ". Yours is " +
@@ -277,8 +280,42 @@
 
     drawPopChart(s, y);
     renderPyramid(P, y);
+    renderAges(P, y);
     renderStats(P, y, cur);
     renderControls();
+  }
+
+  /** A table cell with a share and, under it, how many people that is. */
+  function shareCell(share, people) {
+    return '<td class="num now">' + fmtShare(share) + "<small>" + (share < 0.1 ? "&nbsp;" : shortPop(people >= 10 && people < 1000 ? Math.round(people) : people)) + "</small></td>";
+  }
+  function ptsChange(d) { return d == null || Math.abs(d) < 0.05 ? "–" : signed(d) + " pts"; }
+
+  // Age bands of the pyramid's 21 five-year groups (first, one past the last).
+  var AGE_BANDS = [["Under 15", 0, 3], ["15 to 64", 3, 13], ["65 and over", 13, 21]];
+  function ageBands(key, year) {
+    var pyr = M.pyramid(key, year), g = pyr.scen || pyr.un, total = 0;
+    var people = AGE_BANDS.map(function (b) {
+      var n = 0;
+      for (var k = b[1]; k < b[2]; k++) n += g[k] + g[21 + k];
+      total += n;
+      return n;
+    });
+    return { year: pyr.year, people: people, total: total };
+  }
+  var agesNow = { sig: "" }; // this year's bands, the table's fixed column
+  /** Share and number of people in each age band, this year and in the year on the timeline. */
+  function renderAges(P, y) {
+    if (P.type !== "country" && !ready) { $("ageTab").innerHTML = ""; return; }
+    var sig = state.key + "|" + M.version();
+    if (agesNow.sig !== sig) agesNow = { sig: sig, d: ageBands(state.key, TODAY) };
+    var a = agesNow.d, b = ageBands(state.key, y);
+    if (!a.total || !b.total) { $("ageTab").innerHTML = ""; return; }
+    $("ageTab").innerHTML = '<tr><th>Age</th><th class="num">' + TODAY + '</th><th class="num now">' + b.year + '</th><th class="num">vs ' + TODAY + "</th></tr>" +
+      AGE_BANDS.map(function (band, k) {
+        var sa = (a.people[k] / a.total) * 100, sb = (b.people[k] / b.total) * 100;
+        return "<tr><td>" + band[0] + '</td><td class="num">' + fmtShare(sa) + "</td>" + shareCell(sb, b.people[k]) + '<td class="num">' + ptsChange(sb - sa) + "</td></tr>";
+      }).join("");
   }
 
   function renderStats(P, y, cur) {
@@ -326,20 +363,20 @@
     if (cur.summed) sub += " Added up from Pew's figures for " + cur.covered + " of its " + cur.total + " countries and areas.";
     $("rSub").textContent = sub;
     $("rTitle").textContent = "Religious makeup";
-    var bars = stackBar(R.FIRST, a, y === R.FIRST);
-    if (y !== R.FIRST && y !== R.LAST) bars += stackBar(y, cur, true);
-    bars += stackBar(R.LAST, b, y === R.LAST);
+    var bars = stackBar(R.FIRST, a, false);
+    bars += stackBar(y, cur, true) + stackBar(R.LAST, b, false);
     $("rBars").innerHTML = bars;
     $("rKey").innerHTML = R.GROUPS.map(function (g) { return '<span><i style="background:' + R.COLORS[g] + '"></i>' + R.PLURAL[g] + "</span>"; }).join("");
     // Largest in 2020 first.
     var rows = R.GROUPS.map(function (g, k) { return k; }).sort(function (p, q) { return a.shares[q] - a.shares[p]; });
-    $("rTab").innerHTML = "<tr><th>Group</th><th class=\"num\">2020</th><th class=\"num\">2070</th><th class=\"num\">Change</th></tr>" +
+    $("rTab").innerHTML = "<tr><th>Group</th><th class=\"num\">" + R.FIRST + "</th><th class=\"num now\">" + y + "</th><th class=\"num\">Change</th><th class=\"num\">" + R.LAST + "</th></tr>" +
       rows.map(function (k) {
-        var d = b.shares[k] - a.shares[k];
-        var ch = Math.abs(d) < 0.1 ? "–" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " pts";
         return '<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:' + R.COLORS[R.GROUPS[k]] + '"></i>' +
-          R.NAMES[R.GROUPS[k]] + '</td><td class="num">' + fmtShare(a.shares[k]) + '</td><td class="num">' + fmtShare(b.shares[k]) + '</td><td class="num">' + ch + "</td></tr>";
+          R.NAMES[R.GROUPS[k]] + '</td><td class="num">' + fmtShare(a.shares[k]) + "</td>" + shareCell(cur.shares[k], (cur.pop * cur.shares[k]) / 100) +
+          '<td class="num">' + ptsChange(cur.shares[k] - a.shares[k]) + '</td><td class="num">' + fmtShare(b.shares[k]) + "</td></tr>";
       }).join("");
+    $("rTabNote").textContent = "The highlighted column follows the timeline: share, and number of people under it. Change is since " + R.FIRST +
+      ". Pew publishes " + R.FIRST + " and " + R.LAST + "; the years between are straight-line estimates.";
   }
 
   // ---- Race and ethnicity view ---------------------------------------------
@@ -415,8 +452,14 @@
 
   var ethCharts = []; // charts to draw after the panel HTML is in place
 
+  /** The timeline's year, or null for a map measure that doesn't change over time. */
+  function ethYear() { return E.MEASURES[state.eth].years || state.bubbles ? state.year : null; }
+
+  /** The newest census up to the timeline's year (the first one when the year is before them all). */
   function censusSection(cen) {
-    var years = cen.years, last = years[years.length - 1], h = "<h2>In the census" + (years.length === 1 ? ", " + last : "") + "</h2>";
+    var years = cen.years, first = years[0], last = years[years.length - 1], y = ethYear();
+    if (y != null) { last = first; years.forEach(function (cy) { if (cy <= y) last = cy; }); }
+    var h = "<h2>In the census" + (years.length === 1 ? ", " + last : "") + "</h2>";
     h += '<div class="note">' + CONCEPT_TEXT[cen.concept] + "</div>";
     if (cen.multi) {
       if (cen.concept !== "ancestry") h += '<div class="note">People can give more than one answer, so the groups add up to more than 100%.</div>';
@@ -427,7 +470,8 @@
       return h;
     }
     if (cen.overlap) h += '<div class="note">Some people are counted in more than one group, so the shares add up to a little more than 100%.</div>';
-    var show = years.slice(-4);
+    var show = years.length > 4 ? [first].concat(years.slice(-3)) : years;
+    if (show.indexOf(last) < 0) show = [first, last].concat(years.slice(-2));
     h += '<div class="rbars" style="margin-top:8px">' + show.map(function (y) {
       var row = cen.values[y];
       return '<div class="rbar' + (y === last ? " now" : "") + '"><b>' + y + '</b><div class="stack">' + cen.groups.map(function (g, k) {
@@ -435,17 +479,20 @@
         return v > 0 ? '<span style="width:' + v.toFixed(2) + "%;background:" + groupColor(cen, k) + '" title="' + esc(g) + " " + pct(v) + '"></span>' : "";
       }).join("") + "</div></div>";
     }).join("") + "</div>";
-    var first = show[0], multi = show.length > 1;
-    h += '<table class="rtab" style="margin-top:10px"><tr><th>Group</th>' + (multi ? '<th class="num">' + first + "</th>" : "") + '<th class="num">' + last + "</th>" + (multi ? '<th class="num">Change</th>' : "") + "</tr>";
+    var multi = years.length > 1;
+    h += '<table class="rtab" style="margin-top:10px"><tr><th>Group</th>' + (multi ? '<th class="num">' + first + "</th>" : "") + '<th class="num now">' + last + "</th>" + (multi ? '<th class="num">Change</th>' : "") + "</tr>";
     cen.groups.forEach(function (g, k) {
       var a = cen.values[first][k], b = cen.values[last][k];
-      if (!b && !a) return;
+      // Keep a row for any group counted in some census, so rows don't come and go.
+      if (!years.some(function (cy) { return cen.values[cy][k]; })) return;
       var d = a != null && b != null ? b - a : null;
       var ch = d == null ? "–" : Math.abs(d) < 0.1 ? "–" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " pts";
       h += '<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:' + groupColor(cen, k) + '"></i>' + esc(g) + "</td>" +
-        (multi ? '<td class="num">' + pct(a) + "</td>" : "") + '<td class="num">' + pct(b) + "</td>" + (multi ? '<td class="num">' + ch + "</td>" : "") + "</tr>";
+        (multi ? '<td class="num">' + pct(a) + "</td>" : "") + '<td class="num now">' + pct(b) + "</td>" + (multi ? '<td class="num">' + ch + "</td>" : "") + "</tr>";
     });
-    return h + "</table>";
+    h += "</table>";
+    if (multi) h += '<div class="note" style="margin-top:4px">The highlighted census is the newest one up to the year on the timeline (or the first one, for earlier years). Shares between censuses aren\'t known, so the numbers step from one census to the next.</div>';
+    return h;
   }
 
   function latamSection(l) {
@@ -480,7 +527,7 @@
   // ---- Over time: estimates, then the official projection (US, Canada, New Zealand) ----------
 
   // The panel's own year, scenario and play state, reset when another country is selected.
-  var ser = { iso: null, year: null, scen: 0, timer: null };
+  var ser = { iso: null, year: null, main: null, scen: 0, timer: null };
   var SCEN_NOTES = {
     USA: "The immigration scenarios change how many people move to the United States each year; births and deaths follow the main series.",
     CAN: "Low and high immigration change only immigration. Low and high growth also change births and life expectancy.",
@@ -496,9 +543,15 @@
       togglePanelPlay(false);
       ser.iso = iso;
       ser.scen = 0;
+      ser.main = null;
       ser.year = Math.max(p.years[0], Math.min(p.years[p.years.length - 1], TODAY)); // start at today
     }
     var y0 = p.years[0], y1 = p.years[p.years.length - 1];
+    // Moving the main timeline moves this one too, where their years meet.
+    if (ser.main !== state.year) {
+      if (ser.main != null && state.year >= y0 && state.year <= y1) { togglePanelPlay(false); ser.year = state.year; }
+      ser.main = state.year;
+    }
     var h = "<h2>Over time, " + y0 + "–" + y1 + "</h2>";
     h += '<div class="sctl"><button class="play" id="ePlay" aria-label="Play">▶</button><b id="eYear"></b><span class="ptag" id="eTag"></span>';
     if (p.scen.length > 1) {
@@ -509,7 +562,7 @@
     h += '</div><input type="range" class="pslide" id="eSlide" min="' + y0 + '" max="' + y1 + '" step="1" value="' + ser.year + '" aria-label="Year">';
     h += '<canvas class="chart" id="eProj" aria-label="Groups over time"></canvas>';
     h += '<div class="note" id="eChartNote"></div>';
-    h += '<table class="rtab" id="eTab" style="margin-top:8px"></table>';
+    h += '<table class="rtab run" id="eTab" style="margin-top:8px"></table>';
     if (p.ages) h += "<h2>Ages, by group</h2><canvas class=\"pyr\" id=\"ePyr\" aria-label=\"Population by age, sex and group\"></canvas><div class=\"note\" id=\"ePyrNote\"></div>";
     if (p.ageMix) h += "<h2>Ages, by group</h2><div id=\"eMix\"></div>";
     var note = esc(p.src) + ". ";
@@ -550,14 +603,14 @@
     $("eTag").className = "ptag" + (est ? "" : " proj");
     // Table: each group in the chosen year, and its change since the first year.
     var thousands = p.unit === "thousands";
-    var h = "<tr><th>Group</th><th class=\"num\">" + p.years[0] + '</th><th class="num">' + y + '</th><th class="num">Change</th></tr>';
+    var h = "<tr><th>Group</th><th class=\"num\">" + p.years[0] + '</th><th class="num now">' + y + '</th><th class="num">Change</th></tr>';
     p.groups.forEach(function (g, k) {
       var a = s.values[k][0], b = s.values[k][i];
       var d = a != null && b != null ? b - a : null;
       var ch = d == null ? "–" : thousands ? (d >= 0 ? "+" : "−") + fmtThousands(Math.abs(d)) :
         Math.abs(d) < 0.1 ? "–" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " pts";
       h += '<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:' + E.GROUP_COLORS[k % E.GROUP_COLORS.length] + '"></i>' + esc(g) + "</td>" +
-        '<td class="num">' + (thousands ? fmtThousands(a) : pct(a)) + '</td><td class="num">' + (thousands ? fmtThousands(b) : pct(b)) + '</td><td class="num">' + ch + "</td></tr>";
+        '<td class="num">' + (thousands ? fmtThousands(a) : pct(a)) + '</td><td class="num now">' + (thousands ? fmtThousands(b) : pct(b)) + '</td><td class="num">' + ch + "</td></tr>";
     });
     $("eTab").innerHTML = h;
     drawSeriesChart($("eProj"), p, y);
@@ -694,9 +747,15 @@
     $("eMix").innerHTML = h;
   }
 
+  /** The largest group as of the timeline's year: the same figure the map shows. */
+  function largestNow(iso) {
+    var y = ethYear(), c = E.country(iso);
+    return y != null ? E.largestAt(iso, y) : (c && c.largest) || null;
+  }
+
   function ethCountry(P, y) {
-    var c = E.country(P.iso) || {}, h = "";
-    var sub = c.largest ? "Largest group: " + esc(c.largest[0]) + " (" + pct(c.largest[1]) + ", " + (c.largest[2] === "EPR 2021" ? "research estimate" : c.largest[2]) + ")." :
+    var c = E.country(P.iso) || {}, h = "", lg = largestNow(P.iso);
+    var sub = lg ? "Largest group: " + esc(lg[0]) + " (" + pct(lg[1]) + ", " + (lg[2] === "EPR 2021" ? "research estimate" : lg[2]) + ")." :
       c.census ? "" : "No census counts of ethnicity or race are available for " + esc(P.name) + ".";
     $("eSub").innerHTML = sub;
     if (c.census) h += censusSection(c.census);
@@ -739,9 +798,9 @@
     h += "<h2>" + (P.type === "world" ? "Largest countries" : "Countries") + "</h2>";
     h += '<table class="rtab places"><tr><th>Country</th><th>Largest group</th><th class="num">Diversity</th><th class="num">Born abroad</th></tr>' +
       list.slice(0, limit).map(function (m) {
-        var c = E.country(m.iso) || {}, d = E.diversity(m.iso, dy), f = E.foreign(m.iso, fy);
-        return '<tr data-key="C:' + m.iso + '"><td>' + esc(M.places["C:" + m.iso].name) + '</td><td class="gcell" title="' + (c.largest ? esc(c.largest[0]) : "") + '">' +
-          (c.largest ? esc(c.largest[0]) + " " + Math.round(c.largest[1]) + "%" : "–") + '</td><td class="num">' + (d != null ? d.toFixed(2) : "–") +
+        var lg = largestNow(m.iso), d = E.diversity(m.iso, dy), f = E.foreign(m.iso, fy);
+        return '<tr data-key="C:' + m.iso + '"><td>' + esc(M.places["C:" + m.iso].name) + '</td><td class="gcell" title="' + (lg ? esc(lg[0]) : "") + '">' +
+          (lg ? esc(lg[0]) + " " + Math.round(lg[1]) + "%" : "–") + '</td><td class="num">' + (d != null ? d.toFixed(2) : "–") +
           '</td><td class="num">' + (f != null ? f.toFixed(1) + "%" : "–") + "</td></tr>";
       }).join("") + "</table>";
     if (P.type === "world") h += '<div class="note" style="margin-top:4px">Pick a region on the map or in the search box to see all its countries.</div>';
