@@ -382,12 +382,19 @@ var VIEW = (function () {
         for (c = 0; c < dash; c++) splat(P, n, m, X + (dash > 1 ? ((c + 0.5) / dash - 0.5) * smear : 0), Y, flux / dash, col, Math.max(sig, (smear / dash) * 0.5), bad, Math.atan2(Y - hy, X - hx));
         if (q[2] < 9 && smear < 12) bright.push([X, Y, q[2], w]);
       });
+      // Without dark frames the sensor's own pattern adds up instead of averaging out. Typical size, for illustration.
+      var pat = null;
+      if (!s.darks) {
+        var shots = Math.max(1, secs / s.sub), r2 = rng(11), reach = Math.round((s.slide || 0) / sc / 2); pat = new Float32Array(n * m);
+        for (i = 0; i < pat.length; i++) pat[i] = s.rn * shots * (0.3 * bin * gauss(r2) + (r2() < 0.0004 ? 40 * (0.3 + r2()) : 0));
+        if (reach >= 1) { var run = new Float32Array(n * m); box(pat, run, n, m, Math.min(reach, n), true); pat = run; } // lining up drifting shots drags it into streaks
+      }
       // Noise, falloff toward the corners, then the stretch every deep-sky photo gets.
       var noise = Math.sqrt(bgE + rn2), soft = Math.max(3.2 * noise, 1e-6), top = Math.asinh(Math.max(250, (peak(P[1]) / soft) * 1.6)), full = s.full * bin * bin * Math.max(1, secs / s.sub);
       for (j = 0; j < m; j++) for (i = 0; i < n; i++) {
         o = j * n + i; var vv = s.litAt((Math.hypot(i + 0.5 - hx, j + 0.5 - hy) * bin * s.px) / 1000), one = gauss(r);
         for (c = 0; c < 3; c++) {
-          var sgn = Math.min(P[c][o], full) * vv, sd = Math.sqrt(sgn + bgE * vv + rn2), e1 = sgn + sd * (s.mono ? one : gauss(r)), val;
+          var sgn = Math.min(P[c][o], full) * vv, sd = Math.sqrt(sgn + bgE * vv + rn2), e1 = sgn + sd * (s.mono ? one : gauss(r)) + (pat ? pat[o] : 0), val;
           if (s.flat) val = e1 / Math.max(vv, 0.05); else val = e1 - bgE * (1 - vv);
           px[o * 4 + c] = 255 * clamp(0.085 + (0.93 * Math.asinh(Math.max(-0.35, val / soft))) / top, 0, 1);
         }

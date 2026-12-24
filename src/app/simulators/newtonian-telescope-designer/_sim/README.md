@@ -48,3 +48,8 @@ Objects with no picture (M13, M45, Double Cluster, M87) get a drawn glow from
   `position: fixed` ends up off screen. `onScreen()` in `app.js` finds what is visible.
 - Share links hold the whole design in `#design=`. Keep reading old links when adding
   a setting: missing settings take their value from `BASE`.
+
+The "Dark frames" switch in Camera view adds a typical fixed pattern and hot pixels when it
+is off (`pat` in view.js). It is an illustration: the amount is scaled from read noise, not
+measured for any camera. It grows with the number of shots, because stacking does not
+average it out, and is dragged into streaks by however far the target drifts.

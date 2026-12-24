@@ -15,7 +15,7 @@
     tube: "steel", tubeId: 230, wall: 0.8, frontLen: 170, backLen: 90,
     corrector: "none", barlow: "none", eyepieces: [], eyepiece: "", custom: [], camera: "asi585", myCam: { w: 23.5, h: 15.7, px: 3.76, back: 17.5 },
     sky: 20.5, seeing: 2, pupil: 6.5, observer: 2, target: "m31", phase: 95, flip: false,
-    mount: "none", minutes: 20, sub: 1, subAuto: true, oneShot: false, zoom: 1, flat: true, alt: 60, closer: 1, person: 1750, finderKg: 0.5,
+    mount: "none", minutes: 20, sub: 1, subAuto: true, oneShot: false, zoom: 1, flat: true, darks: true, alt: 60, closer: 1, person: 1750, finderKg: 0.5,
   };
   var S = {}, pinned = null, C = null, P = null; // current design, pinned design, and what was worked out for each
 
@@ -325,7 +325,7 @@
     var cv = $(id), dpr = Math.min(2, window.devicePixelRatio || 1); if (!cv) return;
     cv.style.width = cv.style.height = size + "px"; cv.width = cv.height = Math.round(size * dpr);
     var info = VIEW.eyepiece(cv, eyeScene(c), again);
-    if (id === "eye") $("note").innerHTML = C.target.kind === "moon" || C.target.kind === "planet" ? "Steady moments of air show the most. The mapped surface is real, the lighting is calculated." : info.sketch ? "The stars are real, from the Gaia catalog. Any glow is drawn from the object's size, tilt and brightness." : "Brightened so a screen can show it. At the eyepiece the view is dimmer, and takes 20 minutes in the dark to appreciate." + credit();
+    if (id === "eye") $("note").innerHTML = C.target.kind === "moon" || C.target.kind === "planet" ? "Simulated view. Steady moments of air show the most. The mapped surface is real, the lighting is calculated." : info.sketch ? "Simulated view. The stars are real, from the Gaia catalog. Any glow is drawn from the object's size, tilt and brightness." : "Simulated view, brightened so a screen can show it. At the eyepiece the view is dimmer, and takes 20 minutes in the dark to appreciate." + credit();
   }
   function credit() {
     var F = typeof FIELDS !== "undefined" && FIELDS[C.target.id], q = F && F.credit; if (!q) return "";
@@ -359,7 +359,7 @@
   function camScene(c) {
     var cam = c.cam, p = c.photo, f = c.camTrain.t.factor;
     return { target: C.target, D: c.d.aperture, e: c.e, scale: p.scale, nx: p.nx, ny: p.ny, zoom: S.zoom, minutes: S.oneShot ? c.shot.sub / 60 : S.minutes, sub: c.shot.sub, trail: S.oneShot || c.shot.slip ? c.shot.trail : 0, rn: cam.rn, mono: cam.mono, full: 50000 * Math.pow(cam.px / 3.76, 2), rate22: E.rate(c.d, cam, p.scale, 22, E.transmission(c.d) * 0.95, 1 - c.e * c.e),
-      sky: S.sky, seeing: S.seeing, focal: p.F, N: c.d.ratio, corrected: !!c.camCC || f > 1.4, circle: c.camCC ? c.camCC.circle : 99, vanes: c.d.vanes, px: cam.px, flat: S.flat, flip: S.flip, phase: S.phase, litAt: function (h) { return litAt(c, h, f); } };
+      sky: S.sky, darks: S.darks, slide: S.oneShot ? 0 : c.shot.slip * Math.min(S.minutes * 60, c.shot.pass), seeing: S.seeing, focal: p.F, N: c.d.ratio, corrected: !!c.camCC || f > 1.4, circle: c.camCC ? c.camCC.circle : 99, vanes: c.d.vanes, px: cam.px, flat: S.flat, flip: S.flip, phase: S.phase, litAt: function (h) { return litAt(c, h, f); } };
   }
   function camStage() {
     var w = $("stage").clientWidth, narrow = window.matchMedia("(max-width: 900px)").matches, side = narrow ? 0 : window.matchMedia("(max-width: 1250px)").matches ? 260 : 300, p = C.photo, t = C.target, solar = t.kind === "moon" || t.kind === "planet", asp = C.cam.w / C.cam.h;
@@ -370,11 +370,11 @@
       choose("mount", "Mount", DATA.MOUNTS, S.mount) + '<table class="facts"><tbody id="shotfacts">' + shotFacts(C) + "</tbody></table>" +
       (solar ? "" : '<div class="f"><div class="top"><label for="sub">Each shot</label><output>' + shotLen(C.shot.sub) + '</output></div><input id="sub" type="range" data-log="sub" min="' + Math.log(0.02) + '" max="' + Math.log(C.shot.mount.max) + '" step="0.01" value="' + Math.log(C.shot.sub) + '">' +
         (S.subAuto ? "" : '<div class="chips"><button type="button" data-act="autosub">Use ' + shotLen(shooting(C, 0).sub) + (C.shot.slip ? ", the longest sharp shot" : "") + "</button></div>") + "</div>" +
-        '<div class="f"><div class="top"><label for="mins">Total exposure</label><output>' + totalLen() + '</output></div><input id="mins" type="range" data-log="minutes" min="0" max="' + Math.log(1200) + '" step="0.01" value="' + Math.log(S.minutes) + '"></div>' + toggle("oneShot", "Show a single shot, before stacking") + toggle("flat", "Even out dark corners (flat frames)")) +
+        '<div class="f"><div class="top"><label for="mins">Total exposure</label><output>' + totalLen() + '</output></div><input id="mins" type="range" data-log="minutes" min="0" max="' + Math.log(1200) + '" step="0.01" value="' + Math.log(S.minutes) + '"></div>' + toggle("oneShot", "Show a single shot, before stacking") + toggle("darks", "Dark frames: remove specks and streaks") + toggle("flat", "Flat frames: even out dark corners")) +
       '<div class="f"><div class="top"><label for="zm">Zoom in</label><output>' + r(S.zoom, 1) + '×</output></div><input id="zm" type="range" data-log="zoom" min="0" max="' + Math.log(solar ? 12 : 8) + '" step="0.01" value="' + Math.log(S.zoom) + '"></div>' + (t.id === "moon" ? '<label class="f"><span class="top">Moon phase</span><input type="range" data-range="phase" min="15" max="180" step="1" value="' + S.phase + '"></label>' : "") + '<p class="hint" id="note"></p></div></div>';
     var cv = $("shot"), dpr = Math.min(1.6, window.devicePixelRatio || 1); cv.style.width = Math.round(W) + "px"; cv.style.height = Math.round(H) + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     var info = VIEW.camera(cv, camScene(C), again);
-    $("note").innerHTML = solar ? "Shown as a stack of the sharpest video frames." : info.sketch ? "The stars are real, from the Gaia catalog. Any glow is drawn from the object's size, tilt and brightness." : (S.oneShot ? "One shot, brightened as far as it will go. " : "Stretched the way deep-sky photos usually are. ") + (S.mount === "none" ? "Assumes good focus and stacking software that lines up every shot." : "Assumes good focus.") + credit();
+    $("note").innerHTML = "<b>Simulated result.</b> It shows what is possible in good conditions. Your own photo may come out better or worse. " + (solar ? "Shown as a stack of the sharpest video frames." : info.sketch ? "The stars are real, from the Gaia catalog. Any glow is drawn from the object's size, tilt and brightness." : (S.oneShot ? "One shot, brightened as far as it will go. " : "Stretched the way deep-sky photos usually are. ") + (S.mount === "none" ? "Assumes good focus and stacking software that lines up every shot." : "Assumes good focus.") + credit());
   }
   function shotLen(t) { return t < 10 ? r(t, t < 1 ? 2 : 1) + " s" : t < 100 ? r(t) + " s" : r(t / 60, 1) + " min"; }
   function totalLen() { return S.minutes < 60 ? r(S.minutes) + " min" : r(S.minutes / 60, 1) + " h"; }
@@ -385,7 +385,7 @@
     if (!solar) {
       if (o.slip) q.push(["Star trails in each shot", o.trailPx < 0.1 ? "None" : r(o.trail, 1) + "″, " + r(o.trailPx, 1) + " pixels"]);
       if (o.mount.error === 1) q.push(["Point it again every", span(o.pass)]);
-      q.push(["Shots to stack", many(o.frames)], ["Faint parts match one tracked shot of", span(S.minutes * 60 * o.value)]);
+      q.push(["Shots to stack", many(o.frames)], ["Stacking cuts random noise", o.frames < 2 ? "No" : r(Math.sqrt(o.frames), o.frames < 100 ? 1 : 0) + " times"], ["Faint parts match one tracked shot of", span(S.minutes * 60 * o.value)]);
       if (o.guide !== undefined) q.push(["Stars to line shots up by", o.guide < 1 ? "None" : o.guide > 200 ? "Over 200" : String(o.guide)]);
     }
     return q.map(function (z) { return "<tr><th>" + z[0] + '</th><td class="n">' + z[1] + "</td></tr>"; }).join("");
@@ -399,10 +399,18 @@
       var q = shooting(c, t); return '<tr class="pick" data-sub="' + t + '" tabindex="0" aria-selected="' + (t === near) + '"><td>' + shotLen(t) + "</td>" + (o.slip ? '<td class="n">' + (q.trail <= q.blur * 1.05 ? "Sharp" : r(q.trailPx) + " px") + "</td>" : "") + '<td class="n">' + many(q.frames) + '</td><td class="n">' + pc(q.value) + "</td></tr>";
     }).join("") + "</tbody></table>" + (o.mount.id === "none" ? '<p class="sub" style="margin-top:10px">A shorter focal length, larger or binned pixels, and targets near the celestial pole all allow longer shots.' + (c.cam.group === "Mirrorless and DSLR" && o.frames > 1000 ? " With this camera, thousands of shots wear the shutter, so use an electronic shutter or fewer, longer ones." : "") + "</p>" : "") + "</div>";
   }
+  /** Averaging, calibration frames and programs that do it. All four are open source; checked December 2026. */
+  function stackCard(c) {
+    var solar = c.target.arcsec, link = function (u, n, t) { return '<li><a href="' + u + '" target="_blank" rel="noopener">' + n + "</a> " + t + "</li>"; };
+    return '<div><h2>Stack and clean up</h2>' + (solar ? '<p class="sub">Record a short video, and let the software keep and combine only the sharpest frames.</p>' :
+      '<p class="sub">Stacking averages the shots, so random noise shrinks with the square root of their number: 4 times the shots, half the noise. Two extra sets of shots remove what averaging can\'t.</p><ul class="plain"><li><b>Dark frames</b> (black shots): put the cap on and take 20 to 50 with the same exposure, gain and temperature. They remove hot pixels and the sensor\'s fixed pattern.</li><li><b>Flat frames</b> (white shots): point at an evenly lit white surface and take 20 to 50, without moving the camera or focus. They remove dark corners and dust spots.</li></ul><p class="sub">Aim slightly differently each time the target drifts out, so leftover pattern doesn\'t build into streaks. The specks and streaks in the picture are a typical amount, not a measurement of your camera.</p>') +
+      '<h3 style="margin-top:16px">Free, open source software</h3><ul class="plain">' + (solar ? "" : link("https://siril.org/", "Siril", "stacks, calibrates and finishes deep-sky photos. Windows, Mac and Linux.") + link("https://github.com/deepskystacker/DSS", "DeepSkyStacker", "lines up and stacks with darks and flats. Windows, Mac and Linux.") + link("https://www.hnsky.org/astap.htm", "ASTAP", "stacks and identifies star fields. Windows, Mac and Linux.")) +
+      link("https://github.com/Rolf-Hempel/PlanetarySystemStacker", "PlanetarySystemStacker", "picks and stacks the sharpest video frames of the Moon and planets. Windows, Mac and Linux.") + "</ul></div>";
+  }
   function camMore() {
     var p = C.photo, w = colW(), sky = function (s) { return E.rate(C.d, C.cam, p.scale, s, E.transmission(C.d) * 0.95, 1 - C.e * C.e); };
     var rows = DATA.TARGETS.map(function (t) { var a = t.arcsec ? t.arcsec / 60 : t.w, b = t.arcsec ? t.arcsec / 60 : t.h, fw = p.w / E.ARCMIN, fh = p.h / E.ARCMIN; var nx = Math.max(1, Math.ceil((a * 1.1 - 0.15 * fw) / (0.85 * fw))), ny = Math.max(1, Math.ceil((b * 1.1 - 0.15 * fh) / (0.85 * fh))); return '<tr class="pick" data-target="' + t.id + '" tabindex="0" aria-selected="' + (t.id === S.target) + '"><td>' + esc(t.name) + '</td><td class="n">' + (nx * ny === 1 ? pc(Math.max(a / fw, b / fh)) + " of the frame" : nx + " × " + ny + " mosaic") + "</td></tr>"; }).join("");
-    $("more").innerHTML = (C.target.arcsec ? "" : shotCard(C)) + shapesCard(C, w) + focusChart(C) + '<div><h2>Where longer shots stop helping</h2><p class="sub">' + (S.mount === "none" ? "For when you add tracking. " : "") + "Past this length, each shot gains almost nothing.</p>" + '<table><thead><tr><th>Sky</th><th class="n">Broadband</th><th class="n">7 nm narrowband</th></tr></thead><tbody>' + [21.6, 20.8, 19.8, 18.4].map(function (s) { var n = DATA.SKIES.filter(function (q) { return q[0] === s; })[0]; return "<tr><td>" + n[1] + '</td><td class="n">' + secs(E.subExposure(C.cam, sky(s))) + '</td><td class="n">' + secs(E.subExposure(C.cam, sky(s) * 70 / (C.cam.mono ? 3000 : 900))) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+    $("more").innerHTML = (C.target.arcsec ? "" : shotCard(C)) + stackCard(C) + shapesCard(C, w) + focusChart(C) + '<div><h2>Where longer shots stop helping</h2><p class="sub">' + (S.mount === "none" ? "For when you add tracking. " : "") + "Past this length, each shot gains almost nothing.</p>" + '<table><thead><tr><th>Sky</th><th class="n">Broadband</th><th class="n">7 nm narrowband</th></tr></thead><tbody>' + [21.6, 20.8, 19.8, 18.4].map(function (s) { var n = DATA.SKIES.filter(function (q) { return q[0] === s; })[0]; return "<tr><td>" + n[1] + '</td><td class="n">' + secs(E.subExposure(C.cam, sky(s))) + '</td><td class="n">' + secs(E.subExposure(C.cam, sky(s) * 70 / (C.cam.mono ? 3000 : 900))) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<div><h2>Focus and spacing</h2><table class="facts"><tbody>' + [["Focus must hold within", r(E.focusZone(p.N) * 1000) + " µm"], ["Star's light spreads over", r(E.airyDiameter(p.N) * 1000, 1) + " µm"], ["Corner focus error, no corrector", C.camCC ? "Corrected" : r(E.curvature(p.diag / 2 / C.camTrain.t.factor, C.lay.F) * 1000) + " µm"], ["Sensor to corrector", C.camCC ? len(C.camCC.back) : "No corrector"], ["Spacer behind the corrector", C.camCC ? len(Math.max(0, C.camCC.back - C.cam.back)) : "None"]].map(function (q) { return "<tr><th>" + q[0] + '</th><td class="n">' + q[1] + "</td></tr>"; }).join("") + "</tbody></table></div><div><h2>How targets fit</h2><table><tbody>" + rows + "</tbody></table></div>";
     paintShapes(C);
   }

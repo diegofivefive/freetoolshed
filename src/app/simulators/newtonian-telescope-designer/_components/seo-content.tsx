@@ -33,7 +33,15 @@ export const TELESCOPE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Does stacking short shots equal one long exposure?",
-    a: "Not quite. Every shot adds the camera's own noise, so very short ones waste part of the light. A camera with low read noise loses less, and so does a bright target. Longer shots, a faster mirror, larger pixels or an equatorial platform all help.",
+    a: "Not quite. Every shot adds the camera's own noise, so very short ones waste part of the light. Stacking averages random noise down, by half for every four times as many shots, but it can't recover all of the light. A camera with low read noise loses less, and so does a bright target. Longer shots, a faster mirror, larger pixels or an equatorial platform all help.",
+  },
+  {
+    q: "What are dark frames and flat frames?",
+    a: "They are extra shots that let stacking software remove the camera's own marks. Dark frames are taken with the cap on, at the same exposure, gain and temperature as your photos, and remove hot pixels and fixed patterns. Flat frames are taken of an evenly lit white surface, without touching the camera or focus, and remove dark corners and dust spots. Take 20 to 50 of each.",
+  },
+  {
+    q: "Which free software stacks astronomy photos?",
+    a: "Siril, DeepSkyStacker and ASTAP stack deep-sky photos and use dark and flat frames. PlanetarySystemStacker is for videos of the Moon and planets. All four are open source and run on Windows, Mac and Linux.",
   },
   {
     q: "What will I see of the Andromeda Galaxy?",
@@ -45,7 +53,7 @@ export const TELESCOPE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Are the views realistic?",
-    a: "Sizes, framing and star positions are real. The deep-sky pictures come from observatories and Hubble, rescaled to each object's true total brightness. Whether something is visible follows a published model of the eye. The eyepiece view is brightened so a screen can show it, and an observer's experience, the air and the optics all change the result.",
+    a: "They are simulations of what is possible, not a promise. Sizes, framing and star positions are real. The deep-sky pictures come from observatories and Hubble, rescaled to each object's true total brightness. Whether something is visible follows a published model of the eye. The eyepiece view is brightened so a screen can show it, and an observer's experience, the air and the optics all change the result.",
   },
   {
     q: "Can I use this to build a telescope?",
@@ -66,6 +74,10 @@ export const TELESCOPE_SOURCES: { label: string; url: string }[] = [
   { label: "Star positions and brightness: ESA/Gaia/DPAC, Gaia Data Release 3", url: "https://www.cosmos.esa.int/gaia" },
   { label: "Star catalog files prepared by the Stellarium project", url: "https://stellarium.org/" },
   { label: "Moon and planet maps: Solar System Scope, CC BY 4.0", url: "https://www.solarsystemscope.com/textures/" },
+  { label: "Siril, open source astronomy image processing", url: "https://siril.org/" },
+  { label: "DeepSkyStacker, open source stacking", url: "https://github.com/deepskystacker/DSS" },
+  { label: "ASTAP, open source stacking and star field solving", url: "https://www.hnsky.org/astap.htm" },
+  { label: "PlanetarySystemStacker, open source Moon and planet stacking", url: "https://github.com/Rolf-Hempel/PlanetarySystemStacker" },
   { label: "Mel Bartels, Telescope design calculators and articles, for further reading", url: "https://www.bbastrodesigns.com/" },
 ];
 
