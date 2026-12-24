@@ -154,7 +154,7 @@
 
   // ---- view: a map point p is drawn at p * s + (x, y)
   var MAX_S = 40;        // closest zoom, in pixels per map unit (about 4.7 km)
-  var FIT_S = 12;        // closest zoom used when a pick moves the map
+  var FIT_S = 12;        // closest zoom used when a region button moves the map
   var W = 0, H = 0, s0 = 1, view = { s: 1, x: 0, y: 0 };
   var queued = false, flight = 0;
   var aim = null;        // works out where the current flight ends; asked again if the map changes size
@@ -370,8 +370,21 @@
   function endDrag() { drag = null; svg.classList.remove("dragging"); }
   window.addEventListener("mouseup", endDrag);
   svg.addEventListener("click", function (e) { if (moved) { e.stopPropagation(); moved = false; } }, true);
+  // A click anywhere off the route clears the highlight.
+  var cleared = null;
+  function clearPick() {
+    cleared = sel || road ? [sel, road] : null;
+    if (!cleared) return;
+    sel = 0; road = "";
+    render();
+  }
+  svg.addEventListener("click", function (e) {
+    if (e.detail < 2 && !e.target.classList.contains("hit")) clearPick();
+  });
   svg.addEventListener("dblclick", function (e) {
     e.preventDefault();
+    // The first click of a double click cleared the pick; zooming should keep it.
+    if (cleared && !sel && !road) { sel = cleared[0]; road = cleared[1]; render(); }
     var p = point(e);
     flyTo(zoomed(view, p[0], p[1], e.shiftKey ? 0.5 : 2));
   });
@@ -420,6 +433,7 @@
     else if (e.key === "+" || e.key === "=") zoomBy(2);
     else if (e.key === "-") zoomBy(0.5);
     else if (e.key === "0") flyWhole();
+    else if (e.key === "Escape" && (sel || road)) clearPick();
     else return;
     e.preventDefault();
   });
@@ -577,8 +591,9 @@
     if (W) setView(view);
   }
 
-  // A pick from a list moves the map to it; a pick on the map leaves the map where it is.
-  function show(li, node, fromMap) {
+  // Picking never moves the map. From the map, the list scrolls to the pick; from the list,
+  // the page scrolls if the map is out of sight (phones).
+  function show(li, fromMap) {
     render();
     if (fromMap) {
       // Scroll the list only, not the page around it.
@@ -586,19 +601,18 @@
       if (r.top < q.top) box.scrollTop -= q.top - r.top;
       else if (r.bottom > q.bottom) box.scrollTop += r.bottom - q.bottom;
     } else {
-      flyToPaths([node], tab === "roads" ? 0.5 : 0.7);
       svg.parentNode.scrollIntoView({ block: "nearest" });
     }
   }
   function pick(n, fromMap) {
     sel = n;
     if (!inRegion(n)) region = REGIONS[0];
-    show(list.querySelector('.day[data-d="' + n + '"]'), legs[n - 1], fromMap);
+    show(list.querySelector('.day[data-d="' + n + '"]'), fromMap);
   }
   function pickRoad(st, fromMap) {
     road = st;
     if (!inRegion(ROADS[st].day)) region = REGIONS[0];
-    show(roadList.querySelector('.day[data-st="' + st + '"]'), roads[st], fromMap);
+    show(roadList.querySelector('.day[data-st="' + st + '"]'), fromMap);
   }
 
   // ---- choosing the start

@@ -10,7 +10,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     content:
       "The orange line is the whole loop, ridden counter-clockwise from El Dorado, Kansas. Each circle is an overnight town, and the diamond is the start and finish.",
     steps: [
-      "Click any part of the route, or any day in the list, to highlight that day in blue.",
+      "Click any part of the route, or any day in the list, to highlight that day in blue. Click anywhere off the route to clear it.",
       "On a computer, turn the wheel over the map to zoom and drag to move it. On a phone or tablet, pinch to zoom, then drag with one finger.",
       "The + and - buttons also zoom, and the button beside them brings back the whole map. Zoom in to see nearby towns, highways with their numbers, national park land, lakes and rivers. They are there for reference and are drawn less exactly than the route.",
       "Use the region buttons above the map to go to one part of the country; the rest of the loop fades out.",
@@ -31,7 +31,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     content:
       "The second tab lists the road picked for each state, in riding order, with its length, the day you ride it and a note.",
     steps: [
-      "Click a road in the list to zoom to it and highlight it in blue, with a dot at each end.",
+      "Click a road in the list to highlight it in blue, with a dot at each end. The map stays where it is, so zoom in for a closer look.",
       "With this tab open, you can also click along the route on the map to pick the signature road there.",
     ],
   },
