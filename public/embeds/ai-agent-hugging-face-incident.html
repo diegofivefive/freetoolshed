@@ -2889,7 +2889,7 @@ var SWARM = (function () {
     g.font = "500 12px Geist, system-ui, sans-serif"; g.fillStyle = "#b3aaa0"; g.textBaseline = "alphabetic";
     var lastX = -99, lastD = "";
     S.run.events.forEach(function (e) {
-      var d = ENGINE.fmt(e.t, false).slice(0, lastD ? -6 : undefined), x = secAt(e.t) / T * CW, w = g.measureText(d).width;
+      var d = ENGINE.fmt(e.t, false).slice(0, -6), x = secAt(e.t) / T * CW, w = g.measureText(d).width;
       if (d === lastD || x < lastX + 10 || x + w > CW) return;
       g.fillText(d, x, CHh - 3); lastX = x + w; lastD = d;
     });
