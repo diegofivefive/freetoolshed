@@ -8,7 +8,9 @@
   var R = RELIGION, E = ETHNICITY;
   // view: "pop" (population), "rel" (religion) or "eth" (race and ethnicity).
   // rel: "largest" or a group. eth: a key of ETHNICITY.MEASURES.
-  var state = { view: "pop", measure: "growth", rel: "largest", eth: "largest", bubbles: false, year: 2024, popYear: 2024, key: "W", playing: false };
+  // The year it is now: where the timeline opens, and its "today" mark.
+  var TODAY = Math.max(M.BASE + 1, Math.min(M.LAST, new Date().getFullYear()));
+  var state = { view: "pop", measure: "growth", rel: "largest", eth: "largest", bubbles: false, year: TODAY, popYear: TODAY, key: "W", playing: false };
   var REL_BREAKS = [1, 5, 10, 25, 50, 75, 90];
   var REL_SEQ = ["#f7fbff", "#d2e3f3", "#a6cbe3", "#6aaed6", "#3787c0", "#1764ab", "#0a4a90", "#08306b"];
   /** Timeline range for the current view and measure, or null when the measure doesn't change over time. */
@@ -144,10 +146,10 @@
     if (!b) { $("marks").innerHTML = ""; return; }
     var marks = state.view === "rel" ? [2020, 2030, 2040, 2050, 2060, 2070] :
       state.view === "eth" ? (state.bubbles ? [1990, 2000, 2013] : state.eth === "diversity" ? [1950, 1970, 1990, 2013] : [1990, 2000, 2010, 2024]) :
-      [1950, 2000, 2024, 2050, 2100];
+      [1950, 2000, TODAY, 2050, 2100];
     marks.forEach(function (y) {
       var pct = ((y - b[0]) / (b[1] - b[0])) * 100;
-      var today = y === 2024 && state.view === "pop";
+      var today = y === TODAY && state.view === "pop";
       html += '<span style="left:calc(' + pct + "% + " + (8 - pct * 0.16).toFixed(1) + 'px)"' + (today ? ' class="now"' : "") + ">" + (today ? "today" : y) + "</span>";
     });
     $("marks").innerHTML = html;
@@ -493,7 +495,7 @@
       togglePanelPlay(false);
       ser.iso = iso;
       ser.scen = 0;
-      ser.year = Math.max(p.years[0], Math.min(p.years[p.years.length - 1], 2024)); // start at today
+      ser.year = Math.max(p.years[0], Math.min(p.years[p.years.length - 1], TODAY)); // start at today
     }
     var y0 = p.years[0], y1 = p.years[p.years.length - 1];
     var h = "<h2>Over time, " + y0 + "–" + y1 + "</h2>";
@@ -707,7 +709,7 @@
       var hy = [], hv = [];
       for (var k = 1; k < c.hief.length; k++) { hy.push(c.hief[0] + k - 1); hv.push(c.hief[k]); }
       var dy = Math.min(y, E.HIEF_LAST), dv = E.diversity(P.iso, dy);
-      h += seriesSection("Diversity score", "eDiv", hy, hv, function (v) { return v.toFixed(1); },
+      h += seriesSection("Diversity score", "eDiv", hy, hv, function (v) { return String(+v.toFixed(3)); },
         dv != null ? dv.toFixed(2) + ' <span class="sub">in ' + dy + "</span>" : "–",
         "Chance that two people picked at random belong to different groups (0 = everyone in one group). Historical Index of Ethnic Fractionalization, " + c.hief[0] + "–" + E.HIEF_LAST + ".");
     }
@@ -734,7 +736,7 @@
     var list = P.members.slice().sort(function (a, b) { return popAt(b.iso, 2024) - popAt(a.iso, 2024); });
     var limit = P.type === "world" ? 25 : list.length;
     h += "<h2>" + (P.type === "world" ? "Largest countries" : "Countries") + "</h2>";
-    h += '<table class="rtab"><tr><th>Country</th><th>Largest group</th><th class="num">Diversity</th><th class="num">Born abroad</th></tr>' +
+    h += '<table class="rtab places"><tr><th>Country</th><th>Largest group</th><th class="num">Diversity</th><th class="num">Born abroad</th></tr>' +
       list.slice(0, limit).map(function (m) {
         var c = E.country(m.iso) || {}, d = E.diversity(m.iso, dy), f = E.foreign(m.iso, fy);
         return '<tr data-key="C:' + m.iso + '"><td>' + esc(M.places["C:" + m.iso].name) + '</td><td class="gcell" title="' + (c.largest ? esc(c.largest[0]) : "") + '">' +
@@ -763,11 +765,13 @@
   }
   function bubLayout(g) {
     var L = 46, Rm = 18, T = 14, B = 34;
-    return { L: L, T: T, W: g.w - L - Rm, H: g.h - T - B };
+    // `in`: room inside the axes so the largest bubbles aren't cut off at the edges.
+    var W = g.w - L - Rm, H = g.h - T - B, maxR = Math.max(16, Math.min(46, W / 18));
+    return { L: L, T: T, W: W, H: H, maxR: maxR, in: maxR + 2 };
   }
   // Born abroad on a log scale (0.1% to 100%), diversity 0 to 1.
-  function bubX(lay, v) { return lay.L + ((Math.log10(Math.max(0.1, v)) + 1) / 3) * lay.W; }
-  function bubY(lay, v) { return lay.T + lay.H - v * lay.H; }
+  function bubX(lay, v) { return lay.L + lay.in + ((Math.log10(Math.max(0.1, v)) + 1) / 3) * (lay.W - lay.in); }
+  function bubY(lay, v) { return lay.T + lay.H - lay.in / 2 - v * (lay.H - lay.in / 2); }
 
   function drawBubbles() {
     var cv = $("bub");
@@ -807,7 +811,7 @@
     ctx.textBaseline = "bottom";
     ctx.fillText(y, lay.L + lay.W - 6, lay.T + lay.H - 4);
     // Bubbles, largest first so small ones stay visible on top.
-    var maxR = Math.max(16, Math.min(46, lay.W / 18)), maxPop = popAt("CHN", y) || 1;
+    var maxR = lay.maxR, maxPop = popAt("CHN", y) || 1;
     bubPts = [];
     M.places.W.members.forEach(function (m) {
       var dv = E.diversity(m.iso, y), fv = E.foreign(m.iso, y);
@@ -1118,7 +1122,7 @@
     $("fertVal").textContent =
       s.fertMode === "un" ? (s.fertDelta ? "UN " + signed(s.fertDelta) + " by 2050" : "UN path") :
       s.fertMode === "target" ? s.fertTarget.toFixed(1) + " by 2050" :
-      s.fertMode === "hold" ? "today's level" : "replacement";
+      s.fertMode === "hold" ? "2023 level" : "replacement";
     $("fertInh").textContent = inhNote(["fertMode", "fertDelta", "fertTarget"]);
 
     $("lifeDelta").value = s.lifeDelta;
@@ -1152,15 +1156,18 @@
   function describe(key) {
     var c = M.ownChanges(key), out = [];
     var t = function (field, text) { out.push({ field: field, text: text }); };
-    if ("fertMode" in c) t("fertMode", c.fertMode === "hold" ? "children per woman held at today's level" :
-      c.fertMode === "replacement" ? "replacement-level fertility" : (c.fertTarget != null ? c.fertTarget : M.DEFAULTS.fertTarget).toFixed(1) + " children per woman by 2050");
-    if ("fertDelta" in c) t("fertDelta", signed(c.fertDelta) + " children per woman");
-    if ("lifeHold" in c) t("lifeHold", "life expectancy frozen");
-    if ("lifeDelta" in c) t("lifeDelta", signed(c.lifeDelta, 0) + " yrs life expectancy");
-    if ("mig" in c) t("mig", c.mig === 0 ? "closed borders" : Math.round(c.mig * 100) + "% migration");
-    if ("mac" in c) t("mac", "mothers +" + c.mac + " yrs older");
-    if ("srbNatural" in c) t("srbNatural", "natural boys-to-girls ratio");
-    if ("shockType" in c) t("shockType", c.shockType + " in " + M.settingsFor(key).shockYear);
+    var s = M.settingsFor(key);
+    if ("fertMode" in c || "fertTarget" in c) t("fertMode", s.fertMode === "hold" ? "children per woman held at the 2023 level" :
+      s.fertMode === "replacement" ? "replacement-level fertility" :
+      s.fertMode === "target" ? s.fertTarget.toFixed(1) + " children per woman by 2050" :
+      "children per woman on the UN's path" + (s.fertDelta ? " " + signed(s.fertDelta) : ""));
+    else if ("fertDelta" in c) t("fertDelta", c.fertDelta ? signed(c.fertDelta) + " children per woman" : "children per woman on the UN's path");
+    if ("lifeHold" in c) t("lifeHold", c.lifeHold ? "life expectancy frozen" : "life expectancy not frozen");
+    if ("lifeDelta" in c) t("lifeDelta", c.lifeDelta ? signed(c.lifeDelta, 0) + " yrs life expectancy" : "life expectancy on the UN's path");
+    if ("mig" in c) t("mig", c.mig === 0 ? "closed borders" : c.mig === 1 ? "the UN's migration" : Math.round(c.mig * 100) + "% migration");
+    if ("mac" in c) t("mac", c.mac ? "mothers +" + c.mac + " yrs older" : "mothers' ages on the UN's path");
+    if ("srbNatural" in c) t("srbNatural", c.srbNatural ? "natural boys-to-girls ratio" : "the UN's boys-to-girls ratio");
+    if ("shockType" in c || "shockYear" in c || "shockSize" in c) t("shockType", s.shockType ? s.shockType + " in " + s.shockYear : "no one-off event");
     return out;
   }
   function renderChanges() {
@@ -1290,8 +1297,8 @@
     $("shockType").addEventListener("change", function (e) {
       var v = e.target.value;
       M.set(state.key, "shockType", v);
-      M.set(state.key, "shockSize", v === "pandemic" ? 5 : v ? 0.5 : 0);
-      if (!v) M.set(state.key, "shockYear", M.DEFAULTS.shockYear);
+      if (v) M.set(state.key, "shockSize", v === "pandemic" ? 5 : 0.5);
+      else M.clear(state.key, ["shockYear", "shockSize"]);
       scheduleRedraw();
     });
     $("shockYear").addEventListener("input", function (e) { change("shockYear", +e.target.value); });
@@ -1302,9 +1309,7 @@
       var b = e.target.closest("button[data-field]");
       if (!b) return;
       var k = b.getAttribute("data-key"), f = b.getAttribute("data-field");
-      M.set(k, f, M.DEFAULTS[f]);
-      if (f === "fertMode") M.set(k, "fertTarget", M.DEFAULTS.fertTarget);
-      if (f === "shockType") { M.set(k, "shockYear", M.DEFAULTS.shockYear); M.set(k, "shockSize", M.DEFAULTS.shockSize); }
+      M.clear(k, f === "fertMode" ? ["fertMode", "fertDelta", "fertTarget"] : f === "shockType" ? ["shockType", "shockYear", "shockSize"] : [f]);
       scheduleRedraw();
     });
     window.addEventListener("resize", function () { renderPanel(); if (state.bubbles) drawBubbles(); });
@@ -1362,11 +1367,20 @@
     if (v === "globe" && M.places[state.key].type === "country") MAP.focus(M.places[state.key].iso);
   }
 
+  var hintTimer = null;
+  function showZoomHint() {
+    $("zoomHint").textContent = (/Mac/.test(navigator.platform) ? "⌘" : "Ctrl") + " + scroll to zoom the map";
+    $("zoomHint").classList.add("on");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { $("zoomHint").classList.remove("on"); }, 1200);
+  }
+
   function start() {
     renderMarks();
     bind();
     MAP.init($("map"), {
       onHover: function (iso, e) { showTip(iso, e); },
+      onScroll: showZoomHint,
       onClick: function (iso, e) {
         $("tip").hidden = true;
         select(iso && M.places["C:" + iso] ? "C:" + iso : "W");

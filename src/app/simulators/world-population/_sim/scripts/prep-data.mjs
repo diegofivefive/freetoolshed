@@ -10,10 +10,11 @@
 //   raw-data/wpp2024/WPP2024_Fertility_by_Age5.csv.gz
 //   raw-data/wpp2024/WPP2024_Life_Table_Abridged_Medium_1950-2023.csv.gz
 //   raw-data/naturalearth/ne_110m_admin_0_countries.geojson
+// and corrections the UN has published since, kept in ./data-updates/*.json.
 //
 // Usage: node src/app/simulators/world-population/_sim/scripts/prep-data.mjs
 
-import { createReadStream, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { createReadStream, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createGunzip } from "node:zlib";
 import { createInterface } from "node:readline";
 import { dirname, join, resolve } from "node:path";
@@ -87,7 +88,6 @@ const IND = {
   migRate: ["CNMR", 1],
   median: ["MedianAgePop", 1],
   births: ["Births", 1],
-  deaths: ["Deaths", 1],
 };
 
 console.log("indicators…");
@@ -152,12 +152,15 @@ await readCsv(
   (line) => line.includes(",2023,2023,"),
 );
 
-// ---- 4. Population by 5-year age group, every 5 years 1950–2020 (history) ----
+// ---- 4. Population by 5-year age group: every 5 years 1950–2020 (history) and
+// every 10 years 2030–2100 (the UN's projection, which the engine is fitted to) --
 
 console.log("history pyramids…");
 const HIST_YEARS = [];
 for (let y = 1950; y <= 2020; y += 5) HIST_YEARS.push(y);
-const un2030 = new Map(); // LocID -> {m: [21], f: [21]}: the UN's 2030 pyramid
+const FUT_YEARS = [];
+for (let y = 2030; y <= LAST; y += 10) FUT_YEARS.push(y);
+const fut = new Map(); // LocID -> {m: [[21]...], f}: the UN's projected pyramids
 const hist = new Map(); // LocID -> {m: [[21]...], f}
 await readCsv(
   "WPP2024_PopulationByAge5GroupSex_Medium.csv.gz",
@@ -165,12 +168,17 @@ await readCsv(
     const id = Number(r.LocID);
     const L = locs.get(id);
     if (!L) return;
-    if (r.Time === "2030") {
-      let u = un2030.get(id);
-      if (!u) { u = { m: new Array(21).fill(0), f: new Array(21).fill(0) }; un2030.set(id, u); }
+    const fi = FUT_YEARS.indexOf(Number(r.Time));
+    if (fi >= 0) {
+      if (L.type !== "Country/Area") return;
+      let u = fut.get(id);
+      if (!u) {
+        u = { m: FUT_YEARS.map(() => new Array(21).fill(0)), f: FUT_YEARS.map(() => new Array(21).fill(0)) };
+        fut.set(id, u);
+      }
       const g = Math.min(20, Number(r.AgeGrpStart) / 5);
-      u.m[g] += num(r.PopMale);
-      u.f[g] += num(r.PopFemale);
+      u.m[fi][g] += num(r.PopMale);
+      u.f[fi][g] += num(r.PopFemale);
       return;
     }
     const yi = HIST_YEARS.indexOf(Number(r.Time));
@@ -184,7 +192,7 @@ await readCsv(
     h.m[yi][g] += num(r.PopMale);
     h.f[yi][g] += num(r.PopFemale);
   },
-  (line) => /,(19[5-9][05]|20[0-2][05]|2030),/.test(line),
+  (line) => /,(19[5-9][05]|20[0-2][05]|20[3-9]0|2100),/.test(line),
 );
 
 // ---- 5. 2023 death rates by age (abridged life table) -----------------------
@@ -222,6 +230,23 @@ await readCsv(
   },
   (line) => line.includes(",2023,2023.5,"),
 );
+
+// ---- 6b. Corrections the UN published after the 2024 files -------------------
+
+// The 95% range isn't revised with them, so it's left out for those countries.
+for (const file of readdirSync(join(SIM, "scripts/data-updates")).filter((f) => f.endsWith(".json"))) {
+  const u = JSON.parse(readFileSync(join(SIM, "scripts/data-updates", file), "utf8"));
+  const L = [...locs.values()].find((x) => x.iso === u.iso);
+  for (const [k, [col, d]] of Object.entries(IND)) {
+    if (u.indicators[col]) L[k] = u.indicators[col].map((v) => round(v, d));
+  }
+  L.lo95 = L.hi95 = undefined;
+  base.set(L.id, { m: u.singleAge2023[0], f: u.singleAge2023[1] });
+  const years = (list) => ({ m: list.map((y) => u.fiveYear[y][0]), f: list.map((y) => u.fiveYear[y][1]) });
+  hist.set(L.id, years(HIST_YEARS));
+  fut.set(L.id, years(FUT_YEARS));
+  console.log(`  applied ${file} (${L.name})`);
+}
 
 // ---- 7. Assemble countries; solve the mortality blend for each year ---------
 
@@ -268,10 +293,11 @@ for (const L of locs.values()) {
     iso: L.iso, id: L.id, name: L.name, sub, reg,
     pop: L.pop, growth: L.growth, tfr: L.tfr, nrr: L.nrr, mac: L.mac, srb: L.srb,
     e0: L.e0, e0m: L.e0m, e0f: L.e0f, mig: L.mig, migRate: L.migRate, median: L.median,
-    births: L.births, deaths: L.deaths,
+    births: L.births,
     lo95: L.lo95, hi95: L.hi95,
     base: { m: r5(b.m, 3), f: r5(b.f, 3) },
     hist: h ? { m: h.m.map((a) => r5(a, 2)), f: h.f.map((a) => r5(a, 2)) } : null,
+    fut: { m: fut.get(L.id).m.map((a) => r5(a, 2)), f: fut.get(L.id).f.map((a) => r5(a, 2)) },
     mx: { m: t.m.map((v) => Number(v.toPrecision(4))), f: t.f.map((v) => Number(v.toPrecision(4))) },
     pasfr: r5(p, 2),
     w, w0,
@@ -289,8 +315,7 @@ for (const c of countries) {
   let cum = 0;
   for (let y = 2024; y <= 2030; y++) cum += L.mig[y - FIRST];
   const pop0 = L.pop[BASE - FIRST];
-  const u = un2030.get(c.id);
-  if (!u) continue;
+  const u = { m: fut.get(c.id).m[0], f: fut.get(c.id).f[0] }; // 2030
   const run = E.project(c, best, { migration: 0 });
   const k = 2030 - BASE;
   const res = { m: new Array(21).fill(0), f: new Array(21).fill(0) };
@@ -319,15 +344,15 @@ const aggregates = [...locs.values()]
   .filter((L) => L.type !== "Country/Area")
   .map((L) => ({
     id: L.id, name: L.name, type: L.type, parent: L.parent,
-    pop: L.pop, growth: L.growth, tfr: L.tfr, e0: L.e0, migRate: L.migRate, median: L.median,
-    births: L.births, deaths: L.deaths, lo95: L.lo95, hi95: L.hi95,
+    pop: L.pop, growth: L.growth, tfr: L.tfr, nrr: L.nrr, e0: L.e0, migRate: L.migRate, median: L.median,
+    births: L.births, lo95: L.lo95, hi95: L.hi95,
     hist: hist.get(L.id) ? { m: hist.get(L.id).m.map((a) => r5(a, 1)), f: hist.get(L.id).f.map((a) => r5(a, 1)) } : null,
   }));
 
 for (const c of countries) delete c._prep; // engine cache, not data
 const data = {
   source: "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024. Medium variant; 95% range from the probabilistic projections.",
-  first: FIRST, last: LAST, base: BASE, histYears: HIST_YEARS,
+  first: FIRST, last: LAST, base: BASE, histYears: HIST_YEARS, futYears: FUT_YEARS,
   best: { m: best.m.map((v) => Number(v.toPrecision(4))), f: best.f.map((v) => Number(v.toPrecision(4))) },
   countries, aggregates,
 };

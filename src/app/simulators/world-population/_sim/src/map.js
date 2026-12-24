@@ -1,7 +1,7 @@
 // The world map on a canvas: flat (Natural Earth projection) or a globe, each
 // country colored by the chosen measure for the chosen year. Hover shows a
-// country's numbers; click selects it. Flat map: scroll or pinch to zoom, drag
-// to pan. Globe: drag to turn it.
+// country's numbers; click selects it. Flat map: Ctrl/⌘ + scroll or pinch to
+// zoom, drag to pan. Globe: drag to turn it.
 //
 // Hover and click use a hidden "picking" canvas where each country is drawn in
 // its own color, so finding the country under the pointer is one pixel read.
@@ -28,6 +28,22 @@ var MAP = (function () {
       fmt: function (v) { return v.toFixed(1); } },
   };
   var NO_DATA = "#2a3142";
+  // Places too small for the 1:110m borders, drawn as dots: [longitude, latitude].
+  var DOTS = {
+    ABW: [-69.97, 12.52], AIA: [-63.05, 18.22], AND: [1.52, 42.51], ASM: [-170.7, -14.3], ATG: [-61.8, 17.08],
+    BES: [-68.27, 12.2], BHR: [50.55, 26.03], BLM: [-62.83, 17.9], BMU: [-64.76, 32.31], BRB: [-59.55, 13.18],
+    COK: [-159.78, -21.23], COM: [43.35, -11.7], CPV: [-23.6, 15.1], CUW: [-68.95, 12.17], CYM: [-81.25, 19.32],
+    DMA: [-61.35, 15.42], FRO: [-6.9, 62], FSM: [158.2, 6.9], GGY: [-2.58, 49.46], GIB: [-5.35, 36.14],
+    GLP: [-61.55, 16.25], GRD: [-61.68, 12.11], GUF: [-53, 4], GUM: [144.79, 13.46], HKG: [114.17, 22.3],
+    IMN: [-4.5, 54.23], JEY: [-2.13, 49.21], KIR: [173, 1.42], KNA: [-62.75, 17.33], LCA: [-60.98, 13.9],
+    LIE: [9.55, 47.16], MAC: [113.55, 22.17], MAF: [-63.06, 18.08], MCO: [7.42, 43.74], MDV: [73.5, 4.18],
+    MHL: [171.2, 7.1], MLT: [14.4, 35.9], MNP: [145.75, 15.19], MSR: [-62.2, 16.74], MTQ: [-61, 14.65],
+    MUS: [57.55, -20.28], MYT: [45.15, -12.83], NIU: [-169.87, -19.05], NRU: [166.93, -0.53], PLW: [134.55, 7.45],
+    PYF: [-149.45, -17.65], REU: [55.53, -21.13], SGP: [103.82, 1.35], SHN: [-5.7, -15.95], SMR: [12.46, 43.94],
+    SPM: [-56.3, 46.85], STP: [6.65, 0.3], SXM: [-63.06, 18.03], SYC: [55.47, -4.65], TCA: [-71.8, 21.8],
+    TKL: [-171.85, -9.2], TON: [-175.2, -21.17], TUV: [179.2, -8.52], VAT: [12.45, 41.9], VCT: [-61.2, 13.25],
+    VGB: [-64.62, 18.43], VIR: [-64.8, 18], WLF: [-176.2, -13.29], WSM: [-172.1, -13.75],
+  };
 
   var canvas, ctx, pick, pctx, dpr = 1, W = 0, H = 0;
   var view = "flat", proj, path, ppath;
@@ -36,7 +52,7 @@ var MAP = (function () {
   var sphere = { type: "Sphere" };
   var graticule = null;
   var colorOf = function () { return NO_DATA; };
-  var selectedIsos = {}, hoverIso = null, onHover = null, onClick = null;
+  var selectedIsos = {}, hoverIso = null, onHover = null, onClick = null, onScroll = null;
   var extra = null; // optional layer drawn on top (e.g. legend handled in HTML)
 
   function init(el, opts) {
@@ -46,6 +62,7 @@ var MAP = (function () {
     pctx = pick.getContext("2d", { willReadFrequently: true });
     onHover = opts.onHover;
     onClick = opts.onClick;
+    onScroll = opts.onScroll;
     features.forEach(function (f, i) {
       var id = i + 1;
       f.pickColor = "rgb(" + (id & 255) + "," + ((id >> 8) & 255) + ",0)";
@@ -149,10 +166,37 @@ var MAP = (function () {
     ctx.strokeStyle = "rgba(140,160,200,0.35)";
     ctx.lineWidth = 1;
     ctx.stroke();
-    drawPick();
+    drawDots();
+    pickStale = true;
   }
 
+  function dotRadius() { return Math.min(6, (W < 600 ? 1.8 : 2.6) * Math.sqrt(zoom)); }
+  /** Where a dot is on screen, or null when it's on the far side of the globe. */
+  function dotAt(iso) {
+    if (view === "globe" && d3.geoDistance(DOTS[iso], [-rotate[0], -rotate[1]]) > 1.5) return null;
+    return proj(DOTS[iso]);
+  }
+  function drawDots() {
+    var r = dotRadius();
+    Object.keys(DOTS).forEach(function (iso) {
+      var p = dotAt(iso);
+      if (!p) return;
+      var on = selectedIsos[iso] || iso === hoverIso;
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], on ? r + 1.5 : r, 0, Math.PI * 2);
+      ctx.fillStyle = colorOf(iso);
+      ctx.fill();
+      ctx.strokeStyle = iso === hoverIso ? "#ffd36b" : selectedIsos[iso] ? "#ffffff" : "rgba(11,15,23,0.9)";
+      ctx.lineWidth = on ? 1.6 : 0.8;
+      ctx.stroke();
+    });
+  }
+
+  // The picking canvas is only needed for hover and clicks, so it's redrawn
+  // then, not on every frame of a drag or of the timeline playing.
+  var pickStale = true;
   function drawPick() {
+    pickStale = false;
     pctx.setTransform(1, 0, 0, 1, 0, 0);
     pctx.clearRect(0, 0, pick.width, pick.height);
     pctx.setTransform(pick.width / W, 0, 0, pick.height / H, 0, 0);
@@ -165,7 +209,20 @@ var MAP = (function () {
     });
   }
 
+  /** The country or dot at a point (dots first: `reach` pixels around them count). */
+  function isoAt(x, y, reach) {
+    var best = null, bestD = dotRadius() + reach;
+    Object.keys(DOTS).forEach(function (iso) {
+      var p = dotAt(iso), d = p ? Math.hypot(p[0] - x, p[1] - y) : Infinity;
+      if (d <= bestD) { best = iso; bestD = d; }
+    });
+    if (best) return best;
+    var f = featureAt(x, y);
+    return f ? f.properties.iso : null;
+  }
+
   function featureAt(x, y) {
+    if (pickStale) drawPick();
     var d = pctx.getImageData(Math.floor(x * pick.width / W), Math.floor(y * pick.height / H), 1, 1).data;
     if (d[3] < 255) return null;
     var id = d[0] + (d[1] << 8);
@@ -220,8 +277,7 @@ var MAP = (function () {
       delete pointers[e.pointerId];
       if (pinch) { if (Object.keys(pointers).length < 2) pinch = null; return; }
       if (drag && !moved) {
-        var f = featureAt(e.offsetX, e.offsetY);
-        if (onClick) onClick(f ? f.properties.iso : null, e);
+        if (onClick) onClick(isoAt(e.offsetX, e.offsetY, e.pointerType === "touch" ? 8 : 3), e);
       }
       drag = null;
     }
@@ -229,6 +285,10 @@ var MAP = (function () {
     canvas.addEventListener("pointercancel", function (e) { delete pointers[e.pointerId]; drag = null; pinch = null; });
     canvas.addEventListener("pointerleave", function () { if (!drag) { hoverIso = null; draw(); if (onHover) onHover(null); } });
     canvas.addEventListener("wheel", function (e) {
+      // Inside a page, plain scrolling moves the page; Ctrl or ⌘ (or a trackpad
+      // pinch, which browsers report as Ctrl) zooms. Full screen or in its own
+      // tab there's no page to scroll, so scrolling zooms.
+      if (!e.ctrlKey && !e.metaKey && inPage()) { if (onScroll) onScroll(); return; }
       e.preventDefault();
       var before = zoom;
       var next = setZoom(zoom * Math.exp(-e.deltaY * 0.0015), true);
@@ -242,6 +302,14 @@ var MAP = (function () {
     }, { passive: false });
   }
 
+  function inPage() {
+    if (window.parent === window) return false;
+    try {
+      var doc = window.parent.document;
+      return !(doc.fullscreenElement || doc.webkitFullscreenElement);
+    } catch (err) { return true; }
+  }
+
   function setZoom(z, noDraw) {
     zoom = Math.max(1, Math.min(view === "globe" ? 4 : 8, z));
     if (zoom === 1) pan = [0, 0];
@@ -250,8 +318,7 @@ var MAP = (function () {
   }
 
   function hover(x, y, e) {
-    var f = featureAt(x, y);
-    var iso = f ? f.properties.iso : null;
+    var iso = isoAt(x, y, 3);
     if (iso !== hoverIso) {
       hoverIso = iso;
       draw();
@@ -285,8 +352,8 @@ var MAP = (function () {
   function focus(iso) {
     if (view !== "globe") return;
     var f = features.find(function (x) { return x.properties.iso === iso; });
-    if (!f) return;
-    var c = d3.geoCentroid(f);
+    if (!f && !DOTS[iso]) return;
+    var c = f ? d3.geoCentroid(f) : DOTS[iso];
     rotate = [-c[0], -Math.max(-60, Math.min(60, c[1])), 0];
     setProjection();
     draw();
@@ -296,6 +363,7 @@ var MAP = (function () {
     SCALES: SCALES, NO_DATA: NO_DATA,
     init: init, draw: draw, setView: setView, setColors: setColors, setSelected: setSelected,
     colorFor: colorFor, focus: focus, resize: resize,
+    DOTS: DOTS,
     hasShape: function (iso) { return features.some(function (f) { return f.properties.iso === iso; }); },
     view: function () { return view; },
     zoomBy: function (k) { setZoom(zoom * k); },

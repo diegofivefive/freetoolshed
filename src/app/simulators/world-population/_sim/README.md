@@ -22,6 +22,8 @@ in the repo's CLAUDE.md for how simulators are organized and built, and
 | `scripts/prep-religion.mjs` | Builds `data-religion.js` from Pew's Appendix B text |
 | `scripts/prep-ethnicity.mjs` | Builds `data-ethnicity.js` from `raw-data/ethnicity/` and `raw-data/migrant-stock/` |
 | `validation/un-variants.json` | Generated: the UN's what-if projections (zero migration, constant fertility, …) for 2050 and 2100, for the tests |
+| `scripts/data-updates/` | Corrections the UN published after the 2024 files (Togo, January 2026); `prep-data.mjs` applies them |
+| `model.test.ts` | Vitest tests: panel and map numbers against the UN's, settings inside settings, a shape or dot for every place |
 | `engine.test.ts` | Vitest tests: life expectancy fit, the UN projection, calibration, the UN's what-if projections, scenario sanity |
 | `ethnicity.test.ts` | Vitest tests: race and ethnicity data ranges, codes and the `ETHNICITY` helpers |
 
@@ -58,8 +60,17 @@ children per woman and the 2023 age pattern of fertility (shifted with the UN's
 mean age at childbearing), split by the sex ratio at birth; net migration uses a
 fixed yearly flow by age and sex taken from the UN's own 2030 pyramid for
 countries where migration is large, and a standard migrant age profile
-elsewhere. A scenario is multiplied, year by year, by UN total ÷ the engine's
-own UN-path total, so the UN path is reproduced exactly.
+elsewhere.
+
+What the engine misses on the UN's path is worked out per year, age group and sex
+from the UN's projected pyramids (`unPath`), and added to every scenario
+(`correction`, `calibrate`), so the UN path is reproduced exactly. Nearly all of it
+is the ages of future migrants, so it's scaled with the scenario's migration and is
+zero with closed borders. Don't go back to multiplying by UN total ÷ engine total:
+that put the Gulf states' closed-border results 19–41% too high.
+
+World and region figures on the UN's path are the UN's own; a scenario adds the
+change in the countries' average (`summary` in `model.js`).
 
 Open `src/index.html` directly in a browser while editing, then run
 `pnpm build:sims` to update `public/embeds/world-population.html`.

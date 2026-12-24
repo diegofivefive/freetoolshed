@@ -23,11 +23,11 @@ export const POPULATION_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "If fertility is below replacement, why do populations keep growing?",
-    a: "Two reasons: momentum and longer lives. A country with many young people has many future parents already born, so births stay high for decades even if each family is small. And as people live longer, more generations are alive at once. Press Show momentum in the simulator to see it: with fertility set to exactly replacement from 2024, no migration and no more gains in life expectancy, India still grows for almost 50 years and Nigeria is still growing in 2100.",
+    a: "Two reasons: momentum and longer lives. A country with many young people has many future parents already born, so births stay high for decades even if each family is small. And as people live longer, more generations are alive at once. Press Show momentum in the simulator to see it: with fertility set to exactly replacement from 2024, no migration and no more gains in life expectancy, India still grows for almost 50 years and Nigeria until the 2080s.",
   },
   {
     q: "How accurate is the simulator?",
-    a: "Left on the UN's assumptions, it reproduces the UN's projection exactly. Your scenarios use the same standard method demographers use (the cohort-component method: each year everyone ages a year, deaths are taken away by age, births are added from fertility by mother's age, and migrants are added). It's simpler than the UN's model, so it's checked against the UN's own what-if projections, such as zero migration, constant fertility and instant replacement: the world total in 2100 is within 2% of the UN in every one, and half of countries are within 2%.",
+    a: "Left on the UN's assumptions, it reproduces the UN's projection exactly. Your scenarios use the same standard method demographers use (the cohort-component method: each year everyone ages a year, deaths are taken away by age, births are added from fertility by mother's age, and migrants are added). It's simpler than the UN's model, so it's checked against the UN's own what-if projections, such as zero migration, constant fertility and instant replacement: the world total in 2100 is within 2% of the UN in every one, and so are most countries.",
   },
   {
     q: "Can I change the numbers for one region or country?",
@@ -60,7 +60,7 @@ export const POPULATION_FAQS: { q: string; a: string }[] = [
 ];
 
 export const POPULATION_SOURCES: { label: string; url: string }[] = [
-  { label: "United Nations, Department of Economic and Social Affairs, Population Division, World Population Prospects 2024 (CC BY 3.0 IGO)", url: "https://population.un.org/wpp/" },
+  { label: "United Nations, Department of Economic and Social Affairs, Population Division, World Population Prospects 2024, with the January 2026 correction for Togo (CC BY 3.0 IGO)", url: "https://population.un.org/wpp/" },
   { label: "Pew Research Center, “The Future of World Religions: Population Growth Projections, 2020-2070” (November 2026)", url: "https://www.pewresearch.org/religion/" },
   { label: "UN Statistics Division, Demographic Yearbook: population by national and/or ethnic group (UNdata)", url: "https://data.un.org/Data.aspx?d=POP&f=tableCode:26" },
   { label: "Inter-American Development Bank, Social Indicators of Latin America and the Caribbean (CC BY 4.0)", url: "https://data.iadb.org/dataset/social-indicators-of-latin-america-and-the-caribbean" },
@@ -86,7 +86,7 @@ const MEASURES: { name: string; desc: string }[] = [
 ];
 
 const SCENARIOS: { name: string; desc: string }[] = [
-  { name: "Show momentum in Nigeria", desc: "Replacement-level fertility from 2024, no migration. Nigeria still grows by more than half by 2100, because so many future parents are already born." },
+  { name: "Show momentum in Nigeria", desc: "Replacement-level fertility from 2024, no migration. Nigeria still grows by more than 40% by 2100, because so many future parents are already born." },
   { name: "World: 0.5 fewer children per woman", desc: "Select World and move children per woman to −0.5 by 2050. The world peaks decades earlier and well below the UN's 10.3 billion." },
   { name: "Closed borders for Germany or Canada", desc: "Set migration to 0% and watch the pyramid narrow at working ages, and workers per retiree fall faster." },
   { name: "Keep Japan above 100 million", desc: "Can you? Try children per woman, migration and life expectancy, and see how much each one moves the 2100 total." },
@@ -177,16 +177,17 @@ export function SeoContent() {
             and year by blending the country&apos;s own death rates toward the
             lowest in the world. The replacement level is worked out from the
             same death rates, so it&apos;s higher where more children die
-            young. Each scenario is scaled so that, left on the UN&apos;s
-            assumptions, it lands exactly on the UN&apos;s numbers.
+            young. The simulator is fitted to the UN&apos;s projection by age
+            group, so that, left on the UN&apos;s assumptions, it lands exactly
+            on the UN&apos;s numbers.
           </p>
           <p>
             Accuracy is checked by automated tests against the UN&apos;s own
             what-if projections (zero migration, constant fertility, constant
             mortality, instant replacement and momentum): the world total in
-            2100 is within 2% of the UN in each, and half of countries are
-            within 2%. Small, migration-heavy countries such as the Gulf states
-            differ most.
+            2100 is within 2% of the UN in each, and so are most countries. A few,
+            such as Afghanistan and Ukraine, are off by 5% to 9% when fertility
+            is held constant.
           </p>
         </div>
       </section>

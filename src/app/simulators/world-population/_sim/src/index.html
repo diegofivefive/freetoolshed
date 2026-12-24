@@ -55,6 +55,9 @@
   .tip .v { font-variant-numeric: tabular-nums; }
   .tip .m { color: var(--muted); font-size: 11.5px; }
   .tip .tag { color: var(--accent); font-size: 11px; }
+  .zoomhint { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: rgba(13,18,29,.92); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 11px; font-size: 13px; pointer-events: none; opacity: 0; transition: opacity .2s; }
+  .zoomhint.on { opacity: 1; }
   .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
 
   /* Timeline */
@@ -141,6 +144,12 @@
   .rtab th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11.5px; padding: 4px 4px; border-bottom: 1px solid var(--line); }
   .rtab td { padding: 5px 4px; border-bottom: 1px solid #1a2233; font-variant-numeric: tabular-nums; vertical-align: top; }
   .rtab td.num, .rtab th.num { text-align: right; white-space: nowrap; }
+  .rtab.places { table-layout: fixed; }
+  .rtab.places th { vertical-align: bottom; }
+  .rtab.places th.num { white-space: normal; }
+  .rtab.places th:nth-child(1) { width: 29%; }
+  .rtab.places th:nth-child(3) { width: 19%; }
+  .rtab.places th:nth-child(4) { width: 17%; }
   .rtab.whatif td { font-size: 12px; }
   .rwhy p { margin: 0 0 8px; }
   .rwhy b { color: var(--text); }
@@ -229,12 +238,13 @@
     <div class="loading" id="loading">Loading the map…</div>
     <div class="legend" id="legend"></div>
     <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div>
+    <div class="zoomhint" id="zoomHint" aria-hidden="true"></div>
     <div class="tip" id="tip" hidden></div>
   </div>
 
   <div class="time" id="timebar">
     <button class="play" id="play" aria-label="Play">▶</button>
-    <div class="year" id="yearLabel">2024</div>
+    <div class="year" id="yearLabel"></div>
     <div class="slider">
       <input type="range" id="year" min="1950" max="2100" step="1" value="2024" aria-label="Year">
       <div class="marks" id="marks"></div>
@@ -281,7 +291,7 @@
       <div class="row"><span class="lab">Children per woman</span><b id="fertVal"></b></div>
       <select id="fertMode" aria-label="Future children per woman">
         <option value="un">Follow the UN projection</option>
-        <option value="hold">Stay at today's level</option>
+        <option value="hold">Stay at the 2023 level</option>
         <option value="replacement">Exactly replacement (no growth long-term)</option>
         <option value="target">Reach a number I choose by 2050</option>
       </select>
@@ -294,7 +304,7 @@
     <div class="field">
       <div class="row"><span class="lab">Life expectancy</span><b id="lifeVal"></b></div>
       <input type="range" id="lifeDelta" min="-10" max="10" step="1" value="0" aria-label="Years of life expectancy compared with the UN, by 2050">
-      <label class="check"><input type="checkbox" id="lifeHold"><span>Freeze at today's level (no more gains)</span></label>
+      <label class="check"><input type="checkbox" id="lifeHold"><span>Freeze at the 2023 level (no more gains)</span></label>
       <div class="hint">Years added to (or taken from) the UN's path by 2050. Longer lives mean more older people alive at once.</div>
       <div class="inh" id="lifeInh"></div>
     </div>
@@ -408,10 +418,10 @@
 
     <div class="src">
       Data: United Nations, <a href="https://population.un.org/wpp/" target="_blank" rel="noopener">World Population Prospects 2024</a>
-      (medium projection and 95% range), CC BY 3.0 IGO. Borders: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>
+      (medium projection and 95% range), CC BY 3.0 IGO, with the UN's January 2026 correction for Togo (which has no 95% range). Borders: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>
       (public domain); borders are approximate and don't imply any position on disputed territory.
       Your scenarios are this simulator's own projections, not the UN's: a simplified version of the UN's method, checked against the UN's own
-      what-if projections to within about 2%.
+      what-if projections (world totals in 2100 are within 2%, and most countries are too).
     </div>
   </aside>
 </div>

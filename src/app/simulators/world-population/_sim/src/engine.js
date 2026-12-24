@@ -19,11 +19,13 @@
 // the UN's life expectancy for that year (`w`, solved by the prep script).
 //
 // The engine is a simplified version of the UN's own model, so with every input
-// on the UN's path its totals differ from the UN's by a few percent at most.
-// `calibrate` removes that difference: a scenario's totals are multiplied by the
-// ratio of the UN's total to the engine's own UN-path total for the same year.
-// The baseline then matches the UN exactly, and a scenario shows the effect of
-// what was changed.
+// on the UN's path it drifts from the UN's numbers, almost entirely because it
+// knows each country's net migration but not the ages of future migrants.
+// `calibrate` removes the difference for each age group and sex, using the UN's
+// projected pyramids, so the baseline matches the UN and a scenario shows the
+// effect of what was changed. Because the difference comes from migration, it's
+// scaled with the scenario's migration: with closed borders there's nothing to
+// correct (the engine is then within about 1% of the UN for a typical country).
 "use strict";
 
 var POPENGINE = (function () {
@@ -96,7 +98,7 @@ var POPENGINE = (function () {
     for (var x = 0; x < AGES - 2; x++) S[x] = lt.L[x + 1] / lt.L[x];
     S[AGES - 2] = lt.T[AGES - 1] / lt.T[AGES - 2];
     S[AGES - 1] = S[AGES - 2];
-    return { S: S, birth: lt.L[0], L: lt.L };
+    return { S: S, birth: lt.L[0] };
   }
 
   /** The blend `w` that gives life expectancy `target` (bisection). */
@@ -177,10 +179,9 @@ var POPENGINE = (function () {
     // prep script stores it, and it's solved here only if missing.
     p.w0m = c.w0 ? c.w0.m : solveW(p.ownM, p.bestM, c.e0m[idx(BASE_YEAR)]);
     p.w0f = c.w0 ? c.w0.f : solveW(p.ownF, p.bestF, c.e0f[idx(BASE_YEAR)]);
-    p.lt = {};
-    p.ltSize = 0;
     p.shapes = {};
-    p.slope = {};
+    p.tables = { m: {}, f: {} };
+    p.path = { m: [], f: [] };
     // Countries with a lot of migration have their own yearly flow by age and
     // sex (`c.migFlow`, thousands per 5-year group, from the prep script): for
     // the Gulf states, for example, young workers arriving and older ones
@@ -212,8 +213,6 @@ var POPENGINE = (function () {
    *               (used when one setting is applied to a whole region).
    *   lifeDelta:  years added to (or taken from) the UN's life expectancy path,
    *               ramping in by 2050. lifeMode: "un" | "hold" (frozen at 2023).
-   *               (A change is applied through the slope of life expectancy
-   *               against `w`, so it is close to, not exactly, the years asked.)
    *   migration:  multiplier on the UN's net migration (0 = closed borders).
    *               Migrants get the country's own age and sex mix where the data
    *               gives one (`c.migFlow`), otherwise a typical profile.
@@ -223,8 +222,11 @@ var POPENGINE = (function () {
    *               pandemic size: extra deaths per 1,000 people that year, mostly
    *               among older people; boom/bust size: children per woman added
    *               or taken away for five years.
-   * Returns { years, total, m, f } where m/f are pyramids per year (Float64Array
-   * per year, thousands) and total is in thousands.
+   * Returns { years, total, tfr, women, m, f } where m/f are pyramids per year
+   * (Float64Array per year, thousands) and total is in thousands. `women` is
+   * births ÷ children per woman: women weighted by how likely their age is to
+   * have a child, the weight for averaging children per woman across countries.
+   * With `opts.keep` false, `groups` (5-year groups) replaces m/f.
    */
   function project(c, best, s, opts) {
     s = s || {};
@@ -247,40 +249,17 @@ var POPENGINE = (function () {
     // groups are kept per year (enough for the map and for adding countries
     // into regions), and two buffers are reused.
     var tfrs = [c.tfr[idx(BASE_YEAR)]];
-    var groups = [toGroups(M, F)];
+    var women = [c.births[idx(BASE_YEAR)] / tfrs[0]];
+    var groups = new Float64Array((STEPS + 1) * 42);
+    toGroups(M, F, groups, 0);
     var bufM = [new Float64Array(AGES), new Float64Array(AGES)];
     var bufF = [new Float64Array(AGES), new Float64Array(AGES)];
-
-    // Life tables are cached per country and distinct `w`, so runs that keep
-    // the UN's mortality path (most of them) don't rebuild them.
-    function tables(w, sex) {
-      // `w` is rounded to 0.01 (about 0.05 years of life expectancy) so the
-      // cache is reused across runs and slider positions.
-      w = Math.round(w * 100) / 100;
-      var key = sex + w;
-      var hit = p.lt[key];
-      if (!hit) {
-        if (p.ltSize > 2000) { p.lt = {}; p.ltSize = 0; }
-        var own = sex === "m" ? p.ownM : p.ownF;
-        var bst = sex === "m" ? p.bestM : p.bestF;
-        hit = p.lt[key] = survival(lifeTable(blendRates(own, bst, w)));
-        p.ltSize++;
-      }
-      return hit;
-    }
+    var bufS = [new Float64Array(AGES), new Float64Array(AGES)];
 
     function shapeFor(i) {
       var r = Math.min(1, (i - idx(BASE_YEAR)) / (2050 - BASE_YEAR));
       var by = Math.round(((c.mac[i] - mac0) + (s.macShift || 0) * r) * 20) / 20;
       return p.shapes[by] || (p.shapes[by] = shiftShape(p.shape, by));
-    }
-    // `w` per year of life expectancy, cached at steps of 0.25 in `w`.
-    function slopeFor(sex, w) {
-      var key = sex + Math.round(w * 4) / 4;
-      if (p.slope[key] == null) {
-        p.slope[key] = sex === "m" ? wPerYear(p.ownM, p.bestM, w) : wPerYear(p.ownF, p.bestF, w);
-      }
-      return p.slope[key];
     }
     function srbFor(i) { return s.srbNatural ? 105 : c.srb[i]; }
 
@@ -294,28 +273,44 @@ var POPENGINE = (function () {
       var wM = hold ? p.w0m : c.w.m[step - 1];
       var wF = hold ? p.w0f : c.w.f[step - 1];
       if (lifeDelta) {
-        wM += lifeDelta * ramp * slopeFor("m", wM);
-        wF += lifeDelta * ramp * slopeFor("f", wF);
+        var ei = hold ? idx(BASE_YEAR) : i;
+        wM = wForLife(p, "m", c.e0m[ei] + lifeDelta * ramp, wM);
+        wF = wForLife(p, "f", c.e0f[ei] + lifeDelta * ramp, wF);
       }
-      var sm = tables(wM, "m");
-      var sf = tables(wF, "f");
+      var sm, sf;
+      if (lifeDelta) {
+        sm = survivalAt(p, "m", wM, bufS[0]);
+        sf = survivalAt(p, "f", wF, bufS[1]);
+      } else {
+        // Step 0 holds the 2023 rates, for "frozen".
+        sm = survivalOnPath(p, "m", hold ? 0 : step, wM);
+        sf = survivalOnPath(p, "f", hold ? 0 : step, wF);
+      }
       var extra = pandemicExtra(shocks, year, M, F);
 
       // Age everyone a year.
       var M2, F2;
       if (keep) { M2 = new Float64Array(AGES); F2 = new Float64Array(AGES); }
-      else { M2 = bufM[step % 2]; F2 = bufF[step % 2]; M2.fill(0); F2.fill(0); }
-      for (var x = 0; x < AGES - 1; x++) {
-        M2[x + 1] += M[x] * sm.S[x] * (1 - extra[x]);
-        F2[x + 1] += F[x] * sf.S[x] * (1 - extra[x]);
+      else { M2 = bufM[step % 2]; F2 = bufF[step % 2]; }
+      var Sm = sm.S, Sf = sf.S, last = AGES - 1, x;
+      if (extra === NO_EXTRA) {
+        for (x = 0; x < last; x++) {
+          M2[x + 1] = M[x] * Sm[x];
+          F2[x + 1] = F[x] * Sf[x];
+        }
+      } else {
+        for (x = 0; x < last; x++) {
+          M2[x + 1] = M[x] * Sm[x] * (1 - extra[x]);
+          F2[x + 1] = F[x] * Sf[x] * (1 - extra[x]);
+        }
       }
-      M2[AGES - 1] += M[AGES - 1] * sm.S[AGES - 1] * (1 - extra[AGES - 1]);
-      F2[AGES - 1] += F[AGES - 1] * sf.S[AGES - 1] * (1 - extra[AGES - 1]);
+      M2[last] += M[last] * Sm[last] * (1 - extra[last]);
+      F2[last] += F[last] * Sf[last] * (1 - extra[last]);
 
       // Births.
       var tfr;
       if (fert.mode === "hold") tfr = tfr0;
-      else if (fert.mode === "replacement") tfr = replacementTfr(sf.L, shapeFor(i), srbFor(i));
+      else if (fert.mode === "replacement") tfr = replacementTfr(personYears(sf), shapeFor(i), srbFor(i));
       else if (fert.mode === "target") {
         var r = Math.min(1, (year - BASE_YEAR) / Math.max(1, by - BASE_YEAR));
         tfr = tfr0 + (fert.target - tfr0) * r;
@@ -330,30 +325,33 @@ var POPENGINE = (function () {
       tfr = Math.max(0, tfr);
       tfrs.push(tfr);
       var shape = shapeFor(i);
-      var births = 0;
-      for (var a = 10; a < 55; a++) births += tfr * shape[a] * 0.5 * (F[a] + F2[a]);
+      var mothers = 0;
+      for (var a = 10; a < 55; a++) mothers += shape[a] * 0.5 * (F[a] + F2[a]);
+      women.push(mothers);
+      var births = tfr * mothers;
       var pBoy = srbFor(i) / (100 + srbFor(i));
       M2[0] = births * pBoy * sm.birth;
       F2[0] = births * (1 - pBoy) * sf.birth;
 
       // Net migration.
       if (migScale) {
-        var extraNet = c.mig[i] - (c.migFlow ? c.migFlowNet : 0);
+        var typical = 0.5 * migScale * (c.mig[i] - (c.migFlow ? c.migFlowNet : 0));
+        var flowM = p.flowM, flowF = p.flowF, profile = MIGRATION_PROFILE;
         for (var y = 0; y < AGES; y++) {
-          var typical = 0.5 * extraNet * MIGRATION_PROFILE[y];
-          M2[y] = Math.max(0, M2[y] + migScale * (p.flowM[y] + typical));
-          F2[y] = Math.max(0, F2[y] + migScale * (p.flowF[y] + typical));
+          var share = typical * profile[y];
+          var nm = M2[y] + migScale * flowM[y] + share, nf = F2[y] + migScale * flowF[y] + share;
+          M2[y] = nm > 0 ? nm : 0;
+          F2[y] = nf > 0 ? nf : 0;
         }
       }
 
       M = M2; F = F2;
       years.push(year);
-      total.push(sum(M) + sum(F));
-      if (keep) { pyrM.push(M); pyrF.push(F); }
-      else groups.push(toGroups(M, F));
+      if (keep) { pyrM.push(M); pyrF.push(F); total.push(sum(M) + sum(F)); }
+      else total.push(toGroups(M, F, groups, step * 42));
     }
-    if (!keep) return { years: years, total: total, tfr: tfrs, groups: groups };
-    return { years: years, total: total, tfr: tfrs, m: pyrM, f: pyrF };
+    if (!keep) return { years: years, total: total, tfr: tfrs, women: women, groups: groups };
+    return { years: years, total: total, tfr: tfrs, women: women, m: pyrM, f: pyrF };
   }
 
   /**
@@ -367,11 +365,44 @@ var POPENGINE = (function () {
     return 1 / ((100 / (100 + srb)) * daughters);
   }
 
-  /** How much `w` changes per extra year of life expectancy, near `w`. */
-  function wPerYear(own, best, w) {
-    var a = lifeTable(blendRates(own, best, w)).e0;
-    var b = lifeTable(blendRates(own, best, w + 0.05)).e0;
-    return b > a ? 0.05 / (b - a) : 0;
+  // Life tables are built at steps of 1/16 in the blend `w`, once per country and
+  // sex, and read off in between, so dragging a slider doesn't rebuild them.
+  var W_STEPS = 16;
+  function tableAt(p, sex, k) {
+    var seen = p.tables[sex];
+    if (seen[k]) return seen[k];
+    var lt = lifeTable(sex === "m" ? blendRates(p.ownM, p.bestM, k / W_STEPS) : blendRates(p.ownF, p.bestF, k / W_STEPS));
+    var out = survival(lt);
+    out.e0 = lt.e0;
+    return (seen[k] = out);
+  }
+  /** Survival for any blend `w`, written into `S` if it's given. */
+  function survivalAt(p, sex, w, S) {
+    var k = Math.floor(w * W_STEPS), r = w * W_STEPS - k, a = tableAt(p, sex, k), b = tableAt(p, sex, k + 1);
+    var Sa = a.S, Sb = b.S;
+    S = S || new Float64Array(AGES);
+    for (var x = 0; x < AGES; x++) S[x] = Sa[x] + (Sb[x] - Sa[x]) * r;
+    return { S: S, birth: a.birth + (b.birth - a.birth) * r };
+  }
+  /** The same on the UN's own path, kept for later runs (most scenarios use it). */
+  function survivalOnPath(p, sex, step, w) {
+    var kept = p.path[sex];
+    return kept[step] || (kept[step] = survivalAt(p, sex, w));
+  }
+  /** Person-years lived at each age from survival ratios. */
+  function personYears(sv) {
+    var L = new Float64Array(AGES);
+    L[0] = sv.birth;
+    for (var x = 1; x < AGES; x++) L[x] = L[x - 1] * sv.S[x - 1];
+    return L;
+  }
+  /** The blend `w` that gives life expectancy `target`, searching from `near`. */
+  function wForLife(p, sex, target, near) {
+    var k = Math.floor(near * W_STEPS), limit = 50 * W_STEPS;
+    while (k < limit && tableAt(p, sex, k + 1).e0 < target) k++;
+    while (k > -limit && tableAt(p, sex, k).e0 > target) k--;
+    var a = tableAt(p, sex, k).e0, b = tableAt(p, sex, k + 1).e0;
+    return (k + (target - a) / (b - a)) / W_STEPS;
   }
 
   /**
@@ -397,16 +428,26 @@ var POPENGINE = (function () {
     return out;
   }
 
-  /** Single-year pyramid → 5-year groups (0–4 … 95–99, 100+): men 0–20, women 21–41. */
-  function toGroups(M, F) {
-    var g = new Float32Array(42);
-    for (var x = 0; x < AGES; x++) {
-      var k = Math.min(20, Math.floor(x / 5));
-      g[k] += M[x];
-      g[21 + k] += F[x];
+  /**
+   * Single-year pyramid → 5-year groups (0–4 … 95–99, 100+): men 0–20, women
+   * 21–41. Every year of a run goes into one array, 42 numbers a year; `out` and
+   * `at` say where. Returns the total.
+   */
+  function toGroups(M, F, out, at) {
+    var all = M[100] + F[100];
+    for (var k = 0, x = 0; k < 20; k++) {
+      var m = 0, f = 0;
+      for (var end = x + 5; x < end; x++) { m += M[x]; f += F[x]; }
+      out[at + k] = m;
+      out[at + 21 + k] = f;
+      all += m + f;
     }
-    return g;
+    out[at + 20] = M[100];
+    out[at + 41] = F[100];
+    return all;
   }
+  /** One year's 42 groups from a run (`step` 0 is 2023). */
+  function groupsAt(run, step) { return run.groups.subarray(step * 42, step * 42 + 42); }
 
   /** Median age from 5-year groups (linear within the group). */
   function groupMedian(g) {
@@ -430,21 +471,76 @@ var POPENGINE = (function () {
   }
 
   /**
-   * Multiplies a scenario by the ratio of the UN's total to the engine's own
-   * UN-path total for each year, so the UN path is reproduced exactly.
+   * The UN's projection by year in 5-year groups (men 0–20, women 21–41). The UN
+   * pyramids in the data are ten years apart; between them, the engine's own
+   * UN-path run is bent to meet them, and each year is scaled to the UN's total.
+   * Where that run is far off for an age group (older migrants in the Gulf, whom
+   * it sends home until none are left), a straight line between the UN's pyramids
+   * is used instead.
    */
-  function calibrate(c, run, baseRun) {
-    var out = { years: run.years, total: [], tfr: run.tfr, m: [], f: [], groups: run.groups ? [] : null };
-    for (var k = 0; k < run.years.length; k++) {
-      var ratio = c.pop[idx(run.years[k])] / baseRun.total[k];
-      out.total.push(run.total[k] * ratio);
-      if (run.m) {
-        out.m.push(scale(run.m[k], ratio));
-        out.f.push(scale(run.f[k], ratio));
+  function unPath(c, D, baseRun) {
+    if (c._un) return c._un;
+    var own = baseRun.groups, out = new Float64Array(own.length), from = 0;
+    var prev = own.slice(0, 42);
+    var near = function (un, mine) { return un <= 5 * mine && mine <= 5 * un; };
+    D.futYears.forEach(function (year, n) {
+      var to = year - BASE_YEAR, next = new Float64Array(42), k;
+      for (k = 0; k < 42; k++) {
+        var un = k < 21 ? c.fut.m[n][k] : c.fut.f[n][k - 21];
+        next[k] = un;
       }
-      if (run.groups) out.groups.push(scale(run.groups[k], ratio));
-    }
+      for (var t = n ? from + 1 : 0; t <= to; t++) {
+        var r = (t - from) / (to - from), all = 0, i = t * 42;
+        for (k = 0; k < 42; k++) {
+          var a = own[from * 42 + k], b = own[to * 42 + k];
+          var bend = a && b && near(prev[k], a) && near(next[k], b);
+          all += out[i + k] = bend ? own[i + k] * (prev[k] / a + (next[k] / b - prev[k] / a) * r) : prev[k] + (next[k] - prev[k]) * r;
+        }
+        var fit = all ? c.pop[idx(BASE_YEAR + t)] / all : 1;
+        for (k = 0; k < 42; k++) out[i + k] *= fit;
+      }
+      prev = next;
+      from = to;
+    });
+    c._un = out;
     return out;
+  }
+
+  /**
+   * What the engine misses on the UN's path, per year and age group, for a
+   * scenario with `mig` times the UN's migration. `migRun` is the engine's run
+   * with only migration changed (the UN-path run itself when `mig` is 1).
+   */
+  function correction(un, baseRun, migRun, mig) {
+    var miss = new Float64Array(un.length);
+    for (var i = 0; i < un.length; i++) miss[i] = mig * (un[i] - baseRun.groups[i]);
+    return { ref: migRun.groups, miss: miss };
+  }
+
+  /**
+   * Fits a run made with `keep: false` to the UN by adding what the engine
+   * misses. Where the scenario makes an age group bigger or smaller, the missing
+   * part changes too, but by less: migrants themselves don't depend on the
+   * scenario's births and deaths, and their children do. The square root sits
+   * between the two and matches the UN's own what-if projections best.
+   */
+  function calibrate(run, fix) {
+    var g = run.groups, ref = fix.ref, miss = fix.miss, h = new Float64Array(g.length);
+    var total = [], women = [], i = 0;
+    for (var t = 0; t < run.years.length; t++) {
+      var all = 0, before = 0, after = 0;
+      for (var k = 0; k < 42; k++, i++) {
+        var a = g[i], b = ref[i], v = a + (a === b || !b ? miss[i] : miss[i] * Math.sqrt(a / b));
+        if (v < 0) v = 0;
+        h[i] = v;
+        all += v;
+        // Women of the main childbearing ages, 15–49.
+        if (k > 23 && k < 31) { before += a; after += v; }
+      }
+      total.push(all);
+      women.push(run.women[t] * (before ? after / before : 1));
+    }
+    return { years: run.years, total: total, tfr: run.tfr, women: women, groups: h };
   }
 
   // ---- Summary measures from a pyramid -----------------------------------
@@ -471,7 +567,6 @@ var POPENGINE = (function () {
 
   function idx(year) { return year - 1950; }
   function sum(a) { var t = 0; for (var i = 0; i < a.length; i++) t += a[i]; return t; }
-  function scale(a, r) { var o = new Float64Array(a.length); for (var i = 0; i < a.length; i++) o[i] = a[i] * r; return o; }
 
   return {
     AGES: AGES,
@@ -483,16 +578,19 @@ var POPENGINE = (function () {
     blendRates: blendRates,
     lifeTable: lifeTable,
     solveW: solveW,
-    wPerYear: wPerYear,
+    survivalAt: survivalAt,
+    wForLife: wForLife,
     replacementTfr: replacementTfr,
     birthShape: birthShape,
     shiftShape: shiftShape,
     prepare: prepare,
     project: project,
+    unPath: unPath,
+    correction: correction,
     calibrate: calibrate,
     medianAge: medianAge,
     workersPerRetiree: workersPerRetiree,
-    toGroups: toGroups,
+    groupsAt: groupsAt,
     groupMedian: groupMedian,
     groupWorkers: groupWorkers,
     idx: idx,

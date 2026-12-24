@@ -95,17 +95,43 @@ var MODEL = (function () {
   var scen = {}; // place key -> { field: value } (only fields that were changed)
   var version = 0; // bumps on every change, for caches
 
+  /** What a place gets for a setting when it has no change of its own. */
+  function inherited(key, field) {
+    for (var k = places[key].parent; k; k = places[k].parent) {
+      if (scen[k] && field in scen[k]) return scen[k][field];
+    }
+    return DEFAULTS[field];
+  }
+  /**
+   * Changes a setting for a place. The UN's value counts as a change when a
+   * larger place (the world, a region) has set something else, so a country can
+   * stay on the UN's path while the rest of the world doesn't.
+   */
   function set(key, field, value) {
     scen[key] = scen[key] || {};
-    if (value === DEFAULTS[field]) delete scen[key][field];
+    if (value === inherited(key, field)) delete scen[key][field];
     else scen[key][field] = value;
-    if (!Object.keys(scen[key]).length) delete scen[key];
+    tidy();
+  }
+  /** Drops a place's own changes to these settings, so it follows its region again. */
+  function clear(key, fields) {
+    fields.forEach(function (f) { if (scen[key]) delete scen[key][f]; });
+    tidy();
+  }
+  /** Forgets "stay on the UN's path" where nothing larger has left it any more. */
+  function tidy() {
+    Object.keys(scen).forEach(function (k) {
+      Object.keys(scen[k]).forEach(function (f) {
+        if (scen[k][f] === DEFAULTS[f] && inherited(k, f) === DEFAULTS[f]) delete scen[k][f];
+      });
+      if (!Object.keys(scen[k]).length) delete scen[k];
+    });
     version++;
   }
   function reset(key) {
     if (key) delete scen[key];
     else scen = {};
-    version++;
+    tidy();
   }
   /** The settings shown for a place: its own changes over those it inherits. */
   function settingsFor(key) {
@@ -139,9 +165,23 @@ var MODEL = (function () {
 
   // ---- Engine runs ---------------------------------------------------------
 
-  var baseRuns = {}, scenRuns = {};
+  var baseRuns = {}, unRuns = {}, migRuns = {}, scenRuns = {};
   function baseRun(c) {
     return baseRuns[c.iso] || (baseRuns[c.iso] = E.project(c, D.best, {}, { keep: false }));
+  }
+  /** The UN path with its age groups fitted to the UN's pyramids. */
+  function unRun(c) {
+    return unRuns[c.iso] || (unRuns[c.iso] = E.calibrate(baseRun(c), correctionFor(c, 1)));
+  }
+  /** What the engine misses at a share of the UN's migration (the last one asked for is kept). */
+  function correctionFor(c, mig) {
+    var hit = migRuns[c.iso];
+    if (hit && hit.mig === mig) return hit.fix;
+    var base = baseRun(c);
+    var run = mig === 1 ? base : E.project(c, D.best, { migration: mig }, { keep: false });
+    var fix = E.correction(E.unPath(c, D, base), base, run, mig);
+    migRuns[c.iso] = { mig: mig, fix: fix };
+    return fix;
   }
   /** Calibrated run with the country's effective settings, or null for the UN path. */
   function runFor(c) {
@@ -150,25 +190,19 @@ var MODEL = (function () {
     var sig = JSON.stringify(s);
     var hit = scenRuns[c.iso];
     if (hit && hit.sig === sig) return hit.run;
-    var run = E.calibrate(c, E.project(c, D.best, toEngine(s), { keep: false }), baseRun(c));
+    var run = E.calibrate(E.project(c, D.best, toEngine(s), { keep: false }), correctionFor(c, s.mig));
     run.settings = s;
     scenRuns[c.iso] = { sig: sig, run: run };
     return run;
   }
-  /** The UN path in 5-year groups for a year from 2023 (engine, calibrated). */
-  function unGroups(c, year) {
-    var r = baseRun(c), k = step(year);
-    var g = r.groups[k], ratio = c.pop[idx(year)] / r.total[k];
-    var out = new Float32Array(42);
-    for (var j = 0; j < 42; j++) out[j] = g[j] * ratio;
-    return out;
-  }
+  /** The UN path in 5-year groups for a year from 2023. */
+  function unGroups(c, year) { return E.groupsAt(unRun(c), step(year)); }
   /** Warm up the UN-path runs in small batches so the page stays responsive. */
   function warmUp(done) {
     var list = D.countries.slice(), i = 0;
     (function batch() {
       var end = Math.min(list.length, i + 12);
-      for (; i < end; i++) baseRun(list[i]);
+      for (; i < end; i++) unRun(list[i]);
       if (i < list.length) setTimeout(batch, 0);
       else if (done) done();
     })();
@@ -207,21 +241,28 @@ var MODEL = (function () {
       return (run.total[k] / prev - 1) * 100;
     }
     if (measure === "tfr") return run ? run.tfr[step(year)] : c.tfr[i];
-    if (measure === "migRate") return run ? c.migRate[i] * run.settings.mig : c.migRate[i];
+    if (measure === "migRate") return run ? ((c.mig[i] * run.settings.mig) / run.total[step(year)]) * 1000 : c.migRate[i];
     if (measure === "e0") {
       if (!run) return c.e0[i];
       var s = run.settings;
       var e = s.lifeHold ? c.e0[idx(BASE)] : c.e0[i];
       return e + s.lifeDelta * Math.min(1, (year - BASE) / (2050 - BASE));
     }
-    if (measure === "median") return run ? E.groupMedian(run.groups[step(year)]) : c.median[i];
+    if (measure === "median") return run ? scenarioMedian(c.median[i], unGroups(c, year), E.groupsAt(run, step(year))) : c.median[i];
     if (measure === "workers") {
-      if (run) return E.groupWorkers(run.groups[step(year)]);
+      if (run) return E.groupWorkers(E.groupsAt(run, step(year)));
       if (year >= BASE) return E.groupWorkers(unGroups(c, year));
       return E.groupWorkers(histGroups(c, year));
     }
     return null;
   }
+
+  /**
+   * Median age in a scenario: the UN's figure plus the change in the pyramid's
+   * median. (The UN's published medians run about a year below the median of
+   * its own 5-year pyramids, so the two aren't mixed.)
+   */
+  function scenarioMedian(un, unG, scenG) { return un + E.groupMedian(scenG) - E.groupMedian(unG); }
 
   // ---- Values for any place (panel) ----------------------------------------
 
@@ -263,60 +304,61 @@ var MODEL = (function () {
     P.members.forEach(function (c) {
       var g = useHist ? histGroups(c, year) : unGroups(c, year);
       var run = useHist ? null : runFor(c);
-      var s = run ? run.groups[step(year)] : g;
+      var s = run ? E.groupsAt(run, step(year)) : g;
       if (run) any = true;
       for (var j = 0; j < 42; j++) { un[j] += g[j]; sc[j] += s[j]; }
     });
     return { un: un, scen: any ? sc : null, year: useHist ? histYearFor(year) : year, hist: useHist };
   }
 
-  /** Headline numbers for a place in a year. */
+  /**
+   * Averages over a place's countries, on the UN path or with the scenario:
+   * children per woman weighted by women of childbearing age, life expectancy
+   * and migration by people.
+   */
+  function average(P, year, scenario) {
+    var t = step(year), i = idx(year), births = 0, women = 0, life = 0, people = 0, mig = 0;
+    P.members.forEach(function (c) {
+      var run = (scenario && runFor(c)) || unRun(c), pop = run.total[t];
+      var val = function (m) { return scenario ? countryValue(c, m, year) : c[m][i]; };
+      births += val("tfr") * run.women[t];
+      women += run.women[t];
+      life += val("e0") * pop;
+      mig += val("migRate") * pop;
+      people += pop;
+    });
+    return { tfr: births / women, e0: life / people, migRate: mig / people };
+  }
+
+  /**
+   * Headline numbers for a place in a year. On the UN path these are the UN's
+   * own figures; a scenario for a region or the world adds the change in the
+   * average of its countries.
+   */
   function summary(key, year) {
-    var P = places[key], i = idx(year);
-    var pops = popSeries(key);
-    var pop = pops.un[i], popS = pops.scen ? pops.scen[i] : null;
-    var pyr = pyramid(key, Math.max(FIRST, year));
-    var g = pyr.scen || pyr.un;
-    var out = { pop: pop, popScen: popS };
-    var cur = popS != null ? pops.scen : pops.un;
-    out.growth = i > 0 ? (cur[i] / cur[i - 1] - 1) * 100 : null;
-    if (P.type === "country") {
-      var c = P.members[0];
-      out.tfr = countryValue(c, "tfr", year);
-      out.e0 = countryValue(c, "e0", year);
-      out.migRate = countryValue(c, "migRate", year);
-      out.replacement = c.tfr[i] / c.nrr[i];
+    var P = places[key], i = idx(year), country = P.type === "country";
+    var src = country ? P.members[0] : P.un;
+    var pyr = pyramid(key, year);
+    var out = {
+      tfr: src.tfr[i], e0: src.e0[i], migRate: src.migRate[i], median: src.median[i],
+      replacement: src.tfr[i] / src.nrr[i],
+      workers: E.groupWorkers(pyr.scen || pyr.un),
+    };
+    if (!pyr.scen || year <= BASE) return out;
+    out.median = scenarioMedian(out.median, pyr.un, pyr.scen);
+    if (country) {
+      ["tfr", "e0", "migRate"].forEach(function (m) { out[m] = countryValue(src, m, year); });
     } else {
-      // Weighted by births (children per woman) or people (life expectancy, migration).
-      var tb = 0, b = 0, ep = 0, p = 0, mig = 0, rep = 0;
-      P.members.forEach(function (c) {
-        var w = c.births[i] || 0, q = c.pop[i] || 0;
-        tb += countryValue(c, "tfr", year) * w;
-        rep += (c.tfr[i] / c.nrr[i]) * w;
-        b += w;
-        ep += countryValue(c, "e0", year) * q;
-        mig += (countryValue(c, "migRate", year) * q) / 1000;
-        p += q;
-      });
-      out.tfr = b ? tb / b : null;
-      out.replacement = b ? rep / b : null;
-      out.e0 = p ? ep / p : null;
-      out.migRate = p ? (mig / p) * 1000 : null;
+      var un = average(P, year, false), sc = average(P, year, true);
+      ["tfr", "e0", "migRate"].forEach(function (m) { out[m] += sc[m] - un[m]; });
     }
-    out.median = E.groupMedian(g);
-    out.workers = E.groupWorkers(g);
-    var peak = 0, peakYear = FIRST;
-    for (var k = 0; k < cur.length; k++) if (cur[k] > peak) { peak = cur[k]; peakYear = FIRST + k; }
-    out.peak = peak;
-    out.peakYear = peakYear;
-    out.doubling = out.growth ? 70 / Math.abs(out.growth) : null; // rule of 70
     return out;
   }
 
   return {
     FIRST: FIRST, LAST: LAST, BASE: BASE, DEFAULTS: DEFAULTS, MEASURES: MEASURES,
     places: places, order: order, byIso: byIso, lineage: lineage,
-    set: set, reset: reset, settingsFor: settingsFor, ownChanges: ownChanges, changedPlaces: changedPlaces,
+    set: set, clear: clear, reset: reset, inherited: inherited, settingsFor: settingsFor, ownChanges: ownChanges, changedPlaces: changedPlaces,
     isDefault: isDefault, hasScenario: hasScenario,
     runFor: runFor, warmUp: warmUp,
     countryValue: countryValue, popSeries: popSeries, pyramid: pyramid, summary: summary,

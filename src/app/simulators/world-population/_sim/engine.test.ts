@@ -9,8 +9,8 @@
 //     countries (5% for 95%), and within 3% for the world in 2100;
 //   - the UN's own "what if" projections (zero migration, constant fertility,
 //     constant mortality, instant replacement, momentum): the world in 2100
-//     within 2%, and half of countries within 2%;
-//   - exact agreement with the UN's totals after calibration.
+//     within 2%, half of countries within 2% and 95% within 6%;
+//   - exact agreement with the UN's totals and age groups after calibration.
 // The sim files are browser scripts that define globals, so they're loaded
 // into a VM context.
 import { describe, it, expect } from "vitest";
@@ -35,7 +35,14 @@ const variants: Record<string, Record<string, Record<string, number>>> = JSON.pa
 );
 const at = (year: number) => year - E.BASE_YEAR;
 const baseRuns = new Map<string, any>();
-for (const c of D.countries) baseRuns.set(c.iso, E.project(c, D.best, {}));
+for (const c of D.countries) baseRuns.set(c.iso, E.project(c, D.best, {}, { keep: false }));
+
+/** A scenario run, fitted to the UN the way the page does it (model.js). */
+function calibrated(c: any, settings: any) {
+  const base = baseRuns.get(c.iso), mig = settings.migration ?? 1;
+  const migRun = mig === 1 ? base : E.project(c, D.best, { migration: mig }, { keep: false });
+  return E.calibrate(E.project(c, D.best, settings, { keep: false }), E.correction(E.unPath(c, D, base), base, migRun, mig));
+}
 
 function median(xs: number[]) {
   const s = [...xs].sort((a, b) => a - b);
@@ -106,11 +113,21 @@ describe("UN projection (before calibration)", () => {
 
 describe("calibration", () => {
   it("reproduces the UN's totals exactly", () => {
-    for (const c of D.countries.slice(0, 60)) {
-      const run = E.calibrate(c, baseRuns.get(c.iso), baseRuns.get(c.iso));
-      for (const y of [2030, 2050, 2100]) {
-        expect(run.total[at(y)]).toBeCloseTo(c.pop[E.idx(y)], 3);
-      }
+    for (const c of D.countries) {
+      const run = calibrated(c, {});
+      for (const y of [2030, 2045, 2050, 2100]) expect(run.total[at(y)]).toBeCloseTo(c.pop[E.idx(y)], 3);
+    }
+  });
+
+  it("reproduces the UN's projected age groups", () => {
+    for (const c of D.countries) {
+      const run = calibrated(c, {});
+      D.futYears.forEach((y: number, n: number) => {
+        const un = [...c.fut.m[n], ...c.fut.f[n]], got = E.groupsAt(run, at(y));
+        const off = un.reduce((s: number, v: number, k: number) => s + Math.abs(v - got[k]), 0);
+        // Within 0.1% of the population, or 150 people in the tiniest places.
+        expect(off, `${c.iso} ${y}`).toBeLessThan(Math.max(0.001 * c.pop[E.idx(y)], 0.15));
+      });
     }
   });
 });
@@ -125,21 +142,46 @@ describe("the UN's own what-if projections", () => {
     Momentum: { fertility: { mode: "replacement" }, migration: 0, lifeMode: "hold" },
   };
   for (const [name, settings] of Object.entries(scenarios)) {
-    it(`${name}: world within 2% and half of countries within 2% in 2100`, () => {
+    it(`${name}: world and half of countries within 2% in 2100, 95% of countries within 6%`, () => {
       let got = 0, want = 0;
       const errs: number[] = [];
       for (const c of D.countries) {
         const v = variants[c.iso]?.[name];
-        if (!v) continue;
-        const run = E.calibrate(c, E.project(c, D.best, settings, { keep: false }), baseRuns.get(c.iso));
+        // The UN corrected Togo's main projection in 2026, but not these.
+        if (!v || c.iso === "TGO") continue;
+        const run = calibrated(c, settings);
         got += run.total[at(2100)];
         want += v[2100];
         if (c.pop[E.idx(2023)] >= 1000) errs.push(Math.abs(run.total[at(2100)] / v[2100] - 1));
       }
       expect(Math.abs(got / want - 1)).toBeLessThan(0.02);
       expect(median(errs)).toBeLessThan(0.02);
+      expect(errs.filter((e) => e < 0.06).length / errs.length).toBeGreaterThanOrEqual(0.95);
     });
   }
+
+  it("Zero migration: every country of a million people or more is within 6%, the Gulf included", () => {
+    for (const c of D.countries) {
+      if (c.iso === "TGO" || c.pop[E.idx(2023)] < 1000) continue;
+      const got = calibrated(c, { migration: 0 }).total[at(2100)];
+      expect(Math.abs(got / variants[c.iso]["Zero migration"][2100] - 1), c.iso).toBeLessThan(0.06);
+    }
+  });
+});
+
+describe("life expectancy setting", () => {
+  it("adds or takes away the years asked for", () => {
+    for (const c of D.countries) {
+      const p = E.prepare(c, D.best);
+      for (const [own, best, sex, un, w] of [[p.ownF, p.bestF, "f", c.e0f, c.w.f], [p.ownM, p.bestM, "m", c.e0m, c.w.m]] as any[]) {
+        for (const years of [-10, -3, 3, 10]) {
+          const target = un[E.idx(2050)] + years;
+          const got = E.lifeTable(E.blendRates(own, best, E.wForLife(p, sex, target, w[at(2050) - 1]))).e0;
+          expect(Math.abs(got - target), `${c.iso} ${sex} ${years}`).toBeLessThan(0.1);
+        }
+      }
+    }
+  });
 });
 
 describe("replacement level", () => {
