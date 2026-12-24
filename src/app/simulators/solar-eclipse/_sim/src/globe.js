@@ -68,7 +68,7 @@ var GLOBE = (function () {
     return { lat: Math.asin(Math.cos(c) * Math.sin(p0) + y * Math.sin(c) * Math.cos(p0) / r) / D, lon: ENGINE.wrap(G.lon + Math.atan2(x * Math.sin(c), r * Math.cos(c) * Math.cos(p0) - y * Math.sin(c) * Math.sin(p0)) / D) };
   }
   function pathOf(e) { return cache[e.id] || (cache[e.id] = ENGINE.path(e)); }
-  // Lines of equal coverage, for an eclipse that is partial everywhere. Found once on a 3 degree grid.
+  // Lines of equal coverage: how much of the Sun is covered at the deepest point. Found once on a 3 degree grid.
   var LEVELS = [0, 0.2, 0.4, 0.6, 0.8];
   function coverOf(e) {
     if (maps[e.id]) return maps[e.id]; var grid = [], la, lo, st = 3, out = LEVELS.map(function () { return []; });
@@ -102,10 +102,14 @@ var GLOBE = (function () {
     g.strokeStyle = "#a59b9055"; g.lineWidth = 0.8; borders.forEach(function (l) { line(l, true); });
     g.strokeStyle = "#dcae5c"; g.lineWidth = 1.5; line(P.map(function (z) { return z.c; }));
     var tags = [];
-    if (!P.length) coverOf(e).forEach(function (segs, n) {
-      g.strokeStyle = n ? "#dcae5c" : "#dcae5c88"; g.lineWidth = 0.8 + n * 0.35; g.beginPath(); var best = null;
-      segs.forEach(function (s) { var p = proj(s[0].lat, s[0].lon), q = proj(s[1].lat, s[1].lon); if (p[2] < 0 || q[2] < 0) return; g.moveTo(X(p), Y(p)); g.lineTo(X(q), Y(q)); var x = X(p), y = Y(p), d = Math.abs(x - w * 0.62); if (x > 30 && x < w - 60 && y > 80 && y < h - 30 && (!best || d < best[2])) best = [x, y, d]; });
-      g.stroke(); if (best) tags.push([best[0], best[1], n ? LEVELS[n] * 100 + "%" : "Edge"]);
+    // brass when the lines are the main thing, steel blue when they surround a path
+    var ink = P.length ? "#7fa6c4" : "#dcae5c";
+    coverOf(e).forEach(function (segs, n) {
+      g.strokeStyle = ink + (n ? P.length ? "bb" : "" : "88"); g.lineWidth = 0.8 + n * 0.35; g.beginPath(); var spots = [];
+      segs.forEach(function (s) { var p = proj(s[0].lat, s[0].lon), q = proj(s[1].lat, s[1].lon); if (p[2] < 0 || q[2] < 0) return; g.moveTo(X(p), Y(p)); g.lineTo(X(q), Y(q)); var x = X(p), y = Y(p), d = Math.abs(x - w * 0.62); if (x > 30 && x < w - 60 && y > 80 && y < h - 30) spots.push([x, y, d]); });
+      g.stroke(); // one label on each side of the path
+      spots.sort(function (a, b) { return a[2] - b[2]; }); var one = spots[0], two = P.length && one && spots.find(function (s) { return Math.hypot(s[0] - one[0], s[1] - one[1]) > 50 && Math.abs(s[0] - one[0]) < 16; });
+      [one, two].forEach(function (s) { if (s && !tags.some(function (q) { return Math.abs(q[0] - s[0]) < 46 && Math.abs(q[1] - s[1]) < 20; })) tags.push([s[0], s[1], n ? LEVELS[n] * 100 + "%" : "Edge"]); });
     });
     // shadow now: ground points where the disc is fully covered (or ringed)
     var ax = ENGINE.axis(e, t);
@@ -116,7 +120,7 @@ var GLOBE = (function () {
     }
     g.font = "13px Geist, sans-serif"; g.textBaseline = "middle";
     var used = [];
-    tags.forEach(function (q) { g.textAlign = "center"; var tw = g.measureText(q[2]).width + 10; g.fillStyle = "#17120a"; g.fillRect(q[0] - tw / 2, q[1] - 9, tw, 18); g.fillStyle = "#dcae5c"; g.fillText(q[2], q[0], q[1] + 1); g.textAlign = "left"; used.push([q[0], q[1]]); });
+    tags.forEach(function (q) { g.textAlign = "center"; var tw = g.measureText(q[2]).width + 10; g.fillStyle = "#0e0d0c"; g.fillRect(q[0] - tw / 2, q[1] - 9, tw, 18); g.fillStyle = P.length ? "#b4cfe3" : ink; g.fillText(q[2], q[0], q[1] + 1); g.textAlign = "left"; used.push([q[0], q[1]]); });
     var dotAt = function (z, name, me) { var p = proj(z.lat, z.lon); if (p[2] < 0.05) return; var x = X(p), yy = Y(p); g.fillStyle = me ? "#ff7650" : "#93b7d4"; g.strokeStyle = "#000"; g.lineWidth = 2; g.beginPath(); g.arc(x, yy, me ? 7 : 3.5, 0, 7); g.fill(); g.stroke();
       if (!name || (!me && used.some(function (u) { return Math.abs(u[0] - x) < 110 && Math.abs(u[1] - yy) < 17; }))) return; used.push([x, yy]); g.strokeStyle = "#060505cc"; g.lineWidth = 4; g.strokeText(name, x + 11, yy); g.fillStyle = me ? "#fff" : "#d5e2ec"; g.fillText(name, x + 11, yy); };
     dotAt(place, place.name.split(",")[0], true);
