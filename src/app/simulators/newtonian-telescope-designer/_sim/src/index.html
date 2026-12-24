@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newtonian Telescope Designer</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div class="tabs" role="group" aria-label="View">
+      <button type="button" data-tab="scope">Telescope</button>
+      <button type="button" data-tab="eye">Eyepiece<span class="wide"> view</span></button>
+      <button type="button" data-tab="cam">Camera<span class="wide"> view</span></button>
+      <button type="button" data-tab="perf">Sharpness</button>
+      <button type="button" data-tab="sheet">Build sheet</button>
+    </div>
+    <div class="acts">
+      <div class="seg" role="group" aria-label="Units"><button type="button" data-unit="mm">mm</button><button type="button" data-unit="in">inches</button></div>
+      <button type="button" id="pin">Compare</button>
+      <button type="button" id="share">Copy link</button>
+    </div>
+  </header>
+  <dl class="vitals" id="vitals"></dl>
+  <main>
+    <section id="stage" aria-label="Your design"></section>
+    <section id="more" aria-label="Details"></section>
+  </main>
+  <aside id="controls" aria-label="Design controls"></aside>
+</div>
+<button type="button" id="peek" aria-label="Back to the drawing"></button>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="textures.js"></script>
+<script src="fields.js"></script>
+<script src="view.js"></script>
+<script src="drawing.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@ import {
   Crop, Diff, Eclipse, FileArchive, FileImage, FilePen, FileStack, FileText, FileUser, Film, Fingerprint,
   GitBranch, Globe, Images, KeyRound, Landmark, LayoutGrid, LineChart, Merge, Minimize2, Music,
   NotebookPen, Orbit, Palette, Percent, QrCode, Receipt, Regex, Ruler, Satellite, Scaling, ScanText,
-  Scissors, ScissorsLineDashed, Split, Subtitles, Tags, TextCursorInput, Timer, Video, Wrench,
+  Scissors, ScissorsLineDashed, Split, Subtitles, Tags, Telescope, TextCursorInput, Timer, Video, Wrench,
 } from "lucide-react";
 import type { ToolCategoryId } from "@/types";
 import { cn } from "@/lib/utils";
@@ -15,7 +15,7 @@ const ICONS: Record<string, ComponentType<{ className?: string }>> = {
   Crop, Diff, Eclipse, FileArchive, FileImage, FilePen, FileStack, FileText, FileUser, Film, Fingerprint,
   GitBranch, Globe, Images, KeyRound, Landmark, LayoutGrid, LineChart, Merge, Minimize2, Music,
   NotebookPen, Orbit, Palette, Percent, QrCode, Receipt, Regex, Ruler, Satellite, Scaling, ScanText,
-  Scissors, ScissorsLineDashed, Split, Subtitles, Tags, TextCursorInput, Timer, Video,
+  Scissors, ScissorsLineDashed, Split, Subtitles, Tags, Telescope, TextCursorInput, Timer, Video,
 };
 
 interface ToolIconProps {

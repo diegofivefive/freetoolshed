@@ -7,6 +7,15 @@ import type { Simulator } from "@/types";
  */
 export const SIMULATORS: Simulator[] = [
   {
+    name: "Newtonian Telescope Designer",
+    slug: "newtonian-telescope-designer",
+    short: "Build it on screen, then look through it",
+    description:
+      "Design a Newtonian telescope with mirrors, focusers, eyepieces, Barlows and cameras drawn to scale, and preview what you'd see and photograph.",
+    topic: "Astronomy",
+    icon: "Telescope",
+  },
+  {
     name: "Solar Eclipse Simulator",
     slug: "solar-eclipse",
     short: "Watch it, photograph it, plan it",
