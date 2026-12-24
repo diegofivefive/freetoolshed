@@ -25,18 +25,18 @@ var ETHNICITY = (function () {
       note: "Latin America and the Caribbean only, from each country's newest census (IDB)." },
     source: { label: "Where the data comes from", short: "data source" },
   };
+  var K = THEME.CATS;
   var SOURCES = {
-    census: { label: "Census, 2010 or later", color: "#4caf7a" },
-    censusOld: { label: "Census, before 2010", color: "#a3d977" },
-    research: { label: "Research estimate", color: "#e0a63a" },
-    proxy: { label: "Born-abroad numbers only", color: "#7f8fb0" },
+    census: { label: "Census, 2010 or later", color: K.blue },
+    censusOld: { label: "Census, before 2010", color: K.sky },
+    research: { label: "Research estimate", color: K.brass },
+    proxy: { label: "Born-abroad numbers only", color: K.stone },
   };
   // A sequential scale with no "alarm" colors.
-  var SEQ = ["#fcfdbf", "#fddc9e", "#fcb57e", "#f68f6a", "#de6a6c", "#b5527a", "#86437f", "#4f3576"];
+  var SEQ = ["#f7ecd6", "#ecd0a0", "#dfb070", "#cb8d4c", "#ae6c37", "#8e4f2a", "#703a22", "#5c2d1c"];
   // Group colors inside one country's charts (by rank, not tied to any group worldwide).
-  var GROUP_COLORS = ["#4e79a7", "#f28e2b", "#59a14f", "#edc948", "#b07aa1", "#76b7b2", "#ff9da7", "#9c755f",
-    "#bab0ac", "#86bcb6", "#d37295", "#fabfd2"];
-  var OTHER_COLOR = "#6b7488", UNSTATED_COLOR = "#3d4558";
+  var GROUP_COLORS = [K.blue, K.copper, K.brass, K.plum, K.sky, K.stone, K.umber, "#dd9a80", "#6a7fb5", "#d9cdb8", "#8c3b3b", "#c9a0c4"];
+  var OTHER_COLOR = "#837a72", UNSTATED_COLOR = "#5a524c";
 
   function country(iso) { return C[iso] || null; }
 

@@ -16,6 +16,8 @@ in the repo's CLAUDE.md for how simulators are organized and built, and
 | `src/model.js` | Places (world, regions, subregions, countries), per-place scenario settings, every number shown (`MODEL`) |
 | `src/religion.js` | Religion view data: interpolation and regional totals (`RELIGION`) |
 | `src/ethnicity.js` | Race and ethnicity tab: map measures, colors and regional summaries (`ETHNICITY`) |
+| `src/theme.js` | Light or dark to match the site, and the canvas colors (`THEME`). The values are CSS variables in `index.html` |
+| `src/fonts.css` | Besley and Geist, embedded (SIL Open Font License 1.1) |
 | `src/map.js` | Canvas map, flat or globe; color classes, hover picking, zoom and pan (`MAP`) |
 | `src/app.js` | Wires the map, timeline, place panel, what-if controls and the subject tabs |
 | `scripts/prep-data.mjs` | Builds `data-population.js`, `data-map.js` and `validation/un-variants.json` from `raw-data/` (about 80 s) |

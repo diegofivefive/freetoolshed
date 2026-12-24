@@ -11,7 +11,7 @@ const SIM = path.resolve(process.cwd(), "src/app/simulators/world-population/_si
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function load(): { M: any; D: any; MAP: any; shapes: any } {
   const ctx = vm.createContext({ setTimeout });
-  for (const f of ["vendor-d3.js", "data-map.js", "data-population.js", "engine.js", "model.js", "map.js"]) {
+  for (const f of ["vendor-d3.js", "data-map.js", "data-population.js", "engine.js", "model.js", "theme.js", "map.js"]) {
     vm.runInContext(readFileSync(path.join(SIM, "src", f), "utf8"), ctx, { filename: f });
   }
   return vm.runInContext("({ M: MODEL, D: WPS_DATA, MAP, shapes: WPS_MAP })", ctx);

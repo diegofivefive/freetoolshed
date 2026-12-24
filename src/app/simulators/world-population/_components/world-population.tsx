@@ -8,7 +8,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
     title: "The Map and Timeline",
     content:
-      "The map opens on growth or decline this year: blue countries are growing, orange ones are shrinking. Pick another measure from \"Map shows\" at the top, or another subject from the tabs: Population, Religion, and Race & ethnicity.",
+      "The map opens on growth or decline this year: blue countries are growing, brown ones are shrinking. Pick another measure from \"Map shows\" at the top, or another subject from the tabs: Population, Religion, and Race & ethnicity.",
     steps: [
       "Press Play, or drag the timeline, to move from 1950 to 2100. Years after 2023 are the UN's projection.",
       "Hover over (or tap) a country to see its numbers, and click it to open it in the panel.",

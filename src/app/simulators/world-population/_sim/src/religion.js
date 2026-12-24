@@ -17,9 +17,10 @@ var RELIGION = (function () {
     hindu: "Hindus", jewish: "Jews", other: "Other religions",
   };
   // Distinct, colorblind-aware colors (no group gets an "alarming" red).
+  var K = THEME.CATS;
   var COLORS = {
-    christian: "#4e79a7", muslim: "#59a14f", unaffiliated: "#a8a29e", buddhist: "#f28e2b",
-    hindu: "#edc948", jewish: "#76b7b2", other: "#b07aa1",
+    christian: K.blue, muslim: K.copper, unaffiliated: K.stone, buddhist: K.plum,
+    hindu: K.brass, jewish: K.sky, other: K.umber,
   };
 
   function unpack(row, year) {

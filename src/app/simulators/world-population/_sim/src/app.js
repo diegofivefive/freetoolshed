@@ -4,6 +4,7 @@
 
 (function () {
   var M = MODEL, D = WPS_DATA;
+  var C = THEME.c, CATS = THEME.CATS;
   var $ = function (id) { return document.getElementById(id); };
   var R = RELIGION, E = ETHNICITY;
   // view: "pop" (population), "rel" (religion) or "eth" (race and ethnicity).
@@ -12,7 +13,7 @@
   var TODAY = Math.max(M.BASE + 1, Math.min(M.LAST, new Date().getFullYear()));
   var state = { view: "pop", measure: "growth", rel: "largest", eth: "largest", bubbles: false, year: TODAY, popYear: TODAY, key: "W", playing: false };
   var REL_BREAKS = [1, 5, 10, 25, 50, 75, 90];
-  var REL_SEQ = ["#f7fbff", "#d2e3f3", "#a6cbe3", "#6aaed6", "#3787c0", "#1764ab", "#0a4a90", "#08306b"];
+  var REL_SEQ = MAP.SCALES.e0.colors;
   /** Timeline range for the current view and measure, or null when the measure doesn't change over time. */
   function bounds() {
     if (state.view === "rel") return [R.FIRST, R.LAST];
@@ -42,7 +43,7 @@
   }
   function relColor(iso) {
     var c = R.country(iso, state.year);
-    if (!c) return MAP.NO_DATA;
+    if (!c) return C.nodata;
     if (state.rel === "largest") return R.COLORS[R.GROUPS[R.largest(c.shares)]];
     var v = c.shares[R.GROUPS.indexOf(state.rel)], k = 0;
     while (k < REL_BREAKS.length && v >= REL_BREAKS[k]) k++;
@@ -52,7 +53,7 @@
     var cache = {};
     MAP.setColors(function (iso) {
       if (!(iso in cache)) cache[iso] = state.view === "rel" ? relColor(iso) :
-        state.view === "eth" ? (E.colorFor(state.eth, E.value(iso, state.eth, state.year)) || MAP.NO_DATA) :
+        state.view === "eth" ? (E.colorFor(state.eth, E.value(iso, state.eth, state.year)) || C.nodata) :
         MAP.colorFor(state.measure, valueAt(iso));
       return cache[iso];
     });
@@ -86,7 +87,7 @@
     sc.breaks.forEach(function (b, k) { html += '<span style="left:' + (((k + 1) / n) * 100).toFixed(2) + '%">' + b + "</span>"; });
     html += "</div></div>";
     if (sc.note) html += '<div class="note">' + sc.note + "</div>";
-    if (state.measure === "growth" || state.measure === "migRate") html += '<div class="note">Blue: growing / gaining people. Orange: shrinking / losing people.</div>';
+    if (state.measure === "growth" || state.measure === "migRate") html += '<div class="note">Blue: growing / gaining people. Brown: shrinking / losing people.</div>';
     $("legend").innerHTML = html;
   }
 
@@ -472,7 +473,7 @@
     var h = "<h2>" + title + "</h2>";
     h += '<div class="big"><span class="pop">' + cur + "</span></div>";
     h += '<canvas class="spark" id="' + id + '"></canvas><div class="note">' + note + "</div>";
-    ethCharts.push(function () { lineChart($(id), xs, [{ v: vals, color: "#c9a3e8" }], { fmt: fmt, marker: state.year }); });
+    ethCharts.push(function () { lineChart($(id), xs, [{ v: vals, color: C.scen }], { fmt: fmt, marker: state.year }); });
     return h;
   }
 
@@ -484,7 +485,7 @@
     USA: "The immigration scenarios change how many people move to the United States each year; births and deaths follow the main series.",
     CAN: "Low and high immigration change only immigration. Low and high growth also change births and life expectancy.",
   };
-  var AGE_MIX_COLORS = ["#9ecae1", "#4292c6", "#2171b5", "#08306b"];
+  var AGE_MIX_COLORS = ["#b9d4e4", "#79aecd", "#3c80ad", "#1f5681"];
 
   function serIndex(p) { return Math.max(0, p.years.indexOf(ser.year)); }
   function isEstimate(p, y) { return p.histEnd != null && y <= p.histEnd; }
@@ -578,12 +579,12 @@
     var Y = function (v) { return T + H - (v / max) * H; };
     var split = p.histEnd != null ? p.histEnd : null;
     if (split != null && split < x1) {
-      ctx.fillStyle = "rgba(140,160,200,.06)";
+      ctx.fillStyle = C.ghost;
       ctx.fillRect(X(split), T, X(x1) - X(split), H);
     }
-    ctx.font = "10px system-ui, sans-serif";
-    ctx.fillStyle = "#8a96ab";
-    ctx.strokeStyle = "rgba(140,160,200,.12)";
+    ctx.font = "10px " + THEME.FONT;
+    ctx.fillStyle = C.muted;
+    ctx.strokeStyle = C.grid;
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     var fmt = p.unit === "thousands" ? function (v) { return v === 0 ? "0" : fmtThousands(v); } : function (v) { return Math.round(v) + "%"; };
@@ -627,7 +628,7 @@
     if (year >= x0 && year <= x1) {
       var xm = Math.round(X(year)) + 0.5;
       ctx.beginPath(); ctx.moveTo(xm, T); ctx.lineTo(xm, T + H);
-      ctx.strokeStyle = "rgba(229,233,240,.55)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = C.marker; ctx.lineWidth = 1; ctx.stroke();
     }
   }
 
@@ -646,8 +647,8 @@
       });
     }
     var sc = (W / 2 - 4) / A.max, bh = H / nB;
-    ctx.font = "10px system-ui, sans-serif";
-    ctx.fillStyle = "#8a96ab";
+    ctx.font = "10px " + THEME.FONT;
+    ctx.fillStyle = C.muted;
     ctx.textBaseline = "middle";
     ctx.textAlign = "left"; ctx.fillText("Men", L, 6);
     ctx.textAlign = "right"; ctx.fillText("Women", L + W, 6);
@@ -655,7 +656,7 @@
     for (var b = 0; b < nB; b++) {
       var yTop = T + H - (b + 1) * bh, k2 = 5 / A.widths[b];
       ctx.textAlign = "right";
-      ctx.fillStyle = "#8a96ab";
+      ctx.fillStyle = C.muted;
       if (nB < 12 || b % 2 === 0) ctx.fillText(A.bands[b], L - 4, yTop + bh / 2);
       [0, 1].forEach(function (sx) {
         var x = cx;
@@ -668,7 +669,7 @@
         });
       });
     }
-    ctx.fillStyle = "#8a96ab";
+    ctx.fillStyle = C.muted;
     ctx.textBaseline = "top";
     var tick = niceStep(A.max / 2);
     [-1, 1].forEach(function (side) {
@@ -756,12 +757,12 @@
   // ---- Bubble chart: diversity score against the share born abroad, 1990–2013 ------------------
 
   var BUB_YEARS = [1990, 2013];
-  var REGION_COLORS = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#b07aa1", "#edc948", "#76b7b2"];
+  var REGION_COLORS = [CATS.blue, CATS.copper, CATS.brass, CATS.plum, CATS.sky, CATS.stone, CATS.umber];
   var bubPts = []; // drawn bubbles, for hover and click
   function regionKeys() { return Object.keys(M.places).filter(function (k) { return M.places[k].type === "region"; }); }
   function regionColor(iso) {
     var c = M.byIso[iso], keys = regionKeys(), k = c && c.reg ? keys.indexOf("R:" + c.reg) : -1;
-    return k < 0 ? "#8a96ab" : REGION_COLORS[k % REGION_COLORS.length];
+    return k < 0 ? C.muted : REGION_COLORS[k % REGION_COLORS.length];
   }
   function bubLayout(g) {
     var L = 46, Rm = 18, T = 14, B = 34;
@@ -780,9 +781,9 @@
     var P = M.places[state.key], sel = {};
     if (state.key !== "W") P.members.forEach(function (m) { sel[m.iso] = 1; });
     // Axes and grid.
-    ctx.font = "11px system-ui, sans-serif";
-    ctx.strokeStyle = "rgba(140,160,200,.13)";
-    ctx.fillStyle = "#8a96ab";
+    ctx.font = "11px " + THEME.FONT;
+    ctx.strokeStyle = C.grid;
+    ctx.fillStyle = C.muted;
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     [0.1, 0.3, 1, 3, 10, 30, 100].forEach(function (v) {
@@ -805,8 +806,8 @@
     ctx.fillText("Diversity score", 0, 0);
     ctx.restore();
     // Big year in the background, like a slide.
-    ctx.font = "600 " + Math.round(Math.min(96, lay.H / 3)) + "px system-ui, sans-serif";
-    ctx.fillStyle = "rgba(229,233,240,.06)";
+    ctx.font = "600 " + Math.round(Math.min(96, lay.H / 3)) + "px " + THEME.FONT;
+    ctx.fillStyle = C.ghost;
     ctx.textAlign = "right";
     ctx.textBaseline = "bottom";
     ctx.fillText(y, lay.L + lay.W - 6, lay.T + lay.H - 4);
@@ -830,7 +831,7 @@
         if (tdv == null || tfv == null) continue;
         if (!on) { ctx.moveTo(bubX(lay, tfv), bubY(lay, tdv)); on = true; } else ctx.lineTo(bubX(lay, tfv), bubY(lay, tdv));
       }
-      ctx.strokeStyle = "rgba(229,233,240,.55)";
+      ctx.strokeStyle = C.marker;
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
@@ -842,18 +843,18 @@
       ctx.fillStyle = regionColor(b.iso);
       ctx.fill();
       ctx.globalAlpha = dim ? 0.2 : 1;
-      ctx.strokeStyle = sel[b.iso] && P.type === "country" ? "#fff" : "rgba(11,15,23,.8)";
+      ctx.strokeStyle = sel[b.iso] && P.type === "country" ? C.select : C.surface;
       ctx.lineWidth = sel[b.iso] && P.type === "country" ? 2 : 1;
       ctx.stroke();
       ctx.globalAlpha = 1;
     });
     // Label the biggest countries (and the selected ones) so the chart reads without hovering.
-    ctx.font = "11px system-ui, sans-serif";
+    ctx.font = "11px " + THEME.FONT;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     bubPts.forEach(function (b) {
       if (!(b.r > maxR * 0.42 && !any) && !(sel[b.iso] && (P.type === "country" || P.members.length <= 12))) return;
-      ctx.fillStyle = "#e5e9f0";
+      ctx.fillStyle = C.text;
       ctx.fillText(M.places["C:" + b.iso].name, b.x, b.y - b.r - 7);
     });
   }
@@ -922,9 +923,9 @@
     var x0 = xs[0], x1 = xs[xs.length - 1];
     var X = function (x) { return L + ((x - x0) / (x1 - x0 || 1)) * W; };
     var Y = function (v) { return T + H - (v / max) * H; };
-    ctx.font = "10px system-ui, sans-serif";
-    ctx.fillStyle = "#8a96ab";
-    ctx.strokeStyle = "rgba(140,160,200,.12)";
+    ctx.font = "10px " + THEME.FONT;
+    ctx.fillStyle = C.muted;
+    ctx.strokeStyle = C.grid;
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     for (var t = 0; t * stepV <= max + 1e-9; t++) {
@@ -949,7 +950,7 @@
     if (opts.marker != null && opts.marker >= x0 && opts.marker <= x1) {
       var xm = Math.round(X(opts.marker)) + 0.5;
       ctx.beginPath(); ctx.moveTo(xm, T); ctx.lineTo(xm, T + H);
-      ctx.strokeStyle = "rgba(229,233,240,.35)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = C.marker; ctx.lineWidth = 1; ctx.stroke();
     }
   }
 
@@ -990,9 +991,9 @@
     var X = function (y) { return L + ((y - M.FIRST) / (M.LAST - M.FIRST)) * W; };
     var Y = function (v) { return T + H - (v / max) * H; };
     // Grid and labels
-    ctx.font = "10.5px system-ui, sans-serif";
-    ctx.fillStyle = "#8a96ab";
-    ctx.strokeStyle = "rgba(140,160,200,.12)";
+    ctx.font = "10.5px " + THEME.FONT;
+    ctx.fillStyle = C.muted;
+    ctx.strokeStyle = C.grid;
     ctx.lineWidth = 1;
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
@@ -1015,7 +1016,7 @@
       }
       for (var b = s.lo95.length - 1; b >= 0; b--) if (s.lo95[b] != null) ctx.lineTo(X(s.bandStart + b), Y(s.lo95[b]));
       ctx.closePath();
-      ctx.fillStyle = "rgba(159,179,209,.18)";
+      ctx.fillStyle = C.band;
       ctx.fill();
     }
     // Lines
@@ -1031,15 +1032,15 @@
       ctx.stroke();
       ctx.setLineDash([]);
     }
-    line(s.un, M.FIRST, "#9fb3d1", 1.8);
-    if (s.scen) line(s.scen, M.BASE, "#f5a524", 2.2);
+    line(s.un, M.FIRST, C.un, 1.8);
+    if (s.scen) line(s.scen, M.BASE, C.scen, 2.2);
     // Year marker
     var xm = Math.round(X(year)) + 0.5;
     ctx.beginPath(); ctx.moveTo(xm, T); ctx.lineTo(xm, T + H);
-    ctx.strokeStyle = "rgba(229,233,240,.35)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = C.marker; ctx.lineWidth = 1; ctx.stroke();
     var cur = s.scen && year >= M.BASE ? s.scen : s.un;
     ctx.beginPath(); ctx.arc(xm, Y(cur[year - M.FIRST]), 3.5, 0, Math.PI * 2);
-    ctx.fillStyle = s.scen && year >= M.BASE ? "#f5a524" : "#e5e9f0"; ctx.fill();
+    ctx.fillStyle = s.scen && year >= M.BASE ? C.scen : C.text; ctx.fill();
   }
   function shortPop(k) {
     if (k === 0) return "0";
@@ -1052,8 +1053,8 @@
   function renderPyramid(P, year) {
     var g = setupCanvas($("pyr")), ctx = g.ctx;
     if (P.type !== "country" && !ready && year >= M.BASE) {
-      ctx.fillStyle = "#8a96ab";
-      ctx.font = "12px system-ui, sans-serif";
+      ctx.fillStyle = C.muted;
+      ctx.font = "12px " + THEME.FONT;
       ctx.textAlign = "center";
       ctx.fillText("Calculating…", g.w / 2, g.h / 2);
       $("pyrTitle").textContent = "People by age";
@@ -1071,19 +1072,19 @@
     for (var r = 0; r < rows; r++) {
       var yTop = g.h - 2 - (r + 1) * rh;
       var m = main[r], f = main[21 + r];
-      ctx.fillStyle = "#5b9bd5";
+      ctx.fillStyle = C.men;
       ctx.fillRect(mid - gap - Wd(m), yTop + 0.5, Wd(m), rh - 1);
-      ctx.fillStyle = "#e07b91";
+      ctx.fillStyle = C.women;
       ctx.fillRect(mid + gap, yTop + 0.5, Wd(f), rh - 1);
       if (pyr.scen) {
-        ctx.strokeStyle = "rgba(229,233,240,.75)";
+        ctx.strokeStyle = C.outline;
         ctx.lineWidth = 1;
         ctx.strokeRect(mid - gap - Wd(pyr.un[r]) + 0.5, yTop + 0.5, Wd(pyr.un[r]), rh - 1);
         ctx.strokeRect(mid + gap + 0.5, yTop + 0.5, Wd(pyr.un[21 + r]), rh - 1);
       }
       if (r % 4 === 0) {
-        ctx.fillStyle = "#8a96ab";
-        ctx.font = "10px system-ui, sans-serif";
+        ctx.fillStyle = C.muted;
+        ctx.font = "10px " + THEME.FONT;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(r === 20 ? "100+" : r * 5, mid, yTop + rh / 2);
@@ -1390,6 +1391,9 @@
     });
     $("loading").hidden = true;
     setYear(state.year);
+    // Repaint when the site switches between light and dark, and once the fonts are in.
+    THEME.onChange(scheduleRedraw);
+    if (document.fonts) document.fonts.ready.then(scheduleRedraw);
     // Compute the UN path for every country in the background (for regional
     // pyramids and the workers-per-retiree map), then refresh.
     setTimeout(function () {

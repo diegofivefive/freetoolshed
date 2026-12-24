@@ -10,9 +10,9 @@
 var MAP = (function () {
   // Discrete color classes: easier to read than a smooth scale. Diverging
   // measures use blue for "more" (growing, gaining people, above replacement)
-  // and orange for "less" (shrinking, losing people); colorblind-safe.
-  var DIVERGE = ["#b35806", "#e08214", "#fdb863", "#f2e6d0", "#b2d4e8", "#6baed6", "#2b7bba", "#08519c"];
-  var SEQ = ["#f7fbff", "#d2e3f3", "#a6cbe3", "#6aaed6", "#3787c0", "#1764ab", "#0a4a90", "#08306b"];
+  // and brown for "less" (shrinking, losing people); colorblind-safe.
+  var DIVERGE = ["#8a3f1d", "#c26a35", "#e5a870", "#efe4d2", "#b9d4e4", "#79aecd", "#3c80ad", "#1f5681"];
+  var SEQ = ["#f3f4f3", "#d3e1ea", "#a9c9dc", "#79aecd", "#4f90b9", "#31719e", "#235880", "#1b4467"];
   var SCALES = {
     growth: { label: "Population change per year", unit: "%", breaks: [-1, -0.5, -0.1, 0.1, 0.5, 1, 2], colors: DIVERGE,
       fmt: function (v) { return (v > 0 ? "+" : "") + v.toFixed(1) + "%"; } },
@@ -27,7 +27,7 @@ var MAP = (function () {
     workers: { label: "Working-age people (15–64) per person 65+", unit: "", breaks: [1.5, 2, 3, 4, 6, 8, 10], colors: SEQ.slice().reverse(),
       fmt: function (v) { return v.toFixed(1); } },
   };
-  var NO_DATA = "#2a3142";
+  var C = THEME.c;
   // Places too small for the 1:110m borders, drawn as dots: [longitude, latitude].
   var DOTS = {
     ABW: [-69.97, 12.52], AIA: [-63.05, 18.22], AND: [1.52, 42.51], ASM: [-170.7, -14.3], ATG: [-61.8, 17.08],
@@ -51,7 +51,7 @@ var MAP = (function () {
   var features = WPS_MAP.features.filter(function (f) { return f.properties.name !== "Antarctica"; });
   var sphere = { type: "Sphere" };
   var graticule = null;
-  var colorOf = function () { return NO_DATA; };
+  var colorOf = function () { return C.nodata; };
   var selectedIsos = {}, hoverIso = null, onHover = null, onClick = null, onScroll = null;
   var extra = null; // optional layer drawn on top (e.g. legend handled in HTML)
 
@@ -126,11 +126,11 @@ var MAP = (function () {
     // Ocean / sphere
     ctx.beginPath();
     path(sphere);
-    ctx.fillStyle = view === "globe" ? "#0d1830" : "#0e1626";
+    ctx.fillStyle = C.ocean;
     ctx.fill();
     ctx.beginPath();
     path(graticule);
-    ctx.strokeStyle = "rgba(140,160,200,0.08)";
+    ctx.strokeStyle = C.grid;
     ctx.lineWidth = 0.6;
     ctx.stroke();
     // Countries
@@ -142,7 +142,7 @@ var MAP = (function () {
     });
     ctx.beginPath();
     features.forEach(function (f) { path(f); });
-    ctx.strokeStyle = "rgba(11,15,23,0.85)";
+    ctx.strokeStyle = C.edge;
     ctx.lineWidth = 0.5;
     ctx.stroke();
     // Selection (one country, or every country in a region)
@@ -150,20 +150,20 @@ var MAP = (function () {
     if (sel.length) {
       ctx.beginPath();
       sel.forEach(function (f) { path(f); });
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = C.select;
       ctx.lineWidth = sel.length > 1 ? 1 : 1.8;
       ctx.stroke();
     }
     if (hoverIso) {
       ctx.beginPath();
       features.forEach(function (f) { if (f.properties.iso === hoverIso) path(f); });
-      ctx.strokeStyle = "#ffd36b";
+      ctx.strokeStyle = C.hover;
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
     ctx.beginPath();
     path(sphere);
-    ctx.strokeStyle = "rgba(140,160,200,0.35)";
+    ctx.strokeStyle = C.coast;
     ctx.lineWidth = 1;
     ctx.stroke();
     drawDots();
@@ -186,7 +186,7 @@ var MAP = (function () {
       ctx.arc(p[0], p[1], on ? r + 1.5 : r, 0, Math.PI * 2);
       ctx.fillStyle = colorOf(iso);
       ctx.fill();
-      ctx.strokeStyle = iso === hoverIso ? "#ffd36b" : selectedIsos[iso] ? "#ffffff" : "rgba(11,15,23,0.9)";
+      ctx.strokeStyle = iso === hoverIso ? C.hover : selectedIsos[iso] ? C.select : C.edge;
       ctx.lineWidth = on ? 1.6 : 0.8;
       ctx.stroke();
     });
@@ -343,7 +343,7 @@ var MAP = (function () {
   }
   function colorFor(measure, v) {
     var sc = SCALES[measure];
-    if (v == null || !isFinite(v)) return NO_DATA;
+    if (v == null || !isFinite(v)) return C.nodata;
     var k = 0;
     while (k < sc.breaks.length && v >= sc.breaks[k]) k++;
     return sc.colors[k];
@@ -360,7 +360,7 @@ var MAP = (function () {
   }
 
   return {
-    SCALES: SCALES, NO_DATA: NO_DATA,
+    SCALES: SCALES, 
     init: init, draw: draw, setView: setView, setColors: setColors, setSelected: setSelected,
     colorFor: colorFor, focus: focus, resize: resize,
     DOTS: DOTS,

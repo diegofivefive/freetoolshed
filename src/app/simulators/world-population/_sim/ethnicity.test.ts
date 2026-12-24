@@ -10,7 +10,7 @@ const SIM = path.resolve(process.cwd(), "src/app/simulators/world-population/_si
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function load(): { X: any; E: any; D: any } {
   const ctx = vm.createContext({});
-  for (const f of ["data-population.js", "data-ethnicity.js", "ethnicity.js"]) {
+  for (const f of ["data-population.js", "data-ethnicity.js", "theme.js", "ethnicity.js"]) {
     vm.runInContext(readFileSync(path.join(SIM, "src", f), "utf8"), ctx, { filename: f });
   }
   return vm.runInContext("({ X: WPS_ETHNICITY, E: ETHNICITY, D: WPS_DATA })", ctx);
