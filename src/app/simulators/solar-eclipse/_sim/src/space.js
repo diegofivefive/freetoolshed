@@ -6,11 +6,16 @@ var SPACE = (function () {
 
   var FS = `#version 300 es
 precision highp float; in vec2 v; out vec4 o;
-uniform vec3 uC,uR,uU,uF,uX,uY,uZ; uniform vec2 uTan,uAxis; uniform vec4 uL; uniform sampler2D uT; uniform float uPx,uGrid,uSeed,uBoost;
+uniform vec3 uC,uR,uU,uF,uX,uY,uZ; uniform vec2 uTan,uAxis; uniform vec4 uL; uniform sampler2D uT; uniform float uPx,uGrid,uSeed,uFix;
 const float PI=3.14159265;
 float h2(vec3 p){ p=fract(p*.1031); p+=dot(p,p.yzx+33.33); return fract((p.x+p.y)*p.z); }
 float n3(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f);
   return mix(mix(mix(h2(i),h2(i+vec3(1,0,0)),f.x),mix(h2(i+vec3(0,1,0)),h2(i+vec3(1,1,0)),f.x),f.y),mix(mix(h2(i+vec3(0,0,1)),h2(i+vec3(1,0,1)),f.x),mix(h2(i+vec3(0,1,1)),h2(i+vec3(1)),f.x),f.y),f.z); }
+// Point stars a pixel or two wide at any zoom. e: direction, pa: angle of one pixel, s: cells per radian.
+float stars(vec3 e,float pa,float s){ vec3 g=floor(e*s); if(h2(g+3.)<.86) return 0.;
+  vec3 w=normalize((g+.5+.5*(vec3(h2(g+11.),h2(g+23.),h2(g+37.))-.5))/s), f=fract(w*s);
+  if(floor(w*s)!=g||min(min(f.x,f.y),f.z)<.1||max(max(f.x,f.y),f.z)>.9) return 0.;
+  float q=length(e-w)/pa, b=h2(g+51.); return (.12+.75*b*b*b)*exp(-q*q/1.1); }
 float fbm(vec3 p){ float s=0.,a=.5; for(int i=0;i<6;i++){ s+=a*n3(p); p=p*2.07+3.1; a*=.5; } return s; }
 float uncovered(float s,float k){ if(s>=1.+k) return 1.; if(s<=abs(k-1.)) return k>=1.?0.:1.-k*k;
   float a=acos(clamp((s*s+1.-k*k)/(2.*s),-1.,1.)),b=acos(clamp((s*s+k*k-1.)/(2.*s*k),-1.,1.));
@@ -18,7 +23,7 @@ float uncovered(float s,float k){ if(s>=1.+k) return 1.; if(s<=abs(k-1.)) return
 void main(){
   vec3 d=normalize(uF+v.x*uTan.x*uR+v.y*uTan.y*uU), c=vec3(0.);
   float b=dot(uC,d), q=dot(uC,uC)-b*b, r=sqrt(max(q,0.)), h=1.-q;
-  if(b<0.){ float e=smoothstep(1.035,1.,r)*step(1.,r); vec3 m=normalize(uC-b*d); float s=smoothstep(-.12,.35,dot(m,uZ)); c+=vec3(.25,.42,.72)*pow(e,3.)*.55*s; }
+  if(b<0.){ float e=smoothstep(1.035,1.,max(r,1.)); vec3 m=normalize(uC-b*d); float s=smoothstep(-.12,.35,dot(m,uZ)); c+=vec3(.25,.42,.72)*pow(e,3.)*.55*s; }
   if(b<0.&&h>0.){
     vec3 n=normalize(uC+d*(-b-sqrt(h)));
     float lat=asin(clamp(n.z,-1.,1.)), lon=atan(n.y,n.x);
@@ -39,7 +44,7 @@ void main(){
     vec3 lit=a*day*un*2.1+a*vec3(.10,.15,.26)*.10+vec3(.12,.20,.36)*pow(1.-view,3.)*day*(.25+.75*un);
     c=mix(c,lit,smoothstep(0.,uPx*2.,1.-r));
     c=mix(c,vec3(.72,.42,.10),t.g*(.55+.2*day)*uGrid); c=mix(c,vec3(.85,.50,.12),t.b*.45*uGrid);
-  } else if(b<0.||true){ vec3 g=floor(d*260.); float s=h2(g); c+=step(.9985,s)*vec3(.5)*fract(s*7919.)*step(1.04,b<0.?r:9.); }
+  } else if(b>0.||r>1.04) c+=vec3(stars(uFix>.5?normalize(vec3(v*uTan,1.)):d,uPx/length(uC),12./uTan.y));
   c=1.-exp(-c*1.9); c=pow(c,vec3(1./2.2)); o=vec4(c+(h2(vec3(gl_FragCoord.xy,1.))-.5)/255.,1.);
 }`;
   var VS = "#version 300 es\nin vec2 a; out vec2 v; void main(){ v=a; gl_Position=vec4(a,0.,1.); }";
@@ -102,7 +107,7 @@ void main(){
     gl.viewport(0, 0, w, h); gl.useProgram(prog);
     gl.uniform3f(u.uC, n[0] * dist, n[1] * dist, n[2] * dist); gl.uniform3fv(u.uR, R); gl.uniform3fv(u.uU, U); gl.uniform3f(u.uF, -n[0], -n[1], -n[2]);
     gl.uniform3fv(u.uX, F.x); gl.uniform3fv(u.uY, F.y); gl.uniform3fv(u.uZ, F.z); gl.uniform2f(u.uAxis, F.ax, F.ay); gl.uniform4f(u.uL, F.l1, F.l2, e.f1, e.f2);
-    gl.uniform2f(u.uTan, view.tx, ty); gl.uniform1f(u.uPx, 2 * ty / h * dist); gl.uniform1f(u.uGrid, path ? 1 : 0); gl.uniform1f(u.uSeed, e.look.seed % 50);
+    gl.uniform2f(u.uTan, view.tx, ty); gl.uniform1f(u.uPx, 2 * ty / h * dist); gl.uniform1f(u.uGrid, path ? 1 : 0); gl.uniform1f(u.uFix, mode === "moon" ? 1 : 0); gl.uniform1f(u.uSeed, e.look.seed % 50);
     gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.uT, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   // Screen position (-1..1) of a place, or null when it's behind Earth.
