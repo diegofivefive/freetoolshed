@@ -41,6 +41,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     content:
       "Plan gives local times and the Sun's height for a place, and compares two places side by side.",
     steps: [
+      "Zoom the globe with the scroll wheel, a pinch, or + and -. Drag to turn it.",
       "Select any point on the globe, or type a latitude and longitude. Check the time zone, because it's estimated for a custom spot.",
       "The shot list uses your camera settings. Print it or copy it as text.",
     ],

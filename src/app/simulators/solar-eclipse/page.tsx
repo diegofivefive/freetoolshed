@@ -14,7 +14,7 @@ const simConfig = {
 export const metadata = generateSimulatorMetadata(simConfig);
 
 const CARDS = [
-  { title: "Watch it from anywhere", text: "Six eclipses with the changing sky, the Moon's shadow and the corona, and each stage explained." },
+  { title: "Watch it from anywhere", text: "Seven eclipses with the changing sky, the Moon's shadow and the corona, and each stage explained." },
   { title: "Preview your photo", text: "Choose a lens, exposure and filter, and see the frame you would get, including blur and burned-out highlights." },
   { title: "Start from a setup", text: "Six setups from a phone to a telescope, each with gear, settings, an example result and its weak point." },
   { title: "Plan and explore", text: "Local times, a printable shot list, the shadow seen from space, and seven experiments to try." },

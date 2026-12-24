@@ -1,4 +1,4 @@
-// The six eclipses and the places offered for each. Besselian elements: Eclipse Predictions by
+// The seven eclipses and the places offered for each. Besselian elements: Eclipse Predictions by
 // Fred Espenak, www.EclipseWise.com. Times t are hours of Terrestrial Time from t0.
 "use strict";
 var ECLIPSES = (function () {
@@ -89,6 +89,23 @@ var ECLIPSES = (function () {
         ["Tennant Creek, Australia", -19.6484, 134.19, "Australia/Darwin"], ["Dubbo, Australia", -32.2569, 148.6011, "Australia/Sydney"],
         ["Dunedin, New Zealand", -45.8788, 170.5028, "Pacific/Auckland"], ["Melbourne (partial)", -37.8136, 144.9631, "Australia/Melbourne"],
         ["Perth (partial)", -31.9523, 115.8613, "Australia/Perth"]
+      ]
+    },
+    {
+      id: "2029", name: "January 14, 2029", kind: "partial", date: [2029, 0, 14], t0: 17, dT: 73.4,
+      x: [-0.40744, 0.50815, -0.00004, -0.00001], y: [0.98105, 0.14553, 0.00009, 0], d: [-21.163, 0.0072],
+      l1: [0.56268, 0.00012, -0.00001], l2: [0.01644, 0.00012, -0.00001], mu: [72.6929, 14.9976], f1: 0.0047541, f2: 0.0047304,
+      page: "https://eclipsewise.com/solar/SEprime/2001-2100/SE2029Jan14Pprime.html",
+      where: "North America and Central America", look: { seed: 29, activity: 0.5, tilt: 8 },
+      view: [47, -97, 1.6],
+      check: { lat: 63.7, lon: -114.2, where: "northern Canada", gamma: 1.0553, ut: "17:12:34.1", mag: 0.8714 },
+      places: [
+        ["Seattle, Washington", 47.6062, -122.3321, "America/Los_Angeles"], ["San Francisco, California", 37.7749, -122.4194, "America/Los_Angeles"],
+        ["Los Angeles, California", 34.0522, -118.2437, "America/Los_Angeles"], ["Denver, Colorado", 39.7392, -104.9903, "America/Denver"],
+        ["Chicago, Illinois", 41.8781, -87.6298, "America/Chicago"], ["Dallas, Texas", 32.7767, -96.797, "America/Chicago"],
+        ["New York, New York", 40.7128, -74.006, "America/New_York"], ["Calgary, Canada", 51.0447, -114.0719, "America/Edmonton"],
+        ["Yellowknife, Canada", 62.454, -114.3718, "America/Edmonton"], ["Winnipeg, Canada", 49.8951, -97.1384, "America/Winnipeg"],
+        ["Toronto, Canada", 43.6532, -79.3832, "America/Toronto"], ["Mexico City, Mexico", 19.4326, -99.1332, "America/Mexico_City"]
       ]
     }
   ];

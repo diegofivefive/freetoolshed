@@ -7,14 +7,14 @@ in the repo's CLAUDE.md for how simulators are organized and built.
 | --- | --- |
 | `src/index.html` | Page shell; links the styles and scripts below |
 | `src/styles.css`, `src/fonts.css` | Look; Besley and Geist (both OFL) embedded so nothing loads from the network |
-| `src/eclipses.js` | The six eclipses: Besselian elements, places, published check values (`ECLIPSES`) |
+| `src/eclipses.js` | The seven eclipses: Besselian elements, places, published check values (`ECLIPSES`) |
 | `src/engine.js` | Contact times, coverage, path, planets; no DOM code (`ENGINE`) |
 | `src/photo.js` | Exposure, framing and drift math (`PHOTO`) |
 | `src/content.js` | All the words: stages (Plain and Technical), setups, sources, place notes (`CONTENT`) |
 | `src/data.js` | Bright stars and coastlines (`DATA`) |
 | `src/gl.js` | WebGL2 sky, Sun, Moon, corona and camera exposure (`GL`) |
 | `src/sky.js` | Turns a place and time into a scene for `GL` (`SKY`) |
-| `src/globe.js` | Map globe with the path (`GLOBE`) |
+| `src/globe.js` | Map globe with the path or coverage lines, and wheel and pinch zoom (`GLOBE`) |
 | `src/space.js` | Earth from space with the shadow, and the side view of the cone (`SPACE`) |
 | `src/lab.js` | The seven experiments: words and demos (`LAB`) |
 | `src/app.js` | Time, timeline, panels and the five views |
@@ -31,6 +31,10 @@ Rules that are easy to break:
   diamond ring appears, eclipse glasses only after the last bead has gone.
   Neither ever comes off for a partial or annular eclipse.
 - The corona, prominences and beads are illustrative and must be labelled so.
+
+- The wheel zooms the globe only after the mouse has moved over it, and goes back to
+  the page at the zoom limit. One finger scrolls the page, two fingers zoom.
+- A partial eclipse (`kind: "partial"`) has no path: `ENGINE.path` returns an empty list.
 
 Open `src/index.html` directly in a browser while editing, then run
 `pnpm build:sims` to update `public/embeds/solar-eclipse.html`.

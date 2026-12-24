@@ -111,6 +111,7 @@ var ENGINE = (function () {
   function path(e) {
     var out = [], n = 90, a = null, b = null;
     for (var t = -3; t <= 3; t += 1 / 120) if (axis(e, t)) { if (a === null) a = t; b = t; }
+    if (a === null) return out; // partial everywhere: the axis misses Earth
     for (var i = 0; i <= n; i++) {
       var tt = a + (b - a) * i / n, c = axis(e, tt), c2 = axis(e, Math.min(b, tt + 0.004)), c1 = axis(e, Math.max(a, tt - 0.004));
       if (!c || !c1 || !c2) continue;
@@ -127,6 +128,16 @@ var ENGINE = (function () {
       out.push({ t: tt, c: c, l: edge(-1), r: edge(1) });
     }
     return out;
+  }
+
+  // Greatest share of the Sun covered at a place, for mapping. Below 0 outside the penumbra, NaN
+  // when the Sun is down at that moment.
+  function cover(e, lat, lon) {
+    var dist = function (t) { return at(e, t, lat, lon).m; }, best = 0, bv = 9;
+    for (var t = -2.5; t <= 2.5; t += 0.5) { var v = dist(t); if (v < bv) { bv = v; best = t; } }
+    [best - 0.25, best + 0.25].forEach(function (x) { var y = dist(x); if (y < bv) { bv = y; best = x; } });
+    var a = dist(best - 0.25), b = dist(best + 0.25), s = at(e, best + 0.125 * (a - b) / (a - 2 * bv + b), lat, lon);
+    return s.alt < -0.6 ? NaN : s.m >= s.L1 ? (s.L1 - s.m) / (s.L1 + s.L2) : 1 - uncovered(s.sep, s.k);
   }
 
   // ---- Planets (Schlyter's low-precision elements, good to a few arcminutes) -------------------------
@@ -158,5 +169,5 @@ var ENGINE = (function () {
     return { alt: Math.asin(Math.sin(p) * Math.sin(d) + Math.cos(p) * Math.cos(d) * Math.cos(H)) / D, az: rev(Math.atan2(-Math.cos(d) * Math.sin(H), Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.cos(H) * Math.sin(p)) / D) };
   }
 
-  return { CLOCK_DT: CLOCK_DT, at: at, local: local, uncovered: uncovered, axis: axis, path: path, planets: planets, altAz: altAz, msOf: msOf, tOf: tOf, wrap: wrap, rev: rev, clamp: clamp, minimize: minimize };
+  return { CLOCK_DT: CLOCK_DT, at: at, local: local, uncovered: uncovered, axis: axis, path: path, cover: cover, planets: planets, altAz: altAz, msOf: msOf, tOf: tOf, wrap: wrap, rev: rev, clamp: clamp, minimize: minimize };
 })();

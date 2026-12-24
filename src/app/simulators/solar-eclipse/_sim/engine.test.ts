@@ -29,9 +29,14 @@ describe("against Espenak's published values at greatest eclipse", () => {
       // The published values use the forecast delta T, so the check does too.
       const l = ENGINE.local(e, e.check.lat, e.check.lon, e.dT);
       expect(l.kind).toBe(e.kind);
-      expect(Math.abs(l.dur - e.check.dur)).toBeLessThan(1);
+      if (e.kind === "partial") expect(Math.abs(l.mag - e.check.mag)).toBeLessThan(0.001);
+      else expect(Math.abs(l.dur - e.check.dur)).toBeLessThan(1);
       const [h, m, s] = e.check.ut.split(":").map(Number);
-      const ut = (e.t0 + l.max) * 3600 - e.dT;
+      // With no central path, greatest eclipse is when the axis passes closest to Earth's center.
+      const off = (t: number) => { const f = SPACE.frame(e, t); return Math.hypot(f.ax, f.ay); };
+      const tm = e.kind === "partial" ? ENGINE.minimize(off, -1, 1) : l.max;
+      if (e.kind === "partial") expect(off(tm)).toBeCloseTo(e.check.gamma, 3);
+      const ut = (e.t0 + tm) * 3600 - e.dT;
       expect(Math.abs(ut - (h * 3600 + m * 60 + s))).toBeLessThan(3);
     });
   }
@@ -59,6 +64,27 @@ describe("places", () => {
     const l = at("2026", "Madrid");
     expect(l.kind).toBe("partial");
     expect(l.obsc).toBeLessThan(1);
+  });
+});
+
+describe("partial eclipse of 2029", () => {
+  const e = ECLIPSES.byId("2029");
+
+  it("has no central path", () => {
+    expect(ENGINE.path(e)).toHaveLength(0);
+  });
+
+  it("matches published city values", () => {
+    // Share covered, from the Wikipedia table for this eclipse.
+    for (const [name, pct] of [["Seattle", 71.1], ["New York", 40.79], ["Mexico City", 25.9]] as const) {
+      expect(Math.abs(at("2029", name).obsc * 100 - pct), name).toBeLessThan(0.5);
+    }
+  });
+
+  it("maps coverage the same way as the full calculation", () => {
+    for (const p of e.places) {
+      expect(Math.abs(ENGINE.cover(e, p[1], p[2]) - ENGINE.local(e, p[1], p[2]).obsc), p[0]).toBeLessThan(0.005);
+    }
   });
 });
 

@@ -24,6 +24,10 @@ export const ECLIPSE_FAQS: { q: string; a: string }[] = [
     a: "Yes, but the Sun will be a small dot. Phones are best at the scene around you: the dark sky, the glowing horizon and the people. Start a video about two minutes before totality, prop the phone up and leave it running.",
   },
   {
+    q: "Is a partial eclipse worth photographing?",
+    a: "Yes, especially when the Sun is low. You can place the crescent beside a landmark, build a sequence, or photograph the crescent Suns that leaves throw on the ground. The solar filter stays on for every photo of the Sun. On January 14, 2029, Seattle sees the Sun 71% covered less than an hour after sunrise.",
+  },
+  {
     q: "How accurate are the times?",
     a: "The positions come from Fred Espenak's published eclipse elements. Our calculated length of totality agrees with their figures to within a second at the point of greatest eclipse. Allow several seconds of error on the clock times at your spot, because mountains and valleys on the Moon's edge shift the start and end.",
   },
@@ -56,6 +60,7 @@ const ECLIPSES: { date: string; text: string }[] = [
   { date: "August 2, 2027", text: "Total. Southern Spain, North Africa, Egypt, Saudi Arabia, Yemen and Somalia, with more than 6 minutes of totality in Egypt." },
   { date: "January 26, 2028", text: "Annular. Ecuador, Peru, Brazil, French Guiana, Portugal and Spain." },
   { date: "July 22, 2028", text: "Total. Australia, including Sydney, and New Zealand's South Island." },
+  { date: "January 14, 2029", text: "Partial. North and Central America, from 26% covered in Mexico City to 82% in northern Canada. The Sun is low on the West Coast." },
 ];
 
 export const ECLIPSE_SOURCES: { label: string; url: string }[] = [
@@ -115,7 +120,7 @@ export function SeoContent() {
       <section>
         <h2 className="text-xl font-semibold">Features</h2>
         <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
-          <li>Six eclipses, from 2017 to 2028, from any place on Earth</li>
+          <li>Seven eclipses, from 2017 to 2029, from any place on Earth</li>
           <li>Changing daylight, the Moon&apos;s shadow, planets and stars</li>
           <li>Every stage explained in Plain or Technical words</li>
           <li>Photo preview from sensor, lens, aperture, ISO, shutter and filter</li>
@@ -124,6 +129,8 @@ export function SeoContent() {
           <li>Merged bracket preview</li>
           <li>Shutter speed table for every stage</li>
           <li>Sun size, field of view and sequence composite calculators</li>
+          <li>Landmark calculator: where to stand to put the Sun beside a building</li>
+          <li>Coverage map for a partial eclipse, with wheel and pinch zoom</li>
           <li>Local contact times with the Sun&apos;s height and direction</li>
           <li>Two places compared side by side</li>
           <li>Shot list to print or copy</li>

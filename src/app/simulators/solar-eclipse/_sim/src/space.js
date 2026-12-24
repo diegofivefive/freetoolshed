@@ -49,7 +49,8 @@ void main(){
     build(); ok = true;
     cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; });
     cv.addEventListener("webglcontextrestored", function () { build(); lost = false; onMove(); });
-    cv.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, lat: cam.lat, lon: cam.lon }; cv.setPointerCapture(e.pointerId); });
+    GLOBE.gestures(cv, function (f) { var was = cam.dist; cam.dist = ENGINE.clamp(1 + (cam.dist - 1) / f, 1.35, 7); onMove(); return cam.dist !== was; }, function () { drag = null; });
+    cv.addEventListener("pointerdown", function (e) { if (!e.isPrimary) return; drag = { x: e.clientX, y: e.clientY, lat: cam.lat, lon: cam.lon }; cv.setPointerCapture(e.pointerId); });
     cv.addEventListener("pointermove", function (e) { if (!drag) return; var k = 180 / Math.PI * (cam.dist - 1) * 2 * Math.tan(17 * D) / cv.clientHeight; turn(drag.lat + (e.clientY - drag.y) * k, drag.lon - (e.clientX - drag.x) * k / Math.max(0.3, Math.cos(drag.lat * D))); onMove(true); });
     ["pointerup", "pointercancel"].forEach(function (n) { cv.addEventListener(n, function () { drag = null; }); });
     cv.addEventListener("keydown", function (e) { var m = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [1, 0], ArrowDown: [-1, 0] }[e.key]; if (!m) return; e.preventDefault(); turn(cam.lat + m[0] * 5, cam.lon + m[1] * 5); onMove(true); });
@@ -83,6 +84,11 @@ void main(){
     var d = P(e.d) * D, l = (-P(e.mu) + 0.00417807 * ENGINE.CLOCK_DT) * D, cd = Math.cos(d), sd = Math.sin(d), cl = Math.cos(l), sl = Math.sin(l);
     return { z: [cd * cl, cd * sl, sd], x: [-sl, cl, 0], y: [-sd * cl, -sd * sl, cd], ax: P(e.x), ay: P(e.y), l1: P(e.l1), l2: P(e.l2), lat: d / D, lon: ENGINE.wrap(l / D) };
   }
+  // The spot on Earth nearest the shadow axis, for when the axis misses.
+  function nearest(e, t) {
+    var F = frame(e, t), m = Math.max(1, Math.hypot(F.ax, F.ay)), a = F.ax / m, b = F.ay / m, c = Math.sqrt(Math.max(0, 1 - a * a - b * b)), p = [0, 1, 2].map(function (i) { return a * F.x[i] + b * F.y[i] + c * F.z[i]; });
+    return { lat: Math.asin(ENGINE.clamp(p[2], -1, 1)) / D, lon: Math.atan2(p[1], p[0]) / D };
+  }
   function dirOf(lat, lon) { return [Math.cos(lat * D) * Math.cos(lon * D), Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D)]; }
   var view = null;
   // mode: "above" (free camera) or "moon" (from the Moon, looking back)
@@ -108,7 +114,7 @@ void main(){
   // ---- Shadow cone ----------------------------------------------------------------------------------
   // Real Earth to Moon distance (center to center) at time t, from the Moon's apparent size.
   function moonDistance(e, t) {
-    var a = ENGINE.axis(e, t); if (!a) return null; var q = ENGINE.at(e, t, a.lat, a.lon);
+    var a = ENGINE.axis(e, t) || e.check, q = ENGINE.at(e, t, a.lat, a.lon);
     return RM / Math.sin(q.k * SKY.sunRadius(ENGINE.msOf(e, t)) * D) + RE * Math.max(0, q.zeta);
   }
   // Shadow where the axis comes straight down: d is Earth to Moon, s is Earth to Sun, center to center, in km.
@@ -146,5 +152,5 @@ void main(){
     g.textAlign = "center"; g.fillStyle = "#f0ebe3"; g.fillText(c.total ? "Total" : "Ring of fire", sx, by + ey + 9); if (!m) { g.fillStyle = "#b3aaa0"; g.fillText("Seen from the center", sx, by - ey - 24); }
     void now; return c;
   }
-  return { init: init, draw: draw, project: project, frame: frame, cam: cam, turn: turn, cone: cone, moonDistance: moonDistance, side: side, ready: function () { return ok && !lost; }, RE: RE };
+  return { nearest: nearest, init: init, draw: draw, project: project, frame: frame, cam: cam, turn: turn, cone: cone, moonDistance: moonDistance, side: side, ready: function () { return ok && !lost; }, RE: RE };
 })();
