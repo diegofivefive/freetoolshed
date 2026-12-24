@@ -36,6 +36,17 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     ],
   },
   {
+    title: "Start From Your Own Town",
+    content:
+      "The route is a closed loop, so you can start in any of its 46 overnight towns and finish back there. The roads stay the same; the days are renumbered from your start.",
+    steps: [
+      "Pick a town under Start and finish in, or pick a big city to get the overnight town closest to it.",
+      "Add a leaving date, if you have one, to see the date of each riding day.",
+      "Get the GPS files takes you to the downloads, which are renumbered to match.",
+      "The map doesn't plan the ride from your home to the starting town, and you can't start partway through a day.",
+    ],
+  },
+  {
     title: "Taking It With You",
     content:
       "The GPX files below the map carry the same route: an exact track for each day, a lighter version for phone apps, and trips built for the Garmin zūmo XT.",

@@ -92,7 +92,10 @@ const miles = (t) => {
   return m;
 };
 
-L.days.forEach((d, i) => { d.path = line(tracks[i]); });
+L.days.forEach((d, i) => {
+  d.path = line(tracks[i]);
+  d.at = tracks[i][0].map((v) => +v.toFixed(3)); // [longitude, latitude] of the town it starts from
+});
 
 for (const a of L.anchors) {
   const e = ends[a.st];

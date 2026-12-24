@@ -18,6 +18,14 @@
     </ul>
   </header>
 
+  <section class="plan" aria-label="Your starting point">
+    <label>Start and finish in <select id="p-start"></select></label>
+    <label>Nearest to a big city <select id="p-city"></select></label>
+    <label>Leaving on <input type="date" id="p-date"></label>
+    <a class="files" id="p-files" target="_top" href="https://freetoolshed.com/adventures/usa-48-state-motorcycle-loop#downloads">Get the GPS files</a>
+    <p id="p-note" aria-live="polite"></p>
+  </section>
+
   <section class="mapcol" aria-label="Route map">
     <div class="chips" id="chips" role="toolbar" aria-label="Show part of the loop"></div>
     <div class="mapbox">
@@ -48,6 +56,7 @@
   </aside>
 </div>
 <script src="data.js"></script>
+<script src="places.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

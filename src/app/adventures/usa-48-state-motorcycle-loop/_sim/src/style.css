@@ -16,13 +16,23 @@ button { font: inherit; color: inherit; }
 button:focus-visible, li:focus-visible, #map:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
 
 .app { display: grid; height: 100%;
-  grid-template: "top top" auto "map side" minmax(0, 1fr) / minmax(0, 1fr) 380px; }
+  grid-template: "top top" auto "plan plan" auto "map side" minmax(0, 1fr) / minmax(0, 1fr) 380px; }
 
 .top { grid-area: top; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px;
   padding: 10px 16px; border-bottom: 1px solid var(--line); }
 .top h1 { margin: 0; font-size: 16px; font-weight: 600; }
 .figs { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
 .figs b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.plan { grid-area: plan; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 8px 16px;
+  border-bottom: 1px solid var(--line); font-size: 13px; }
+.plan label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.plan select, .plan input { height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--text); font: inherit; }
+.plan select:focus-visible, .plan input:focus-visible, .files:focus-visible { outline: 2px solid var(--sel); outline-offset: 1px; }
+.files { color: var(--text); font-weight: 600; text-underline-offset: 3px; }
+.plan p { flex-basis: 100%; margin: 0; font-size: 12.5px; color: var(--muted); }
+.plan p:empty { display: none; }
 
 .mapcol { grid-area: map; display: flex; flex-direction: column; min-height: 0; padding: 10px 16px 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
@@ -101,6 +111,7 @@ button:focus-visible, li:focus-visible, #map:focus-visible { outline: 2px solid 
 .day .n { font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
 .day .rt { font-weight: 500; }
 .day .sig { grid-column: 2 / 4; font-size: 12.5px; }
+.day .dt { grid-column: 2 / 4; font-size: 12px; color: var(--muted); }
 .day .rd { grid-column: 2 / 4; font-size: 12px; color: var(--muted); }
 .day .mi { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .day .mi small { display: block; color: var(--muted); font-size: 12px; }
@@ -111,7 +122,12 @@ button:focus-visible, li:focus-visible, #map:focus-visible { outline: 2px solid 
 .day:focus-visible { outline-offset: -2px; }
 
 @media (max-width: 760px) {
-  .app { height: auto; grid-template: "top" auto "map" auto "side" auto / minmax(0, 1fr); }
+  .app { height: auto; grid-template: "top" auto "plan" auto "map" auto "side" auto / minmax(0, 1fr); }
+  .plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 8px 10px; padding: 8px 10px 10px; }
+  .plan label { flex-direction: column; align-items: stretch; gap: 3px; }
+  .plan select, .plan input { width: 100%; height: 40px; font-size: 16px; }
+  .files { padding: 10px 0; }
+  .plan p { grid-column: 1 / -1; }
   .mapcol { padding: 8px 10px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -10px 8px; padding: 2px 10px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }

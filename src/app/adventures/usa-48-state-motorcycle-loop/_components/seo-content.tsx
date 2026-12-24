@@ -1,34 +1,11 @@
-import { Download } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { ROUTE_TOTALS, SIGNATURE_ROADS } from "./route-data";
+import { RouteDownloads } from "./route-downloads";
 
 // Road facts here were checked when the route was built (December 2026):
 // Big Sur's Highway 1 reopened at Regent's Slide on January 14, 2026 (Caltrans);
 // Beartooth Highway and Chief Joseph Scenic Byway were open May 22 to
 // October 12 in 2026 (NPS). Re-check both before relying on them.
-
-const DOWNLOAD_BASE = "/downloads/adventures/usa-48-state-motorcycle-loop";
-
-export const DOWNLOADS: { file: string; label: string; size: string; desc: string }[] = [
-  {
-    file: "48-state-moto-loop-daily-tracks.gpx",
-    label: "Daily tracks (GPX)",
-    size: "1.4 MB",
-    desc: "The exact calculated line, one track per day, plus waypoints for each signature road and overnight town. Best for OsmAnd, Kurviger, Gaia or any app that follows a track.",
-  },
-  {
-    file: "48-state-moto-loop-daily-routes.gpx",
-    label: "Daily routes, light (GPX)",
-    size: "52 KB",
-    desc: "About 25 points per day, for planners that recalculate between points, such as Kurviger set to curvy roads.",
-  },
-  {
-    file: "48-state-moto-loop-zumo-xt.zip",
-    label: "Garmin zūmo XT trips (ZIP)",
-    size: "340 KB",
-    desc: "Seven weekly GPX files inside a Garmin/GPX folder. Each day is one trip: only its start and end are via points, with 61–95 silent shaping points pinning every turn, and the exact line as a reference track.",
-  },
-];
 
 const SEASON: { when: string; what: string }[] = [
   {
@@ -66,27 +43,9 @@ export function SeoContent() {
     <div className="mt-12 space-y-10">
       <Separator />
 
-      <section id="downloads">
+      <section id="downloads" className="scroll-mt-20">
         <h2 className="text-xl font-semibold">Download the Route</h2>
-        <p className="mt-2 max-w-3xl text-muted-foreground">
-          Free to use for your own trip. All three files carry the same route.
-        </p>
-        <ul className="mt-4 grid max-w-5xl gap-3 md:grid-cols-3">
-          {DOWNLOADS.map((d) => (
-            <li key={d.file} className="flex flex-col rounded-lg border border-border bg-card p-4">
-              <p className="text-sm font-semibold">{d.label}</p>
-              <p className="mt-1 flex-1 text-sm text-muted-foreground">{d.desc}</p>
-              <a
-                href={`${DOWNLOAD_BASE}/${d.file}`}
-                download
-                className="mt-3 inline-flex items-center gap-1.5 self-start rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&_svg]:size-4"
-              >
-                <Download />
-                Download ({d.size})
-              </a>
-            </li>
-          ))}
-        </ul>
+        <RouteDownloads />
       </section>
 
       <section>
@@ -117,7 +76,8 @@ export function SeoContent() {
         <h2 className="text-xl font-semibold">When to Ride It</h2>
         <p className="mt-2 max-w-3xl text-muted-foreground">
           Planned for a start in early May. Shifting it a week either way still
-          works; these are the stretches where timing matters most.
+          works; these are the stretches where timing matters most. Day numbers here
+          are for the original start in El Dorado.
         </p>
         <ul className="mt-4 grid max-w-4xl gap-3 sm:grid-cols-2">
           {SEASON.map((s) => (
@@ -132,7 +92,8 @@ export function SeoContent() {
       <section>
         <h2 className="text-xl font-semibold">The 48 Signature Roads</h2>
         <p className="mt-2 max-w-3xl text-muted-foreground">
-          One road per state, in riding order.
+          One road per state, in riding order, with day numbers from the original
+          start in El Dorado.
         </p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">

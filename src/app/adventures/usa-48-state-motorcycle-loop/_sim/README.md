@@ -5,6 +5,10 @@ Standalone page built to `public/embeds/usa-48-state-motorcycle-loop.html` by
 
 - `src/index.html`, `src/style.css`, `src/app.js` — the map (drag, wheel and
   pinch zoom), the day list and the signature road list.
+- `src/places.js` — big cities for the "nearest" list, and rough winter closing dates
+  for the season note.
+- The chosen starting town is shared with the page's downloads through localStorage;
+  the page's side is `src/lib/usa-48-loop/`, which also renumbers the GPX files.
 - `src/data.js` — generated; the lower-48 outline and each day's route are
   pre-projected (d3-geo `geoAlbersUsa`, 1000×620 viewBox) so the page needs no
   map library. Day records carry towns, miles, moving hours, signature roads

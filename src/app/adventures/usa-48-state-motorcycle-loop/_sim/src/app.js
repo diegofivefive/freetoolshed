@@ -52,6 +52,38 @@
   L.anchors.forEach(function (a) { ROADS[a.st] = a; });
   L.states.forEach(function (s) { STATE[s.st] = s.name; });
   function anchorName(st) { return ROADS[st] ? ROADS[st].name : st; }
+
+  // ---- starting town. Days keep their published number (d.n) inside this file; num() gives
+  // the number shown, counted from the chosen start. The page shares the choice through
+  // localStorage: see src/lib/usa-48-loop/start-store.ts for its side.
+  var N = L.days.length, START_KEY = "usa-48-loop-start", DATE_KEY = "usa-48-loop-date";
+  function stored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* blocked: lasts for this visit */ } }
+  function validStart(v) { v = Number(v); return v >= 1 && v <= N && v % 1 === 0 ? v : 1; }
+  var start = validStart(stored(START_KEY));
+  var leaving = parseDate(stored(DATE_KEY));
+
+  function num(n) { return (n - start + N) % N + 1; }
+  function lastDay() { return (start + N - 2) % N + 1; }
+  function inOrder() { return L.days.slice(start - 1).concat(L.days.slice(0, start - 1)); }
+  function restAfter(d) { return d.rest && d.n !== lastDay(); }
+  function townOnly(name) { return name.replace(/, [A-Z]{2}$/, ""); }
+  function parseDate(v) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || "");
+    return m && +m[1] > 2000 ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null;
+  }
+  // The date of a day's ride, with the rest days before it counted.
+  function dateOf(n, from) {
+    var days = inOrder(), rests = 0;
+    for (var i = 0; days[i].n !== n; i++) if (restAfter(days[i])) rests++;
+    return new Date(from.getFullYear(), from.getMonth(), from.getDate() + i + rests, 12);
+  }
+  // North Dakota's road starts at the end of the day before the one it is listed under.
+  function roadDays(a) {
+    if (a.st !== "ND") return "Day " + num(a.day);
+    var x = num(a.day - 1), y = num(a.day);
+    return "Days " + Math.min(x, y) + " and " + Math.max(x, y);
+  }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
   // ---- figures
@@ -79,10 +111,12 @@
     marks.push({ at: at, node: g });
     return g;
   }
+  var titles = [];       // hover text of each day's line
   function line(d, title, parent, hitParent, cls, onPick) {
     var p = el("path", { d: d, "class": cls }, parent);
     var h = el("path", { d: d, "class": "hit" }, hitParent);
-    el("title", {}, h).textContent = title;
+    var t = el("title", {}, h); t.textContent = title;
+    if (cls === "leg") titles.push(t);
     h.addEventListener("click", onPick);
     return p;
   }
@@ -95,10 +129,10 @@
 
   var legs = [], nights = [], roads = {};
   L.days.forEach(function (d) {
-    legs.push(line(d.path, "Day " + d.n + ": " + d.from + " to " + d.to, gLegs, gLegHits, "leg", function () { pick(d.n, true); }));
+    legs.push(line(d.path, "", gLegs, gLegHits, "leg", function () { pick(d.n, true); }));
     var g = mark(d.end, gMarks);
     nights.push({ g: g, dot: el("circle", { "class": "night" }, g), lbl: el("text", { "class": "lbl", x: 9, y: 4 }, g) });
-    if (d.n < L.days.length) nights[d.n - 1].lbl.textContent = d.to.replace(/, [A-Z]{2}$/, "");
+    nights[d.n - 1].lbl.textContent = townOnly(d.to);
   });
   L.anchors.forEach(function (a) {
     roads[a.st] = line(a.path, a.name + ", " + STATE[a.st], gRoads, gRoads, "road", function () { pickRoad(a.st, true); });
@@ -109,9 +143,10 @@
     marks.push(m);
     return m;
   });
-  var gHome = mark(L.home, gMarks);
+  var gHome = el("g", {}, gMarks), home = { at: L.home, node: gHome };
+  marks.push(home);
   el("rect", { x: -6, y: -6, width: 12, height: 12, "class": "homept", transform: "rotate(45)" }, gHome);
-  el("text", { x: 13, y: 5, "class": "lbl homelbl" }, gHome).textContent = L.startLabel;
+  el("text", { x: 13, y: 5, "class": "lbl homelbl", id: "homelbl" }, gHome);
 
   // ---- view: a map point p is drawn at p * s + (x, y)
   var MAX_S = 40;        // closest zoom, in pixels per map unit (about 4.7 km)
@@ -152,7 +187,9 @@
       if (l.node.textContent !== text) l.node.textContent = text;
     });
     nights.forEach(function (n, i) {
-      var on = tab === "days" && (sel === i + 1 || sel === i + 2);
+      // The town at both ends of a picked day; the start has its own mark.
+      var on = tab === "days" && sel && (sel === i + 1 || sel === (i + 1) % N + 1);
+      n.g.style.display = lastDay() === i + 1 ? "none" : "";
       n.dot.setAttribute("r", (tab === "days" && sel === i + 1 ? 5.5 : 3.6 * Math.min(1.3, u)).toFixed(1));
       n.lbl.style.display = s >= 3.5 || on ? "" : "none";
     });
@@ -302,42 +339,50 @@
     e.preventDefault();
   });
 
-  // ---- day list
-  L.days.forEach(function (d) {
-    var li = document.createElement("li");
-    li.className = "day"; li.tabIndex = 0; li.dataset.d = d.n;
-    li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
-    var n = document.createElement("span"); n.className = "n"; n.textContent = d.n;
-    var rt = document.createElement("span"); rt.className = "rt"; rt.textContent = d.from + " → " + d.to;
-    var mi = document.createElement("span"); mi.className = "mi"; mi.textContent = fmt(d.mi) + " mi";
-    var sm = document.createElement("small"); sm.textContent = d.h + " h"; mi.appendChild(sm);
-    li.append(n, rt, mi);
-    if (d.anchors.length) {
-      var sig = document.createElement("span"); sig.className = "sig";
-      sig.textContent = d.anchors.map(function (s) { return s + " · " + anchorName(s); }).join("  /  ");
-      li.appendChild(sig);
-    }
-    var rd = document.createElement("span"); rd.className = "rd";
-    rd.textContent = d.roads.slice(0, 4).join(" · ");
-    li.appendChild(rd);
-    list.appendChild(li);
-    if (d.rest) {
-      var r = document.createElement("li"); r.className = "rest"; r.dataset.after = d.n;
-      r.textContent = "Rest or weather day in " + d.to;
-      list.appendChild(r);
-    }
-  });
-
-  // ---- signature road list
-  L.anchors.forEach(function (a) {
-    var li = document.createElement("li");
-    li.className = "day"; li.tabIndex = 0; li.dataset.st = a.st;
-    li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
-    [["n st", a.st], ["rt", a.name], ["mi", fmt(a.mi) + " mi"], ["sig", STATE[a.st] + " · Day " + a.day], ["rd", a.note]].forEach(function (c) {
-      var n = document.createElement("span"); n.className = c[0]; n.textContent = c[1]; li.appendChild(n);
+  // ---- the two lists, in riding order from the chosen start
+  var dayFmt = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" });
+  function buildLists() {
+    list.textContent = roadList.textContent = "";
+    inOrder().forEach(function (d) {
+      var li = document.createElement("li");
+      li.className = "day"; li.tabIndex = 0; li.dataset.d = d.n;
+      li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
+      var n = document.createElement("span"); n.className = "n"; n.textContent = num(d.n);
+      var rt = document.createElement("span"); rt.className = "rt"; rt.textContent = d.from + " → " + d.to;
+      var mi = document.createElement("span"); mi.className = "mi"; mi.textContent = fmt(d.mi) + " mi";
+      var sm = document.createElement("small"); sm.textContent = d.h + " h"; mi.appendChild(sm);
+      li.append(n, rt, mi);
+      if (leaving) {
+        var dt = document.createElement("span"); dt.className = "dt"; dt.textContent = dayFmt.format(dateOf(d.n, leaving));
+        li.appendChild(dt);
+      }
+      if (d.anchors.length) {
+        var sig = document.createElement("span"); sig.className = "sig";
+        sig.textContent = d.anchors.map(function (s) { return s + " · " + anchorName(s); }).join("  /  ");
+        li.appendChild(sig);
+      }
+      var rd = document.createElement("span"); rd.className = "rd";
+      rd.textContent = d.roads.slice(0, 4).join(" · ");
+      li.appendChild(rd);
+      list.appendChild(li);
+      if (restAfter(d)) {
+        var r = document.createElement("li"); r.className = "rest"; r.dataset.after = d.n;
+        r.textContent = "Rest or weather day in " + d.to;
+        list.appendChild(r);
+      }
     });
-    roadList.appendChild(li);
-  });
+
+    // A sort keeps the order of roads ridden on the same day.
+    L.anchors.slice().sort(function (a, b) { return num(a.day) - num(b.day); }).forEach(function (a) {
+      var li = document.createElement("li");
+      li.className = "day"; li.tabIndex = 0; li.dataset.st = a.st;
+      li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
+      [["n st", a.st], ["rt", a.name], ["mi", fmt(a.mi) + " mi"], ["sig", STATE[a.st] + " · " + roadDays(a)], ["rd", a.note]].forEach(function (c) {
+        var n = document.createElement("span"); n.className = c[0]; n.textContent = c[1]; li.appendChild(n);
+      });
+      roadList.appendChild(li);
+    });
+  }
 
   function wireList(ol, label, choose) {
     ol.setAttribute("role", "listbox");
@@ -439,11 +484,11 @@
       info.textContent = (tab === "days" ? "Pick a day in the list, or click the route on the map." : "Pick a road in the list, or click one on the map.") +
         " Drag to move the map; scroll or pinch to zoom.";
     } else if (tab === "days") {
-      showInfo("Day " + d.n + ": " + d.from + " → " + d.to,
+      showInfo("Day " + num(d.n) + ": " + d.from + " → " + d.to,
         fmt(d.mi) + " mi · " + d.h + " h" + (d.anchors.length ? " · " + d.anchors.map(anchorName).join(", ") : ""));
     } else {
       var day = L.days[d.day - 1];
-      showInfo(d.name, STATE[d.st] + " · " + fmt(d.mi) + " mi · Day " + d.day + ", " + day.from + " → " + day.to);
+      showInfo(d.name, STATE[d.st] + " · " + fmt(d.mi) + " mi · " + roadDays(d) + ", " + day.from + " → " + day.to);
     }
     if (W) setView(view);
   }
@@ -472,6 +517,102 @@
     show(roadList.querySelector('.day[data-st="' + st + '"]'), roads[st], fromMap);
   }
 
+  // ---- choosing the start
+  var pStart = document.getElementById("p-start"), pCity = document.getElementById("p-city");
+  var pDate = document.getElementById("p-date"), pNote = document.getElementById("p-note");
+  var cityText = "";
+
+  function option(parent, value, text) {
+    var o = document.createElement("option"); o.value = value; o.textContent = text; parent.appendChild(o);
+  }
+  L.days.slice().sort(function (a, b) {
+    return a.from.slice(-2).localeCompare(b.from.slice(-2)) || a.from.localeCompare(b.from);
+  }).forEach(function (d) { option(pStart, d.n, d.from + (d.n === 1 ? " (original start)" : "")); });
+  option(pCity, "", "Pick a city");
+  window.CITIES.forEach(function (c, i) { option(pCity, i, c[0]); });
+
+  function milesApart(a, b) {
+    var r = Math.PI / 180;
+    var h = Math.pow(Math.sin((b[1] - a[1]) * r / 2), 2) +
+      Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.pow(Math.sin((b[0] - a[0]) * r / 2), 2);
+    return 7917.5 * Math.asin(Math.sqrt(h));
+  }
+
+  // One quiet line about roads that are usually shut when this plan reaches them.
+  function seasonText() {
+    var y = new Date().getFullYear();
+    var from = leaving || new Date(y, 4, 4, 12);
+    var shut = window.SEASONS.filter(function (s) {
+      var d = dateOf(s.day, from), md = (d.getMonth() + 1) * 100 + d.getDate();
+      return md < s.open || md > s.close;
+    });
+    if (!shut.length) return "";
+    var lead = leaving ? "Season note: " : "Season note, if you leave in early May: ";
+    if (shut.length === 1) {
+      var when = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric" }).format(dateOf(shut[0].day, from));
+      return lead + "you'd reach " + shut[0].name + " around " + when + "; " + shut[0].usual + ".";
+    }
+    return lead + new Intl.ListFormat("en-US").format(shut.map(function (s) { return s.name; })) + " may be closed for the season when you get there.";
+  }
+
+  function applyPlan() {
+    pStart.value = start;
+    L.days.forEach(function (d, i) { titles[i].textContent = "Day " + num(d.n) + ": " + d.from + " to " + d.to; });
+    home.at = L.days[lastDay() - 1].end;
+    document.getElementById("homelbl").textContent = L.days[start - 1].from;
+    pNote.textContent = [cityText, seasonText()].filter(Boolean).join(" ");
+    buildLists();
+    render();
+  }
+  function setStart(n) {
+    start = n; sel = 0; road = ""; region = REGIONS[0];
+    applyPlan();
+    list.scrollTop = roadList.scrollTop = 0;
+    if (W) flyWhole();
+  }
+
+  pStart.addEventListener("change", function () {
+    cityText = ""; pCity.value = "";
+    store(START_KEY, pStart.value);
+    setStart(validStart(pStart.value));
+  });
+  pCity.addEventListener("change", function () {
+    var c = window.CITIES[pCity.value];
+    if (pCity.value === "" || !c) { cityText = ""; applyPlan(); return; }
+    var best = L.days.reduce(function (a, b) { return milesApart(b.at, c[1]) < milesApart(a.at, c[1]) ? b : a; });
+    var mi = milesApart(best.at, c[1]);
+    cityText = mi < 5 ? c[0] + " is an overnight stop on the loop."
+      : best.from + " is the closest overnight town to " + c[0] + ", about " + fmt(Math.max(5, Math.round(mi / 5) * 5)) + " miles away in a straight line.";
+    store(START_KEY, best.n);
+    setStart(best.n);
+  });
+  pDate.addEventListener("change", function () {
+    leaving = parseDate(pDate.value);
+    store(DATE_KEY, leaving ? pDate.value : "");
+    var top = list.scrollTop;
+    applyPlan();
+    list.scrollTop = top;
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key !== START_KEY || validStart(e.newValue) === start) return;
+    cityText = ""; pCity.value = "";
+    setStart(validStart(e.newValue));
+  });
+
+  // The files are on the page around the map. On its own, the map links to that page.
+  document.getElementById("p-files").addEventListener("click", function (e) {
+    try {
+      var host = window.parent, target = host !== window && host.document.getElementById("downloads");
+      if (!target) return;
+      e.preventDefault();
+      if (host.document.fullscreenElement) host.document.exitFullscreen();
+      // Closes the page's own full screen on phones, which covers the page.
+      host.document.body.dispatchEvent(new host.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      setTimeout(function () { target.scrollIntoView({ block: "start" }); }, 250);
+    } catch (err) { /* another site's page: follow the link */ }
+  });
+
+  if (leaving) pDate.value = stored(DATE_KEY);
   measure();
-  render();
+  applyPlan();
 })();
