@@ -261,7 +261,7 @@ var VIEW = (function () {
     radius = Math.min(radius * close, S / 2 - 4); var half = radius * perPx, part = half / whole; // the part of the field in the window
     var n = Math.min(460, Math.round(radius * 2)), step = (2 * half) / n, t = s.target, sg = s.flip ? -1 : 1, i, j, o;
     g.fillStyle = "#000"; g.fillRect(0, 0, S, S);
-    var B = E.eyeBackground(s.sky, s.exit, s.pupil, s.through), ct = E.cInf(B) * Math.SQRT2 * Math.pow(s.observer / 2, 0.6);
+    var B = E.eyeBackground(s.sky, s.exit, s.pupil, s.through), ct = E.threshold(B, 1e9, Math.SQRT2 * s.observer); // for something large
     var bg = 0.035 + 0.17 * smooth(-5, -1.6, Math.log10(Math.max(B, 1e-5)));
     var im = new ImageData(n, n), px = im.data, solar = t.kind === "moon" || t.kind === "planet", edge = [];
     for (i = 0; i <= 64; i++) edge.push(s.litAt(i / 64));
@@ -389,12 +389,13 @@ var VIEW = (function () {
         for (i = 0; i < pat.length; i++) pat[i] = s.rn * shots * (0.3 * bin * gauss(r2) + (r2() < 0.0004 ? 40 * (0.3 + r2()) : 0));
         if (reach >= 1) { var run = new Float32Array(n * m); box(pat, run, n, m, Math.min(reach, n), true); pat = run; } // lining up drifting shots drags it into streaks
       }
+      // A color sensor gives half its pixels to green and a quarter each to red and blue, so those are noisier.
       // Noise, falloff toward the corners, then the stretch every deep-sky photo gets.
       var noise = Math.sqrt(bgE + rn2), soft = Math.max(3.2 * noise, 1e-6), top = Math.asinh(Math.max(250, (peak(P[1]) / soft) * 1.6)), full = s.full * bin * bin * Math.max(1, secs / s.sub);
       for (j = 0; j < m; j++) for (i = 0; i < n; i++) {
         o = j * n + i; var vv = s.litAt((Math.hypot(i + 0.5 - hx, j + 0.5 - hy) * bin * s.px) / 1000), one = gauss(r);
         for (c = 0; c < 3; c++) {
-          var sgn = Math.min(P[c][o], full) * vv, sd = Math.sqrt(sgn + bgE * vv + rn2), e1 = sgn + sd * (s.mono ? one : gauss(r)) + (pat ? pat[o] : 0), val;
+          var sgn = Math.min(P[c][o], full) * vv, sd = Math.sqrt(sgn + bgE * vv + rn2) * (s.mono ? 1 : c === 1 ? 1.41 : 2), e1 = sgn + sd * (s.mono ? one : gauss(r)) + (pat ? pat[o] : 0), val;
           if (s.flat) val = e1 / Math.max(vv, 0.05); else val = e1 - bgE * (1 - vv);
           px[o * 4 + c] = 255 * clamp(0.085 + (0.93 * Math.asinh(Math.max(-0.35, val / soft))) / top, 0, 1);
         }

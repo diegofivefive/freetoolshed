@@ -8,7 +8,7 @@ var DATA = (function () {
       return { id: (brand + " " + r[0] + " " + r[1]).toLowerCase().replace(/[^a-z0-9.]+/g, "-"), brand: brand, name: r[0], f: r[1], afov: r[2], barrel: r[3], stop: r[4] || 0, kg: r[5] || 0.2, kind: "eyepiece" };
     });
   }
-  // Tele Vue field stops and weights are the maker's published figures. The others are worked out from the apparent field.
+  // Field stops are the maker's published figures where we have them (all Tele Vue, several others). A 0 is worked out from the apparent field.
   var EYEPIECES = [].concat(
     line("Plössl", [["Standard", 40, 43, 1.25, 27, 0.18], ["Standard", 32, 50, 1.25, 27, 0.15], ["Standard", 25, 50, 1.25, 0, 0.1], ["Standard", 20, 50, 1.25, 0, 0.09], ["Standard", 15, 50, 1.25, 0, 0.07], ["Standard", 10, 50, 1.25, 0, 0.06], ["Standard", 6, 50, 1.25, 0, 0.05]]),
     line("Zoom", [["8–24 zoom at 24", 24, 42, 1.25, 0, 0.3], ["8–24 zoom at 16", 16, 50, 1.25, 0, 0.3], ["8–24 zoom at 8", 8, 60, 1.25, 0, 0.3]]),
@@ -20,12 +20,12 @@ var DATA = (function () {
       ["DeLite", 18.2, 62, 1.25, 19.1, 0.22], ["DeLite", 13, 62, 1.25, 13.8, 0.22], ["DeLite", 9, 62, 1.25, 9.6, 0.21], ["DeLite", 7, 62, 1.25, 7.5, 0.21], ["DeLite", 5, 62, 1.25, 5.3, 0.21], ["DeLite", 3, 62, 1.25, 3.2, 0.22],
       ["Plössl", 55, 50, 2, 46, 0.51]]),
     line("Explore Scientific", [
-      ["100°", 25, 100, 2, 0, 1.1], ["100°", 20, 100, 2, 0, 0.9], ["100°", 14, 100, 2, 0, 0.8], ["100°", 9, 100, 2, 0, 0.7], ["100°", 5.5, 100, 2, 0, 0.7],
-      ["82°", 30, 82, 2, 0, 1.0], ["82°", 24, 82, 2, 0, 0.7], ["82°", 18, 82, 2, 0, 0.4], ["82°", 14, 82, 1.25, 0, 0.25], ["82°", 11, 82, 1.25, 0, 0.25], ["82°", 8.8, 82, 1.25, 0, 0.25], ["82°", 6.7, 82, 1.25, 0, 0.25], ["82°", 4.7, 82, 1.25, 0, 0.25],
-      ["68°", 40, 68, 2, 46, 1.2], ["68°", 34, 68, 2, 0, 0.8], ["68°", 28, 68, 2, 0, 0.5], ["68°", 24, 68, 1.25, 27, 0.33], ["68°", 20, 68, 1.25, 0, 0.25], ["68°", 16, 68, 1.25, 0, 0.2]]),
+      ["100°", 25, 100, 2, 41, 1.1], ["100°", 20, 100, 2, 0, 0.9], ["100°", 14, 100, 2, 0, 0.8], ["100°", 9, 100, 2, 0, 0.7], ["100°", 5.5, 100, 2, 0, 0.7],
+      ["82°", 30, 82, 2, 0, 1.0], ["82°", 24, 82, 2, 0, 0.7], ["82°", 18, 82, 2, 0, 0.4], ["82°", 14, 82, 1.25, 18.9, 0.27], ["82°", 11, 82, 1.25, 0, 0.25], ["82°", 8.8, 82, 1.25, 0, 0.25], ["82°", 6.7, 82, 1.25, 0, 0.25], ["82°", 4.7, 82, 1.25, 0, 0.25],
+      ["68°", 40, 68, 2, 45.5, 1.02], ["68°", 34, 68, 2, 38.6, 0.7], ["68°", 28, 68, 2, 31.8, 0.48], ["68°", 24, 68, 1.25, 27, 0.33], ["68°", 20, 68, 1.25, 22.8, 0.27], ["68°", 16, 68, 1.25, 18.2, 0.17]]),
     line("Pentax", [["XW", 40, 70, 2, 46, 0.7], ["XW", 30, 70, 2, 0, 0.74], ["XW", 20, 70, 1.25, 0, 0.36], ["XW", 14, 70, 1.25, 0, 0.37], ["XW", 10, 70, 1.25, 0, 0.39], ["XW", 7, 70, 1.25, 0, 0.39], ["XW", 5, 70, 1.25, 0, 0.39], ["XW", 3.5, 70, 1.25, 0, 0.4]]),
     line("Baader", [["Hyperion", 24, 68, 1.25, 27, 0.33], ["Hyperion", 17, 68, 1.25, 0, 0.39], ["Hyperion", 13, 68, 1.25, 0, 0.39], ["Hyperion", 10, 68, 1.25, 0, 0.39], ["Hyperion", 8, 68, 1.25, 0, 0.39], ["Hyperion", 5, 68, 1.25, 0, 0.4]]),
-    line("Celestron", [["X-Cel LX", 25, 60, 1.25, 0, 0.2], ["X-Cel LX", 18, 60, 1.25, 0, 0.18], ["X-Cel LX", 12, 60, 1.25, 0, 0.18], ["X-Cel LX", 9, 60, 1.25, 0, 0.18], ["X-Cel LX", 7, 60, 1.25, 0, 0.18], ["X-Cel LX", 5, 60, 1.25, 0, 0.18]])
+    line("Celestron", [["X-Cel LX", 25, 60, 1.25, 25, 0.18], ["X-Cel LX", 18, 60, 1.25, 0, 0.18], ["X-Cel LX", 12, 60, 1.25, 0, 0.18], ["X-Cel LX", 9, 60, 1.25, 0, 0.18], ["X-Cel LX", 7, 60, 1.25, 7, 0.18], ["X-Cel LX", 5, 60, 1.25, 0, 0.18]])
   );
 
   // back: sensor's depth behind the front of the camera or its adapter. rn: read noise at a gain suited to that use. qe: typical peak.
@@ -33,16 +33,16 @@ var DATA = (function () {
     return { id: id, name: name, group: group, w: w, h: h, px: px, back: back, rn: rn, qe: qe, kg: kg, mono: !!mono, kind: "camera" };
   }
   var CAMERAS = [
-    cam("asi2600", "ASI2600MC, QHY268C (IMX571 color)", "Deep-sky cameras", 23.5, 15.7, 3.76, 17.5, 1.5, 0.8, 0.7),
-    cam("asi2600m", "ASI2600MM, QHY268M (IMX571 mono)", "Deep-sky cameras", 23.5, 15.7, 3.76, 17.5, 1.5, 0.85, 0.7, true),
+    cam("asi2600", "ASI2600MC (IMX571 color)", "Deep-sky cameras", 23.5, 15.7, 3.76, 17.5, 1.5, 0.8, 0.7),
+    cam("asi2600m", "ASI2600MM (IMX571 mono)", "Deep-sky cameras", 23.5, 15.7, 3.76, 17.5, 1.5, 0.91, 0.7, true),
     cam("asi533", "ASI533MC (IMX533 color)", "Deep-sky cameras", 11.3, 11.3, 3.76, 17.5, 1.5, 0.8, 0.47),
     cam("asi533m", "ASI533MM (IMX533 mono)", "Deep-sky cameras", 11.3, 11.3, 3.76, 17.5, 1.5, 0.85, 0.47, true),
-    cam("asi6200", "ASI6200MC, QHY600C (IMX455 color)", "Deep-sky cameras", 36, 24, 3.76, 17.5, 1.5, 0.8, 0.7),
+    cam("asi6200", "ASI6200MC (IMX455 color)", "Deep-sky cameras", 36, 24, 3.76, 17.5, 1.5, 0.8, 0.7),
     cam("asi2400", "ASI2400MC (IMX410 color)", "Deep-sky cameras", 36, 24, 5.94, 17.5, 1.6, 0.8, 0.7),
     cam("asi294", "ASI294MC (IMX294 color)", "Deep-sky cameras", 19.1, 13, 4.63, 17.5, 1.8, 0.75, 0.41),
     cam("asi1600", "ASI1600MM (mono)", "Deep-sky cameras", 17.7, 13.4, 3.8, 17.5, 1.7, 0.6, 0.41, true),
     cam("asi183", "ASI183MC (IMX183 color)", "Deep-sky cameras", 13.2, 8.8, 2.4, 17.5, 2, 0.8, 0.41),
-    cam("asi585", "ASI585MC (IMX585 color)", "Planet cameras", 11.2, 6.3, 2.9, 17.5, 1, 0.85, 0.13),
+    cam("asi585", "ASI585MC (IMX585 color)", "Planet cameras", 11.2, 6.3, 2.9, 17.5, 1, 0.91, 0.12),
     cam("asi678", "ASI678MC (IMX678 color)", "Planet cameras", 7.7, 4.3, 2, 12.5, 1, 0.8, 0.13),
     cam("asi662", "ASI662MC (IMX662 color)", "Planet cameras", 5.6, 3.2, 2.9, 12.5, 1, 0.85, 0.13),
     cam("asi462", "ASI462MC (IMX462 color)", "Planet cameras", 5.6, 3.2, 2.9, 12.5, 1, 0.85, 0.13),
@@ -66,16 +66,18 @@ var DATA = (function () {
     { id: "b25", name: "2.5×", factor: 2.5, body: 30, depth: 50, kg: 0.15 },
     { id: "b3", name: "3×", factor: 3, body: 35, depth: 70, kg: 0.18 },
     { id: "t25", name: "2.5× telecentric", factor: 2.5, telecentric: true, kg: 0.18 },
-    { id: "t4", name: "4× telecentric", factor: 4, telecentric: true, kg: 0.35 },
+    { id: "t4", name: "4× telecentric", factor: 4, telecentric: true, kg: 0.55 },
     { id: "t5", name: "5× telecentric", factor: 5, telecentric: true, kg: 0.23 },
   ];
   // back: sensor distance the corrector is made for. circle: size it corrects. shift: how far it pushes focus out.
+  // eyepieceNeed less shift: inward travel an eyepiece needs. 19 mm for the 1.15x is Tele Vue's figure for the Paracorr (about 3/4 inch).
+  // The 0.75x follows the Starizona Nexus, which leaves the focus where it was.
   var CORRECTORS = [
     { id: "none", name: "None", factor: 0 },
     { id: "cc1", name: "1.0× corrector, 55 mm spacing", factor: 1, back: 55, circle: 40, shift: 0, eyepieceNeed: 15, minN: 3.5, kg: 0.25 },
-    { id: "cc115", name: "1.15× corrector (Paracorr type)", factor: 1.15, back: 56, circle: 40, shift: 7, eyepieceNeed: 8, minN: 3, kg: 0.5 },
+    { id: "cc115", name: "1.15× corrector (Paracorr type)", factor: 1.15, back: 56, circle: 40, shift: 7, eyepieceNeed: 26, minN: 3, kg: 0.5 },
     { id: "cc095", name: "0.95× corrector, 55 mm spacing", factor: 0.95, back: 55, circle: 30, shift: -3, eyepieceNeed: 15, minN: 4, kg: 0.35 },
-    { id: "cc075", name: "0.75× reducer and corrector", factor: 0.75, back: 55, circle: 28, shift: 0, eyepieceNeed: 15, minN: 3.5, kg: 0.4 },
+    { id: "cc075", name: "0.75× reducer and corrector (Nexus type)", factor: 0.75, back: 55, circle: 28, shift: 0, eyepieceNeed: 15, minN: 3.5, kg: 0.34 },
   ];
   // height: base to top of the drawtube, racked in. Typical figures for the type; measure yours.
   var FOCUSERS = [
@@ -114,10 +116,10 @@ var DATA = (function () {
     { id: "dob8", name: "8-inch f/6 Dobsonian", note: "The classic first big telescope", aperture: 203.2, ratio: 6, secondary: 47, tubeId: 230, tube: "steel", focuser: "std2", focusAbove: 22, frontLen: 170, backLen: 90, thickness: 30, eyepieces: ["explore-scientific-68-28", "tele-vue-nagler-13", "tele-vue-delos-8", "tele-vue-nagler-5"], eyepiece: "explore-scientific-68-28", camera: "asi585", target: "m31" },
     { id: "trav6", name: "6-inch f/8 planet scope", note: "Small shadow, forgiving, easy to make", aperture: 152.4, ratio: 8, secondary: 31, tubeId: 184, tube: "card", focuser: "low125", focusAbove: 16, frontLen: 160, backLen: 90, thickness: 25, eyepieces: ["pl-ssl-standard-32", "pl-ssl-standard-15", "pentax-xw-7", "pentax-xw-5"], eyepiece: "pentax-xw-5", camera: "asi662", target: "jupiter" },
     { id: "table130", name: "130 mm f/5 tabletop", note: "Small, light and wide", aperture: 130, ratio: 5, secondary: 38.6, tubeId: 156, tube: "steel", focuser: "rp125", focusAbove: 14, frontLen: 120, backLen: 70, thickness: 19, eyepieces: ["pl-ssl-standard-32", "celestron-x-cel-lx-12", "celestron-x-cel-lx-5"], eyepiece: "pl-ssl-standard-32", camera: "asi662", target: "m45" },
-    { id: "astro8", mount: "eq", name: "8-inch f/4 astrograph", note: "Fast, for wide photos", aperture: 203.2, ratio: 4, secondary: 70, tubeId: 232, tube: "cf", focuser: "photo2", focusAbove: 62, frontLen: 190, backLen: 90, thickness: 25, corrector: "cc1", eyepieces: ["tele-vue-panoptic-24", "tele-vue-nagler-9", "tele-vue-nagler-5"], eyepiece: "tele-vue-panoptic-24", camera: "asi2600", target: "m42", mode: "camera" },
-    { id: "dob12", name: "12-inch f/5 Dobsonian", note: "Deep sky without a ladder", aperture: 304.8, ratio: 5, secondary: 70, tubeId: 355, tube: "steel", focuser: "std2", focusAbove: 22, frontLen: 220, backLen: 110, thickness: 38, corrector: "cc115", eyepieces: ["tele-vue-nagler-31", "tele-vue-ethos-13", "tele-vue-ethos-8", "tele-vue-delos-6"], eyepiece: "tele-vue-ethos-13", camera: "asi585", target: "m13" },
-    { id: "truss16", name: "16-inch f/4.5 truss", note: "Big mirror that fits in a car", aperture: 406.4, ratio: 4.5, secondary: 82, tubeId: 450, tube: "truss", focuser: "low2", focusAbove: 20, frontLen: 170, backLen: 120, thickness: 42, corrector: "cc115", eyepieces: ["tele-vue-ethos-21", "tele-vue-ethos-13", "tele-vue-ethos-8", "tele-vue-delos-4.5"], eyepiece: "tele-vue-ethos-13", camera: "asi585", target: "m51" },
-    { id: "fast20", name: "20-inch f/3.3 truss", note: "Seated viewing, very demanding", aperture: 508, ratio: 3.3, secondary: 125, tubeId: 555, tube: "truss", focuser: "low2", focusAbove: 20, frontLen: 180, backLen: 130, thickness: 38, corrector: "cc115", eyepieces: ["tele-vue-ethos-21", "tele-vue-ethos-10", "tele-vue-ethos-6", "tele-vue-delos-4.5"], eyepiece: "tele-vue-ethos-10", camera: "asi585", target: "m57" },
+    { id: "astro8", mount: "eq", name: "8-inch f/4 astrograph", note: "Fast, for wide photos. Eyepieces need a 20 mm extension tube.", aperture: 203.2, ratio: 4, secondary: 70, tubeId: 232, tube: "cf", focuser: "photo2", focusAbove: 62, frontLen: 190, backLen: 90, thickness: 25, corrector: "cc1", eyepieces: ["tele-vue-panoptic-24", "tele-vue-nagler-9", "tele-vue-nagler-5"], eyepiece: "tele-vue-panoptic-24", camera: "asi2600", target: "m42", mode: "camera" },
+    { id: "dob12", name: "12-inch f/5 Dobsonian", note: "Deep sky without a ladder", aperture: 304.8, ratio: 5, secondary: 70, tubeId: 355, tube: "steel", focuser: "std2", focusAbove: 30, frontLen: 220, backLen: 110, thickness: 38, corrector: "cc115", eyepieces: ["tele-vue-nagler-31", "tele-vue-ethos-13", "tele-vue-ethos-8", "tele-vue-delos-6"], eyepiece: "tele-vue-ethos-13", camera: "asi585", target: "m13" },
+    { id: "truss16", name: "16-inch f/4.5 truss", note: "Big mirror that fits in a car", aperture: 406.4, ratio: 4.5, secondary: 82, tubeId: 450, tube: "truss", focuser: "low2", focusAbove: 28, frontLen: 170, backLen: 120, thickness: 42, corrector: "cc115", eyepieces: ["tele-vue-ethos-21", "tele-vue-ethos-13", "tele-vue-ethos-8", "tele-vue-delos-4.5"], eyepiece: "tele-vue-ethos-13", camera: "asi585", target: "m51" },
+    { id: "fast20", name: "20-inch f/3.3 truss", note: "Seated viewing, very demanding", aperture: 508, ratio: 3.3, secondary: 125, tubeId: 555, tube: "truss", focuser: "low2", focusAbove: 28, frontLen: 180, backLen: 130, thickness: 38, corrector: "cc115", eyepieces: ["tele-vue-ethos-21", "tele-vue-ethos-10", "tele-vue-ethos-6", "tele-vue-delos-4.5"], eyepiece: "tele-vue-ethos-10", camera: "asi585", target: "m57" },
   ];
 
   // kind: galaxy, nebula, planetary, globular, cluster, remnant, moon, planet. size in arcminutes, pa = angle of the long axis, north through east.
@@ -150,6 +152,10 @@ var DATA = (function () {
     dso("b33", "Horsehead Nebula", "nebula", 85.2458, -2.4583, 7.3, 60, 10, 0, 60, "A dark shape against a very faint glow. Easy for a camera, one of the hardest things to see by eye."),
     dso("m87", "Virgo galaxies around M86 and M84", "galaxy", 186.75, 12.95, 8.9, 8.9, 5.8, 130, 75, "Markarian's Chain, a curved line of galaxies. Count how many your design shows."),
   ];
+
+  // The Horsehead is a dark notch, so what counts is how little it differs from the glow around it. The brightness is set so that
+  // it matches observers: about 8 inches at the very least under a dark sky, and 16 for a fair chance.
+  TARGETS.forEach(function (t) { if (t.id === "b33") t.see = { mag: 11.3, w: 6, h: 4 }; });
 
   var SKIES = [
     [21.9, "Remote dark site", 1], [21.6, "Dark site", 2], [21.3, "Rural", 3], [20.8, "Edge of the country", 4],

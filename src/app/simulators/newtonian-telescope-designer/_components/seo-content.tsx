@@ -21,7 +21,7 @@ export const TELESCOPE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Why won't my camera reach focus?",
-    a: "The sensor sits deeper than an eyepiece's focal plane, and many telescopes put the focus too close to the tube. You can move the main mirror up the tube, fit a lower focuser, or use a Barlow, which moves the focus outward. The designer shows how far out you are and offers these fixes.",
+    a: "The sensor sits deeper than an eyepiece's focal plane, and many telescopes put the focus too close to the tube. You can move the main mirror up the tube, fit a lower focuser, or use a Barlow, which moves the focus outward. The designer shows how far out you are and can move the mirror for you.",
   },
   {
     q: "What does a Barlow or doubler do?",
@@ -91,14 +91,14 @@ const IMAGE_CREDITS: { name: string; credit: string; url: string }[] = [
   { name: "Pinwheel Galaxy", credit: "European Space Agency & NASA, processing by Davide De Martin (ESA/Hubble), CC BY 4.0", url: "https://esahubble.org/images/heic0602a/" },
   { name: "Sombrero Galaxy", credit: "NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0", url: "https://esahubble.org/images/opo0328a/" },
   { name: "Triangulum Galaxy", credit: "ESO, CC BY 4.0", url: "https://www.eso.org/public/images/eso1424a/" },
-  { name: "Lagoon Nebula", credit: "Adam Block/NOIRLab/NSF/AURA, CC BY 4.0", url: "https://noirlab.edu/public/images/noao-m8wideblock/" },
+  { name: "Lagoon Nebula", credit: "KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0", url: "https://noirlab.edu/public/images/noao-m8wideblock/" },
   { name: "Eagle Nebula", credit: "ESO, CC BY 4.0", url: "https://www.eso.org/public/images/eso0926a/" },
   { name: "Crab Nebula", credit: "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University), acknowledgement Davide De Martin (ESA/Hubble), CC BY 4.0", url: "https://esahubble.org/images/heic0515a/" },
   { name: "North America Nebula", credit: "KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0", url: "https://noirlab.edu/public/images/noao-n7000mosblock/" },
   { name: "Veil Nebula", credit: "N.A. Sharp, REU program/NOIRLab/NSF/AURA, CC BY 4.0", url: "https://noirlab.edu/public/images/noao-veile/" },
   { name: "M81 and M82", credit: "KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0", url: "https://noirlab.edu/public/images/noao-m81wideblock/" },
   { name: "Horsehead Nebula", credit: "T.A. Rector (NOIRLab/NSF/AURA) and Hubble Heritage Team (STScI/AURA/NASA), CC BY 4.0", url: "https://noirlab.edu/public/images/noao0126a/" },
-  { name: "NGC 891", credit: "Dale Cupp/Flynn Haase/NOIRLab/NSF/AURA, CC BY 4.0", url: "https://noirlab.edu/public/images/noao-n891cuppw/" },
+  { name: "NGC 891", credit: "KPNO/NOIRLab/NSF/AURA/Dale Cupp/Flynn Haase, CC BY 4.0", url: "https://noirlab.edu/public/images/noao-n891cuppw/" },
 ];
 
 const STEPS: { title: string; desc: string }[] = [

@@ -101,7 +101,7 @@ var DRAW = (function () {
       // Dimensions
       var yb = Y(-od) + 20;
       g += dim(X(L.front), X(L.back), yb, "Tube " + o.len(L.tubeLen));
-      if (W > 560) g += text(X(0) - 8, Y(-R) - 7, o.len(d.aperture) + " f/" + n(d.ratio), "lab", "end") + text(X(L.zs), Y(-a - of) + 16, o.len(d.secondary), "lab");
+      if (W > 560) g += text(X(0) - 8, Y(-R) - 7, o.len(d.aperture) + " f/" + o.ratio, "lab", "end") + text(X(L.zs), Y(-a - of) + 16, o.len(d.secondary), "lab");
     }
     if (o.handles && !o.close) {
       g += grip("ratio", X(-th / 2), Y(0), "ew", "Drag to change focal length") + grip("aperture", X(-th / 2), Y(R), "ns", "Drag to change mirror size");
@@ -117,7 +117,7 @@ var DRAW = (function () {
     var d = o.d, L = o.lay, b = o.bal, W = o.w, H = o.h, al = o.alt * ENGINE.DEG, st = o.stance;
     var tall = Math.max(o.person * 1.06, st.pivot + (L.front - b.z) * Math.sin(Math.PI / 2), 900), s = Math.min((H - 26) / tall, W / Math.max(1900, L.tubeLen * 1.5)), gy = H - 16;
     var px = W * 0.4, py = gy - st.pivot * s;
-    function P(z, y) { var u = z - b.z; return [px - (u * Math.cos(al) + y * Math.sin(al)) * s, py - (u * Math.sin(al) - y * Math.cos(al)) * s]; }
+    function P(z, y) { var u = z - b.z; return [px - (u * Math.cos(al) - y * Math.sin(al)) * s, py - (u * Math.sin(al) + y * Math.cos(al)) * s]; } // the focuser is on top, toward the person
     var r = L.od / 2, g = line(6, gy, W - 6, gy, "floor");
     g += rect(px - r * 1.15 * s, py - 4, r * 2.3 * s, gy - py - 8 * s, "wood", 2);
     g += poly([P(L.front, r), P(L.back, r), P(L.back, -r), P(L.front, -r)], "ota") + '<circle cx="' + n(px) + '" cy="' + n(py) + '" r="' + n(Math.max(4, r * 0.55 * s)) + '" class="bear"/>';
@@ -139,7 +139,7 @@ var DRAW = (function () {
     o.yt.forEach(function (k) { g += line(l, Y(k[0]), W - r, Y(k[0]), "grid") + text(l - 6, Y(k[0]) + 4, k[1], "tick", "end"); });
     o.xt.forEach(function (k) { var end = X(k[0]) > W - r - 4; g += text(X(k[0]) + (end ? r : 0), H - b + 16, k[1], "tick", end ? "end" : "middle"); });
     if (o.xl) g += text((l + W - r) / 2, H - 3, o.xl, "tick");
-    (o.marks || []).forEach(function (m) { if (m.x > o.x[1] || m.x < o.x[0]) return; var far = X(m.x) > W - 90; g += line(X(m.x), t, X(m.x), H - b, "mark " + (m.c || "")) + (m.label ? text(X(m.x) + (far ? -5 : 5), H - b - 8 - (m.row || 0) * 15, m.label, "tick", far ? "end" : "start") : ""); });
+    (o.marks || []).forEach(function (m) { if (m.x > o.x[1] || m.x < o.x[0]) return; var far = X(m.x) + 8 + 6 * (m.label || "").length > W; g += line(X(m.x), t, X(m.x), H - b, "mark " + (m.c || "")) + (m.label ? text(X(m.x) + (far ? -5 : 5), H - b - 8 - (m.row || 0) * 15, m.label, "tick", far ? "end" : "start") : ""); });
     o.lines.forEach(function (q) { g += '<path class="plot ' + q.c + '" d="M' + q.pts.map(function (p) { return n(X(p[0])) + " " + n(Y(p[1])); }).join("L") + '"/>'; });
     return '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + o.label + '">' + g + "</svg>";
   }

@@ -8,7 +8,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
     title: "Start a design",
     content:
-      "Pick one of seven starting designs, from a 6-inch planetary telescope to a 20-inch truss, then change anything.",
+      "Pick one of seven starting designs, from a 130 mm tabletop to a 20-inch truss, then change anything.",
     steps: [
       "Set the main mirror's diameter and focal ratio. The rest of the telescope stays in proportion.",
       "On a computer, drag the circles on the drawing to move the focus, the mirror edge, the secondary or the front of the tube.",

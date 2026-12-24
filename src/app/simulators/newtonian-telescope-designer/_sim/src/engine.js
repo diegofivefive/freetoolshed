@@ -197,9 +197,13 @@ var ENGINE = (function () {
   }
   function ricco(B) { B = Math.max(B, 1e-5); var r = R1 * Math.pow(B, -0.25) + R2; return Math.max(r, 1e-5) * Math.max(r, 1e-5); }
   function cInf(B) { B = Math.max(B, 1e-5); return Math.max(K1 * Math.pow(B, -0.25) + K2, 0.0027); }
-  /** Smallest contrast that shows for a patch of this apparent area (steradians). */
+  /**
+   * Smallest contrast that shows for a patch of this apparent area (steradians). The field factor scales the
+   * whole threshold (Crumey's equations 53 and 56). Below 1e-5 cd/m2 the eye needs a fixed amount of light, so
+   * the contrast needed keeps rising as the background gets darker, as it does for stars in starLimit().
+   */
   function threshold(B, area, field) {
-    return Math.pow(Math.pow((field * ricco(B)) / area, 0.6) + Math.pow(cInf(B), 0.6), 1 / 0.6);
+    return field * Math.max(1, 1e-5 / B) * Math.pow(Math.pow(ricco(B) / area, 0.6) + Math.pow(cInf(B), 0.6), 1 / 0.6);
   }
   /** Faintest star, by magnification-dependent sky brightness. field = observer factor (2 is typical). */
   function starLimit(D, exit, pupil, sky, through, field) {
@@ -210,6 +214,7 @@ var ENGINE = (function () {
   }
   /** The same, for whichever is easier to see: the whole object or its brighter middle. */
   function bestPart(o, mag, exit, pupil, sky, through, field) {
+    if (o.see) return visibility(o.see, mag, exit, pupil, sky, through, field).ratio; // judged by one detail, not the whole
     var best = visibility(o, mag, exit, pupil, sky, through, field).ratio;
     if (["galaxy", "globular", "nebula"].indexOf(o.kind) >= 0) [[0.4, 0.75], [0.15, 2]].forEach(function (q) { // share of the width, magnitudes fainter than the total
       best = Math.max(best, visibility({ mag: o.mag + q[1], w: o.w * q[0], h: o.h * q[0] }, mag, exit, pupil, sky, through, field).ratio);

@@ -53,3 +53,26 @@ The "Dark frames" switch in Camera view adds a typical fixed pattern and hot pix
 is off (`pat` in view.js). It is an illustration: the amount is scaled from read noise, not
 measured for any camera. It grows with the number of shots, because stacking does not
 average it out, and is dragged into streaks by however far the target drifts.
+
+## Checking the numbers
+
+`audit/` holds the checks from the December 2026 audit. Each recalculates the results
+from its own formulas, without using the page's code, and lists what differs.
+
+    node audit/fixed.js src
+    node audit/data/check.js src
+    node audit/data/snapshot.js src
+    node audit/optics/check.js src --strict
+    node audit/eyecam/check.js src      (its page part needs playwright)
+
+Run all five after changing `engine.js`, `data.js` or the sums in `app.js`. A failure
+means either the change is wrong or the check's expected value has to change with it:
+decide which from a source, not from what the page now shows.
+
+`snapshot.js` lists every built-in figure that changed. It is there for figures with no
+published source, where a slip can't be found any other way. After a deliberate change,
+run it once with `--accept`.
+
+Whether an object can be seen comes from a published model (Crumey 2014) and a guess at
+the size and brightness of its brightest part. The Horsehead's was set from observers'
+reports. The 0.75x reducer has no focus shift because its maker says it is parfocal.

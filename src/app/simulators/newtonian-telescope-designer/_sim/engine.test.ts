@@ -121,3 +121,30 @@ describe("data", () => {
     expect(near(2.2, -31.1, 2.77)).toBe(true); // Iota Orionis
   });
 });
+
+// Facts and textbook results from the December 2026 audit. See README.md for the full checks.
+describe("audit", () => {
+  it("puts the Paracorr where Tele Vue says, about 3/4 inch in, and leaves the Nexus parfocal", () => {
+    const cc = (f: number) => DATA.CORRECTORS.find((c: any) => c.factor === f);
+    expect(E.train({ kind: "eyepiece" }, null, cc(1.15)).need).toBeCloseTo(19, 0);
+    expect(cc(0.75).shift).toBe(0);
+  });
+  it("agrees with itself: an object as small as a star vanishes at the star limit", () => {
+    for (const exit of [0.5, 1, 2, 4]) for (const sky of [18.4, 20.5, 21.8]) {
+      const mag = E.starLimit(250, exit, 6.5, sky, 0.75, 2);
+      const seen = E.visibility({ mag, w: 0.002, h: 0.002 }, 250 / exit, exit, 6.5, sky, 0.75, 2).ratio;
+      expect(Math.abs(seen - 1), `${exit} mm, SQM ${sky}`).toBeLessThan(0.06);
+    }
+  });
+  it("hides the Horsehead from 8 inches under a rural sky, as observers report", () => {
+    const horse = DATA.TARGETS.find((t: any) => t.id === "b33");
+    const best = (D: number, sky: number, skill: number) => Math.max(...[2, 3, 4, 5, 6].map((x) => E.bestPart(horse, D / x, x, 6.5, sky, 0.75, skill)));
+    expect(best(203.2, 20.5, 2)).toBeLessThan(0.45);
+    expect(best(406.4, 21.8, 1.4)).toBeGreaterThan(1);
+  });
+  it("keeps published eyepiece field stops", () => {
+    const stop = (f: number, afov: number) => DATA.EYEPIECES.filter((e: any) => e.f === f && e.afov === afov).map((e: any) => e.stop);
+    expect(stop(40, 68)).toContain(45.5);
+    expect(stop(25, 100)).toContain(41);
+  });
+});
