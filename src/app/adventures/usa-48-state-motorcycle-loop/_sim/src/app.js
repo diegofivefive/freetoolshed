@@ -96,6 +96,9 @@
   // their size and are only moved.
   var worldA = el("g", {}, svg);
   el("path", { d: L.land, "class": "land" }, worldA);
+  // The reference layer sits between the land and the state lines.
+  var D = window.DETAIL, shapes = {};
+  ["park", "lake", "river", "rd2", "rd1", "rd0"].forEach(function (k) { shapes[k] = el("path", { "class": k }, worldA); });
   el("path", { d: L.inner, "class": "inner" }, worldA);
   var gStates = el("g", {}, svg);
   var worldB = el("g", {}, svg);
@@ -103,6 +106,7 @@
   var gLegHits = el("g", { "class": "g-leghits" }, worldB);
   var gRoads = el("g", { "class": "g-roads" }, worldB);
   var gSel = el("g", {}, worldB);
+  var gPlaces = el("g", { "class": "places" }, svg);
   var gMarks = el("g", { "class": "marks" }, svg);
 
   var marks = [];        // { at, node }: moved on every view change
@@ -195,8 +199,89 @@
     });
     // Not zoomed in: one finger scrolls the page. Zoomed in: it moves the map.
     svg.style.touchAction = zoomedIn() ? "none" : "pan-x pan-y";
+    placed.forEach(put);
+    if (!detailTimer) detailTimer = setTimeout(drawDetail, 120);
     zIn.disabled = s >= MAX_S * 0.999;
     zOut.disabled = zAll.disabled = !zoomedIn();
+  }
+
+  // ---- reference layer: roads, towns, parks and water, more of them the closer the map is.
+  // Refreshed at most every 120 ms while the map moves; what is drawn reaches past the edges.
+  var detailTimer = 0, drawn = {}, placed = [];
+  var TOWN_MIN = [[11, 0], [8, 1000], [6, 4000], [4, 15000], [2.5, 80000], [1.5, 400000]];
+  var ROAD_FROM = [1.5, 2.6, 5], SIGN_FROM = [2.6, 5, 15];
+
+  function put(l) { l.node.setAttribute("transform", "translate(" + (l.x * view.s + view.x).toFixed(1) + " " + (l.y * view.s + view.y).toFixed(1) + ")"); }
+
+  function drawDetail() {
+    detailTimer = 0;
+    var s = view.s, m = 0.3;
+    var x0 = (-view.x - W * m) / s, x1 = (W * (1 + m) - view.x) / s, y0 = (-view.y - H * m) / s, y1 = (H * (1 + m) - view.y) / s;
+    function inView(x, y, r) { return x + r > x0 && x - r < x1 && y + r > y0 && y - r < y1; }
+    function shape(k, from, items, draws) {
+      var d = s < from ? "" : items.filter(draws).map(function (i) { return i[4]; }).join("");
+      if (drawn[k] !== d) { drawn[k] = d; shapes[k].setAttribute("d", d); }
+    }
+    shape("park", 1.5, D.parks, function (p) { return p[3][2] > x0 && p[3][0] < x1 && p[3][3] > y0 && p[3][1] < y1; });
+    shape("lake", 1.5, D.lakes, function (l) { return inView(l[1], l[2], 14); });
+    [0, 1, 2].forEach(function (k) {
+      shape("rd" + k, ROAD_FROM[k], D.roads, function (r) { return r[0] === k && inView(r[2], r[3], 20); });
+    });
+    var water = s < 2.6 ? "" : D.rivers.join("");
+    if (drawn.river !== water) { drawn.river = water; shapes.river.setAttribute("d", water); }
+
+    // Labels go in by importance, and one that would cover another is left out.
+    var boxes = [], signs = [];
+    gPlaces.textContent = ""; placed = [];
+    function screen(x, y) { return [x * s + view.x, y * s + view.y]; }
+    function room(b) {
+      return boxes.every(function (o) { return b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]; }) && !!boxes.push(b);
+    }
+    function add(x, y) { var l = { x: x, y: y, node: el("g", {}, gPlaces) }; placed.push(l); put(l); return l.node; }
+
+    var h = screen(home.at[0], home.at[1]);
+    boxes.push([h[0] - 10, h[1] - 10, h[0] + 16 + 7.5 * L.days[start - 1].from.length, h[1] + 10]);
+    nights.forEach(function (n, i) {
+      var p = screen(L.days[i].end[0], L.days[i].end[1]), named = n.lbl.style.display !== "none";
+      if (n.g.style.display !== "none") boxes.push([p[0] - 6, p[1] - 8, p[0] + (named ? 14 + 7 * n.lbl.textContent.length : 6), p[1] + 8]);
+    });
+    stateLabels.forEach(function (l) {
+      var p = screen(l.s.at[0], l.s.at[1]), w = 3.6 * l.node.textContent.length;
+      if (w) boxes.push([p[0] - w, p[1] - 9, p[0] + w, p[1] + 7]);
+    });
+    if (tab === "roads" && road) roadEnds.forEach(function (m) {
+      var p = screen(m.at[0], m.at[1]);
+      boxes.push([p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7]);
+    });
+    if (s < 1.5) return;
+
+    D.parks.forEach(function (p) {
+      if (!inView(p[1], p[2], 0) || Math.max(p[3][2] - p[3][0], p[3][3] - p[3][1]) * s < 45) return;
+      var q = screen(p[1], p[2]), w = 3 * p[0].length;
+      if (room([q[0] - w, q[1] - 7, q[0] + w, q[1] + 7])) el("text", { "class": "parklbl", y: 4 }, add(p[1], p[2])).textContent = p[0];
+    });
+    var least = TOWN_MIN.filter(function (t) { return s >= t[0]; })[0][1];
+    for (var i = 0; i < D.towns.length && D.towns[i][3] >= least; i++) {
+      var t = D.towns[i];
+      if (!inView(t[1], t[2], 0)) continue;
+      var q = screen(t[1], t[2]);
+      if (!room([q[0] - 14, q[1] - 13, q[0] + 19 + 6.2 * t[0].length, q[1] + 13])) continue;
+      var g = add(t[1], t[2]);
+      el("circle", { r: t[3] >= 50000 ? 2.8 : 2, "class": "towndot" }, g);
+      el("text", { "class": "town", x: 6, y: 4 }, g).textContent = t[0];
+    }
+    D.roads.forEach(function (r) {
+      // A road the route rides (no line of its own here) gets its number sooner; short interstate spurs later.
+      var from = r[0] === 2 && !r[4] ? 8 : r[0] === 0 && r[1].length > 2 ? 6 : SIGN_FROM[r[0]];
+      if (!r[1] || s < from || !inView(r[2], r[3], 0)) return;
+      var text = (r[0] === 0 ? "I-" : r[0] === 1 ? "US " : "") + r[1], q = screen(r[2], r[3]), w = 3 * text.length + 4;
+      if (signs.some(function (o) { return o[0] === text && Math.hypot(o[1] - q[0], o[2] - q[1]) < 240; })) return;
+      if (!room([q[0] - w - 2, q[1] - 9, q[0] + w + 2, q[1] + 9])) return;
+      signs.push([text, q[0], q[1]]);
+      var g = add(r[2], r[3]); g.setAttribute("class", "sign");
+      el("rect", { x: -w, y: -7, width: 2 * w, height: 14, rx: 3 }, g);
+      el("text", { y: 3.5 }, g).textContent = text;
+    });
   }
 
   function stopFlight() { if (flight) { cancelAnimationFrame(flight); flight = 0; } }
@@ -413,7 +498,6 @@
       tabs[k].tabIndex = k === name ? 0 : -1;
       document.getElementById("panel-" + k).hidden = k !== name;
     });
-    document.body.classList.toggle("roads-tab", name === "roads");
     svg.classList.toggle("show-roads", name === "roads");
     render();
   }

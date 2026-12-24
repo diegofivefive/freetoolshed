@@ -2,11 +2,13 @@
 :root {
   --bg: #fefdfc; --panel: #f8f6f4; --line: #dfdad6; --text: #251c17; --muted: #6b615b;
   --land: #e4dfda; --border: #ffffff; --route: #ea580c; --sel: #1f5a85; --chip: #f1eeeb; --hover: #f1eeeb;
+  --park: #d8cbb0; --park-line: #9c824e; --water: #c3ced6; --hwy: #a0968e; --us: #b3aaa2; --st: #c5bdb6;
   color-scheme: light;
 }
 :root.dark {
   --bg: #1a1411; --panel: #231c18; --line: #3a302a; --text: #efe9e3; --muted: #b0a59c;
   --land: #3a302a; --border: #1a1411; --route: #fb923c; --sel: #8fc0e6; --chip: #2b231e; --hover: #2b231e;
+  --park: #4b3f2b; --park-line: #937a49; --water: #1f2b34; --hwy: #7d7067; --us: #655a52; --st: #574c45;
   color-scheme: dark;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -59,15 +61,24 @@ button:focus-visible, li:focus-visible, #map:focus-visible { outline: 2px solid 
 #map path { vector-effect: non-scaling-stroke; }
 .land { fill: var(--land); }
 .inner { fill: none; stroke: var(--border); stroke-width: 1; }
-.leg, .road { fill: none; stroke: var(--route); stroke-width: calc(2.2px * var(--u)); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
-.road { stroke-width: calc(4.2px * var(--u)); }
+.leg { fill: none; stroke: var(--route); stroke-width: calc(2.2px * var(--u)); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
 .leg.dim { opacity: .25; stroke-width: calc(1.4px * var(--u)); }
-.road.dim { opacity: .3; }
-.show-roads .leg { opacity: .4; stroke-width: calc(1.4px * var(--u)); }
-.show-roads .leg.dim { opacity: .2; }
+.road { fill: none; stroke: none; pointer-events: none; }
+/* Reference layer, from detail.js */
+.park { fill: var(--park); stroke: var(--park-line); stroke-width: 1; stroke-dasharray: 4 3; }
+.lake { fill: var(--water); }
+.river { fill: none; stroke: var(--water); stroke-width: 1.2; }
+.rd0, .rd1, .rd2 { fill: none; stroke-linejoin: round; }
+.rd0 { stroke: var(--hwy); stroke-width: 2; } .rd1 { stroke: var(--us); stroke-width: 1.5; } .rd2 { stroke: var(--st); stroke-width: 1.2; }
+.places { pointer-events: none; }
+.town { font: 500 11px system-ui, sans-serif; fill: var(--text); paint-order: stroke; stroke: var(--land); stroke-width: 3px; stroke-linejoin: round; }
+.towndot { fill: var(--muted); }
+.parklbl { font: italic 500 11px system-ui, sans-serif; fill: var(--muted); text-anchor: middle; paint-order: stroke; stroke: var(--park); stroke-width: 3px; stroke-linejoin: round; }
+.sign rect { fill: var(--bg); stroke: var(--hwy); stroke-width: 1; }
+.sign text { font: 600 9.5px system-ui, sans-serif; fill: var(--muted); text-anchor: middle; }
 .hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; pointer-events: stroke; }
 @media (pointer: coarse) { .hit { stroke-width: 24; } }
-.g-roads, .only-roads, .show-roads .g-leghits { display: none; }
+.g-roads, .show-roads .g-leghits { display: none; }
 .show-roads .g-roads { display: inline; }
 .sel-under { fill: none; stroke: var(--bg); stroke-width: calc(9px * var(--u)); stroke-linecap: round; stroke-linejoin: round; opacity: .9; pointer-events: none; }
 .sel { fill: none; stroke: var(--sel); stroke-width: calc(4.8px * var(--u)); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
@@ -87,9 +98,7 @@ button:focus-visible, li:focus-visible, #map:focus-visible { outline: 2px solid 
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); padding-top: 4px; }
 .credit { margin-left: auto; }
 .sw { display: inline-block; width: 20px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
-.sw-route { background: var(--route); } .sw-road { background: var(--route); height: 6px; }
-.roads-tab .only-roads { display: inline; } .roads-tab .sw-route { height: 2px; opacity: .6; }
- .sw-sel { background: var(--sel); height: 6px; }
+.sw-route { background: var(--route); } .sw-park { background: var(--park); border: 1px dashed var(--park-line); height: 9px; } .sw-sel { background: var(--sel); height: 6px; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.2px solid var(--text); background: var(--bg); vertical-align: middle; margin-right: 6px; }
 .home { display: inline-block; width: 10px; height: 10px; background: var(--text); border: 2px solid var(--sel); transform: rotate(45deg); vertical-align: middle; margin-right: 6px; }
 

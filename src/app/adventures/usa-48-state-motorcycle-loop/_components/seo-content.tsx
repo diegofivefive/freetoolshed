@@ -184,7 +184,15 @@ export function SeoContent() {
             >
               OpenStreetMap contributors
             </a>
-            . Routing by Valhalla. Always check road and weather conditions
+            . Routing by Valhalla. Background roads and water: Natural Earth.
+            Park boundaries: National Park Service. Towns:{" "}
+            <a
+              href="https://www.geonames.org/"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              GeoNames
+            </a>{" "}
+            (CC BY 4.0). Always check road and weather conditions
             before you ride.
           </p>
         </div>

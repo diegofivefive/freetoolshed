@@ -12,7 +12,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     steps: [
       "Click any part of the route, or any day in the list, to highlight that day in blue.",
       "On a computer, turn the wheel over the map to zoom and drag to move it. On a phone or tablet, pinch to zoom, then drag with one finger.",
-      "The + and - buttons also zoom, and the button beside them brings back the whole map. Zoom in to see state and overnight town names.",
+      "The + and - buttons also zoom, and the button beside them brings back the whole map. Zoom in to see nearby towns, highways with their numbers, national park land, lakes and rivers. They are there for reference and are drawn less exactly than the route.",
       "Use the region buttons above the map to go to one part of the country; the rest of the loop fades out.",
       "Use Full screen or Open in new tab for a bigger map.",
     ],
@@ -29,10 +29,10 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
     title: "The 48 Signature Roads",
     content:
-      "The second tab lists the road picked for each state, in riding order, with its length, the day you ride it and a note. While it is open, the map shows those 48 roads as thick lines and the rest of the loop as a thin one.",
+      "The second tab lists the road picked for each state, in riding order, with its length, the day you ride it and a note.",
     steps: [
       "Click a road in the list to zoom to it and highlight it in blue, with a dot at each end.",
-      "Or click a thick line on the map to find that road in the list.",
+      "With this tab open, you can also click along the route on the map to pick the signature road there.",
     ],
   },
   {
