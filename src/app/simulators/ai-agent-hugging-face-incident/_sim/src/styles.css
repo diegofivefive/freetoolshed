@@ -175,3 +175,5 @@ details > :last-child { margin-bottom: 14px; }
   .place { left: 8px; right: 8px; width: auto; max-width: none; bottom: 8px; max-height: 360px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.clock span:empty { display: none; }
+@media (max-width: 460px) { #clockDate { font-size: 22px; width: min-content; min-width: 3.6em; } }

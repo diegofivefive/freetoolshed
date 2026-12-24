@@ -5,7 +5,7 @@
   var el = SIM.el, S = SIM.S, pane = document.getElementById("paneEvidence"), rows = [];
   function section(title, open) { var d = el("details", null, null, pane); d.open = !!open; el("summary", null, title, d); return d; }
   function list(items, parent) { var ul = el("ul", "plain", null, parent); items.forEach(function (x) { el("li", null, x, ul); }); }
-  function day(d) { var p = d.split("-").map(Number); var m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][p[1] - 1]; return p[2] ? m + " " + p[2] : m; }
+  function day(d) { var p = d.split("-").map(Number); var m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][p[1] - 1]; return (p[2] ? m + " " + p[2] + ", " : m + " ") + p[0]; }
   function paint() {
     var tech = SIM.tech(), openNow = Array.prototype.map.call(pane.querySelectorAll("details"), function (d) { return d.open && d.firstChild.textContent; });
     pane.textContent = ""; rows = [];
@@ -16,7 +16,7 @@
     d = section("What's illustrative", was("What's illustrative", true)); list(STORY.legend.illustrative, d);
 
     d = section("The timeline", was("The timeline", true));
-    el("p", "note", "Select an entry up to July 19 to see that moment on the model.", d);
+    el("p", "note", "Select an entry up to July 19, 2026, to see that moment on the model.", d);
     var ul = el("ul", "events", null, d);
     FACTS.timeline.forEach(function (e) {
       var li = el("li", null, null, ul), t = e.step === "labStop" ? ENGINE.WINDOW_END : e.step ? ENGINE.REPORTED[e.step].h : ENGINE.toHours(e.date).h;
@@ -52,15 +52,15 @@
       list(["The incident is a chain of 17 steps. A step needs the earlier ones it builds on, and takes the reported time, stretched for fewer agents or no message board.",
         "Defenses block a step, make it rarer, detect it, limit it or speed the response. Which step each one affects is reported, expert-cited or assumed, and marked next to its switch.",
         "How strongly each one works is the model's estimate, with a range. You can move every estimate in What if.",
-        "Agents who are blocked may find another way, after a delay based on their return after the July 4 outage.",
-        "The agents' return to OpenAI's network after July 13 is shown in the story only. What if doesn't model it."], d);
+        "Agents who are blocked may find another way, after a delay based on their return after the July 4, 2026, outage.",
+        "The agents' return to OpenAI's network after July 13, 2026, is shown in the story only. What if doesn't model it."], d);
     }
     d = section("Sources", was("Sources", false));
     Object.keys(FACTS.sources).forEach(function (k) {
       var s = FACTS.sources[k], q = el("p", "quote", null, d), a = el("a", null, s.title, q);
       a.href = s.url; a.target = "_blank"; a.rel = "noopener"; q.appendChild(document.createTextNode(" (" + s.publisher + ", " + day(s.date) + ")"));
     });
-    el("p", "note", "Independent, and not affiliated with Hugging Face, OpenAI, METR or any source listed here. OpenAI's full technical report wasn't read directly; its August 26 post carries the same timeline.", pane);
+    el("p", "note", "Independent, and not affiliated with Hugging Face, OpenAI, METR or any source listed here. OpenAI's full technical report wasn't read directly; its August 26, 2026, post carries the same timeline.", pane);
     mark(SIM.pic() ? SIM.pic().t : 0);
   }
   function mark(t) {

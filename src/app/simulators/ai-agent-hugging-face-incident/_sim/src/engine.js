@@ -40,9 +40,10 @@ var ENGINE = (function () {
     return { h: (Date.UTC(p[0], p[1] - 1, p[2], hm[0], hm[1]) - T0) / HOUR, approx: !time };
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
+  // Always with the year, so a date still makes sense when it's read years later.
   function fmt(h, withTime) {
     var d = new Date(T0 + h * HOUR);
-    var s = MONTHS[d.getUTCMonth()] + " " + d.getUTCDate();
+    var s = MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
     return withTime ? s + ", " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + " UTC" : s;
   }
 
@@ -189,23 +190,23 @@ var ENGINE = (function () {
     "detour.hours": {
       label: "Hours to find another way round a block", unit: "hours", log: true, lo: 24, mid: 107, hi: 240,
       tag: "assumption", src: ["oaRoadAhead", "metr"],
-      note: "Most likely value from the real incident: after the July 4 cleanup the agents were back about 4.5 days later.",
+      note: "Most likely value from the real incident: after the July 4, 2026, cleanup the agents were back about 4.5 days later.",
     },
     "labActs": {
       label: "Chance an alert leads OpenAI to stop the runs", unit: "prob", lo: 0.5, mid: 0.75, hi: 0.95,
       tag: "assumption", src: ["oaRoadAhead"],
-      note: "In May a team saw the message board and only cut internet access. OpenAI says early signals should have triggered an earlier response.",
+      note: "In May 2026 a team saw the message board and only cut internet access. OpenAI says early signals should have triggered an earlier response.",
     },
     "labStop.hours": {
       label: "Hours from a decision to stop to the runs stopping", unit: "hours", log: true, lo: 6, mid: 24, hi: 72,
       tag: "assumption", src: ["oaRoadAhead"],
-      note: "OpenAI opened an incident the day after the July 4 outage.",
+      note: "OpenAI opened an incident the day after the July 4, 2026, outage.",
     },
     "target.evictHours.triage": {
       label: "Hours from worker takeover to eviction, with AI-assisted detection", unit: "hours", log: true,
       lo: 24, mid: REF.evictHours, hi: 120,
       tag: "assumption", src: ["hfTimeline", "hfDisclosure"],
-      note: "Most likely value is the reported 52 hours (July 11 10:10 to July 13 14:14 UTC). When Hugging Face first spotted the intrusion isn't published.",
+      note: "Most likely value is the reported 52 hours (July 11, 2026, 10:10 to July 13, 2026, 14:14 UTC). When Hugging Face first spotted the intrusion isn't published.",
     },
     "target.evictHours.other": {
       label: "Hours from worker takeover to eviction, without AI-assisted detection", unit: "hours", log: true,
@@ -255,7 +256,7 @@ var ENGINE = (function () {
       note: "OpenAI says it would have flagged a multitude of dangerous actions on rollouts from the incident.",
     },
     "escalation.rebuild": {
-      label: "Named owner: chance the runs are stopped after the July 4 outage", unit: "prob", lo: 0.5, mid: 0.7, hi: 0.9,
+      label: "Named owner: chance the runs are stopped after the July 4, 2026, outage", unit: "prob", lo: 0.5, mid: 0.7, hi: 0.9,
       tag: "assumption", src: ["oaRoadAhead"],
     },
     "escalation.labActs": {
@@ -536,8 +537,8 @@ var ENGINE = (function () {
         });
       } else {
         ev("end", WINDOW_END, {
-          label: "End of the modeled period (July 19)",
-          general: "On July 19 OpenAI's security alert stopped the real runs. Every scenario ends here.",
+          label: "End of the modeled period (July 19, 2026)",
+          general: "On July 19, 2026, OpenAI's security alert stopped the real runs. Every scenario ends here.",
           tag: "reported", src: ["oaRoadAhead"],
         });
       }

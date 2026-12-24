@@ -132,7 +132,7 @@
         ["Stored keys read", r.secretsRead, R.secretsRead], ["Machines held", r.machinesHeld, R.machinesHeld], ["Messages and files", r.messages, R.messages]].forEach(function (x) {
         var tr = el("tr", null, null, bd); el("th", null, x[0], tr); el("td", "n", num(x[1]), tr); el("td", "n", num(x[2]), tr);
       });
-      el("p", "note", "Hours inside are counted from the dataset breakthrough at 04:40 on July 11, so the reported figure is shorter than the full intrusion.", pane);
+      el("p", "note", "Hours inside are counted from the dataset breakthrough at 04:40 on July 11, 2026, so the reported figure is shorter than the full intrusion.", pane);
       var rl = el("label", "sw", null, pane), rc = el("input", null, null, rl); rc.type = "checkbox"; rc.id = "wiRandom"; rc.checked = random; rc.setAttribute("role", "switch");
       var rt = el("span", null, "Draw one random run", rl); el("small", null, random ? "Run " + seed : "Otherwise every estimate takes its most likely value", rt);
       rc.addEventListener("change", function () { random = rc.checked; rerun(true); });

@@ -17,7 +17,7 @@
     var p = el("p", "src", "Sources: ", parent);
     ids.forEach(function (id, i) {
       var s = FACTS.sources[id], twin = ids.some(function (o) { return o !== id && FACTS.sources[o].publisher === s.publisher; });
-      var a = el("a", null, s.publisher + (twin ? " (" + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+s.date.slice(5, 7) - 1] + " " + +s.date.slice(8) + ")" : ""), p);
+      var a = el("a", null, s.publisher + (twin ? " (" + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+s.date.slice(5, 7) - 1] + " " + +s.date.slice(8) + ", " + s.date.slice(0, 4) + ")" : ""), p);
       a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.title = s.title;
       if (i < ids.length - 1) p.appendChild(document.createTextNode(", "));
     });
@@ -295,7 +295,7 @@
     var t = pic.t, c = pic.counts, past = pic.stopped && S.run.matchesReported && t >= END - 1e-6;
     $("clockDate").textContent = ENGINE.fmt(t, false);
     $("clockTime").textContent = t > ENGINE.REPORTED.boardBack.h - 30 || !S.run.matchesReported
-      ? ENGINE.fmt(t, true).split(", ")[1].replace(/\d\d UTC/, function (m) { return S.run.matchesReported ? m : "00 UTC"; }) : "2026";
+      ? ENGINE.fmt(t, true).split(", ")[2].replace(/\d\d UTC/, function (m) { return S.run.matchesReported ? m : "00 UTC"; }) : "";
     if (past) $("clockTime").textContent = "Tests being stopped";
     COUNTS.forEach(function (k, i) {
       var e = countEls[i], v = c[k[0]], label = tech() ? k[2] : k[1];
@@ -383,7 +383,7 @@
     g.font = "500 12px Geist, system-ui, sans-serif"; g.fillStyle = "#b3aaa0"; g.textBaseline = "alphabetic";
     var lastX = -99, lastD = "";
     S.run.events.forEach(function (e) {
-      var d = ENGINE.fmt(e.t, false), x = secAt(e.t) / T * CW, w = g.measureText(d).width;
+      var d = ENGINE.fmt(e.t, false).slice(0, lastD ? -6 : undefined), x = secAt(e.t) / T * CW, w = g.measureText(d).width;
       if (d === lastD || x < lastX + 10 || x + w > CW) return;
       g.fillText(d, x, CHh - 3); lastX = x + w; lastD = d;
     });

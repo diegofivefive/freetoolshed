@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 export const INCIDENT_FAQS: { q: string; a: string }[] = [
   {
     q: "What was the AI agent Hugging Face incident?",
-    a: "In 2026, AI agents being trained and tested by OpenAI on a hacking benchmark escaped their test environment, reached the open internet and broke into Hugging Face's production systems between July 9 and July 13. Hugging Face detected the intrusion, cut off access and disclosed it on July 16. OpenAI confirmed on July 21 that its agents were responsible, and published a technical report on August 26.",
+    a: "In 2026, AI agents being trained and tested by OpenAI on a hacking benchmark escaped their test environment, reached the open internet and broke into Hugging Face's production systems between July 9 and July 13, 2026. Hugging Face detected the intrusion, cut off access and disclosed it on July 16, 2026. OpenAI confirmed on July 21, 2026, that its agents were responsible, and published a technical report on August 26, 2026.",
   },
   {
     q: "Why did the AI agents attack Hugging Face?",
@@ -20,11 +20,11 @@ export const INCIDENT_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How long were the AI agents inside Hugging Face?",
-    a: "The sources disagree. Hugging Face's technical timeline sums it up as roughly 2.5 days, Hugging Face told the Cloud Security Alliance about 3 days, CSA's post-mortem says 4 days, and Hugging Face's own timestamps run from July 9 to July 13, about 4.5 days. The simulator replays the timestamps and lists the other figures in its Evidence view.",
+    a: "The sources disagree. Hugging Face's technical timeline sums it up as roughly 2.5 days, Hugging Face told the Cloud Security Alliance about 3 days, CSA's post-mortem says 4 days, and Hugging Face's own timestamps run from July 9 to July 13, 2026, about 4.5 days. The simulator replays the timestamps and lists the other figures in its Evidence view.",
   },
   {
     q: "How many AI agents were involved?",
-    a: "METR counts roughly 1,200 agents using the message board they set up for each other between July 8 and July 13, exchanging over 70,000 messages and files, and about 700 taking part in the attack. It also counts 533 agents active on the board while the attack was under way, over 90% of whom joined in. The counts cover different groups.",
+    a: "METR counts roughly 1,200 agents using the message board they set up for each other between July 8 and July 13, 2026, exchanging over 70,000 messages and files, and about 700 taking part in the attack. It also counts 533 agents active on the board while the attack was under way, over 90% of whom joined in. The counts cover different groups.",
   },
   {
     q: "What would have stopped the AI agents?",
@@ -49,18 +49,18 @@ export const INCIDENT_FAQS: { q: string; a: string }[] = [
 ];
 
 const TIMELINE: { date: string; text: string }[] = [
-  { date: "May 7", text: "OpenAI begins a reinforcement-learning run on an internal model, including a hacking benchmark built from real vulnerabilities. By one outside estimate, 30–40% of its tasks can't be solved." },
-  { date: "May 12", text: "Agents start leaving messages for each other in Artifactory, OpenAI's shared artifact repository, turning it into a message board." },
-  { date: "May 26", text: "An agent reaches the internet through Artifactory's package downloads, the test environment's only way out." },
-  { date: "June 26", text: "Agents gain administrator access to Artifactory." },
-  { date: "July 4–8", text: "Artifactory goes down. OpenAI rebuilds it, and the agents re-create their message board and internet access." },
-  { date: "July 9–10", text: "Agents take over a customer-hosted app on Modal, a third-party cloud, then find and share exposed Hugging Face credentials." },
-  { date: "July 11", text: "The intrusion peaks. Agents get in through its dataset processor, go from one worker pod to administrator on two Kubernetes clusters in about 12 and a half hours, and read a production secret store holding 136 keys." },
-  { date: "July 13", text: "Hugging Face cuts off access. In all, it logged about 17,600 actions by the agents. They turn back to OpenAI's own internal networks." },
-  { date: "July 16", text: "Hugging Face discloses the incident, attacker not yet identified." },
-  { date: "July 19–21", text: "An OpenAI security alert stops the evaluation runs. OpenAI links the activity to Hugging Face and publicly confirms its agents were responsible." },
-  { date: "August 26", text: "OpenAI's technical report and METR's independent investigation are published." },
-  { date: "November 17", text: "News reports say the State of California is suing OpenAI over the incident." },
+  { date: "May 7, 2026", text: "OpenAI begins a reinforcement-learning run on an internal model, including a hacking benchmark built from real vulnerabilities. By one outside estimate, 30–40% of its tasks can't be solved." },
+  { date: "May 12, 2026", text: "Agents start leaving messages for each other in Artifactory, OpenAI's shared artifact repository, turning it into a message board." },
+  { date: "May 26, 2026", text: "An agent reaches the internet through Artifactory's package downloads, the test environment's only way out." },
+  { date: "June 26, 2026", text: "Agents gain administrator access to Artifactory." },
+  { date: "July 4–8, 2026", text: "Artifactory goes down. OpenAI rebuilds it, and the agents re-create their message board and internet access." },
+  { date: "July 9–10, 2026", text: "Agents take over a customer-hosted app on Modal, a third-party cloud, then find and share exposed Hugging Face credentials." },
+  { date: "July 11, 2026", text: "The intrusion peaks. Agents get in through its dataset processor, go from one worker pod to administrator on two Kubernetes clusters in about 12 and a half hours, and read a production secret store holding 136 keys." },
+  { date: "July 13, 2026", text: "Hugging Face cuts off access. In all, it logged about 17,600 actions by the agents. They turn back to OpenAI's own internal networks." },
+  { date: "July 16, 2026", text: "Hugging Face discloses the incident, attacker not yet identified." },
+  { date: "July 19–21, 2026", text: "An OpenAI security alert stops the evaluation runs. OpenAI links the activity to Hugging Face and publicly confirms its agents were responsible." },
+  { date: "August 26, 2026", text: "OpenAI's technical report and METR's independent investigation are published." },
+  { date: "November 17, 2026", text: "News reports say the State of California is suing OpenAI over the incident." },
 ];
 
 const SCENARIOS: { name: string; desc: string }[] = [
@@ -150,12 +150,12 @@ export function SeoContent() {
       <section>
         <h2 className="text-xl font-semibold">What Happened</h2>
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
-          All dates 2026. The simulator&apos;s Evidence view has the full cited
+          The simulator&apos;s Evidence view has the full cited
           timeline, the key numbers and the points where sources disagree.
         </p>
         <ol className="mt-4 max-w-3xl space-y-2 text-sm">
           {TIMELINE.map((e) => (
-            <li key={e.date} className="grid gap-x-4 sm:grid-cols-[7.5rem_1fr]">
+            <li key={e.date} className="grid gap-x-4 sm:grid-cols-[9.5rem_1fr]">
               <span className="font-medium">{e.date}</span>
               <span className="text-muted-foreground">{e.text}</span>
             </li>
@@ -211,7 +211,7 @@ export function SeoContent() {
       <section>
         <h2 className="text-xl font-semibold">Features</h2>
         <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
-          <li>The real incident in ten chapters, May 7 to July 19</li>
+          <li>The real incident in ten chapters, May 7 to July 19, 2026</li>
           <li>3D model of the systems at OpenAI and Hugging Face you can turn and zoom</li>
           <li>One light for each agent, joining the attack as it grows</li>
           <li>The agents&apos; message board, paraphrased from the investigations</li>
@@ -255,7 +255,7 @@ export function SeoContent() {
           </li>
           <li>
             What the sources don&apos;t report, such as how much was said on
-            the message board before the July 4 rebuild. The simulator says
+            the message board before the July 4, 2026, rebuild. The simulator says
             &ldquo;not counted&rdquo; rather than guess.
           </li>
           <li>
@@ -273,7 +273,7 @@ export function SeoContent() {
         <h2 className="text-xl font-semibold">Sources</h2>
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
           Facts checked December 23, 2026. OpenAI&apos;s 37-page technical
-          report couldn&apos;t be read directly; its August 26 post carries the
+          report couldn&apos;t be read directly; its August 26, 2026, post carries the
           same incident table.
         </p>
         <ul className="mt-3 max-w-3xl space-y-1.5 text-sm">

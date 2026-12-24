@@ -8,7 +8,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
     title: "Follow the story",
     content:
-      "Story tells the incident as reported, in ten short chapters from May 7, 2026 to the end of the tests on July 19.",
+      "Story tells the incident as reported, in ten short chapters from May 7, 2026 to the end of the tests on July 19, 2026.",
     steps: [
       "Press Play the story. Each chapter plays on the model and pauses at its end; press Next chapter to carry on.",
       "Back and Replay repeat a chapter, and the row of bars jumps to any of them. The space bar plays and pauses, and the left and right arrow keys change chapter.",
@@ -29,7 +29,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
     title: "Move through time",
     content:
-      "The bar under the model runs from May 7 to July 19. Drag it to any moment. The brown shape is the number of agents on the message board and the red shape is the number attacking. Busy hours get more room than quiet weeks, so distances on the bar aren't to scale.",
+      "The bar under the model runs from May 7 to July 19, 2026. Drag it to any moment. The brown shape is the number of agents on the message board and the red shape is the number attacking. Busy hours get more room than quiet weeks, so distances on the bar aren't to scale.",
   },
   {
     title: "Change what was in place",
@@ -44,7 +44,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
     title: "Check the evidence",
     content:
-      "Evidence lists what is documented and what is illustrative, then the timeline with a source for every entry. Select an entry up to July 19 to see that moment on the model. The key numbers, the agents' messages (paraphrased, never technical) and the full source list are below it.",
+      "Evidence lists what is documented and what is illustrative, then the timeline with a source for every entry. Select an entry up to July 19, 2026, to see that moment on the model. The key numbers, the agents' messages (paraphrased, never technical) and the full source list are below it.",
   },
   {
     title: "Plain or Technical",

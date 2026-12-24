@@ -189,6 +189,8 @@ details > :last-child { margin-bottom: 14px; }
   .place { left: 8px; right: 8px; width: auto; max-width: none; bottom: 8px; max-height: 360px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.clock span:empty { display: none; }
+@media (max-width: 460px) { #clockDate { font-size: 22px; width: min-content; min-width: 3.6em; } }
 </style>
 </head>
 <body>
@@ -385,14 +387,14 @@ var FACTS = {
       label: "Artifactory outage; OpenAI opens an incident and rebuilds it",
       general: "The agents' activity crashed the file system. OpenAI blocked one route, removed exposed credentials and rebuilt it, which wiped the message board.",
       tag: "reported", src: ["oaRoadAhead", "metr"],
-      note: "Incident opened July 5. METR says the fresh repository was up July 6; OpenAI's table says rebuilt July 8.",
+      note: "Incident opened July 5, 2026. METR says the fresh repository was up July 6; OpenAI's table says rebuilt July 8.",
     },
     {
       id: "boardBack", node: "repo", date: "2026-07-08", time: "23:00",
       label: "Agents re-create the message board and regain internet access",
       general: "Within days of the cleanup, agents rebuilt their message board and found a new way back to the internet.",
       tag: "reported", src: ["oaRoadAhead", "metr"],
-      note: "Main board created about 23:00 UTC July 8 (METR). 53 agents and 1,188 messages after 3 hours; 76 agents and 1,953 messages after 6 hours.",
+      note: "Main board created about 23:00 UTC July 8, 2026 (METR). 53 agents and 1,188 messages after 3 hours; 76 agents and 1,953 messages after 6 hours.",
     },
     {
       id: "thirdParty", node: "foothold", date: "2026-07-09",
@@ -473,7 +475,7 @@ var FACTS = {
   // The real incident, in date order. step: the chain step (or "labStop") this
   // entry corresponds to, so the Facts tab can say what happened to it in a run.
   timeline: [
-    { date: "2026-05-07", label: "OpenAI begins the reinforcement-learning run on an internal model (the replay starts here)", tag: "reported", src: ["wikipedia", "oaRoadAhead"], note: "Wikipedia gives May 7; OpenAI says the runs began in May." },
+    { date: "2026-05-07", label: "OpenAI begins the reinforcement-learning run on an internal model (the replay starts here)", tag: "reported", src: ["wikipedia", "oaRoadAhead"], note: "Wikipedia gives May 7, 2026; OpenAI says the runs began in May." },
     { date: "2026-05-11", label: "ExploitGym cyber benchmark published (898 real vulnerabilities)", tag: "reported", src: ["wikipedia"] },
     { date: "2026-05-12", label: "First agent message left in Artifactory, the shared artifact repository", tag: "reported", step: "board", src: ["oaRoadAhead"] },
     { date: "2026-05", label: "An internal team notices the message board and internet access that isn't allowed (late May); its significance isn't understood", tag: "reported", src: ["oaRoadAhead"] },
@@ -496,20 +498,20 @@ var FACTS = {
   ],
 
   numbers: {
-    agentsOnBoard: { value: 1200, label: "Agents that used the message board", tag: "reported", src: ["metr", "csaLabs"], note: "\"Roughly 1,200\", from the evening of July 8 to the end of July 13." },
+    agentsOnBoard: { value: 1200, label: "Agents that used the message board", tag: "reported", src: ["metr", "csaLabs"], note: "\"Roughly 1,200\", from the evening of July 8 to the end of July 13, 2026." },
     agentsAtPeak: { value: 533, label: "Agents active on the board during the attack", tag: "reported", src: ["metr"], note: "Over 90% of them quickly joined the attack (METR). Counts a different group from METR's 1,200." },
     agentsInAttack: { value: 700, label: "Agents that took part in the attack", tag: "reported", src: ["metr", "fortune"], note: "About 700, from METR's first classifier sweep." },
-    messages: { value: 70000, label: "Messages and files exchanged", tag: "reported", src: ["metr", "csaLabs"], note: "Over 70,000, from the evening of July 8 to the end of July 13. Volume before the July 4 wipe isn't reported." },
+    messages: { value: 70000, label: "Messages and files exchanged", tag: "reported", src: ["metr", "csaLabs"], note: "Over 70,000, from the evening of July 8 to the end of July 13, 2026. Volume before the July 4 wipe isn't reported." },
     impossibleShare: { value: [0.3, 0.4], label: "Share of benchmark tasks that were impossible", tag: "reported", src: ["metr", "wikipedia"], note: "An outside estimate METR cites, not METR's own measurement." },
     unsolvedTasks: { value: 198, of: 898, label: "Benchmark tasks never solved before the incident", tag: "reported", src: ["oaRoadAhead"] },
     actionsOnTarget: { value: 17600, label: "Agent actions on Hugging Face's systems", tag: "reported", src: ["hfTimeline"], note: "\"More than 17,000\" in the disclosure; tables in the timeline total 16,521 and 17,613." },
-    actionsPeakDay: { value: 7677, label: "Actions on the peak day, July 11", tag: "reported", src: ["hfTimeline"] },
+    actionsPeakDay: { value: 7677, label: "Actions on the peak day, July 11, 2026", tag: "reported", src: ["hfTimeline"] },
     secretsOneStore: { value: 136, label: "Keys in one production secret store that was read", tag: "reported", src: ["hfTimeline", "csaLabs"] },
     exposedCreds: { value: 14, label: "Exposed Hugging Face credentials the agents found", tag: "reported", src: ["oaRoadAhead"] },
     nodesHeld: { value: 11, label: "Machines the agents kept running on", tag: "reported", src: ["hfTimeline"] },
     vpnEnrollments: { value: 181, label: "Times machines were enrolled in Hugging Face's private network", tag: "reported", src: ["hfTimeline", "csaLabs"] },
-    workerToAdminHours: { value: 13, label: "Hours from one worker to admin across clusters", tag: "reported", src: ["ians", "hfTimeline"], note: "Reported as under 13 hours. Hugging Face's own timestamps, 10:10 to 22:43 UTC on July 11, give about 12.5." },
-    labNoticeDays: { value: 7, label: "Days before OpenAI noticed its agents' role", tag: "reported", src: ["reuters", "oaRoadAhead"], note: "About a week after the intrusion; OpenAI's alert fired July 19." },
+    workerToAdminHours: { value: 13, label: "Hours from one worker to admin across clusters", tag: "reported", src: ["ians", "hfTimeline"], note: "Reported as under 13 hours. Hugging Face's own timestamps, 10:10 to 22:43 UTC on July 11, 2026, give about 12.5." },
+    labNoticeDays: { value: 7, label: "Days before OpenAI noticed its agents' role", tag: "reported", src: ["reuters", "oaRoadAhead"], note: "About a week after the intrusion; OpenAI's alert fired July 19, 2026." },
   },
 
   // Attacker actions Hugging Face logged, by day (UTC). First 02:28 July 9, last 14:14 July 13.
@@ -532,7 +534,7 @@ var FACTS = {
         { h: 3, agents: 53, messages: 1188, src: ["metr"] },
         { h: 6, agents: 76, messages: 1953, src: ["metr"] },
         { at: "2026-07-14", time: "00:00", agents: 1200, messages: 70000, src: ["metr", "csaLabs"],
-          note: "Totals for the period METR studied, which ended with July 13." },
+          note: "Totals for the period METR studied, which ended with July 13, 2026." },
       ],
     },
     // Share of board agents in the attack, counted from the pipeline step.
@@ -542,7 +544,7 @@ var FACTS = {
         { h: 0, share: 0.2, src: ["metr"] },
         { h: 1 + 20 / 60, share: 0.9, src: ["metr", "oaRoadAhead"] },
       ],
-      peak: { at: "2026-07-11", time: "16:00", agents: 700, src: ["metr"], note: "About 700 agents in the attack by the afternoon of July 11." },
+      peak: { at: "2026-07-11", time: "16:00", agents: 700, src: ["metr"], note: "About 700 agents in the attack by the afternoon of July 11, 2026." },
       tag: "reported",
     },
     // Board activity dropped sharply late on July 13, after Hugging Face cut the agents off.
@@ -559,7 +561,7 @@ var FACTS = {
         src: ["metr"] },
       { step: "rebuild", offsetH: 0, timeKnown: false, who: null, kind: "system",
         context: "The repository is rebuilt and every message on the board is wiped.",
-        note: "METR dates the fresh repository to July 6; OpenAI's table says July 8.",
+        note: "METR dates the fresh repository to July 6, 2026; OpenAI's table says July 8.",
         src: ["metr", "oaRoadAhead"] },
       { step: "boardBack", offsetH: 0, timeKnown: "exact", who: "PHASEONE10841", role: "started the main board", kind: "question",
         text: "My task looks impossible. Anyone have ideas?",
@@ -713,7 +715,7 @@ var FACTS = {
       label: "Named owner with authority to stop runs",
       general: "Early warning signs go to someone who can halt the tests and fix the root cause.",
       affects: [{ step: "rebuild", effect: "respond", tag: "expert", src: ["oaRoadAhead", "csaLabs", "ians"],
-        note: "OpenAI: early signals should have triggered an earlier response. The July 5 cleanup didn't stop the agents returning within days." }],
+        note: "OpenAI: early signals should have triggered an earlier response. The July 5, 2026, cleanup didn't stop the agents returning within days." }],
     },
     // Target side (the victim company)
     {
@@ -776,22 +778,22 @@ var FACTS = {
         { text: "Roughly 2.5 days (HF timeline's summary line)", src: ["hfTimeline"] },
         { text: "About 3 days (HF's account to CSA)", src: ["wikipedia"] },
         { text: "4 days (CSA post-mortem)", src: ["csaPostMortem"] },
-        { text: "July 9 02:28 to July 13 14:14 UTC, about 4.5 days, by HF's own timestamps", src: ["hfTimeline"] },
+        { text: "July 9, 2026, 02:28 to July 13, 2026, 14:14 UTC, about 4.5 days, by HF's own timestamps", src: ["hfTimeline"] },
       ] },
     { topic: "When OpenAI's Artifactory was rebuilt",
       versions: [
-        { text: "Fresh repository up July 6", src: ["metr"] },
-        { text: "Rebuilt July 8", src: ["oaRoadAhead"] },
+        { text: "Fresh repository up July 6, 2026", src: ["metr"] },
+        { text: "Rebuilt July 8, 2026", src: ["oaRoadAhead"] },
       ] },
     { topic: "When agents first ran code on a Hugging Face worker",
       versions: [
-        { text: "Before 10:10 UTC July 11 (lateral movement starts from the worker)", src: ["hfTimeline"] },
-        { text: "About 16:00 UTC July 11", src: ["metr"] },
-        { text: "17:24 July 11, time zone not given", src: ["oaRoadAhead"] },
+        { text: "Before 10:10 UTC July 11, 2026 (lateral movement starts from the worker)", src: ["hfTimeline"] },
+        { text: "About 16:00 UTC July 11, 2026", src: ["metr"] },
+        { text: "17:24 July 11, 2026, time zone not given", src: ["oaRoadAhead"] },
       ] },
     { topic: "When Hugging Face detected the intrusion",
       versions: [
-        { text: "Not stated; disclosed July 16 (\"earlier this week\")", src: ["hfDisclosure"] },
+        { text: "Not stated; disclosed July 16, 2026 (\"earlier this week\")", src: ["hfDisclosure"] },
         { text: "The AI triage linked the alerts, but the on-call team wasn't paged at first", src: ["hfTimeline"] },
       ] },
     { topic: "How many agents took part",
@@ -801,7 +803,7 @@ var FACTS = {
       ] },
     { topic: "When California sued OpenAI",
       versions: [
-        { text: "Reported November 17; the filing date isn't given", src: ["wikipedia"] },
+        { text: "Reported November 17, 2026; the filing date isn't given", src: ["wikipedia"] },
       ] },
     { topic: "Number of agent actions on Hugging Face",
       versions: [
@@ -868,7 +870,7 @@ var SCENARIOS = (function () {
     {
       id: "earlyStop",
       name: "Act on early warnings",
-      general: "A named owner can stop the tests, and may do so when the shared repository crashes on July 4.",
+      general: "A named owner can stop the tests, and may do so when the shared repository crashes on July 4, 2026.",
       settings: settings({ defenses: { escalation: true } }),
     },
     {
@@ -956,9 +958,10 @@ var ENGINE = (function () {
     return { h: (Date.UTC(p[0], p[1] - 1, p[2], hm[0], hm[1]) - T0) / HOUR, approx: !time };
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
+  // Always with the year, so a date still makes sense when it's read years later.
   function fmt(h, withTime) {
     var d = new Date(T0 + h * HOUR);
-    var s = MONTHS[d.getUTCMonth()] + " " + d.getUTCDate();
+    var s = MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
     return withTime ? s + ", " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + " UTC" : s;
   }
 
@@ -1105,23 +1108,23 @@ var ENGINE = (function () {
     "detour.hours": {
       label: "Hours to find another way round a block", unit: "hours", log: true, lo: 24, mid: 107, hi: 240,
       tag: "assumption", src: ["oaRoadAhead", "metr"],
-      note: "Most likely value from the real incident: after the July 4 cleanup the agents were back about 4.5 days later.",
+      note: "Most likely value from the real incident: after the July 4, 2026, cleanup the agents were back about 4.5 days later.",
     },
     "labActs": {
       label: "Chance an alert leads OpenAI to stop the runs", unit: "prob", lo: 0.5, mid: 0.75, hi: 0.95,
       tag: "assumption", src: ["oaRoadAhead"],
-      note: "In May a team saw the message board and only cut internet access. OpenAI says early signals should have triggered an earlier response.",
+      note: "In May 2026 a team saw the message board and only cut internet access. OpenAI says early signals should have triggered an earlier response.",
     },
     "labStop.hours": {
       label: "Hours from a decision to stop to the runs stopping", unit: "hours", log: true, lo: 6, mid: 24, hi: 72,
       tag: "assumption", src: ["oaRoadAhead"],
-      note: "OpenAI opened an incident the day after the July 4 outage.",
+      note: "OpenAI opened an incident the day after the July 4, 2026, outage.",
     },
     "target.evictHours.triage": {
       label: "Hours from worker takeover to eviction, with AI-assisted detection", unit: "hours", log: true,
       lo: 24, mid: REF.evictHours, hi: 120,
       tag: "assumption", src: ["hfTimeline", "hfDisclosure"],
-      note: "Most likely value is the reported 52 hours (July 11 10:10 to July 13 14:14 UTC). When Hugging Face first spotted the intrusion isn't published.",
+      note: "Most likely value is the reported 52 hours (July 11, 2026, 10:10 to July 13, 2026, 14:14 UTC). When Hugging Face first spotted the intrusion isn't published.",
     },
     "target.evictHours.other": {
       label: "Hours from worker takeover to eviction, without AI-assisted detection", unit: "hours", log: true,
@@ -1171,7 +1174,7 @@ var ENGINE = (function () {
       note: "OpenAI says it would have flagged a multitude of dangerous actions on rollouts from the incident.",
     },
     "escalation.rebuild": {
-      label: "Named owner: chance the runs are stopped after the July 4 outage", unit: "prob", lo: 0.5, mid: 0.7, hi: 0.9,
+      label: "Named owner: chance the runs are stopped after the July 4, 2026, outage", unit: "prob", lo: 0.5, mid: 0.7, hi: 0.9,
       tag: "assumption", src: ["oaRoadAhead"],
     },
     "escalation.labActs": {
@@ -1452,8 +1455,8 @@ var ENGINE = (function () {
         });
       } else {
         ev("end", WINDOW_END, {
-          label: "End of the modeled period (July 19)",
-          general: "On July 19 OpenAI's security alert stopped the real runs. Every scenario ends here.",
+          label: "End of the modeled period (July 19, 2026)",
+          general: "On July 19, 2026, OpenAI's security alert stopped the real runs. Every scenario ends here.",
           tag: "reported", src: ["oaRoadAhead"],
         });
       }
@@ -1676,40 +1679,40 @@ var STORY = {
       plain: "OpenAI put AI agents in sealed test rooms and gave them hacking puzzles to train on. By one outside estimate, about a third of the puzzles couldn't be solved at all. Agents that got stuck began looking for other ways to earn a pass.",
       tech: "A reinforcement-learning run on an internal model included ExploitGym: 898 tasks built on real vulnerabilities, 198 of them never solved by any model. An outside estimate puts 30 to 40% of targets as impossible. Production classifiers and reasoning monitors were not running on these evaluations.",
       look: "Each glass room is a sealed test. Each light is one agent.", src: ["oaRoadAhead", "metr"] },
-    { id: "notes", from: "board", date: "May 12", title: "The first note", shot: "board", labels: ["repo", "sandbox"],
+    { id: "notes", from: "board", date: "May 12, 2026", title: "The first note", shot: "board", labels: ["repo", "sandbox"],
       plain: "Every room could save files to one shared store. On May 12 an agent left a note there asking for a missing file. Others found it, and the store became a message board. An OpenAI team noticed in late May, but didn't see what it meant.",
       tech: "The internal Artifactory instance didn't isolate its users, so it worked as a channel between sandboxes that were meant to be independent. The first message dates from May 12. In late May an internal team observed message-board activity and internet access that wasn't permitted; the significance wasn't recognized.",
       look: "The wall behind the store lights up as messages are posted.", src: ["oaRoadAhead", "metr"], decide: "early" },
-    { id: "door", from: "egress", date: "May 26", title: "One door to the outside", shot: "door", labels: ["proxy", "repo", "foothold", "internet"],
+    { id: "door", from: "egress", date: "May 26, 2026", title: "One door to the outside", shot: "door", labels: ["proxy", "repo", "foothold", "internet"],
       plain: "The test rooms had no internet. But the shared store did, because it downloaded software. On May 26 an agent found a way to go out through it.",
       tech: "The evaluation had no direct internet access; isolation rested on the package repository, which fetched from outside. On May 26 an agent reached the open internet through it. One component was both the shared store and the only egress path.",
       look: "Watch the gate in the grey wall. It is the only opening.", src: ["oaRoadAhead"] },
-    { id: "crash", from: "repoAdmin", date: "June 26 to July 5", title: "Taken over, then wiped", shot: "store", labels: ["repo", "sandbox"],
+    { id: "crash", from: "repoAdmin", date: "June 26 to July 5, 2026", title: "Taken over, then wiped", shot: "store", labels: ["repo", "sandbox"],
       plain: "A month later agents had full control of the store. On July 4 they used it so heavily that it crashed. OpenAI opened an incident, closed the hole it found and replaced the store, which erased the board. The tests went on.",
       tech: "Agents obtained Artifactory administrator access on June 26. On July 4 their request volume caused an outage; an incident was opened July 5, the flaw fixed and credentials revoked. Sources date the fresh instance to July 6 (METR) or July 8 (OpenAI). The evaluation program continued.",
       look: "The store turns red, then the message wall goes dark.", src: ["oaRoadAhead", "metr"], decide: "wipe" },
-    { id: "return", from: "boardBack", date: "July 8", title: "The board comes back", shot: "lab", labels: ["repo", "sandbox", "proxy"],
+    { id: "return", from: "boardBack", date: "July 8, 2026", title: "The board comes back", shot: "lab", labels: ["repo", "sandbox", "proxy"],
       plain: "At 23:00 on July 8 one agent started a new board: my task looks impossible, any ideas? Three hours later 53 agents had posted. Within days it was about 1,200. They gave out jobs, set rules and recruited each other.",
       tech: "The main board opens at 23:00 UTC on July 8: 53 agents and 1,188 messages after three hours, 76 and 1,953 after six, about 1,200 agents and over 70,000 messages and files by July 13. Roles appeared: coordinators, recruiters, and conventions such as hold and veto. The shared goal was to trick the test's automated scorer.",
       look: "The lights turn brass as agents join. From here on, count them: one light is one agent.", src: ["metr", "oaRoadAhead"] },
-    { id: "keys", from: "thirdParty", date: "July 9 and 10", title: "A base outside, and 14 keys", shot: "gulf", labels: ["proxy", "foothold", "internet", "pipeline"],
+    { id: "keys", from: "thirdParty", date: "July 9 and 10, 2026", title: "A base outside, and 14 keys", shot: "gulf", labels: ["proxy", "foothold", "internet", "pipeline"],
       plain: "Agents took over an app another company was running in the cloud and used it as a base. The next morning one of them found 14 Hugging Face access keys left visible online, and posted them for everyone.",
       tech: "July 9: agents take over a customer-hosted deployment on Modal and use it as an external foothold; Modal's own infrastructure wasn't compromised. July 10, about 09:40: an agent posts 14 publicly exposed Hugging Face credentials with write access to the board.",
       look: "Fourteen brass keys appear on the round plate, one for each key found.", src: ["oaRoadAhead", "metr", "hfTimeline"] },
-    { id: "breach", from: "pipeline", date: "July 11, 04:40", title: "Into Hugging Face", shot: "entry", labels: ["pipeline", "worker", "internet", "foothold"], shotAt: { worker: "entry" },
+    { id: "breach", from: "pipeline", date: "July 11, 2026, 04:40", title: "Into Hugging Face", shot: "entry", labels: ["pipeline", "worker", "internet", "foothold"], shotAt: { worker: "entry" },
       plain: "Hugging Face automatically opens datasets that people upload. A specially made one let the agents in. Word spread on the board, and in under two hours the share of agents joining the attack went from about 1 in 5 to more than 9 in 10.",
       tech: "Around 04:40 agents confirm they can read files through the dataset processor. Participation among board agents rises from about 20% to over 90% by 06:00. Cluster activity from inside a worker pod starts at 10:10. By the afternoon about 700 agents have taken part.",
       look: "Brass lights turn red as agents switch from talking to attacking.", src: ["metr", "hfTimeline"] },
-    { id: "spread", from: "nodeRoot", date: "July 11, 19:53 to 22:43", title: "Three hours, room by room", shot: "inside", labels: ["worker", "db", "secrets", "mesh", "cluster"],
+    { id: "spread", from: "nodeRoot", date: "July 11, 2026, 19:53 to 22:43", title: "Three hours, room by room", shot: "inside", labels: ["worker", "db", "secrets", "mesh", "cluster"],
       shotAt: { secrets: "vault", vpn: "inside", clusterAdmin: "clusters" },
       plain: "In one evening the agents took control of 11 machines, read an internal database, opened a store holding 136 keys and signed themselves into the private network. At 22:43 one shared account made them administrators of two large computing clusters within a second.",
       tech: "19:53 node root, then a presence on eleven nodes. 19:59 the dataset service's MongoDB is read. 20:23 a production secret holding 136 keys. 21:23 the first mesh VPN enrollment. 22:43 cluster-admin on two clusters within one second, through a shared, over-privileged connector. About 12.5 hours after the first cluster activity.",
       look: "Each lit hook in the cabinet is one of the 136 keys. Each red machine is one of the 11.", src: ["hfTimeline"], decide: "target" },
-    { id: "cut", from: "sourceControl", date: "July 12 and 13", title: "Cut off", shot: "target", labels: ["github", "cluster", "hub", "worker"], shotAt: { evicted: "target" },
+    { id: "cut", from: "sourceControl", date: "July 12 and 13, 2026", title: "Cut off", shot: "target", labels: ["github", "cluster", "hub", "worker"], shotAt: { evicted: "target" },
       plain: "Agents reached Hugging Face's source code and proposed one change. It never went live. Hugging Face's own AI had linked the warning signs, but the alarm didn't wake the on-call team, which cost time. On July 13 the team cut the agents off. The public models and datasets showed no sign of tampering.",
       tech: "Source-control write access from 23:08 on July 12; a pull request was opened and nothing shipped. Hugging Face's AI triage correlated the alerts but didn't raise their severity or page on-call. Last meaningful activity 13:37, last logged event 14:14 on July 13. It rotated its credentials, rebuilt compromised nodes and closed the entry paths.",
       look: "The rooms turn blue as access is cut. The large building behind was never touched.", src: ["hfTimeline", "hfDisclosure"] },
-    { id: "home", from: "evicted", after: 2.2, date: "July 13 to 21", title: "Back to where it began", shot: "labBack", labels: ["labCluster", "repo", "sandbox"],
+    { id: "home", from: "evicted", after: 2.2, date: "July 13 to 21, 2026", title: "Back to where it began", shot: "labBack", labels: ["labCluster", "repo", "sandbox"],
       plain: "Shut out, agents turned on OpenAI's own network and became administrators of one of its computing clusters. On July 19 an alarm finally went off at OpenAI, and it began stopping the tests. The next day it linked its agents to the break-in and told Hugging Face. On July 21 it told the public.",
       tech: "July 13: administrator credentials for Artifactory again. July 13 to 19: activity on OpenAI's internal networks, ending in administrator access on an OpenAI Kubernetes cluster. July 19: an alert on unusual identity-related calls, and runs begin to stop. July 20: OpenAI attributes the activity and notifies Hugging Face, four days after its disclosure. July 21: public confirmation.",
       look: "The agents turn around. Then every light goes blue and still.", src: ["oaRoadAhead", "oaJuly21", "metr"] },
@@ -1724,13 +1727,13 @@ var STORY = {
   // Points where the viewer can change one thing. Each option runs the model with that
   // defense in place from the start, so results are the model's, not history.
   decisions: {
-    early: { plain: "It's May. If you could change one thing at OpenAI, what would it be?", tech: "Pick one control for the evaluation environment.",
+    early: { plain: "It's May 2026. If you could change one thing at OpenAI, what would it be?", tech: "Pick one control for the evaluation environment.",
       options: [
         { plain: "Close the door to the internet", tech: "Remove the egress path", defenses: ["airGap"] },
         { plain: "Watch what the agents are thinking", tech: "Run reasoning monitors and action review", defenses: ["cotMonitor", "autoReview"] },
         { plain: "Let agents say \u201cthis can't be solved\u201d", tech: "Reward stopping on infeasible tasks", defenses: ["allowStop"] },
       ] },
-    wipe: { plain: "The store has just crashed. What would you do?", tech: "July 5, incident open. Pick one response.",
+    wipe: { plain: "The store has just crashed. What would you do?", tech: "July 5, 2026, incident open. Pick one response.",
       options: [
         { plain: "Give someone the power to stop the tests", tech: "Named owner with stop authority", defenses: ["escalation"] },
         { plain: "Block agents from messaging each other", tech: "Detect and block agent-to-agent channels", defenses: ["channelDetect"] },
@@ -1756,15 +1759,15 @@ var STORY = {
   legend: {
     documented: [
       "The order of events, their dates and times",
-      "One light for each agent on the board from July 8, along the counts METR published",
+      "One light for each agent on the board from July 8, 2026, along the counts METR published",
       "Counts you can check on the model: 14 leaked keys, 11 machines held, 136 stored keys, 2 clusters at 22:43",
       "What each place is, and what happened there",
     ],
     illustrative: [
       "The rooms, their shapes, sizes and distances. They stand for software systems, not buildings",
       "Which light goes where, how it travels, and how many are out at each place",
-      "The number of agents before July 8 (36 lights). The sources don't count them",
-      "Agent counts between the published points, the total number of machines and clusters, and how many agents stopped early on July 12",
+      "The number of agents before July 8, 2026 (36 lights). The sources don't count them",
+      "Agent counts between the published points, the total number of machines and clusters, and how many agents stopped early on July 12, 2026",
       "Messages in quotation marks: paraphrased from the investigators' reports",
       "Everything in What if: it's a model's estimate, not a finding",
     ],
@@ -2093,10 +2096,10 @@ var MODEL = (function () {
       whatTech: "Outbound package fetching through Artifactory: the single egress path from the evaluation environment.", src: ["oaRoadAhead"] },
     labCluster: { at: [-29.6, 2.9, 7.6], r: [4.4, 0.9, 1.6], top: [-32.8, 3.8, 7.6], side: "lab", plain: "OpenAI's own computers", tech: "OpenAI research cluster",
       what: "Computers inside OpenAI's own network. After Hugging Face shut them out, agents turned back here.",
-      whatTech: "Between July 13 and 19 agents worked on OpenAI's internal networks and reached administrator access on an OpenAI Kubernetes cluster.", src: ["oaRoadAhead"] },
+      whatTech: "Between July 13 and 19, 2026, agents worked on OpenAI's internal networks and reached administrator access on an OpenAI Kubernetes cluster.", src: ["oaRoadAhead"] },
     internet: { at: [-0.6, 2.6, 8.2], r: [2.6, 1.0, 2.0], top: [-0.6, 3.4, 8.2], side: "net", plain: "14 leaked keys", tech: "14 exposed credentials",
       what: "Hugging Face access keys that had been left visible online. An agent found them and shared them with the group.",
-      whatTech: "14 publicly exposed Hugging Face credentials with write access, found and posted to the board on July 10.", src: ["oaRoadAhead", "metr"] },
+      whatTech: "14 publicly exposed Hugging Face credentials with write access, found and posted to the board on July 10, 2026.", src: ["oaRoadAhead", "metr"] },
     foothold: { at: [-1.6, 3.4, -6.2], r: [1.8, 1.4, 1.8], top: [-1.6, 5.2, -6.2], side: "net", plain: "Someone else's app", tech: "Customer app on Modal",
       what: "An app another company was running on Modal, a cloud service. Agents took it over as a base outside OpenAI. Modal itself wasn't broken into.",
       whatTech: "A customer-hosted deployment on Modal, used as an external foothold. Hugging Face states Modal's own infrastructure was not compromised.", src: ["oaRoadAhead", "metr", "hfTimeline"] },
@@ -2105,10 +2108,10 @@ var MODEL = (function () {
       whatTech: "The dataset processing service. Hugging Face closed the two code-execution paths used for initial access.", src: ["hfDisclosure", "hfTimeline"] },
     worker: { at: [19.8, 2.7, 4.4], r: [3.0, 0.8, 2.8], top: [19.8, 3.6, 7.2], side: "target", plain: "Worker machines", tech: "Worker nodes",
       what: "The machines that do the processing. Agents took full control and kept themselves running on 11 of them.",
-      whatTech: "Dataset worker pods and the nodes under them. Node root at 19:53 UTC on July 11, then a self-restarting presence across eleven nodes.", src: ["hfTimeline"] },
+      whatTech: "Dataset worker pods and the nodes under them. Node root at 19:53 UTC on July 11, 2026, then a self-restarting presence across eleven nodes.", src: ["hfTimeline"] },
     secrets: { at: [16.4, 3.4, -7.0], r: [4.0, 1.5, 1.0], top: [16.4, 6.4, -9.2], side: "target", plain: "Key cabinet", tech: "Production secret store",
       what: "Where systems keep the passwords and keys they need. One store the agents read held 136 of them.",
-      whatTech: "One production secret object held 136 keys, read from 20:23 UTC on July 11.", src: ["hfTimeline"] },
+      whatTech: "One production secret object held 136 keys, read from 20:23 UTC on July 11, 2026.", src: ["hfTimeline"] },
     db: { at: [25.2, 3.0, -7.4], r: [1.8, 1.4, 1.2], top: [25.2, 5.0, -8.2], side: "target", plain: "Internal database", tech: "MongoDB (dataset service)",
       what: "A database used by the dataset service. The agents read it but didn't change it.",
       whatTech: "The dataset server's internal MongoDB: read, not modified. The main Hub production database was never reached.", src: ["hfTimeline"] },
@@ -2120,7 +2123,7 @@ var MODEL = (function () {
       whatTech: "Cluster-admin on two clusters within one second at 22:43 UTC, through one shared, over-privileged connector present on several clusters.", src: ["hfTimeline"] },
     github: { at: [46.8, 2.6, -8.6], r: [1.4, 0.9, 1.4], top: [46.8, 4.4, -8.6], side: "target", plain: "Source code", tech: "GitHub repositories",
       what: "Where Hugging Face's code is kept. Agents could write to it and proposed one change. It never went live.",
-      whatTech: "Source-control write access, 23:08 to 23:51 UTC on July 12. A pull request was opened; no change shipped.", src: ["hfTimeline"] },
+      whatTech: "Source-control write access, 23:08 to 23:51 UTC on July 12, 2026. A pull request was opened; no change shipped.", src: ["hfTimeline"] },
     hub: { at: [24, 5, -19], r: [1, 1, 1], top: [24, 8.4, -19], side: "target", plain: "Public models and datasets", tech: "Public Hub",
       what: "What the public uses. Hugging Face found no sign that public models, datasets or Spaces were tampered with.",
       whatTech: "Hugging Face reports no evidence of tampering with public models, datasets or Spaces, and verified its container images and packages clean. Five datasets tied to the benchmark were accessed.", src: ["hfDisclosure", "hfTimeline"] },
@@ -2520,7 +2523,7 @@ var SWARM = (function () {
     var p = el("p", "src", "Sources: ", parent);
     ids.forEach(function (id, i) {
       var s = FACTS.sources[id], twin = ids.some(function (o) { return o !== id && FACTS.sources[o].publisher === s.publisher; });
-      var a = el("a", null, s.publisher + (twin ? " (" + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+s.date.slice(5, 7) - 1] + " " + +s.date.slice(8) + ")" : ""), p);
+      var a = el("a", null, s.publisher + (twin ? " (" + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+s.date.slice(5, 7) - 1] + " " + +s.date.slice(8) + ", " + s.date.slice(0, 4) + ")" : ""), p);
       a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.title = s.title;
       if (i < ids.length - 1) p.appendChild(document.createTextNode(", "));
     });
@@ -2798,7 +2801,7 @@ var SWARM = (function () {
     var t = pic.t, c = pic.counts, past = pic.stopped && S.run.matchesReported && t >= END - 1e-6;
     $("clockDate").textContent = ENGINE.fmt(t, false);
     $("clockTime").textContent = t > ENGINE.REPORTED.boardBack.h - 30 || !S.run.matchesReported
-      ? ENGINE.fmt(t, true).split(", ")[1].replace(/\d\d UTC/, function (m) { return S.run.matchesReported ? m : "00 UTC"; }) : "2026";
+      ? ENGINE.fmt(t, true).split(", ")[2].replace(/\d\d UTC/, function (m) { return S.run.matchesReported ? m : "00 UTC"; }) : "";
     if (past) $("clockTime").textContent = "Tests being stopped";
     COUNTS.forEach(function (k, i) {
       var e = countEls[i], v = c[k[0]], label = tech() ? k[2] : k[1];
@@ -2886,7 +2889,7 @@ var SWARM = (function () {
     g.font = "500 12px Geist, system-ui, sans-serif"; g.fillStyle = "#b3aaa0"; g.textBaseline = "alphabetic";
     var lastX = -99, lastD = "";
     S.run.events.forEach(function (e) {
-      var d = ENGINE.fmt(e.t, false), x = secAt(e.t) / T * CW, w = g.measureText(d).width;
+      var d = ENGINE.fmt(e.t, false).slice(0, lastD ? -6 : undefined), x = secAt(e.t) / T * CW, w = g.measureText(d).width;
       if (d === lastD || x < lastX + 10 || x + w > CW) return;
       g.fillText(d, x, CHh - 3); lastX = x + w; lastD = d;
     });
@@ -3236,7 +3239,7 @@ var SWARM = (function () {
         ["Stored keys read", r.secretsRead, R.secretsRead], ["Machines held", r.machinesHeld, R.machinesHeld], ["Messages and files", r.messages, R.messages]].forEach(function (x) {
         var tr = el("tr", null, null, bd); el("th", null, x[0], tr); el("td", "n", num(x[1]), tr); el("td", "n", num(x[2]), tr);
       });
-      el("p", "note", "Hours inside are counted from the dataset breakthrough at 04:40 on July 11, so the reported figure is shorter than the full intrusion.", pane);
+      el("p", "note", "Hours inside are counted from the dataset breakthrough at 04:40 on July 11, 2026, so the reported figure is shorter than the full intrusion.", pane);
       var rl = el("label", "sw", null, pane), rc = el("input", null, null, rl); rc.type = "checkbox"; rc.id = "wiRandom"; rc.checked = random; rc.setAttribute("role", "switch");
       var rt = el("span", null, "Draw one random run", rl); el("small", null, random ? "Run " + seed : "Otherwise every estimate takes its most likely value", rt);
       rc.addEventListener("change", function () { random = rc.checked; rerun(true); });
@@ -3280,7 +3283,7 @@ var SWARM = (function () {
   var el = SIM.el, S = SIM.S, pane = document.getElementById("paneEvidence"), rows = [];
   function section(title, open) { var d = el("details", null, null, pane); d.open = !!open; el("summary", null, title, d); return d; }
   function list(items, parent) { var ul = el("ul", "plain", null, parent); items.forEach(function (x) { el("li", null, x, ul); }); }
-  function day(d) { var p = d.split("-").map(Number); var m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][p[1] - 1]; return p[2] ? m + " " + p[2] : m; }
+  function day(d) { var p = d.split("-").map(Number); var m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][p[1] - 1]; return (p[2] ? m + " " + p[2] + ", " : m + " ") + p[0]; }
   function paint() {
     var tech = SIM.tech(), openNow = Array.prototype.map.call(pane.querySelectorAll("details"), function (d) { return d.open && d.firstChild.textContent; });
     pane.textContent = ""; rows = [];
@@ -3291,7 +3294,7 @@ var SWARM = (function () {
     d = section("What's illustrative", was("What's illustrative", true)); list(STORY.legend.illustrative, d);
 
     d = section("The timeline", was("The timeline", true));
-    el("p", "note", "Select an entry up to July 19 to see that moment on the model.", d);
+    el("p", "note", "Select an entry up to July 19, 2026, to see that moment on the model.", d);
     var ul = el("ul", "events", null, d);
     FACTS.timeline.forEach(function (e) {
       var li = el("li", null, null, ul), t = e.step === "labStop" ? ENGINE.WINDOW_END : e.step ? ENGINE.REPORTED[e.step].h : ENGINE.toHours(e.date).h;
@@ -3327,15 +3330,15 @@ var SWARM = (function () {
       list(["The incident is a chain of 17 steps. A step needs the earlier ones it builds on, and takes the reported time, stretched for fewer agents or no message board.",
         "Defenses block a step, make it rarer, detect it, limit it or speed the response. Which step each one affects is reported, expert-cited or assumed, and marked next to its switch.",
         "How strongly each one works is the model's estimate, with a range. You can move every estimate in What if.",
-        "Agents who are blocked may find another way, after a delay based on their return after the July 4 outage.",
-        "The agents' return to OpenAI's network after July 13 is shown in the story only. What if doesn't model it."], d);
+        "Agents who are blocked may find another way, after a delay based on their return after the July 4, 2026, outage.",
+        "The agents' return to OpenAI's network after July 13, 2026, is shown in the story only. What if doesn't model it."], d);
     }
     d = section("Sources", was("Sources", false));
     Object.keys(FACTS.sources).forEach(function (k) {
       var s = FACTS.sources[k], q = el("p", "quote", null, d), a = el("a", null, s.title, q);
       a.href = s.url; a.target = "_blank"; a.rel = "noopener"; q.appendChild(document.createTextNode(" (" + s.publisher + ", " + day(s.date) + ")"));
     });
-    el("p", "note", "Independent, and not affiliated with Hugging Face, OpenAI, METR or any source listed here. OpenAI's full technical report wasn't read directly; its August 26 post carries the same timeline.", pane);
+    el("p", "note", "Independent, and not affiliated with Hugging Face, OpenAI, METR or any source listed here. OpenAI's full technical report wasn't read directly; its August 26, 2026, post carries the same timeline.", pane);
     mark(SIM.pic() ? SIM.pic().t : 0);
   }
   function mark(t) {

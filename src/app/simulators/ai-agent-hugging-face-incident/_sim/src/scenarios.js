@@ -54,7 +54,7 @@ var SCENARIOS = (function () {
     {
       id: "earlyStop",
       name: "Act on early warnings",
-      general: "A named owner can stop the tests, and may do so when the shared repository crashes on July 4.",
+      general: "A named owner can stop the tests, and may do so when the shared repository crashes on July 4, 2026.",
       settings: settings({ defenses: { escalation: true } }),
     },
     {
