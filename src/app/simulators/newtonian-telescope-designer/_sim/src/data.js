@@ -102,12 +102,19 @@ var DATA = (function () {
   ];
   var SECONDARIES = [25.4, 31, 35, 38.6, 42, 47, 50, 54, 58, 63, 70, 75, 82, 88, 100, 110, 125, 140, 160];
 
+  // error: share of the sky's motion left over. A platform is taken to run within 1% of the right speed.
+  var MOUNTS = [
+    { id: "none", name: "No tracking (Dobsonian)", error: 1, max: 30 },
+    { id: "platform", name: "Equatorial platform", error: 0.01, max: 180 },
+    { id: "eq", name: "Tracking mount, guided", error: 0, max: 600 },
+  ];
+
   /** Starting designs. Anything left out keeps its default. */
   var PRESETS = [
     { id: "dob8", name: "8-inch f/6 Dobsonian", note: "The classic first big telescope", aperture: 203.2, ratio: 6, secondary: 47, tubeId: 230, tube: "steel", focuser: "std2", focusAbove: 22, frontLen: 170, backLen: 90, thickness: 30, eyepieces: ["explore-scientific-68-28", "tele-vue-nagler-13", "tele-vue-delos-8", "tele-vue-nagler-5"], eyepiece: "explore-scientific-68-28", camera: "asi585", target: "m31" },
     { id: "trav6", name: "6-inch f/8 planet scope", note: "Small shadow, forgiving, easy to make", aperture: 152.4, ratio: 8, secondary: 31, tubeId: 184, tube: "card", focuser: "low125", focusAbove: 16, frontLen: 160, backLen: 90, thickness: 25, eyepieces: ["pl-ssl-standard-32", "pl-ssl-standard-15", "pentax-xw-7", "pentax-xw-5"], eyepiece: "pentax-xw-5", camera: "asi662", target: "jupiter" },
     { id: "table130", name: "130 mm f/5 tabletop", note: "Small, light and wide", aperture: 130, ratio: 5, secondary: 38.6, tubeId: 156, tube: "steel", focuser: "rp125", focusAbove: 14, frontLen: 120, backLen: 70, thickness: 19, eyepieces: ["pl-ssl-standard-32", "celestron-x-cel-lx-12", "celestron-x-cel-lx-5"], eyepiece: "pl-ssl-standard-32", camera: "asi662", target: "m45" },
-    { id: "astro8", name: "8-inch f/4 astrograph", note: "Fast, for wide photos", aperture: 203.2, ratio: 4, secondary: 70, tubeId: 232, tube: "cf", focuser: "photo2", focusAbove: 62, frontLen: 190, backLen: 90, thickness: 25, corrector: "cc1", eyepieces: ["tele-vue-panoptic-24", "tele-vue-nagler-9", "tele-vue-nagler-5"], eyepiece: "tele-vue-panoptic-24", camera: "asi2600", target: "m42", mode: "camera" },
+    { id: "astro8", mount: "eq", name: "8-inch f/4 astrograph", note: "Fast, for wide photos", aperture: 203.2, ratio: 4, secondary: 70, tubeId: 232, tube: "cf", focuser: "photo2", focusAbove: 62, frontLen: 190, backLen: 90, thickness: 25, corrector: "cc1", eyepieces: ["tele-vue-panoptic-24", "tele-vue-nagler-9", "tele-vue-nagler-5"], eyepiece: "tele-vue-panoptic-24", camera: "asi2600", target: "m42", mode: "camera" },
     { id: "dob12", name: "12-inch f/5 Dobsonian", note: "Deep sky without a ladder", aperture: 304.8, ratio: 5, secondary: 70, tubeId: 355, tube: "steel", focuser: "std2", focusAbove: 22, frontLen: 220, backLen: 110, thickness: 38, corrector: "cc115", eyepieces: ["tele-vue-nagler-31", "tele-vue-ethos-13", "tele-vue-ethos-8", "tele-vue-delos-6"], eyepiece: "tele-vue-ethos-13", camera: "asi585", target: "m13" },
     { id: "truss16", name: "16-inch f/4.5 truss", note: "Big mirror that fits in a car", aperture: 406.4, ratio: 4.5, secondary: 82, tubeId: 450, tube: "truss", focuser: "low2", focusAbove: 20, frontLen: 170, backLen: 120, thickness: 42, corrector: "cc115", eyepieces: ["tele-vue-ethos-21", "tele-vue-ethos-13", "tele-vue-ethos-8", "tele-vue-delos-4.5"], eyepiece: "tele-vue-ethos-13", camera: "asi585", target: "m51" },
     { id: "fast20", name: "20-inch f/3.3 truss", note: "Seated viewing, very demanding", aperture: 508, ratio: 3.3, secondary: 125, tubeId: 555, tube: "truss", focuser: "low2", focusAbove: 20, frontLen: 180, backLen: 130, thickness: 38, corrector: "cc115", eyepieces: ["tele-vue-ethos-21", "tele-vue-ethos-10", "tele-vue-ethos-6", "tele-vue-delos-4.5"], eyepiece: "tele-vue-ethos-10", camera: "asi585", target: "m57" },
@@ -149,6 +156,6 @@ var DATA = (function () {
     [19.8, "Outer suburbs", 5], [18.9, "Suburbs", 6], [18.4, "Bright suburbs", 7], [17.8, "City", 8], [17, "City center", 9],
   ];
 
-  return { EYEPIECES: EYEPIECES, CAMERAS: CAMERAS, BARLOWS: BARLOWS, CORRECTORS: CORRECTORS, FOCUSERS: FOCUSERS, GLASS: GLASS, TUBES: TUBES,
+  return { MOUNTS: MOUNTS, EYEPIECES: EYEPIECES, CAMERAS: CAMERAS, BARLOWS: BARLOWS, CORRECTORS: CORRECTORS, FOCUSERS: FOCUSERS, GLASS: GLASS, TUBES: TUBES,
     SECONDARIES: SECONDARIES, PRESETS: PRESETS, TARGETS: TARGETS, SKIES: SKIES };
 })();

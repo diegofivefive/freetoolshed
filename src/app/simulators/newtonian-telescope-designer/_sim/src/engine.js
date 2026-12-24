@@ -244,6 +244,18 @@ var ENGINE = (function () {
   /** Shortest exposure where camera noise adds only 5% to the sky's own noise. */
   function subExposure(cam, skyRate) { return (10 * cam.rn * cam.rn) / skyRate; }
 
+  // ---- Shooting while the sky moves ----
+  /** How fast the sky slides past a telescope that stands still, arcsec per second. */
+  function drift(dec) { return 15.041 * Math.cos((dec || 0) * DEG); }
+  /** Share of the ideal result a stack keeps when it is made of shots this long. The rest is lost to camera noise. */
+  function stackValue(cam, skyRate, sub) { return 1 / (1 + (cam.rn * cam.rn) / (skyRate * sub)); }
+  /** Faintest star that stands out (7 times the noise) in one shot. rate22: electrons/s/pixel from a 22 mag/arcsec2 surface. blur, trail in arcsec. */
+  function shotLimit(o) {
+    var across = Math.max(2, (1.5 * o.blur) / o.scale), px = (Math.PI / 4) * across * across + (across * o.trail) / o.scale;
+    var noise = px * (o.skyRate * o.sub + o.rn * o.rn), need = (49 + Math.sqrt(49 * 49 + 4 * 49 * noise)) / 2; // electrons
+    return 22 - 2.5 * Math.log10(need / (0.8 * o.sub * (o.rate22 / (o.scale * o.scale))));
+  }
+
   // ---- Weight and balance ----
 
   function glass(d) {
@@ -302,7 +314,7 @@ var ENGINE = (function () {
     coma: coma, comaFree: comaFree, airyDiameter: airyDiameter, rayleigh: rayleigh, dawes: dawes, focusZone: focusZone, curvature: curvature,
     mtf: mtf, airy: airy, train: train, focus: focus, eyepiece: eyepiece,
     luminance: luminance, eyeBackground: eyeBackground, ricco: ricco, cInf: cInf, threshold: threshold, starLimit: starLimit, visibility: visibility, bestPart: bestPart,
-    camera: camera, rate: rate, subExposure: subExposure, glass: glass, balance: balance, stance: stance, figure: figure, cellPoints: cellPoints,
+    camera: camera, rate: rate, subExposure: subExposure, drift: drift, stackValue: stackValue, shotLimit: shotLimit, glass: glass, balance: balance, stance: stance, figure: figure, cellPoints: cellPoints,
     transmission: transmission,
   };
 })();

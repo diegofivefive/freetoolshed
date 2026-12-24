@@ -371,13 +371,16 @@ var VIEW = (function () {
       }
       var fwhm = Math.hypot(s.seeing, (1.03 * E.LAMBDA) / s.D / E.ARCSEC, 0.6), sig = Math.max(0.42, fwhm / sc / 2.355);
       if (fwhm / 60 > (3 * f.half) / f.n) for (c = 0; c < 3; c++) blur(P[c], n, m, sig);
+      // A telescope that stands still smears everything along east and west, which is across this picture.
+      var smear = (s.trail || 0) / sc, dash = Math.max(1, Math.min(120, Math.ceil(smear / Math.max(0.8, sig * 0.8)))), half = Math.round((smear - 1) / 2);
+      if (half >= 1) for (c = 0; c < 3; c++) { var sm = new Float32Array(n * m); box(P[c], sm, n, m, half, true); P[c].set(sm); }
       var bright = [];
       f.stars.forEach(function (q) {
-        var X = (-sg * q[0]) / k + hx, Y = (-sg * q[1]) / k + hy; if (X < -9 || Y < -9 || X > n + 9 || Y > m + 9) return;
+        var X = (-sg * q[0]) / k + hx, Y = (-sg * q[1]) / k + hy; if (X < -9 - smear || Y < -9 || X > n + 9 + smear || Y > m + 9) return;
         var flux = (s.rate22 / (s.scale * s.scale)) * secs * Math.pow(10, -0.4 * (q[2] - 22)), w = q[3], col = [0.82 + 0.45 * w, 1, 1.3 - 0.62 * w];
         var mm = (Math.hypot(X - hx, Y - hy) * bin * s.px) / 1000, bad = s.corrected && mm < s.circle / 2 ? 0 : (E.coma(mm, s.N) / s.focal / E.ARCSEC / sc) * (s.corrected ? 0.4 : 1);
-        splat(P, n, m, X, Y, flux, col, sig, bad, Math.atan2(Y - hy, X - hx));
-        if (q[2] < 9) bright.push([X, Y, q[2], w]);
+        for (c = 0; c < dash; c++) splat(P, n, m, X + (dash > 1 ? ((c + 0.5) / dash - 0.5) * smear : 0), Y, flux / dash, col, Math.max(sig, (smear / dash) * 0.5), bad, Math.atan2(Y - hy, X - hx));
+        if (q[2] < 9 && smear < 12) bright.push([X, Y, q[2], w]);
       });
       // Noise, falloff toward the corners, then the stretch every deep-sky photo gets.
       var noise = Math.sqrt(bgE + rn2), soft = Math.max(3.2 * noise, 1e-6), top = Math.asinh(Math.max(250, (peak(P[1]) / soft) * 1.6)), full = s.full * bin * bin * Math.max(1, secs / s.sub);
@@ -409,7 +412,7 @@ var VIEW = (function () {
       var u = (q + 0.5) / steps, rr = steps > 1 ? (u * u * tail) / 3 : 0, X = x + 2 * rr * Math.cos(ang), Y = y + 2 * rr * Math.sin(ang), s = Math.hypot(sig, rr * 0.7);
       var amp = flux / steps / (TAU * s * s), R = Math.ceil(s * Math.min(6, 2.6 + 0.35 * Math.log(1 + amp))), x0 = Math.max(0, Math.floor(X - R)), x1 = Math.min(w - 1, Math.ceil(X + R)), y0 = Math.max(0, Math.floor(Y - R)), y1 = Math.min(h - 1, Math.ceil(Y + R));
       for (var j = y0; j <= y1; j++) for (var i = x0; i <= x1; i++) {
-        var d2 = ((i + 0.5 - X) * (i + 0.5 - X) + (j + 0.5 - Y) * (j + 0.5 - Y)) / (s * s), v = amp * (Math.exp(-d2 / 2) + 0.004 / (1 + d2 * d2 * 0.05)), o = j * w + i;
+        var d2 = ((i + 0.5 - X) * (i + 0.5 - X) + (j + 0.5 - Y) * (j + 0.5 - Y)) / (s * s); if (d2 * s * s > R * R) continue; var v = amp * (Math.exp(-d2 / 2) + 0.004 / (1 + d2 * d2 * 0.05)), o = j * w + i;
         P[0][o] += v * col[0]; P[1][o] += v * col[1]; P[2][o] += v * col[2];
       }
     }

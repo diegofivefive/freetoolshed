@@ -16,7 +16,7 @@ export const metadata = generateSimulatorMetadata(simConfig);
 const CARDS = [
   { title: "Drawn to scale", text: "Move a slider and the tube, mirrors, light path and every dimension redraw, in millimeters or inches." },
   { title: "Look through it", text: "See Andromeda, the Moon, Jupiter, Saturn and 20 other targets as your eyepiece would show them under your sky." },
-  { title: "Attach a camera", text: "21 cameras, with framing, exposure times, star shapes and a simulated photo of each target." },
+  { title: "Attach a camera", text: "21 cameras, with or without a tracking mount. See the frame, star trails, stacking needs and a simulated photo." },
   { title: "Check it before you build", text: "It warns when a camera can't reach focus or a secondary is too small, and offers a fix." },
 ];
 

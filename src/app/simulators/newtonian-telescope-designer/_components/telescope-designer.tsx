@@ -38,7 +38,14 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
   {
     title: "Preview a photo",
     content:
-      "Camera view shows the frame, the corner falloff and the noise for your total exposure. It also gives the shortest sub-exposure worth taking and how many pixels a star covers. If your camera isn't listed, enter its sensor size and pixel size.",
+      "Camera view shows the frame, the corner falloff and the noise. It starts with a telescope that doesn't track, because most home-built ones don't.",
+    steps: [
+      "Under Mount, choose no tracking, an equatorial platform or a tracking mount.",
+      "Each shot starts at the longest that keeps stars sharp. Make it longer to see them streak.",
+      "Total exposure is all the shots added together. Turn on the single shot to see what stacking has to work with.",
+      "The table compares shot lengths: how far stars trail, how many shots you'd stack and how much of the light is put to use.",
+      "If your camera isn't listed, enter its sensor size and pixel size.",
+    ],
   },
   {
     title: "Compare two designs",

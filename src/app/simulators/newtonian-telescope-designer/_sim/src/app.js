@@ -15,7 +15,7 @@
     tube: "steel", tubeId: 230, wall: 0.8, frontLen: 170, backLen: 90,
     corrector: "none", barlow: "none", eyepieces: [], eyepiece: "", custom: [], camera: "asi585", myCam: { w: 23.5, h: 15.7, px: 3.76, back: 17.5 },
     sky: 20.5, seeing: 2, pupil: 6.5, observer: 2, target: "m31", phase: 95, flip: false,
-    minutes: 60, sub: 60, zoom: 1, flat: true, alt: 60, closer: 1, person: 1750, finderKg: 0.5,
+    mount: "none", minutes: 20, sub: 1, subAuto: true, oneShot: false, zoom: 1, flat: true, alt: 60, closer: 1, person: 1750, finderKg: 0.5,
   };
   var S = {}, pinned = null, C = null, P = null; // current design, pinned design, and what was worked out for each
 
@@ -23,7 +23,7 @@
     var p = by(DATA.PRESETS, id), k; if (!p) return;
     st.corrector = "none"; st.barlow = "none"; st.extension = 0; st.zoom = st.closer = 1;
     for (k in p) if (["id", "name", "note", "mode"].indexOf(k) < 0) st[k] = Array.isArray(p[k]) ? p[k].slice() : p[k];
-    setFocuser(st, st.focuser); setTube(st, st.tube); st.preset = id; st.minutes = p.mode === "camera" ? 180 : 60;
+    setFocuser(st, st.focuser); setTube(st, st.tube); st.preset = id; st.mount = p.mount || "none"; st.subAuto = true; st.oneShot = false; st.minutes = st.mount === "none" ? 20 : 180;
   }
   function setFocuser(st, id) { var f = by(DATA.FOCUSERS, id); st.focuser = id; if (f) { st.focuserBore = f.bore; st.focuserHeight = f.height; st.travel = f.travel; } }
   function setTube(st, id) { var t = by(DATA.TUBES, id); st.tube = id; st.wall = t.wall; }
@@ -41,14 +41,14 @@
       st.custom = st.custom.filter(function (e) { return e && e.f > 0 && e.afov > 0; }).slice(0, 20).map(function (e) { return customEyepiece(+e.f, +e.afov, +e.barrel === 2 ? 2 : 1.25, +e.stop || 0); });
       st.eyepieces = st.eyepieces.filter(function (id) { return findEyepiece(st, id); }).slice(0, 12);
       ["w", "h", "px", "back"].forEach(function (q) { st.myCam[q] = +st.myCam[q] > 0 ? +st.myCam[q] : BASE.myCam[q]; });
-      [["glass", "GLASS"], ["tube", "TUBES"], ["corrector", "CORRECTORS"], ["barlow", "BARLOWS"], ["target", "TARGETS"]].forEach(function (q) { if (!by(DATA[q[1]], st[q[0]])) st[q[0]] = BASE[q[0]]; });
+      [["glass", "GLASS"], ["tube", "TUBES"], ["corrector", "CORRECTORS"], ["barlow", "BARLOWS"], ["target", "TARGETS"], ["mount", "MOUNTS"]].forEach(function (q) { if (!by(DATA[q[1]], st[q[0]])) st[q[0]] = BASE[q[0]]; });
       if (["scope", "eye", "cam", "perf", "sheet"].indexOf(st.tab) < 0) st.tab = "scope";
       return st.eyepieces.length ? st : null;
     } catch (e) { return null; }
   }
   var LIMITS = {
     aperture: [60, 1016], ratio: [2.5, 12], thickness: [8, 120], reflectivity: [0.8, 0.99], secondary: [12, 260], focuserHeight: [15, 200], travel: [5, 150], focusAbove: [-20, 200], extension: [0, 120],
-    tubeId: [70, 1200], frontLen: [40, 700], backLen: [20, 400], sky: [16.5, 22], seeing: [0.5, 6], pupil: [3, 8], phase: [10, 180], minutes: [1, 1200], sub: [1, 600], zoom: [1, 12], closer: [1, 8], alt: [0, 90], person: [1000, 2100],
+    tubeId: [70, 1200], frontLen: [40, 700], backLen: [20, 400], sky: [16.5, 22], seeing: [0.5, 6], pupil: [3, 8], phase: [10, 180], minutes: [1, 1200], sub: [0.02, 600], zoom: [1, 12], closer: [1, 8], alt: [0, 90], person: [1000, 2100],
   };
   function customEyepiece(f, afov, barrel, stop) { return { id: "my-" + f + "-" + afov + "-" + barrel, brand: "Custom", name: "My eyepiece", f: f, afov: afov, barrel: barrel, stop: stop, kg: 0.3, kind: "eyepiece" }; }
   function findEyepiece(st, id) { return by(DATA.EYEPIECES, id) || by(st.custom, id); }
@@ -84,8 +84,28 @@
     c.best = E.starLimit(d.aperture, 1, st.pupil, st.sky, c.through, st.observer);
     c.bal = E.balance(d, c.lay, c.ep.kg + (c.cc ? c.cc.kg : 0), d.tubeDensity);
     c.stand = E.stance(d, c.lay, c.bal, st.alt); c.zenith = E.stance(d, c.lay, c.bal, 90);
-    c.target = by(DATA.TARGETS, st.target);
+    c.target = by(DATA.TARGETS, st.target); c.shot = shooting(c, st.subAuto ? 0 : st.sub);
     return c;
+  }
+  /** Everything about single shots and stacking for the camera, target and mount. sub = 0 picks the length. */
+  function shooting(c, sub) {
+    var st = c.st, t = c.target, p = c.photo, m = by(DATA.MOUNTS, st.mount), clear = 1 - c.e * c.e, o = { mount: m };
+    o.sky = E.rate(c.d, c.cam, p.scale, st.sky, E.transmission(c.d) * 0.95, clear);
+    o.rate22 = E.rate(c.d, c.cam, p.scale, 22, E.transmission(c.d) * 0.95, clear);
+    o.move = t.id === "moon" ? E.drift(0) - 0.55 : E.drift(t.dec); // the Moon's own motion takes a little off
+    o.slip = o.move * m.error;
+    o.blur = Math.hypot(st.seeing, E.rayleigh(c.d.aperture), 2 * p.scale);
+    o.sharp = o.slip ? Math.min(m.max, o.blur / o.slip) : m.max; // a trail as long as the star is wide
+    var enough = Math.max(1, E.subExposure(c.cam, o.sky));
+    o.best = Math.min(o.sharp, m.id === "none" ? m.max : Math.max(enough, m.id === "eq" ? 30 : 5));
+    o.sub = Math.min(m.max, sub || o.best); o.trail = o.slip * o.sub; o.trailPx = o.trail / p.scale;
+    o.frames = Math.max(1, Math.round((st.minutes * 60) / o.sub)); o.value = E.stackValue(c.cam, o.sky, o.sub);
+    o.limit = E.shotLimit({ blur: o.blur, trail: o.trail, scale: p.scale, skyRate: o.sky, rate22: o.rate22, rn: c.cam.rn, sub: o.sub });
+    var F = typeof FIELDS !== "undefined" && FIELDS[t.id], hw = (p.w / E.ARCMIN) * 50, hh = (p.h / E.ARCMIN) * 50, n = 0;
+    if (F) { for (var i = 0; i < F.stars.length; i += 4) if (Math.abs(F.stars[i]) < hw && Math.abs(F.stars[i + 1]) < hh && F.stars[i + 2] / 100 < o.limit) n++; o.guide = n; }
+    o.cross = p.w / E.ARCSEC / o.move; // seconds to cross the frame
+    var size = t.arcsec || Math.min(t.w * 60, 0.7 * (p.w / E.ARCSEC)); o.pass = Math.max(0.2 * o.cross, o.cross - size / o.move);
+    return o;
   }
   /** Light left at h mm from the centre of a field, after a Barlow or corrector has spread it out. */
   function litAt(c, h, factor) { return E.sample(c.curve, h / factor) / (c.curve[0][1] || 1); }
@@ -338,26 +358,51 @@
 
   function camScene(c) {
     var cam = c.cam, p = c.photo, f = c.camTrain.t.factor;
-    return { target: C.target, D: c.d.aperture, e: c.e, scale: p.scale, nx: p.nx, ny: p.ny, zoom: S.zoom, minutes: S.minutes, sub: S.sub, rn: cam.rn, mono: cam.mono, full: 50000 * Math.pow(cam.px / 3.76, 2), rate22: E.rate(c.d, cam, p.scale, 22, E.transmission(c.d) * 0.95, 1 - c.e * c.e),
+    return { target: C.target, D: c.d.aperture, e: c.e, scale: p.scale, nx: p.nx, ny: p.ny, zoom: S.zoom, minutes: S.oneShot ? c.shot.sub / 60 : S.minutes, sub: c.shot.sub, trail: S.oneShot || c.shot.slip ? c.shot.trail : 0, rn: cam.rn, mono: cam.mono, full: 50000 * Math.pow(cam.px / 3.76, 2), rate22: E.rate(c.d, cam, p.scale, 22, E.transmission(c.d) * 0.95, 1 - c.e * c.e),
       sky: S.sky, seeing: S.seeing, focal: p.F, N: c.d.ratio, corrected: !!c.camCC || f > 1.4, circle: c.camCC ? c.camCC.circle : 99, vanes: c.d.vanes, px: cam.px, flat: S.flat, flip: S.flip, phase: S.phase, litAt: function (h) { return litAt(c, h, f); } };
   }
   function camStage() {
     var w = $("stage").clientWidth, narrow = window.matchMedia("(max-width: 900px)").matches, side = narrow ? 0 : window.matchMedia("(max-width: 1250px)").matches ? 260 : 300, p = C.photo, t = C.target, solar = t.kind === "moon" || t.kind === "planet", asp = C.cam.w / C.cam.h;
-    var W = Math.min(w - side - 24, Math.max(260, Math.min(620, (window.innerHeight || 800) - 190)) * asp), H = W / asp, size = solar ? t.arcsec * E.ARCSEC : t.w * E.ARCMIN, sky = E.rate(C.d, C.cam, p.scale, S.sky, E.transmission(C.d) * 0.95, 1 - C.e * C.e), samp = S.seeing / p.scale;
+    var W = Math.min(w - side - 24, Math.max(260, Math.min(620, (window.innerHeight || 800) - 190)) * asp), H = W / asp, size = solar ? t.arcsec * E.ARCSEC : t.w * E.ARCMIN, samp = S.seeing / p.scale;
     var fit = size / Math.min(p.w, p.h), best = (5 * C.cam.px) / 1, title = solar ? (fit > 1 ? "Needs a mosaic" : r(size / E.ARCSEC / p.scale) + " pixels wide") : fit > 1.1 ? "Bigger than the frame" : fit > 0.35 ? "Fills the frame well" : fit > 0.12 ? "Sits small in the frame" : "Tiny in the frame";
     var text = solar ? (t.kind === "planet" ? "Fine detail needs about f/" + r(best) + " with these pixels. You are at f/" + r(p.N, 1) + (p.N < best * 0.7 ? ", so a stronger Barlow would help." : p.N > best * 1.5 ? ", which is more than needed." : ", which is about right.") : "") : "Stars cover " + r(samp, 1) + " pixels in this air. " + (samp < 1.3 ? "That is coarse, fine for wide views." : samp > 4.5 ? "That is more than needed. Binning or a shorter focal length loses nothing." : "A good match.");
     $("stage").innerHTML = '<div class="sky"><div class="pics"><figure><canvas id="shot" role="img" aria-label="Simulated photo of ' + esc(t.name) + '"></canvas><figcaption>' + angle(p.w) + " × " + angle(p.h) + (S.zoom > 1 ? ", zoomed " + r(S.zoom, 1) + "×" : "") + '</figcaption></figure></div><div class="say-box">' + targetSelect() + '<p class="verdict">' + title + "</p><p>" + text + "</p>" +
-      '<table class="facts"><tbody><tr><th>Focal length</th><td class="n">' + r(p.F) + " mm, f/" + r(p.N, 1) + '</td></tr><tr><th>Each pixel covers</th><td class="n">' + r(p.scale, 2) + '″</td></tr><tr><th>Corner light</th><td class="n">' + pc(litAt(C, p.diag / 2, C.camTrain.t.factor)) + "</td></tr>" + (solar ? "" : '<tr><th>Shortest good exposure</th><td class="n">' + secs(E.subExposure(C.cam, sky)) + "</td></tr>") + "</tbody></table>" +
-      (solar ? "" : '<div class="f"><div class="top"><label for="mins">Total exposure</label><output>' + (S.minutes < 60 ? r(S.minutes) + " min" : r(S.minutes / 60, 1) + " h") + '</output></div><input id="mins" type="range" data-log="minutes" min="0" max="' + Math.log(1200) + '" step="0.01" value="' + Math.log(S.minutes) + '"></div>' + toggle("flat", "Even out dark corners (flat frames)")) +
+      choose("mount", "Mount", DATA.MOUNTS, S.mount) + '<table class="facts"><tbody id="shotfacts">' + shotFacts(C) + "</tbody></table>" +
+      (solar ? "" : '<div class="f"><div class="top"><label for="sub">Each shot</label><output>' + shotLen(C.shot.sub) + '</output></div><input id="sub" type="range" data-log="sub" min="' + Math.log(0.02) + '" max="' + Math.log(C.shot.mount.max) + '" step="0.01" value="' + Math.log(C.shot.sub) + '">' +
+        (S.subAuto ? "" : '<div class="chips"><button type="button" data-act="autosub">Use ' + shotLen(shooting(C, 0).sub) + (C.shot.slip ? ", the longest sharp shot" : "") + "</button></div>") + "</div>" +
+        '<div class="f"><div class="top"><label for="mins">Total exposure</label><output>' + totalLen() + '</output></div><input id="mins" type="range" data-log="minutes" min="0" max="' + Math.log(1200) + '" step="0.01" value="' + Math.log(S.minutes) + '"></div>' + toggle("oneShot", "Show a single shot, before stacking") + toggle("flat", "Even out dark corners (flat frames)")) +
       '<div class="f"><div class="top"><label for="zm">Zoom in</label><output>' + r(S.zoom, 1) + '×</output></div><input id="zm" type="range" data-log="zoom" min="0" max="' + Math.log(solar ? 12 : 8) + '" step="0.01" value="' + Math.log(S.zoom) + '"></div>' + (t.id === "moon" ? '<label class="f"><span class="top">Moon phase</span><input type="range" data-range="phase" min="15" max="180" step="1" value="' + S.phase + '"></label>' : "") + '<p class="hint" id="note"></p></div></div>';
     var cv = $("shot"), dpr = Math.min(1.6, window.devicePixelRatio || 1); cv.style.width = Math.round(W) + "px"; cv.style.height = Math.round(H) + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     var info = VIEW.camera(cv, camScene(C), again);
-    $("note").innerHTML = solar ? "Shown as a stack of the sharpest video frames." : info.sketch ? "The stars are real, from the Gaia catalog. Any glow is drawn from the object's size, tilt and brightness." : "Stretched the way deep-sky photos usually are. Assumes good tracking and focus." + credit();
+    $("note").innerHTML = solar ? "Shown as a stack of the sharpest video frames." : info.sketch ? "The stars are real, from the Gaia catalog. Any glow is drawn from the object's size, tilt and brightness." : (S.oneShot ? "One shot, brightened as far as it will go. " : "Stretched the way deep-sky photos usually are. ") + (S.mount === "none" ? "Assumes good focus and stacking software that lines up every shot." : "Assumes good focus.") + credit();
+  }
+  function shotLen(t) { return t < 10 ? r(t, t < 1 ? 2 : 1) + " s" : t < 100 ? r(t) + " s" : r(t / 60, 1) + " min"; }
+  function totalLen() { return S.minutes < 60 ? r(S.minutes) + " min" : r(S.minutes / 60, 1) + " h"; }
+  function many(n) { return n >= 1000 ? Number(n.toPrecision(2)).toLocaleString("en-US") : String(n); }
+  function shotFacts(c) {
+    var p = c.photo, o = c.shot, solar = c.target.arcsec, q = [["Focal length", r(p.F) + " mm, f/" + r(p.N, 1)], ["Each pixel covers", r(p.scale, 2) + "″"], ["Corner light", pc(litAt(c, p.diag / 2, c.camTrain.t.factor))]];
+    if (o.mount.error === 1) q.push(["Crosses the frame in", span(o.cross)]);
+    if (!solar) {
+      if (o.slip) q.push(["Star trails in each shot", o.trailPx < 0.1 ? "None" : r(o.trail, 1) + "″, " + r(o.trailPx, 1) + " pixels"]);
+      if (o.mount.error === 1) q.push(["Point it again every", span(o.pass)]);
+      q.push(["Shots to stack", many(o.frames)], ["Faint parts match one tracked shot of", span(S.minutes * 60 * o.value)]);
+      if (o.guide !== undefined) q.push(["Stars to line shots up by", o.guide < 1 ? "None" : o.guide > 200 ? "Over 200" : String(o.guide)]);
+    }
+    return q.map(function (z) { return "<tr><th>" + z[0] + '</th><td class="n">' + z[1] + "</td></tr>"; }).join("");
+  }
+  function span(t) { return t < 100 ? r(t, t < 10 ? 1 : 0) + " s" : t < 5400 ? r(t / 60, t < 600 ? 1 : 0) + " min" : r(t / 3600, 1) + " h"; }
+  /** What each shot length gives and costs. */
+  function shotCard(c) {
+    var o = c.shot, list = o.mount.id === "none" ? [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 15] : o.mount.id === "platform" ? [1, 2, 5, 10, 20, 40, 90] : [5, 15, 30, 60, 120, 300], near = list.reduce(function (a, b) { return Math.abs(Math.log(b / o.sub)) < Math.abs(Math.log(a / o.sub)) ? b : a; });
+    var text = o.mount.id === "none" ? "The sky moves " + r(o.move, 1) + "″ a second here, so shots must be short. Stacking them brings back the brightness. Very short shots waste light to camera noise, so the best length is a compromise." : o.mount.id === "platform" ? "Assumes the platform runs within 1% of the right speed. Yours may do better or worse." : "Past a certain length, longer shots gain almost nothing.";
+    return '<div><h2>' + (o.mount.id === "none" ? "Shooting without tracking" : "How long each shot should be") + '</h2><p class="sub">' + text + '</p><table><thead><tr><th>Each shot</th>' + (o.slip ? '<th class="n">Trail</th>' : "") + '<th class="n">Shots in ' + totalLen() + '</th><th class="n">Light put to use</th></tr></thead><tbody>' + list.map(function (t) {
+      var q = shooting(c, t); return '<tr class="pick" data-sub="' + t + '" tabindex="0" aria-selected="' + (t === near) + '"><td>' + shotLen(t) + "</td>" + (o.slip ? '<td class="n">' + (q.trail <= q.blur * 1.05 ? "Sharp" : r(q.trailPx) + " px") + "</td>" : "") + '<td class="n">' + many(q.frames) + '</td><td class="n">' + pc(q.value) + "</td></tr>";
+    }).join("") + "</tbody></table>" + (o.mount.id === "none" ? '<p class="sub" style="margin-top:10px">A shorter focal length, larger or binned pixels, and targets near the celestial pole all allow longer shots.' + (c.cam.group === "Mirrorless and DSLR" && o.frames > 1000 ? " With this camera, thousands of shots wear the shutter, so use an electronic shutter or fewer, longer ones." : "") + "</p>" : "") + "</div>";
   }
   function camMore() {
     var p = C.photo, w = colW(), sky = function (s) { return E.rate(C.d, C.cam, p.scale, s, E.transmission(C.d) * 0.95, 1 - C.e * C.e); };
     var rows = DATA.TARGETS.map(function (t) { var a = t.arcsec ? t.arcsec / 60 : t.w, b = t.arcsec ? t.arcsec / 60 : t.h, fw = p.w / E.ARCMIN, fh = p.h / E.ARCMIN; var nx = Math.max(1, Math.ceil((a * 1.1 - 0.15 * fw) / (0.85 * fw))), ny = Math.max(1, Math.ceil((b * 1.1 - 0.15 * fh) / (0.85 * fh))); return '<tr class="pick" data-target="' + t.id + '" tabindex="0" aria-selected="' + (t.id === S.target) + '"><td>' + esc(t.name) + '</td><td class="n">' + (nx * ny === 1 ? pc(Math.max(a / fw, b / fh)) + " of the frame" : nx + " × " + ny + " mosaic") + "</td></tr>"; }).join("");
-    $("more").innerHTML = shapesCard(C, w) + focusChart(C) + '<div><h2>How long to expose</h2><p class="sub">Past this, longer single exposures gain almost nothing. Stack many instead.</p><table><thead><tr><th>Sky</th><th class="n">Broadband</th><th class="n">7 nm narrowband</th></tr></thead><tbody>' + [21.6, 20.8, 19.8, 18.4].map(function (s) { var n = DATA.SKIES.filter(function (q) { return q[0] === s; })[0]; return "<tr><td>" + n[1] + '</td><td class="n">' + secs(E.subExposure(C.cam, sky(s))) + '</td><td class="n">' + secs(E.subExposure(C.cam, sky(s) * 70 / (C.cam.mono ? 3000 : 900))) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+    $("more").innerHTML = (C.target.arcsec ? "" : shotCard(C)) + shapesCard(C, w) + focusChart(C) + '<div><h2>Where longer shots stop helping</h2><p class="sub">' + (S.mount === "none" ? "For when you add tracking. " : "") + "Past this length, each shot gains almost nothing.</p>" + '<table><thead><tr><th>Sky</th><th class="n">Broadband</th><th class="n">7 nm narrowband</th></tr></thead><tbody>' + [21.6, 20.8, 19.8, 18.4].map(function (s) { var n = DATA.SKIES.filter(function (q) { return q[0] === s; })[0]; return "<tr><td>" + n[1] + '</td><td class="n">' + secs(E.subExposure(C.cam, sky(s))) + '</td><td class="n">' + secs(E.subExposure(C.cam, sky(s) * 70 / (C.cam.mono ? 3000 : 900))) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<div><h2>Focus and spacing</h2><table class="facts"><tbody>' + [["Focus must hold within", r(E.focusZone(p.N) * 1000) + " µm"], ["Star's light spreads over", r(E.airyDiameter(p.N) * 1000, 1) + " µm"], ["Corner focus error, no corrector", C.camCC ? "Corrected" : r(E.curvature(p.diag / 2 / C.camTrain.t.factor, C.lay.F) * 1000) + " µm"], ["Sensor to corrector", C.camCC ? len(C.camCC.back) : "No corrector"], ["Spacer behind the corrector", C.camCC ? len(Math.max(0, C.camCC.back - C.cam.back)) : "None"]].map(function (q) { return "<tr><th>" + q[0] + '</th><td class="n">' + q[1] + "</td></tr>"; }).join("") + "</tbody></table></div><div><h2>How targets fit</h2><table><tbody>" + rows + "</tbody></table></div>";
     paintShapes(C);
   }
@@ -422,8 +467,8 @@
       var card = a.parentNode, box = document.createElement("div"); box.innerHTML = groundCard(C, colW()); var fresh = box.firstChild;
       card.querySelector("svg").replaceWith(fresh.querySelector("svg")); card.querySelector(".sub").textContent = fresh.querySelector(".sub").textContent; return;
     }
-    var cv = $("shot"); if (cv) VIEW.camera(cv, camScene(C), again); else if ($("eye")) { VIEW.eyepiece($("eye"), eyeScene(C), again); if (P) VIEW.eyepiece($("eye2"), eyeScene(P), again); }
-    var out = $("stage").querySelector(sel).closest(".f").querySelector("output"); if (out) out.textContent = key === "zoom" || key === "closer" ? r(S[key], 1) + "×" : S.minutes < 60 ? r(S.minutes) + " min" : r(S.minutes / 60, 1) + " h";
+    var cv = $("shot"); if (cv) { VIEW.camera(cv, camScene(C), again); if ($("shotfacts")) $("shotfacts").innerHTML = shotFacts(C); } else if ($("eye")) { VIEW.eyepiece($("eye"), eyeScene(C), again); if (P) VIEW.eyepiece($("eye2"), eyeScene(P), again); }
+    var out = $("stage").querySelector(sel).closest(".f").querySelector("output"); if (out) out.textContent = key === "zoom" || key === "closer" ? r(S[key], 1) + "×" : key === "sub" ? shotLen(C.shot.sub) : totalLen();
   }
   function queue(full) { if (!due) due = requestAnimationFrame(render); }
   function restructure() { rebuild = true; queue(); }
@@ -437,8 +482,9 @@
       var d = design(S); S.secondary = Math.round(Math.max(18, E.secondaryFor(d, Math.max(6, Math.min(22, C.full)), E.layout(d).throwLen)) * 2) / 2;
     } else if (k === "focal") S.ratio = Math.min(12, Math.max(2.5, v / S.aperture));
     else S[k] = v;
+    if (k === "sub") S.subAuto = false;
     if (["focuserHeight", "travel"].indexOf(k) >= 0 && by(DATA.FOCUSERS, S.focuser)) { /* keeps its type, with your measurements */ }
-    if (["alt", "phase", "minutes", "zoom", "closer", "sky", "seeing", "pupil", "person"].indexOf(k) < 0 && S.preset) { S.preset = ""; var sel = document.querySelector('[data-pick="preset"]'); if (sel && !sel.querySelector('option[value=""]')) { var o = new Option("Your own design", ""); sel.add(o, 0); sel.value = ""; sel.closest(".start").querySelector(".hint").textContent = "Changed from the starting design"; } }
+    if (["alt", "phase", "minutes", "sub", "zoom", "closer", "sky", "seeing", "pupil", "person"].indexOf(k) < 0 && S.preset) { S.preset = ""; var sel = document.querySelector('[data-pick="preset"]'); if (sel && !sel.querySelector('option[value=""]')) { var o = new Option("Your own design", ""); sel.add(o, 0); sel.value = ""; sel.closest(".start").querySelector(".hint").textContent = "Changed from the starting design"; } }
     queue();
   }
   function toast(s) { var t = $("toast"); t.textContent = s; t.style.bottom = Math.max(20, window.innerHeight - onScreen()[1] + 20) + "px"; t.className = "on"; clearTimeout(toast.t); toast.t = setTimeout(function () { t.className = ""; }, 2600); }
@@ -467,7 +513,7 @@
       else if (k === "focuser") setFocuser(S, t.value); else if (k === "tube") setTube(S, t.value);
       else if (k === "addEp") { if (t.value && S.eyepieces.indexOf(t.value) < 0) S.eyepieces.push(t.value); if (t.value) S.eyepiece = t.value; }
       else if (k === "vanes" || k === "observer") S[k] = +t.value;
-      else { S[k] = t.value; if (k === "target") S.zoom = S.closer = 1; }
+      else { S[k] = t.value; if (k === "mount") { S.subAuto = true; } if (k === "target") S.zoom = S.closer = 1; }
       restructure();
     }
   });
@@ -482,6 +528,8 @@
     else if (q.fix) { var f = lastChecks[+q.fix]; if (f && f.fix) { f.fix(); restructure(); } }
     else if (q.del) { if (S.eyepieces.length > 1) { S.eyepieces = S.eyepieces.filter(function (x) { return x !== q.del; }); if (S.eyepiece === q.del) S.eyepiece = S.eyepieces[0]; restructure(); } else toast("Keep at least one eyepiece"); }
     else if (q.ep) { S.eyepiece = q.ep; if (q.bar === "0") S.barlow = "none"; restructure(); }
+    else if (q.sub) { set("sub", +q.sub); }
+    else if (q.act === "autosub") { S.subAuto = true; queue(); }
     else if (q.target) { S.target = q.target; S.zoom = S.closer = 1; queue(); }
     else if (q.act === "plan") { var p = planFocus(C); S.focusAbove = p.above; S.extension = 0; restructure(); toast(p.fits ? "Focus now sits " + len(p.above) + " above the focuser" : "Set. Some still need an extension tube."); }
     else if (q.act === "addMy") { var f1 = +$("myF").value, a1 = +$("myA").value; if (f1 >= 1 && f1 <= 60 && a1 >= 20 && a1 <= 120) { var e = customEyepiece(f1, a1, f1 * a1 * E.DEG > 28 ? 2 : 1.25, 0); if (!by(S.custom, e.id)) S.custom.push(e); if (S.eyepieces.indexOf(e.id) < 0) S.eyepieces.push(e.id); S.eyepiece = e.id; restructure(); } else toast("Enter a focal length of 1 to 60 mm and a field of 20 to 120°"); }

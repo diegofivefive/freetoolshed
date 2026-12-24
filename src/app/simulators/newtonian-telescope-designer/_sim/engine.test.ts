@@ -68,6 +68,25 @@ describe("faint limits", () => {
   });
 });
 
+describe("shooting without tracking", () => {
+  const cam = { rn: 1 };
+  it("moves the sky 15 arcseconds a second at the equator and less toward the pole", () => {
+    expect(E.drift(0)).toBeCloseTo(15.04, 2);
+    expect(E.drift(60)).toBeCloseTo(7.52, 2);
+    expect(E.drift(90)).toBeCloseTo(0, 6);
+  });
+  it("loses 9% to camera noise at the recommended shot length, and more below it", () => {
+    const sky = 0.25, best = E.subExposure(cam, sky);
+    expect(E.stackValue(cam, sky, best)).toBeCloseTo(1 / 1.1, 3);
+    expect(E.stackValue(cam, sky, best / 100)).toBeLessThan(0.1);
+  });
+  it("shows fainter stars in longer shots, and fewer when they trail", () => {
+    const o = { blur: 2, trail: 0, scale: 0.5, skyRate: 0.25, rate22: 0.06, rn: 1, sub: 0.2 };
+    expect(E.shotLimit({ ...o, sub: 2 })).toBeGreaterThan(E.shotLimit(o) + 1);
+    expect(E.shotLimit({ ...o, trail: 20 })).toBeLessThan(E.shotLimit(o));
+  });
+});
+
 describe("data", () => {
   it("has unique ids", () => {
     for (const list of [DATA.EYEPIECES, DATA.CAMERAS, DATA.BARLOWS, DATA.FOCUSERS, DATA.PRESETS, DATA.TARGETS]) {

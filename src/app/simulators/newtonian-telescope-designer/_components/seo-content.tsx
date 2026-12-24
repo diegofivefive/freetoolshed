@@ -28,6 +28,14 @@ export const TELESCOPE_FAQS: { q: string; a: string }[] = [
     a: "It stretches the light cone, so a 2× Barlow doubles the focal length and the power of every eyepiece. Its strength changes with distance: the farther the camera sits behind it, the stronger it gets. The designer includes that effect.",
   },
   {
+    q: "Can I take photos without a tracking mount?",
+    a: "Yes, by stacking many short shots. The sky slides past a still telescope by up to 15 arcseconds a second, so an 8-inch f/6 can expose for only a fraction of a second before stars turn into streaks. Software then lines up thousands of these shots and adds them together. The Moon and planets are easiest, followed by bright clusters and nebulae. Camera view shows the longest sharp shot, how many you need and how often to point the telescope again.",
+  },
+  {
+    q: "Does stacking short shots equal one long exposure?",
+    a: "Not quite. Every shot adds the camera's own noise, so very short ones waste part of the light. A camera with low read noise loses less, and so does a bright target. Longer shots, a faster mirror, larger pixels or an equatorial platform all help.",
+  },
+  {
     q: "What will I see of the Andromeda Galaxy?",
     a: "A bright oval core with a long glow fading out on both sides, and its two small companion galaxies. It is about six times wider than the full Moon, so use your lowest power. Color and the sweeping arms in photos need a camera. A dark sky helps more than a bigger mirror.",
   },
@@ -94,6 +102,7 @@ const TERMS: { term: string; text: string }[] = [
   { term: "Fully lit field", text: "The circle at the focus that receives light from the whole main mirror. Outside it, the image slowly dims." },
   { term: "Exit pupil", text: "The width of the light beam leaving the eyepiece. If it is wider than your eye's pupil, some light is lost." },
   { term: "Coma", text: "The comet-shaped flare on stars away from the center, strongest in fast mirrors." },
+  { term: "Stacking", text: "Lining up many short photos and adding them together, so faint detail rises above the noise." },
   { term: "Back focus", text: "How far the focus sits above the focuser. Cameras need more of it than most eyepieces." },
 ];
 
@@ -134,6 +143,7 @@ export function SeoContent() {
           <li>24 targets with real star fields</li>
           <li>Visibility under your own sky, from city to desert</li>
           <li>Photo preview with noise, corner falloff and star shapes</li>
+          <li>Untracked photography: longest sharp shot, star trails, stacking and how often to re-aim</li>
           <li>Contrast charts and star shapes across the field</li>
           <li>Weight, balance point and eyepiece height</li>
           <li>Mirror-making figures and support points</li>
