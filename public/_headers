@@ -11,6 +11,8 @@
   ! Permissions-Policy
   Content-Security-Policy: frame-ancestors 'self'
 
-# File names here change whenever the content does.
+# Browsers check these files with the server before reusing them. A long cache time here would
+# also apply to "not found" answers, so a visitor who loads a page while a deploy is rolling
+# out would keep the missing file until a full refresh.
 /_next/static/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
