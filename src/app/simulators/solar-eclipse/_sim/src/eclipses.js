@@ -1,10 +1,10 @@
-// The seven eclipses and the places offered for each. Besselian elements: Eclipse Predictions by
+// The eclipses and the places offered for each. Besselian elements: Eclipse Predictions by
 // Fred Espenak, www.EclipseWise.com. Times t are hours of Terrestrial Time from t0.
 "use strict";
 var ECLIPSES = (function () {
   var list = [
     {
-      id: "2027", name: "August 2, 2027", kind: "total", date: [2027, 7, 2], t0: 10, dT: 72.8,
+      id: "2027", area: "Spain to Egypt", name: "August 2, 2027", kind: "total", date: [2027, 7, 2], t0: 10, dT: 72.8,
       x: [-0.01977, 0.54471, -0.00004, -0.00001], y: [0.16007, -0.21116, -0.00012, 0], d: [17.7625, -0.0102],
       l1: [0.53062, 0.00001, -0.00001], l2: [-0.01546, 0.00001, -0.00001], mu: [328.4225, 15.0021], f1: 0.0046064, f2: 0.0045834,
       page: "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Aug02Tprime.html",
@@ -20,7 +20,7 @@ var ECLIPSES = (function () {
       ]
     },
     {
-      id: "2017", name: "August 21, 2017", kind: "total", date: [2017, 7, 21], t0: 18, dT: 68.8,
+      id: "2017", area: "United States", name: "August 21, 2017", kind: "total", date: [2017, 7, 21], t0: 18, dT: 68.8,
       x: [-0.12958, 0.54064, -0.00003, -0.00001], y: [0.48542, -0.14164, -0.00009, 0], d: [11.867, -0.0136],
       l1: [0.54211, 0.00012, -0.00001], l2: [-0.00403, 0.00012, -0.00001], mu: [89.2454, 15.0039], f1: 0.0046222, f2: 0.0045992,
       page: "https://www.eclipsewise.com/solar/SEprime/2001-2100/SE2017Aug21Tprime.html",
@@ -35,7 +35,7 @@ var ECLIPSES = (function () {
       ]
     },
     {
-      id: "2024", name: "April 8, 2024", kind: "total", date: [2024, 3, 8], t0: 18, dT: 71.5,
+      id: "2024", area: "Mexico, US, Canada", name: "April 8, 2024", kind: "total", date: [2024, 3, 8], t0: 18, dT: 71.5,
       x: [-0.31825, 0.51171, 0.00003, -0.00001], y: [0.21976, 0.27096, -0.00006, 0], d: [7.5862, 0.0148],
       l1: [0.53583, 0.00006, -0.00001], l2: [-0.01027, 0.00006, -0.00001], mu: [89.5912, 15.0041], f1: 0.0046683, f2: 0.004645,
       page: "https://eclipsewise.com/solar/SEprime/2001-2100/SE2024Apr08Tprime.html",
@@ -50,7 +50,7 @@ var ECLIPSES = (function () {
       ]
     },
     {
-      id: "2026", name: "August 12, 2026", kind: "total", date: [2026, 7, 12], t0: 18, dT: 72.4,
+      id: "2026", area: "Iceland, Spain", name: "August 12, 2026", kind: "total", date: [2026, 7, 12], t0: 18, dT: 72.4,
       x: [0.47551, 0.51892, -0.00008, -0.00001], y: [0.77118, -0.23017, -0.00012, 0], d: [14.7967, -0.0121],
       l1: [0.53797, 0.00009, -0.00001], l2: [-0.00814, 0.00009, -0.00001], mu: [88.7478, 15.0031], f1: 0.0046141, f2: 0.0045911,
       page: "https://eclipsewise.com/solar/SEprime/2001-2100/SE2026Aug12Tprime.html",
@@ -65,7 +65,7 @@ var ECLIPSES = (function () {
       ]
     },
     {
-      id: "2028a", name: "January 26, 2028", kind: "annular", date: [2028, 0, 26], t0: 15, dT: 73,
+      id: "2028a", area: "South America, Spain", name: "January 26, 2028", kind: "annular", date: [2028, 0, 26], t0: 15, dT: 73,
       x: [-0.20528, 0.47426, -0.00004, -0.00001], y: [0.34028, 0.17386, 0.0001, 0], d: [-18.7283, 0.0101],
       l1: [0.57414, 0.00004, -0.00001], l2: [0.02784, 0.00004, -0.00001], mu: [41.8913, 14.999], f1: 0.0047501, f2: 0.0047264,
       page: "https://www.eclipsewise.com/solar/SEprime/2001-2100/SE2028Jan26Aprime.html",
@@ -78,7 +78,7 @@ var ECLIPSES = (function () {
       ]
     },
     {
-      id: "2028b", name: "July 22, 2028", kind: "total", date: [2028, 6, 22], t0: 3, dT: 73.2,
+      id: "2028b", area: "Australia, New Zealand", name: "July 22, 2028", kind: "total", date: [2028, 6, 22], t0: 3, dT: 73.2,
       x: [-0.15441, 0.54499, -0.00002, -0.00001], y: [-0.58642, -0.17461, -0.0001, 0], d: [20.1823, -0.008],
       l1: [0.53526, -0.00009, -0.00001], l2: [-0.01085, -0.00009, -0.00001], mu: [223.3787, 15.001], f1: 0.0046016, f2: 0.0045786,
       page: "https://eclipsewise.com/solar/SEprime/2001-2100/SE2028Jul22Tprime.html",
@@ -92,7 +92,7 @@ var ECLIPSES = (function () {
       ]
     },
     {
-      id: "2029", name: "January 14, 2029", kind: "partial", date: [2029, 0, 14], t0: 17, dT: 73.4,
+      id: "2029", area: "North America", name: "January 14, 2029", kind: "partial", date: [2029, 0, 14], t0: 17, dT: 73.4,
       x: [-0.40744, 0.50815, -0.00004, -0.00001], y: [0.98105, 0.14553, 0.00009, 0], d: [-21.163, 0.0072],
       l1: [0.56268, 0.00012, -0.00001], l2: [0.01644, 0.00012, -0.00001], mu: [72.6929, 14.9976], f1: 0.0047541, f2: 0.0047304,
       page: "https://eclipsewise.com/solar/SEprime/2001-2100/SE2029Jan14Pprime.html",
@@ -106,6 +106,72 @@ var ECLIPSES = (function () {
         ["New York, New York", 40.7128, -74.006, "America/New_York"], ["Calgary, Canada", 51.0447, -114.0719, "America/Edmonton"],
         ["Yellowknife, Canada", 62.454, -114.3718, "America/Edmonton"], ["Winnipeg, Canada", 49.8951, -97.1384, "America/Winnipeg"],
         ["Toronto, Canada", 43.6532, -79.3832, "America/Toronto"], ["Mexico City, Mexico", 19.4326, -99.1332, "America/Mexico_City"]
+      ]
+    },
+    {
+      id: "2027a", area: "Argentina to Nigeria", name: "February 6, 2027", kind: "annular", date: [2027, 1, 6], t0: 16, dT: 72.6,
+      x: [0.11168, 0.46649, -0.00003, -0.00001], y: [-0.27329, 0.20318, 0.0001, 0], d: [-15.548, 0.0124],
+      l1: [0.57195, -0.00007, -0.00001], l2: [0.02566, -0.00006, -0.00001], mu: [56.4931, 15.0005], f1: 0.0047426, f2: 0.004719,
+      page: "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Feb06Aprime.html",
+      where: "Chile, Argentina, Uruguay, Ivory Coast, Ghana, Togo, Benin and Nigeria", look: { seed: 271, activity: 0.45, tilt: -14 },
+      check: { lat: -31.3033, lon: -48.4667, ut: "15:59:35.1", dur: 470.92, width: 281.5 },
+      places: [
+        ["Mar del Plata, Argentina", -38.0055, -57.5426, "America/Argentina/Buenos_Aires"], ["Accra, Ghana", 5.6037, -0.187, "Africa/Accra"],
+        ["Quellón, Chile", -43.118, -73.6165, "America/Santiago"], ["Esquel, Argentina", -42.9115, -71.3195, "America/Argentina/Buenos_Aires"],
+        ["Las Grutas, Argentina", -40.81, -65.09, "America/Argentina/Buenos_Aires"], ["Viedma, Argentina", -40.8135, -62.9967, "America/Argentina/Buenos_Aires"],
+        ["Bahía Blanca, Argentina", -38.7183, -62.2663, "America/Argentina/Buenos_Aires"], ["La Paloma, Uruguay", -34.6627, -54.1644, "America/Montevideo"],
+        ["Abidjan, Ivory Coast", 5.36, -4.0083, "Africa/Abidjan"], ["Lomé, Togo", 6.1319, 1.2228, "Africa/Lome"],
+        ["Cotonou, Benin", 6.3703, 2.3912, "Africa/Porto-Novo"], ["Lagos, Nigeria", 6.5244, 3.3792, "Africa/Lagos"],
+        ["Buenos Aires (partial)", -34.6037, -58.3816, "America/Argentina/Buenos_Aires"]
+      ]
+    },
+    {
+      id: "2030", area: "South Africa, Australia", name: "November 25, 2030", kind: "total", date: [2030, 10, 25], t0: 7, dT: 74.2,
+      x: [0.04415, 0.57878, 0.00002, -0.00001], y: [-0.39266, -0.05519, 0.00017, 0], d: [-20.761, -0.008],
+      l1: [0.53823, -0.00004, -0.00001], l2: [-0.00789, -0.00004, -0.00001], mu: [288.2746, 14.9984], f1: 0.0047361, f2: 0.0047125,
+      page: "https://eclipsewise.com/solar/SEprime/2001-2100/SE2030Nov25Tprime.html",
+      where: "Namibia, Botswana, South Africa, Lesotho and Australia", look: { seed: 30, activity: 0.25, tilt: 16 },
+      check: { lat: -43.61, lon: 71.2283, ut: "06:50:22.7", dur: 223.53, width: 169.3 },
+      places: [
+        ["Durban, South Africa", -29.8587, 31.0218, "Africa/Johannesburg"], ["Windhoek, Namibia", -22.5609, 17.0658, "Africa/Windhoek"],
+        ["Tsabong, Botswana", -26.02, 22.4, "Africa/Gaborone"], ["Vryburg, South Africa", -26.9566, 24.7284, "Africa/Johannesburg"],
+        ["Welkom, South Africa", -27.9774, 26.7351, "Africa/Johannesburg"], ["Streaky Bay, Australia", -32.7964, 134.2114, "Australia/Adelaide"],
+        ["Tibooburra, Australia", -29.4337, 142.0102, "Australia/Sydney"], ["Cunnamulla, Australia", -28.0671, 145.6815, "Australia/Brisbane"],
+        ["Miles, Australia", -26.6583, 150.1844, "Australia/Brisbane"], ["Johannesburg (partial)", -26.2041, 28.0473, "Africa/Johannesburg"],
+        ["Sydney (partial)", -33.8688, 151.2093, "Australia/Sydney"]
+      ]
+    },
+    {
+      id: "2033", area: "Alaska", name: "March 30, 2033", kind: "total", date: [2033, 2, 30], t0: 18, dT: 75.3,
+      x: [-0.31885, 0.55542, 0.00002, -0.00001], y: [0.92467, 0.17566, -0.00008, 0], d: [4.0937, 0.0157],
+      l1: [0.53496, 0.00003, -0.00001], l2: [-0.01114, 0.00003, -0.00001], mu: [88.9281, 15.0045], f1: 0.0046807, f2: 0.0046574,
+      page: "https://eclipsewise.com/solar/SEprime/2001-2100/SE2033Mar30Tprime.html",
+      where: "Eastern Russia and Alaska", look: { seed: 33, activity: 0.3, tilt: -26 },
+      check: { lat: 71.315, lon: -155.835, ut: "18:01:20.4", dur: 156.99, width: 781.2 },
+      places: [
+        ["Utqiagvik, Alaska", 71.2906, -156.7886, "America/Anchorage"], ["Nome, Alaska", 64.5011, -165.4064, "America/Nome"],
+        ["Kotzebue, Alaska", 66.8983, -162.5966, "America/Anchorage"], ["Shishmaref, Alaska", 66.2567, -166.0719, "America/Nome"],
+        ["Gambell, Alaska", 63.7797, -171.7411, "America/Nome"], ["Prudhoe Bay, Alaska", 70.2002, -148.4597, "America/Anchorage"],
+        ["Provideniya, Russia", 64.4235, -173.2258, "Asia/Anadyr"], ["Fairbanks (partial)", 64.8378, -147.7164, "America/Anchorage"],
+        ["Anchorage (partial)", 61.2181, -149.9003, "America/Anchorage"], ["Seattle (partial)", 47.6062, -122.3321, "America/Los_Angeles"]
+      ]
+    },
+    {
+      id: "2045", area: "California to Florida", far: true, name: "August 12, 2045", kind: "total", date: [2045, 7, 12], t0: 18, dT: 81.6,
+      x: [0.24066, 0.53322, -0.00005, -0.00001], y: [0.12409, -0.23881, -0.0001, 0], d: [14.674, -0.0121],
+      l1: [0.53096, 0, -0.00001], l2: [-0.01512, 0, -0.00001], mu: [88.7605, 15.0032], f1: 0.0046137, f2: 0.0045907,
+      page: "https://eclipsewise.com/solar/SEprime/2001-2100/SE2045Aug12Tprime.html",
+      where: "The United States from California to Florida, the Caribbean and Brazil", look: { seed: 45, activity: 0.5, tilt: 15 },
+      check: { lat: 25.91, lon: -78.5683, ut: "17:41:17.5", dur: 365.71, width: 255.6 },
+      places: [
+        ["Orlando, Florida", 28.5384, -81.3789, "America/New_York"], ["Redding, California", 40.5865, -122.3917, "America/Los_Angeles"],
+        ["Reno, Nevada", 39.5296, -119.8138, "America/Los_Angeles"], ["Provo, Utah", 40.2338, -111.6585, "America/Denver"],
+        ["Grand Junction, Colorado", 39.0639, -108.5506, "America/Denver"], ["Colorado Springs, Colorado", 38.8339, -104.8214, "America/Denver"],
+        ["Dodge City, Kansas", 37.7528, -100.0171, "America/Chicago"], ["Tulsa, Oklahoma", 36.154, -95.9928, "America/Chicago"],
+        ["Little Rock, Arkansas", 34.7465, -92.2896, "America/Chicago"], ["Tallahassee, Florida", 30.4383, -84.2807, "America/New_York"],
+        ["Miami, Florida", 25.7617, -80.1918, "America/New_York"], ["Nassau, Bahamas", 25.0443, -77.3504, "America/Nassau"],
+        ["Santo Domingo, Dominican Republic", 18.4861, -69.9312, "America/Santo_Domingo"], ["Recife, Brazil", -8.0476, -34.877, "America/Recife"],
+        ["Los Angeles (partial)", 34.0522, -118.2437, "America/Los_Angeles"], ["New York (partial)", 40.7128, -74.006, "America/New_York"]
       ]
     }
   ];

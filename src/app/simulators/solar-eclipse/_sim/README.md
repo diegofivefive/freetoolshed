@@ -7,7 +7,7 @@ in the repo's CLAUDE.md for how simulators are organized and built.
 | --- | --- |
 | `src/index.html` | Page shell; links the styles and scripts below |
 | `src/styles.css`, `src/fonts.css` | Look; Besley and Geist (both OFL) embedded so nothing loads from the network |
-| `src/eclipses.js` | The seven eclipses: Besselian elements, places, published check values (`ECLIPSES`) |
+| `src/eclipses.js` | The eclipses on offer: Besselian elements, places, published check values (`ECLIPSES`) |
 | `src/engine.js` | Contact times, coverage, path, planets; no DOM code (`ENGINE`) |
 | `src/photo.js` | Exposure, framing and drift math (`PHOTO`) |
 | `src/content.js` | All the words: stages (Plain and Technical), setups, sources, place notes (`CONTENT`) |

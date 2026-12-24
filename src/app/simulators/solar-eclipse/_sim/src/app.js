@@ -213,7 +213,7 @@
       "<h2>" + C.name + '</h2><p class="body">' + (tech ? C.t : C.p) + '</p><p class="look"><b>Look for</b> ' + C.look + "</p>" +
       '<div class="jumps" role="group" aria-label="Jump to a stage">' + jumps().map(function (j, i) { return '<button type="button" data-jump="' + i + '">' + j[0] + "</button>"; }).join("") + "</div>" +
       (tech ? '<table class="nums"><tbody id="nums"></tbody></table>' : "") +
-      '<p class="note">Calculated times can be off by several seconds, mostly because the Moon\'s edge is uneven. The corona, prominences and beads are illustrative: their real shapes can\'t be known ahead of time. The view assumes a clear sky.</p>' + sources());
+      '<p class="note">Calculated times can be off by several seconds, mostly because the Moon\'s edge is uneven. ' + farNote() + 'The corona, prominences and beads are illustrative: their real shapes can\'t be known ahead of time. The view assumes a clear sky.</p>' + sources());
     if (tech && !none) nums();
   }
   function nums() {
@@ -338,6 +338,7 @@
     function horizonRows() { var q = place === S.place && seen(); return !q ? [] : (q.rise ? [at("Sunrise", q.a)] : []).concat(q.set ? [at("Sunset", q.b)] : []); }
   }
   function central2(L) { return L.kind === "total" || L.kind === "annular"; }
+  function farNote() { return S.ecl.far ? "This far ahead, Earth's exact rotation isn't known and clock rules may change, so also allow about 15 seconds and a few kilometers. " : ""; }
   function compass(az) { return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(az / 45) % 8]; }
   function panePlan() {
     var L = S.loc, p = S.place, note = S.ecl.id === "2027" ? CONTENT.NOTES[p.name] : null, others = S.ecl.places.filter(function (q) { return q[0] !== p.name; });
@@ -347,7 +348,7 @@
     var hgt = function (l) { return Math.round(l.atMax.alt + SKY.refraction(l.atMax.alt)) + "°"; };
     var tm = function (l, q) { return l.kind === "none" ? "–" : dateParts(ENGINE.msOf(S.ecl, l.max), q.tz, { hour: "numeric", minute: "2-digit" }); };
     $("panePlan").innerHTML = '<p class="sum">' + summary() + '</p><p class="note">Select any point on the globe to stand there. Drag to turn it, and scroll or pinch to zoom. ' + (S.ecl.kind === "partial" ? "The brass lines show how much of the Sun is covered at the deepest point. This eclipse is partial everywhere: " : "The brass band is where the eclipse is " + S.ecl.kind + ": ") + S.ecl.where + ".</p>" +
-      (L.kind === "none" ? "" : "<h3>Times in " + esc(p.name.split(",")[0]) + " (" + zoneName() + ')</h3><table><thead><tr><th>Moment</th><th class="n">Time</th><th class="n">Sun</th></tr></thead><tbody>' + rowsFor(L, p).map(function (r) { return "<tr><th>" + r[0] + '</th><td class="n">' + clockAt(r[1], true) + '</td><td class="n">' + (r[2] < -0.4 ? "Down" : Math.round(r[2]) + "° " + compass(r[3])) + "</td></tr>"; }).join("") + "</tbody></table><p class='note'>Allow several seconds of error. The Sun column gives height above the horizon and direction.</p>") +
+      (L.kind === "none" ? "" : "<h3>Times in " + esc(p.name.split(",")[0]) + " (" + zoneName() + ')</h3><table><thead><tr><th>Moment</th><th class="n">Time</th><th class="n">Sun</th></tr></thead><tbody>' + rowsFor(L, p).map(function (r) { return "<tr><th>" + r[0] + '</th><td class="n">' + clockAt(r[1], true) + '</td><td class="n">' + (r[2] < -0.4 ? "Down" : Math.round(r[2]) + "° " + compass(r[3])) + "</td></tr>"; }).join("") + "</tbody></table><p class='note'>Allow several seconds of error. " + farNote() + "The Sun column gives height above the horizon and direction.</p>") +
       (note ? "<h3>On the ground</h3><p class='body sm'>" + note + " <a target='_blank' rel='noopener' href='https://eclipsophile.com/tse2027/'>Eclipsophile</a></p>" : "") +
       '<h3>Exact position</h3><div class="grid3">' + field("Latitude", '<input id="pLat" type="number" step="0.0001" min="-90" max="90" value="' + p.lat.toFixed(4) + '">') + field("Longitude", '<input id="pLon" type="number" step="0.0001" min="-180" max="180" value="' + p.lon.toFixed(4) + '">') + field("Time zone", '<select id="pTz">' + tzOptions() + "</select>") + "</div>" +
       "<h3>Compare</h3>" + field("Other place", '<select id="pCmp">' + others.map(function (q) { return opt(q[0], q[0], q[0] === S.cmp); }).join("") + "</select>") +
@@ -414,7 +415,7 @@
     S.t = keepT && u !== null && sameKind === S.loc.kind ? tAt(u) : S.loc.kind === "none" ? 0 : S.loc.kind === "partial" ? S.loc.max : central() ? S.loc.max : 0; stageId = ""; if (S.mode === "space") S.t = S.loc.kind === "none" ? (trip().a + trip().b) / 2 : S.loc.max; if (S.mode === "lab") S.t = labMoment(S.exp); setTime(S.t);
     if (S.mode === "photo" && S.loc.kind !== "none") applySetup(CAM.setup || "tele"); panes(); drawChart(); S.dirty = true;
   }
-  function setEclipse(id) { S.ecl = ECLIPSES.byId(id); S.custom = null; S.dist = 0; var p = S.ecl.places[0]; S.loc = null; var g = S.ecl.check, v = S.ecl.view || [g.lat, g.lon, 1.5]; GLOBE.lookAt(v[0], v[1], v[2]); setPlace({ name: p[0], lat: p[1], lon: p[2], tz: p[3] }); }
+  function setEclipse(id) { S.ecl = ECLIPSES.byId(id); $("eclipse").value = id; S.custom = null; S.dist = 0; var p = S.ecl.places[0]; S.loc = null; var g = S.ecl.check, v = S.ecl.view || [g.lat, g.lon, 1.5]; GLOBE.lookAt(v[0], v[1], v[2]); setPlace({ name: p[0], lat: p[1], lon: p[2], tz: p[3] }); }
   function pick(lat, lon, tz) { S.custom = { name: Math.abs(lat).toFixed(2) + "°" + (lat < 0 ? "S" : "N") + " " + Math.abs(lon).toFixed(2) + "°" + (lon < 0 ? "W" : "E"), lat: lat, lon: lon, tz: tz === undefined ? Math.round(lon / 15) : tz }; setPlace(S.custom, true); }
   function applySetup(id) { var d = CONTENT.SETUPS.find(function (x) { return x.id === id; }); Object.assign(CAM, { wide: false, portrait: false, dx: 0, dy: 0, merged: false }, setupOf(d), { mount: d.mount, setup: id }); setTime(moment(CAM.when)); syncCam(); }
 
@@ -467,7 +468,11 @@
   }
   new ResizeObserver(function () { drawChart(); S.dirty = true; }).observe($("stage"));
 
-  $("eclipse").innerHTML = ECLIPSES.list.slice().sort(function (a, b) { return a.date[0] - b.date[0] || a.date[1] - b.date[1]; }).map(function (e) { return opt(e.id, e.name.replace(/^(\w{3})\w*/, "$1") + ", " + e.kind, e.id === "2027"); }).join("");
+  (function fillEclipses() {
+    var now = Date.now(), all = ECLIPSES.list.slice().sort(function (a, b) { return Date.UTC.apply(null, a.date) - Date.UTC.apply(null, b.date); });
+    var group = function (name, l) { return l.length ? '<optgroup label="' + name + '">' + l.map(function (e) { return opt(e.id, e.name.replace(/^(\w{3})\w*/, "$1") + ", " + e.kind + " (" + e.area + ")", e.id === "2027"); }).join("") + "</optgroup>" : ""; }, over = function (e) { return Date.UTC.apply(null, e.date) + 36 * 3600e3 < now; };
+    $("eclipse").innerHTML = group("Coming up", all.filter(function (e) { return !over(e); })) + group("Past", all.filter(over));
+  })();
   GLOBE.init($("globe"), function (la, lo) { pick(la, lo); });
   setLevel(S.level); setEclipse("2027"); setMode("watch"); requestAnimationFrame(frame);
   window.ECLIPSE_SIM = { S: S, CAM: CAM, setTime: setTime, setMode: setMode, setEclipse: setEclipse, applySetup: applySetup };

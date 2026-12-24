@@ -8,6 +8,10 @@ export const ECLIPSE_FAQS: { q: string; a: string }[] = [
     a: "August 2, 2027. Totality crosses southern Spain, North Africa, Egypt, Saudi Arabia, Yemen and Somalia. Near Luxor, Egypt, it lasts more than 6 minutes. The one after it is on July 22, 2028, across Australia and New Zealand.",
   },
   {
+    q: "When is the next total solar eclipse in the United States?",
+    a: "March 30, 2033, in Alaska. The lower 48 states wait until August 23, 2044, when totality touches Montana and North Dakota. A year later, on August 12, 2045, it crosses the country from California to Florida. You can simulate 2033 and 2045 here.",
+  },
+  {
     q: "What camera settings should I use for a solar eclipse?",
     a: "With a solar filter on, a starting point for the partial phases is f/8, ISO 100 and 1/250 s. In totality the filter comes off, and there is no single right setting: at f/8 and ISO 100, prominences need about 1/1000 s while the outer corona needs up to 1 second. Fix the aperture and ISO, and bracket the shutter across that range.",
   },
@@ -57,10 +61,14 @@ const ECLIPSES: { date: string; text: string }[] = [
   { date: "August 21, 2017", text: "Total. The United States, from Oregon to South Carolina." },
   { date: "April 8, 2024", text: "Total. Mexico, the United States from Texas to Maine, and eastern Canada." },
   { date: "August 12, 2026", text: "Total. Greenland, Iceland and northern Spain, close to sunset in Spain." },
+  { date: "February 6, 2027", text: "Annular. Chile, Argentina and Uruguay near midday, then Ivory Coast, Ghana, Togo, Benin and Nigeria close to sunset." },
   { date: "August 2, 2027", text: "Total. Southern Spain, North Africa, Egypt, Saudi Arabia, Yemen and Somalia, with more than 6 minutes of totality in Egypt." },
   { date: "January 26, 2028", text: "Annular. Ecuador, Peru, Brazil, French Guiana, Portugal and Spain." },
   { date: "July 22, 2028", text: "Total. Australia, including Sydney, and New Zealand's South Island." },
   { date: "January 14, 2029", text: "Partial. North and Central America, from 26% covered in Mexico City to 82% in northern Canada. The Sun is low on the West Coast." },
+  { date: "November 25, 2030", text: "Total. Namibia, Botswana, South Africa and Lesotho in the morning, and Australia late in the day." },
+  { date: "March 30, 2033", text: "Total. Eastern Russia and Alaska, including Nome and Utqiagvik, with the Sun low in the sky." },
+  { date: "August 12, 2045", text: "Total. The United States from California to Florida, the Caribbean and Brazil, with just over 6 minutes of totality at its longest." },
 ];
 
 export const ECLIPSE_SOURCES: { label: string; url: string }[] = [
@@ -120,7 +128,7 @@ export function SeoContent() {
       <section>
         <h2 className="text-xl font-semibold">Features</h2>
         <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
-          <li>Seven eclipses, from 2017 to 2029, from any place on Earth</li>
+          <li>Eleven eclipses, from 2017 to 2045, from any place on Earth</li>
           <li>Changing daylight, the Moon&apos;s shadow, planets and stars</li>
           <li>Every stage explained in Plain or Technical words</li>
           <li>Photo preview from sensor, lens, aperture, ISO, shutter and filter</li>

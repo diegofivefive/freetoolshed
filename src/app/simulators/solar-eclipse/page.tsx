@@ -7,14 +7,14 @@ import { SolarEclipseLoader } from "./_components/solar-eclipse-loader";
 const simConfig = {
   name: "Solar Eclipse Simulator",
   description:
-    "See a solar eclipse from any place, preview the photo your camera would take, and plan your shots for 2027 and 2028 with local times and exposure settings.",
+    "See a solar eclipse from any place, preview the photo your camera would take, and plan your shots for 2027 and later with local times and exposure settings.",
   slug: "solar-eclipse",
 };
 
 export const metadata = generateSimulatorMetadata(simConfig);
 
 const CARDS = [
-  { title: "Watch it from anywhere", text: "Seven eclipses with the changing sky, the Moon's shadow and the corona, and each stage explained." },
+  { title: "Watch it from anywhere", text: "Eleven eclipses with the changing sky, the Moon's shadow and the corona, and each stage explained." },
   { title: "Preview your photo", text: "Choose a lens, exposure and filter, and see the frame you would get, including blur and burned-out highlights." },
   { title: "Start from a setup", text: "Six setups from a phone to a telescope, each with gear, settings, an example result and its weak point." },
   { title: "Plan and explore", text: "Local times, a printable shot list, the shadow seen from space, and seven experiments to try." },
