@@ -3,7 +3,8 @@
 Standalone page built to `public/embeds/usa-48-state-motorcycle-loop.html` by
 `pnpm build:sims`. It loads nothing from the network.
 
-- `src/index.html`, `src/style.css`, `src/app.js` — the map and day list.
+- `src/index.html`, `src/style.css`, `src/app.js` — the map (drag, wheel and
+  pinch zoom), the day list and the signature road list.
 - `src/data.js` — generated; the lower-48 outline and each day's route are
   pre-projected (d3-geo `geoAlbersUsa`, 1000×620 viewBox) so the page needs no
   map library. Day records carry towns, miles, moving hours, signature roads
@@ -12,6 +13,11 @@ Standalone page built to `public/embeds/usa-48-state-motorcycle-loop.html` by
   `plan.json`, `route.json` and us-atlas `states-10m.json`
   (`npm i d3-geo topojson-client us-atlas`, then run it next to those files). The
   route itself was built with the motorcycle-route-planner skill's scripts.
+  Run `pack-detail.mjs` after it.
+- `scripts/pack-detail.mjs` — redraws each day's line in `data.js` from the published
+  daily tracks (GPX) so it holds up when zoomed in, cuts each signature road out of its
+  day's track, and adds state name positions. No dependencies:
+  `node scripts/pack-detail.mjs`. It prints each road's length against its listed miles.
 
 ## Public version
 

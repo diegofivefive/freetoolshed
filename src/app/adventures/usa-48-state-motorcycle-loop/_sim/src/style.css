@@ -13,7 +13,7 @@
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 button { font: inherit; color: inherit; }
-button:focus-visible, li:focus-visible, path:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+button:focus-visible, li:focus-visible, #map:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
 
 .app { display: grid; height: 100%;
   grid-template: "top top" auto "map side" minmax(0, 1fr) / minmax(0, 1fr) 380px; }
@@ -29,20 +29,47 @@ button:focus-visible, li:focus-visible, path:focus-visible { outline: 2px solid 
 .chips button { border: 1px solid var(--line); background: var(--chip); border-radius: 999px;
   padding: 5px 12px; cursor: pointer; font-size: 13px; }
 .chips button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-.mapbox { position: relative; flex: 1; min-height: 260px; }
-.mapbox svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapbox { position: relative; flex: 1; min-height: 260px; border: 1px solid var(--line); border-radius: 6px;
+  scroll-margin-top: 72px; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 5px; cursor: grab;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#map:focus-visible { outline-offset: -2px; }
+#map.by-mouse { outline: none; }
+#map.dragging, #map.dragging * { cursor: grabbing; }
+.zoom { position: absolute; bottom: 8px; left: 8px; display: flex; border: 1px solid var(--line);
+  border-radius: 6px; overflow: hidden; background: var(--bg); }
+.zoom button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; background: none; cursor: pointer; }
+.zoom button + button { border-left: 1px solid var(--line); }
+.zoom button:hover { background: var(--hover); }
+.zoom button:focus-visible { outline-offset: -2px; }
+.zoom button:disabled { color: var(--muted); opacity: .5; cursor: default; }
+.zoom svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Lines keep their width on screen at every zoom; --u (set by app.js) thins them on small maps. */
+#map path { vector-effect: non-scaling-stroke; }
 .land { fill: var(--land); }
 .inner { fill: none; stroke: var(--border); stroke-width: 1; }
-.leg { fill: none; stroke: var(--route); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; cursor: pointer; }
-.leg.dim { opacity: .25; stroke-width: 1.4; }
-.hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
-.sel-under { fill: none; stroke: var(--bg); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
-.sel { fill: none; stroke: var(--sel); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.leg, .road { fill: none; stroke: var(--route); stroke-width: calc(2.2px * var(--u)); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.road { stroke-width: calc(4.2px * var(--u)); }
+.leg.dim { opacity: .25; stroke-width: calc(1.4px * var(--u)); }
+.road.dim { opacity: .3; }
+.show-roads .leg { opacity: .4; stroke-width: calc(1.4px * var(--u)); }
+.show-roads .leg.dim { opacity: .2; }
+.hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; pointer-events: stroke; }
+@media (pointer: coarse) { .hit { stroke-width: 24; } }
+.g-roads, .only-roads, .show-roads .g-leghits { display: none; }
+.show-roads .g-roads { display: inline; }
+.sel-under { fill: none; stroke: var(--bg); stroke-width: calc(9px * var(--u)); stroke-linecap: round; stroke-linejoin: round; opacity: .9; pointer-events: none; }
+.sel { fill: none; stroke: var(--sel); stroke-width: calc(4.8px * var(--u)); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.marks { pointer-events: none; }
 .night { fill: var(--bg); stroke: var(--text); stroke-width: 1.2; }
-.night.dim { opacity: .3; }
-.night.on { fill: var(--sel); stroke: var(--text); }
+.dim .night { opacity: .3; }
+.on .night { fill: var(--sel); }
+.roadend { fill: var(--sel); stroke: var(--bg); stroke-width: 2; }
 .homept { fill: var(--text); stroke: var(--sel); stroke-width: 2.5; }
-.homelbl { font: 600 13px system-ui, sans-serif; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.lbl { font: 600 12px system-ui, sans-serif; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.homelbl { font-size: 13px; }
+.state { font: 500 12px system-ui, sans-serif; fill: var(--muted); text-anchor: middle; pointer-events: none; }
 
 .dayinfo { min-height: 44px; padding: 8px 0 2px; border-top: 1px solid var(--line); margin-top: 6px; }
 .dayinfo b { font-size: 15px; }
@@ -50,14 +77,22 @@ button:focus-visible, li:focus-visible, path:focus-visible { outline: 2px solid 
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); padding-top: 4px; }
 .credit { margin-left: auto; }
 .sw { display: inline-block; width: 20px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
-.sw-route { background: var(--route); } .sw-sel { background: var(--sel); height: 6px; }
+.sw-route { background: var(--route); } .sw-road { background: var(--route); height: 6px; }
+.roads-tab .only-roads { display: inline; } .roads-tab .sw-route { height: 2px; opacity: .6; }
+ .sw-sel { background: var(--sel); height: 6px; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.2px solid var(--text); background: var(--bg); vertical-align: middle; margin-right: 6px; }
 .home { display: inline-block; width: 10px; height: 10px; background: var(--text); border: 2px solid var(--sel); transform: rotate(45deg); vertical-align: middle; margin-right: 6px; }
 
 .panel { grid-area: side; display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); background: var(--panel); }
-.panel-head { padding: 12px 16px 8px; border-bottom: 1px solid var(--line); }
-.panel-head h2 { margin: 0; font-size: 15px; }
-.panel-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1; padding: 12px 8px 10px; border: 0; border-bottom: 3px solid transparent; background: none; cursor: pointer;
+  font-size: 14px; font-weight: 600; color: var(--muted); }
+.tabs button:hover { background: var(--hover); }
+.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--sel); }
+.tabs button:focus-visible { outline-offset: -2px; }
+.tabpanel { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.tabpanel[hidden] { display: none; }
+.note { margin: 0; padding: 8px 16px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
 .days { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
 .day { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 2px 10px; padding: 9px 16px;
   border-bottom: 1px solid var(--line); cursor: pointer; }
@@ -73,10 +108,18 @@ button:focus-visible, li:focus-visible, path:focus-visible { outline: 2px solid 
 .rest { padding: 5px 16px 5px 60px; font-size: 12px; font-style: italic; color: var(--muted); border-bottom: 1px solid var(--line); }
 .rest.hidden { display: none; }
 
+.day:focus-visible { outline-offset: -2px; }
+
 @media (max-width: 760px) {
   .app { height: auto; grid-template: "top" auto "map" auto "side" auto / minmax(0, 1fr); }
-  .mapbox { flex: none; aspect-ratio: 1000 / 640; min-height: 0; }
+  .mapcol { padding: 8px 10px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -10px 8px; padding: 2px 10px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; padding: 8px 12px; }
+  .mapbox { flex: none; height: clamp(280px, 82vw, 460px); min-height: 0; }
+  .zoom button { width: 42px; height: 42px; }
   .panel { border-left: 0; border-top: 1px solid var(--line); }
-  .days { overflow: visible; }
+  /* The list scrolls on its own, so the map stays in reach while picking from it. */
+  .days { flex: none; height: 380px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

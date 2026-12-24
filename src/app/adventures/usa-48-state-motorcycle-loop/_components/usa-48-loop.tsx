@@ -11,7 +11,9 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
       "The orange line is the whole loop, ridden counter-clockwise from El Dorado, Kansas. Each circle is an overnight town, and the diamond is the start and finish.",
     steps: [
       "Click any part of the route, or any day in the list, to highlight that day in blue.",
-      "Use the region buttons above the map to show one part of the country; the rest of the loop fades out.",
+      "On a computer, turn the wheel over the map to zoom and drag to move it. On a phone or tablet, pinch to zoom, then drag with one finger.",
+      "The + and - buttons also zoom, and the button beside them brings back the whole map. Zoom in to see state and overnight town names.",
+      "Use the region buttons above the map to go to one part of the country; the rest of the loop fades out.",
       "Use Full screen or Open in new tab for a bigger map.",
     ],
   },
@@ -22,6 +24,15 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
     steps: [
       "Click a day to see it on the map, or use the up and down arrow keys to step through the days.",
       "Moving time leaves out stops: add 1.5 to 2 hours a day for fuel, food and photos.",
+    ],
+  },
+  {
+    title: "The 48 Signature Roads",
+    content:
+      "The second tab lists the road picked for each state, in riding order, with its length, the day you ride it and a note. While it is open, the map shows those 48 roads as thick lines and the rest of the loop as a thin one.",
+    steps: [
+      "Click a road in the list to zoom to it and highlight it in blue, with a dot at each end.",
+      "Or click a thick line on the map to find that road in the list.",
     ],
   },
   {

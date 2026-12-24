@@ -21,20 +21,30 @@
   <section class="mapcol" aria-label="Route map">
     <div class="chips" id="chips" role="toolbar" aria-label="Show part of the loop"></div>
     <div class="mapbox">
-      <svg id="map" role="img" aria-labelledby="map-title" preserveAspectRatio="xMidYMid meet">
-        <title id="map-title">Map of the 48-state motorcycle loop</title>
-      </svg>
+      <svg id="map" role="group" tabindex="0" aria-label="Map of the 48-state motorcycle loop. Arrow keys move the map, plus and minus zoom, 0 shows the whole map."></svg>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" id="z-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+        <button type="button" id="z-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+        <button type="button" id="z-all" aria-label="Show the whole map" title="Show the whole map"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+      </div>
     </div>
-    <div class="dayinfo" id="dayinfo" aria-live="polite">Pick a day in the list, or click the route on the map.</div>
-    <div class="legend"><span><i class="sw sw-route"></i>Route</span><span><i class="sw sw-sel"></i>Selected day</span><span><i class="dot"></i>Overnight</span><span><i class="home"></i>Start and finish</span><span class="credit">Route data © OpenStreetMap contributors</span></div>
+    <div class="dayinfo" id="dayinfo" aria-live="polite"></div>
+    <div class="legend"><span><i class="sw sw-route"></i>Route</span><span class="only-roads"><i class="sw sw-road"></i>Signature road</span><span><i class="sw sw-sel"></i>Selected</span><span><i class="dot"></i>Overnight</span><span><i class="home"></i>Start and finish</span><span class="credit">Route data © OpenStreetMap contributors</span></div>
   </section>
 
-  <aside class="panel" aria-label="Day by day">
-    <div class="panel-head">
-      <h2>Day by day</h2>
-      <p>Moving time only. Allow 1.5–2 h a day more for fuel, food and photos.</p>
+  <aside class="panel" aria-label="Days and signature roads">
+    <div class="tabs" role="tablist" aria-label="List">
+      <button type="button" role="tab" id="tab-days" aria-controls="panel-days" aria-selected="true">Day by day</button>
+      <button type="button" role="tab" id="tab-roads" aria-controls="panel-roads" aria-selected="false" tabindex="-1">48 signature roads</button>
     </div>
-    <ol class="days" id="days"></ol>
+    <div class="tabpanel" role="tabpanel" id="panel-days" aria-labelledby="tab-days">
+      <p class="note">Moving time only. Allow 1.5–2 h a day more for fuel, food and photos.</p>
+      <ol class="days" id="days"></ol>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-roads" aria-labelledby="tab-roads" hidden>
+      <p class="note">One road in every state, in riding order.</p>
+      <ol class="days" id="roads"></ol>
+    </div>
   </aside>
 </div>
 <script src="data.js"></script>
