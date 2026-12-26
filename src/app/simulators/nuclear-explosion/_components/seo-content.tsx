@@ -29,7 +29,7 @@ export const NUCLEAR_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Where do the 3D cities come from?",
-    a: "From Overture Maps, which combines OpenStreetMap and other open data. Many places have no recorded building heights, so those are estimated from each building's size.",
+    a: "From Overture Maps, which combines OpenStreetMap and other open data. Many places have no recorded building heights, so those are estimated from each building's size. Twelve major cities are stored on this site. Any other place loads its map from public servers run on Amazon, which see your IP address and the area you pick.",
   },
 ];
 

@@ -12,6 +12,7 @@ const TOOL_GUIDE_SECTIONS: ToolGuideSection[] = [
       "Pick a weapon from the list, or drag Size for your own.",
       "Choose whether it explodes in the air or on the ground. A ground burst makes far more fallout.",
       "To move the explosion, choose Explosion under Click moves, then click the map.",
+      "Twelve major cities are stored on this site. Any other place loads its map from public servers run on Amazon, which see your IP address and the area you pick.",
     ],
   },
   {
@@ -46,7 +47,7 @@ export function NuclearExplosion() {
       <SimulatorEmbed
         slug="nuclear-explosion"
         title="Nuclear explosion simulator"
-        note="Drag to turn the city, scroll or pinch to zoom. Full screen gives it the most room."
+        note="Cities beyond the 12 built-in ones load from public map servers, which see your IP address and the area you pick."
       />
       <ToolGuide sections={TOOL_GUIDE_SECTIONS} inline />
     </>

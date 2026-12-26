@@ -21,7 +21,8 @@ export default function SimulatorsPage() {
       <p className="mt-2 max-w-3xl text-lg text-muted-foreground">
         Interactive models of real science and real-world events. Change the
         settings, replay what happened, and explore what could have happened
-        instead. Everything runs in your browser.
+        instead. Everything runs in your browser, though the
+        nuclear explosion simulator loads maps of most cities from public servers.
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">

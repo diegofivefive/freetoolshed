@@ -106,7 +106,7 @@ Standalone HTML build:
 - `src/index.html` opens directly in a browser for development; the built embed is also a standalone file that runs offline.
 - `<SimulatorEmbed>` (`src/components/shared/simulator-embed.tsx`) provides the frame plus Full screen and Open in new tab buttons.
 - `/embeds/*` is allowed in same-origin iframes via `public/_headers`; everything else stays `X-Frame-Options: DENY`.
-- `_sim/` is excluded from ESLint and Tailwind class scanning. Simulators must not load anything from the network.
+- `_sim/` is excluded from ESLint and Tailwind class scanning. Simulators must not load anything from the network. Exception, approved by Diego on 2026-12-26: nuclear-explosion reads map data for places beyond its 12 stored cities from Overture Maps and GHS-POP on Amazon S3, and the page says so.
 - Moving or renaming a simulator: add permanent redirects in `public/_redirects` for the old page URL and the old `/embeds/` file.
 
 Adding a simulator: add the `SIMULATORS` entry and the folder above. The sitemap, index, homepage and search pick it up automatically.

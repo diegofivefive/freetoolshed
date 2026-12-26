@@ -21,7 +21,7 @@ export default function PrivacyPage() {
 
       <h1 className="text-3xl font-bold tracking-tight">Privacy Policy</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        Last updated: 2026-12-23
+        Last updated: 2026-12-26
       </p>
 
       <div className="mt-8 space-y-8 text-muted-foreground">
@@ -85,6 +85,13 @@ export default function PrivacyPage() {
             language files from cdn.jsdelivr.net. Those services see an ordinary
             download request, including your IP address. They never receive your
             files.
+          </p>
+          <p className="mt-3">
+            The nuclear explosion simulator stores twelve major cities on this
+            site. For any other place, your browser loads the map from public
+            servers run on Amazon (Overture Maps and the European
+            Commission&apos;s population map). They see your IP address and the
+            area you pick.
           </p>
         </section>
 
