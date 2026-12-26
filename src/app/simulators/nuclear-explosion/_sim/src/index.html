@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuclear Explosion Simulator</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <div class="tabs" role="group" aria-label="View">
+      <button type="button" data-mode="watch">Watch</button>
+      <button type="button" data-mode="damage">Damage</button>
+      <button type="button" data-mode="fallout">Fallout</button>
+      <button type="button" data-mode="you">Your spot</button>
+      <button type="button" data-mode="past">1945</button>
+    </div>
+    <div class="right"><button type="button" id="share">Copy link</button>
+    <div class="tabs level" role="group" aria-label="Units">
+      <button type="button" data-unit="mi">Miles</button>
+      <button type="button" data-unit="km">Km</button>
+    </div></div>
+  </header>
+
+  <section class="setup" aria-label="Scenario">
+    <div class="place wide"><label for="city">City or town, anywhere</label><input id="city" type="text" role="combobox" aria-expanded="false" aria-controls="cities" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="New York"><div id="cities" role="listbox" aria-label="Places" hidden></div></div>
+    <label class="wide"><span>Weapon</span><select id="weapon"></select></label>
+    <label class="field wide"><span>Size <output id="ktOut"></output></span><input type="range" id="kt" min="0" max="1000" aria-label="Explosive power"></label>
+    <div class="seg two wide" role="group" aria-label="Where it explodes"><button type="button" data-burst="air">In the air</button><button type="button" data-burst="ground">On the ground</button></div>
+  </section>
+
+  <section class="stage" id="stage" aria-label="3D model of the city">
+    <canvas id="view" tabindex="0" role="img" aria-label="3D model of the city. Drag to turn it, scroll or pinch to zoom, click to place your spot."></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div class="clock"><span id="clockTime"></span><span id="clockSub"></span></div>
+    <div class="tap" role="group" aria-label="What a click on the map moves"><span>Click moves</span><button type="button" data-tap="you">Your spot</button><button type="button" data-tap="bomb">Explosion</button></div>
+    <div class="viewctl" role="group" aria-label="Camera"><button type="button" id="vFollow">Follow</button><button type="button" id="vTop">From above</button><button type="button" id="vYou">From your spot</button></div>
+    <div id="loading" class="loading" role="status" hidden></div>
+    <div id="shareBox" class="sharebox" hidden><label>Copy this link<input type="text" readonly></label><button type="button">Close</button></div>
+    <div class="legend" id="legend" hidden></div>
+    <div id="noGl" class="nogl" hidden>This browser can't draw the 3D model (it needs WebGL 2).</div>
+  </section>
+
+  <section class="time" aria-label="Timeline">
+    <button type="button" id="play" class="play"></button>
+    <div class="track"><input type="range" id="scrub" min="0" max="10000" value="0" aria-label="Time since the explosion"><div id="ticks" aria-hidden="true"></div></div>
+    <label class="speed"><span>Speed</span><select id="speed"><option value="auto">Auto</option><option value="1">Real time</option><option value="10">10×</option></select></label>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="Explanation"></aside>
+</div>
+<script src="three.js"></script>
+<script src="engine.js"></script>
+<script src="world.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

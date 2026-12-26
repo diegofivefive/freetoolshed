@@ -7,6 +7,15 @@ import type { Simulator } from "@/types";
  */
 export const SIMULATORS: Simulator[] = [
   {
+    name: "Nuclear Explosion Simulator",
+    slug: "nuclear-explosion",
+    short: "See what one bomb would do to any city",
+    description:
+      "See what a nuclear explosion would do to any city, in 3D: flash, blast wave, mushroom cloud, fallout and casualties, checked against 1945 records.",
+    topic: "History",
+    icon: "Radiation",
+  },
+  {
     name: "Newtonian Telescope Designer",
     slug: "newtonian-telescope-designer",
     short: "Build it on screen, then look through it",

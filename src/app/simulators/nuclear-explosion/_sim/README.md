@@ -1,0 +1,13 @@
+# Nuclear explosion simulator
+
+Effects only. Never add how weapons are designed or built.
+
+- `src/engine.js`: blast, heat, radiation, fallout and casualty formulas, with their published sources.
+- `src/view.js`: the 3D model (three.js, bundled in `three.js`).
+- `src/world.js`: place search and map loading. Twelve cities are files in `public/embeds/nuclear-data/cities`. Any other place is read live from Overture Maps (buildings, water, roads) and GHS-POP (population), both on Amazon S3. If those can't be reached, distances and effects still work.
+- `src/app.js`: controls, panels, timeline, 1945 comparison and share links.
+- `scripts/`: how the city files, the world map and the list of places were made (Python).
+
+Overture keeps only its two newest releases, so `world.js` looks up the latest one each time.
+
+Build with `node scripts/build-sims.mjs nuclear-explosion`. The data folder is not built; it's served as is.

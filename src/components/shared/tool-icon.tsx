@@ -3,7 +3,7 @@ import {
   ArrowLeftRight, Atom, AudioLines, Bike, Binary, Bot, Braces, Calculator, Clapperboard, Combine,
   Crop, Diff, Eclipse, FileArchive, FileImage, FilePen, FileStack, FileText, FileUser, Film, Fingerprint,
   GitBranch, Globe, Images, KeyRound, Landmark, LayoutGrid, LineChart, Merge, Minimize2, Music,
-  NotebookPen, Orbit, Palette, Percent, QrCode, Receipt, Regex, Ruler, Satellite, Scaling, ScanText,
+  NotebookPen, Orbit, Palette, Percent, QrCode, Radiation, Receipt, Regex, Ruler, Satellite, Scaling, ScanText,
   Scissors, ScissorsLineDashed, Split, Subtitles, Tags, Telescope, TextCursorInput, Timer, Video, Wrench,
 } from "lucide-react";
 import type { ToolCategoryId } from "@/types";
@@ -14,7 +14,7 @@ const ICONS: Record<string, ComponentType<{ className?: string }>> = {
   ArrowLeftRight, Atom, AudioLines, Bike, Binary, Bot, Braces, Calculator, Clapperboard, Combine,
   Crop, Diff, Eclipse, FileArchive, FileImage, FilePen, FileStack, FileText, FileUser, Film, Fingerprint,
   GitBranch, Globe, Images, KeyRound, Landmark, LayoutGrid, LineChart, Merge, Minimize2, Music,
-  NotebookPen, Orbit, Palette, Percent, QrCode, Receipt, Regex, Ruler, Satellite, Scaling, ScanText,
+  NotebookPen, Orbit, Palette, Percent, QrCode, Radiation, Receipt, Regex, Ruler, Satellite, Scaling, ScanText,
   Scissors, ScissorsLineDashed, Split, Subtitles, Tags, Telescope, TextCursorInput, Timer, Video,
 };
 
