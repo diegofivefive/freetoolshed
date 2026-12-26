@@ -1,0 +1,1700 @@
+Caracas|10506|-66915|3523959
+Valencia|10170|-68000|2299026
+Maracaibo|10650|-71644|2000000
+Maracay|10238|-67589|1425606
+Ciudad Guayana|8322|-62690|820780
+Catia La Mar|10599|-67015|661897
+Ciudad Bolivar|8103|-63547|567693
+Barcelona|10133|-64682|560122
+Maturin|9742|-63189|521955
+Puerto Ordaz|8275|-62756|438773
+San Félix|8348|-62647|438773
+Cumana|10450|-64158|374706
+Cabimas|10395|-71441|299108
+Arauca|7085|-70758|294206
+Punto Fijo|11693|-70192|277017
+Puerto La Cruz|10203|-64631|272231
+Guarenas|10466|-66608|264290
+Mérida|8582|-71166|250303
+Valera|9315|-70608|250000
+Ciudad Ojeda|10200|-71310|245283
+El Tigre|8886|-64249|236566
+Guanare|9041|-69741|220143
+Turmero|10222|-67487|214798
+Coro|11406|-69668|211266
+Guatire|10468|-66543|209438
+Puerto Cabello|10468|-68044|208080
+Acarigua|9551|-69203|205933
+Calabozo|8921|-67423|201605
+Villa de San Fernando del Paso Real de apure|7867|-67477|200000
+Tocuyito|10106|-68094|197449
+Guacara|10217|-67884|194009
+Carúpano|10649|-63254|190000
+Unare|8203|-62895|174851
+La Victoria|10228|-67325|171824
+Cabudare|10026|-69244|166087
+San Fernando de Apure|7884|-67471|165135
+Güigüe|10084|-67776|162920
+Araure|9583|-69224|157396
+Santa Bárbara del Zulia|8999|-71908|153353
+Santa Rita|10207|-67559|151245
+Boconó|9251|-70253|150000
+Los Guayos|10176|-67919|149606
+Anaco|9432|-64467|149380
+Tucupita|9066|-62054|148750
+El Vigía|8612|-71660|145637
+Altagracia|10421|-64176|145438
+Willemstad|12107|-68935|140000
+Altos de Los Godos|9706|-63195|139257
+Zaraza|9350|-65325|129522
+Cagua|10180|-67461|128505
+Mariara|10289|-67709|120861
+La Concepción|10619|-71839|118423
+Caicara del Orinoco|7625|-66161|117476
+Ejido|8552|-71241|114825
+San Felipe|10339|-68742|112085
+Tovar|8326|-71758|111147
+Las Cocuizas|9744|-63140|110976
+Quíbor|9930|-69620|110230
+El Limon|10293|-67630|106166
+Yaritagua|10081|-69121|104756
+Porlamar|10964|-63846|103496
+San Juan de Los Morros|9915|-67357|99791
+Mariño|10964|-63846|97667
+Chirica|8316|-62630|96368
+Valle de La Pascua|9214|-66007|96016
+Cantaura|9300|-64352|89552
+La Grita|8136|-71986|88450
+Vista Al Sol|8335|-62612|88364
+Maiquetía|10597|-66960|87909
+11 de Abril|8393|-62620|85317
+San José de Guanipa|8885|-64162|85300
+Chivacoa|10160|-68894|84305
+Upata|8007|-62398|83748
+Chaguanas|10515|-61408|83489
+Agua Salada|8092|-63611|79847
+Lechería|10191|-64685|78784
+Nirgua|10152|-68565|77438
+Fort-de-France|14603|-61068|76512
+Santa Rita|10559|-71520|76100
+La Cruz|9688|-63282|75687
+La Sabanita|8094|-63554|74800
+Guanta|10234|-64593|74015
+Boquerón|9811|-63211|73800
+Dalla Costa|8309|-62659|72821
+San Joaquín|10257|-67802|72463
+Biruaca|7841|-67518|72000
+Moron|10486|-68203|71327
+Guasdualito|7238|-70728|71000
+Saravena|6956|-71875|70000
+Santa Inés|10425|-64109|69716
+Simón Bolívar|8370|-62721|69676
+Pariaguán|8844|-64714|69618
+Caja Seca|9153|-71079|65369
+Achaguas|7786|-68223|65097
+Valentín Valiente|10425|-64059|63623
+Santa Catalina|10611|-63247|62612
+Socopó|8227|-70821|62000
+La Guaira|10600|-66930|60792
+San Mateo|10215|-67418|60080
+San Simón|9748|-63194|59172
+Vista Hermosa|8094|-63517|56668
+San Carlos del Zulia|9001|-71926|56500
+Catedral|8141|-63530|55841
+San Fernando|10281|-61465|55419
+Trujillo|9369|-70433|54223
+Les Abymes|16271|-61506|52118
+Punta de Mata|9687|-63611|51798
+Bejuma|10174|-68258|50000
+Arauquita|7029|-71428|49841
+Couva|10422|-61459|48858
+Francisco Fajardo|10956|-63921|48778
+Universidad|8281|-62712|44117
+Las Tejerías|10253|-67173|43786
+Díaz|11014|-63952|43117
+Cachamay|8325|-62733|42354
+Le Lamentin|14615|-61002|40095
+Ospino|9300|-69456|39215
+Caicara|7625|-66161|39054
+Caripito|10112|-63103|38648
+Ayacucho|10377|-64325|38522
+Port of Spain|10657|-61518|37074
+Marhuanta|7999|-63413|36646
+Bolívar|10654|-63285|35988
+Oranjestad|12520|-70037|35000
+Temblador|9008|-62640|33430
+Aroa|10442|-68898|33000
+Páez|7828|-63542|32166
+Clarines|9943|-65165|32000
+Baie-Mahault|16268|-61587|30909
+Yumare|10597|-68674|30000
+Tumeremo|7299|-61504|29906
+Tame|6462|-71731|29802
+Santa Rosa|10649|-63232|28942
+Zabala|10995|-64018|28349
+Arismendi|11034|-63863|28309
+Paraguachí|11096|-63863|28294
+Amana|9645|-63123|28157
+Le Gosier|16207|-61493|27184
+Aragua de Barcelona|9458|-64826|27025
+Kingstown|13156|-61228|25720
+Maneiro|11006|-63800|25551
+Campoma|10506|-63613|24443
+Punta de Piedras|10901|-64094|24416
+Sainte-Anne|16226|-61386|24281
+Petit-Bourg|16191|-61590|24272
+Dabajuro|11024|-70678|24000
+Pozo Verde|8168|-62648|23471
+Aguirre|10996|-63834|23401
+Le Moule|16331|-61344|22645
+Castries|14010|-60990|22000
+St. John's|17118|-61845|21926
+Le Robert|14678|-60939|21913
+El Callao|7347|-61833|21769
+Gros Islet|14080|-60952|21660
+Ciudad de Nutrias|8097|-69309|21251
+Guasipati|7477|-61897|21039
+Caicara|9817|-63613|20257
+Point Fortin|10176|-61683|20161
+El Recreo|7863|-67438|20000
+Caicara de Maturín|9817|-63613|20000
+Paraíso|17990|-71165|19779
+El Valle|10985|-63886|19712
+Schœlcher|14617|-61100|19612
+Ruiz Pineda|9087|-62035|19153
+Fortul|6793|-71774|18938
+Guayama|17985|-66114|18797
+Enriquillo|17899|-71234|18571
+Lamentin|16270|-61630|18527
+José Vidal Marcano|9368|-61685|18166
+San Nicolas|12436|-69909|18000
+Oviedo|17802|-71400|17957
+Barrancas|8701|-62199|17860
+Capesterre-Belle-Eau|16042|-61570|17731
+Dikos|14574|-60972|17655
+Sainte-Rose|16333|-61698|17630
+Scarborough|11185|-60735|17000
+La Pica|9794|-63071|16996
+Raúl Leoni|10279|-64418|16617
+Gasparillo|10316|-61429|16426
+Barceloneta|6839|-63340|16191
+San Rafael|9159|-62085|16049
+Santa Ana|9306|-64655|16000
+Vieux Fort|13728|-60953|16000
+Le François|14615|-60903|15980
+Morne-à-l'Eau|16331|-61458|15898
+Saint-Joseph|14670|-61038|15883
+Puerto Carreño|6191|-67484|15753
+Juancho|17859|-71292|15753
+Santa Ana|11069|-63923|15681
+El Palmar|8011|-61907|15488
+Sainte-Marie|14783|-60993|15487
+Adrián|11050|-63981|15270
+Santa Cruz|12511|-69980|15236
+Cariaco|10496|-63553|15139
+San Juan|10361|-64184|15049
+Santa Cruz de Bucaral|10820|-69278|15000
+Churuguara|10812|-69538|15000
+Onoto|9599|-65190|15000
+Roseau|15299|-61387|15000
+Raúl Leoni|7450|-63320|14925
+Colonia Juancho|17854|-71330|14789
+Valle de Guanape|9911|-65676|14600
+San Francisco|11011|-64377|14572
+Pointe-à-Pitre|16241|-61533|14486
+Quiriquire|9978|-63220|14193
+Monseñor Argimiro García|9054|-62030|14144
+Pijiguaos|6215|-67031|13773
+Cachipo|9917|-63146|13761
+San Juan de Payara|7646|-67606|13700
+Basseterre|17296|-62722|13220
+Saint-François|16253|-61275|13004
+Las Vegas|9537|-68630|12587
+Sucre|11095|-63949|12541
+Kralendijk|12147|-68274|12531
+Los Barales|10896|-64065|12508
+Yaguaraparo|10570|-62827|12473
+Manuel Piar|8415|-62496|12413
+La Toscana|9804|-63329|12334
+Hato Corozal|6154|-71769|12328
+San Miguel de Cunaviche|7365|-67417|12100
+La Trinité|14738|-60965|12025
+Rivière-Pilote|14487|-60903|11877
+Rivière-Salée|14528|-60979|11874
+Aguasay|9428|-63731|11856
+Boca del Río|10962|-64183|11851
+Sucre|8999|-62071|11588
+El Furrial|9686|-63444|11546
+San Antonio|10121|-63727|11463
+San Vicente|9707|-63316|11461
+Yaracal|10973|-68546|11299
+Dalla Costa|6715|-61637|11189
+San José de Aerocuar|10604|-63322|11162
+Teresén|10193|-63464|11161
+Puerto Píritu|10057|-65038|11000
+Imataca|8394|-62453|10955
+El Tejero|9636|-63670|10953
+Aragua|9968|-63488|10902
+Juan Millán|8893|-62051|10880
+Saint-Claude|16025|-61698|10700
+Manuel Goya|17837|-71449|10578
+Los Patos|17956|-71186|10367
+Saint Barthélemy|17896|-62851|10289
+San Miguel|9881|-69511|10000
+Casanay|10504|-63418|10000
+Gran Mariscal|10216|-64470|9954
+Saint-Esprit|14562|-60933|9890
+Santa Bárbara|9608|-63610|9809
+Gustavia|17896|-62851|9793
+Arroyo Dulce|17916|-71290|9787
+Basse-Terre|16000|-61733|9779
+Gros-Morne|14710|-61006|9689
+Uracoa|8995|-62351|9625
+Jusepín|9757|-63464|9518
+Sainte-Luce|14468|-60921|9487
+Caripe|10173|-63501|9116
+San Isidro|6181|-61424|8987
+El Chaparro|9152|-65016|8949
+Pedro Cova|7348|-62540|8892
+Le Marin|14471|-60870|8751
+Le Vauclin|14545|-60840|8619
+Padre Barral|9023|-60888|8619
+El Cajuil|17802|-71364|8443
+Chaguaramal|9839|-63386|8393
+Boca de Uchire|10131|-65421|8270
+El Morro de Puerto Santo|10716|-63158|8268
+Petit-Canal|16378|-61488|8201
+Manrique|9810|-68515|8000
+Puerto Miranda|7904|-67475|8000
+Cabo Rojo|17908|-71667|7964
+Virgen del Valle|9230|-62072|7872
+Goyave|16134|-61574|7638
+Trois-Rivières|15977|-61644|7625
+Gourbeyre|15995|-61692|7508
+Yocoima|8312|-62556|7246
+Les Trois-Îlets|14539|-61034|7242
+Guarataro|7444|-64801|7240
+Ascención Farreras|7487|-65653|7040
+Vieux-Habitants|16059|-61764|7014
+Le Lorrain|14833|-61055|6768
+San Francisco|10135|-63692|6755
+Bouillante|16132|-61770|6634
+San Francisco|7090|-63628|6494
+Chaguaramas|8666|-62776|6461
+Arroyo|17964|-66062|6441
+Los Barrancos|8397|-62684|6378
+Curiapo|8581|-60998|6232
+Manuel Renaud|9159|-60948|6109
+Burbusay|9420|-70269|6000
+Pointe-Noire|16233|-61790|5888
+Areo|9747|-63796|5886
+Santa Teresa|10680|-63222|5752
+El Corozo|9692|-63372|5689
+Andrés Eloy Blanco|8035|-62654|5634
+Port-Louis|16418|-61529|5576
+Le Diamant|14482|-61020|5511
+Macarapana|10650|-63197|5504
+Santa Isabel|17965|-66404|5436
+Matasiete|11111|-63920|5381
+Puerto de Hierro|10636|-62088|5318
+Guanaguana|10078|-63611|5231
+San Félix|9956|-63654|5182
+San Pedro|10782|-63994|5082
+Baillif|16023|-61745|5035
+San José|9074|-62070|5025
+CUBIRO|9784|-69577|5000
+Chichiriviche|10933|-68283|5000
+Cumanacoa|10251|-63920|5000
+Guevara|11052|-63902|4935
+Le Morne-Rouge|14774|-61135|4795
+Osbourn|17141|-61797|4743
+Grand-Bourg|15884|-61315|4741
+La Urbana|7135|-66935|4710
+Pedernales|9969|-62254|4682
+Guánica|17972|-66908|4642
+Tunapuy|10575|-63109|4595
+San Agustín|10203|-63550|4492
+Case-Pilote|14644|-61137|4455
+Sainte-Anne|14435|-60880|4444
+Puerto Rondón|6278|-71100|4399
+Tabasca|9042|-62381|4279
+Moitaco|8002|-64353|4274
+Saint-Pierre|14742|-61176|4121
+Anse-Bertrand|16474|-61506|4052
+la Boucan|16283|-61669|4000
+Salinas|17977|-66298|3991
+St. George's|12054|-61752|3929
+Cravo Norte|6299|-70206|3925
+Deshaies|16306|-61794|3922
+Vicente Fuentes|10740|-63921|3903
+Taguaya|9941|-63458|3833
+Los Tres Charcos|17821|-71432|3799
+El Guácharo|10151|-63536|3775
+Guaraúnos|10558|-63124|3670
+Maripa|7417|-65184|3605
+Las Morucas|8362|-62556|3500
+Cacahual|8362|-62556|3500
+Les Anses-d'Arlet|14491|-61079|3494
+Juan Bautista Arismendi|8562|-62133|3490
+Le Carbet|14712|-61183|3461
+All Saints|17066|-61795|3412
+Saucedo|10619|-63532|3376
+El Pinto|9980|-63325|3358
+Santa Bárbara|7348|-63271|3317
+Viard|16318|-61685|3295
+El Rastro|9047|-67455|3200
+Capesterre-de-Marie-Galante|15893|-61222|3198
+Sainte-Marie|16100|-61563|3144
+Viento Fresco|9769|-63675|3138
+Le Marigot|14819|-61026|3117
+San Rafael de Laya|9576|-65635|3000
+Basse-Pointe|14868|-61114|2823
+Micoud|13820|-60898|2700
+Ojeda|17977|-71173|2689
+El Higüero|17967|-71309|2688
+Sabana de Piedra|10221|-63555|2650
+Rómulo Gallegos|8535|-61863|2644
+Aparicio|10010|-63569|2559
+La Guanota|10213|-63525|2544
+Saint-Louis|15954|-61317|2528
+Naranjal|17936|-71298|2488
+Francisco Aniceto Lugo|8391|-60324|2449
+Aregue|10240|-70034|2368
+Panapana|8199|-63297|2341
+Zea|7735|-63903|2314
+Soto|12279|-69110|2233
+Vieux Bourg|16342|-61512|2200
+Chacopata|10677|-63818|2189
+Salisbury|15437|-61436|2174
+5 de Julio|8417|-62552|2151
+Berekua|15240|-61315|2134
+Mahaut|15363|-61397|2113
+Chipichipe|10639|-63213|2100
+Bolívar|11048|-63943|1871
+Santos de Abelgas|8721|-61585|1836
+Le Morne-Vert|14706|-61145|1816
+Bellefontaine|14673|-61163|1813
+Vieux-Fort|15950|-61696|1787
+L'Ajoupa-Bouillon|14824|-61114|1756
+Luis Beltrán Prieto Figueroa|9978|-62237|1756
+Saint Joseph|15406|-61424|1746
+Pointe Michel|15260|-61377|1664
+Orinoco|8055|-63854|1657
+Old Road Town|17323|-62803|1647
+Codrington|17640|-61826|1500
+Charlestown|17139|-62622|1500
+Gran Roque|11948|-66677|1499
+Terre-de-Haut|15868|-61582|1496
+Altagracia|7869|-65662|1477
+Luis Brión|8424|-61332|1410
+La Désirade|16320|-61048|1391
+Saint Paul's|17407|-62837|1376
+La Ressource|13748|-60963|1340
+Perou|13960|-61006|1301
+Sauteurs|12225|-61638|1300
+Marigot|15536|-61279|1277
+McKinnon's|17147|-61846|1247
+Le Prêcheur|14802|-61224|1203
+San Francisco de Guayo|9023|-60888|1176
+Laborie|13751|-60995|1131
+Bois D'Orange|14057|-60961|1130
+La Plaine|15329|-61246|1128
+Las Alhuacas|9103|-62477|1104
+L'Abbayée|13944|-60976|1093
+Castle Bruce|15442|-61257|1087
+Saddlers|17404|-62792|1058
+Macouba|14877|-61141|1050
+Millet|13903|-60995|1001
+La Taza|10844|-69173|1000
+Chirgua|10206|-68182|1000
+Arenas|10283|-63937|1000
+Hillsborough|12483|-61457|1000
+Petite Savanne|15254|-61268|1000
+Naranjales|7491|-71958|0
+El Piñal|7530|-71959|0
+El Jordán|7421|-71907|0
+El Nula|7278|-71919|0
+Puerto Vivas|7501|-71844|0
+La Pedrera|7533|-71574|0
+Pregonero|8019|-71765|0
+Zea|8380|-71784|0
+El Potrero|8300|-71786|0
+El Milagro|7557|-71697|0
+Abejales|7623|-71512|0
+Punta de Piedra|7620|-71490|0
+La Blanca|8631|-71621|0
+Mucujepe|8667|-71587|0
+Guayabones|8755|-71574|0
+La Palmita|8542|-71598|0
+Chiguará|8491|-71539|0
+El Anís|8466|-71506|0
+Pueblo Nuevo - El Chivo|8961|-71608|0
+Cuatro Esquinas|8842|-71658|0
+Los Naranjos|8740|-71657|0
+Los Pozones|8655|-71675|0
+Santa Cruz de Mora|8399|-71641|0
+Caracolí|8764|-71740|0
+Taparones|8871|-71726|0
+Concha|9024|-71749|0
+La Tendida|8508|-71832|0
+Hernández|8393|-71835|0
+Mesa de Adrián|8288|-71805|0
+Bodoque|8271|-71819|0
+Bailadores|8255|-71828|0
+San Simón|8350|-71852|0
+San José de Bolívar|7913|-71971|0
+Los Naranjos|7642|-71978|0
+Santa Cruz del Zulia|8901|-71985|0
+Jobo Alto|10542|-71819|0
+Ancón Alto|10689|-71813|0
+El Cieneguito|10749|-71822|0
+Las Tres Bocas|10820|-71826|0
+Las Cuatro Bocas|10820|-71859|0
+La Sierrita|10841|-71867|0
+Campo Mara|10875|-71877|0
+Los Cochinos|10803|-71893|0
+La Paz|10677|-71999|0
+Paraguaipoa|11348|-71966|0
+La Punta|11326|-71958|0
+Sinamaica|11086|-71854|0
+El Toro|10958|-71645|0
+San Carlos|10989|-71613|0
+Zapara|10981|-71575|0
+Los Jobitos|10795|-71516|0
+Puerto Escondido|10514|-71489|0
+Sabaneta de Palmas|10792|-71561|0
+Punta de Palmas|10784|-71576|0
+Los Coquitos|10748|-71697|0
+Nueva Lucha|10810|-71757|0
+Tamare|10862|-71765|0
+La Garrapata|10717|-71765|0
+El Carmelo|10385|-71731|0
+Potrerito|10335|-71787|0
+La Ensenada|10443|-71649|0
+Bobures|9240|-71173|0
+Sabana de La Plata|10321|-71275|0
+El Danto|10234|-71237|0
+Fabricio Ojeda|10192|-71207|0
+Cordobés|10190|-71194|0
+Quisiro|10882|-71288|0
+Ule|10301|-71395|0
+Punta Gorda|10323|-71408|0
+El Mene|10467|-71448|0
+Mecocal|10644|-71411|0
+Ancón de Iturre|10787|-71449|0
+Mene de Mauroa|10679|-71036|0
+El Consejo de Ziruma|10482|-71144|0
+Eleazar López Contreras|10285|-71144|0
+La Pica Pica|10285|-71144|0
+Campo Lara|10160|-71088|0
+El Corozo|10121|-71046|0
+Plan Bonito|10145|-71052|0
+El Remolino|10085|-71020|0
+San Timoteo|9788|-71067|0
+Santa Apolonia|9472|-71013|0
+Arapuey|9255|-70954|0
+Zona Rica|9471|-70917|0
+Tres de Febrero|9582|-70979|0
+Sabana de Machango|10064|-70993|0
+El Venado|10070|-70924|0
+El Siete|9693|-70919|0
+San Pedro|9786|-70894|0
+El Tigre|9675|-70848|0
+Junín|9477|-70868|0
+Buena Vista|9302|-70878|0
+Mucuchíes|8749|-70920|0
+Mucumpate|8755|-70903|0
+La Toma|8765|-70899|0
+San Rafael de Mucuchíes|8770|-70875|0
+Apartaderos|8800|-70856|0
+La Esmeralda|8187|-70845|0
+Mirimiri|8142|-70874|0
+Capitanejo|8005|-70981|0
+Pedraza La Vieja|7917|-71059|0
+San Javier del Valle|8663|-71109|0
+La Caña|8711|-71085|0
+Torondoy|9035|-71015|0
+Capiú|9156|-71046|0
+Nueva Bolivia|9141|-71092|0
+San Rafael|9123|-71100|0
+Quebrada de Piedra|9121|-71081|0
+Muyapá|9117|-71123|0
+Caño Jesús|9084|-71130|0
+Agua Blanca|9107|-71133|0
+El Batey|9159|-71119|0
+Palmarito|9175|-71216|0
+La Mesa de Los Indios|8545|-71288|0
+El Pinar|8925|-71309|0
+Altamira|9006|-71299|0
+Tucaní|8971|-71276|0
+La Sabana|9047|-71316|0
+Santa María|9103|-71311|0
+San Rafael de Alcázar|8881|-71370|0
+Santa Elena de Arenales|8824|-71468|0
+Capazón|8825|-71451|0
+La Azulita|8714|-71447|0
+El Molino|8507|-71408|0
+Lagunillas|8498|-71390|0
+Santa María de Caparo|7715|-71465|0
+Santa Cruz de Guacas|7445|-71301|0
+El Cantón|7472|-71301|0
+La Victoria|7034|-71437|0
+Puerto Jordán|6689|-71343|0
+El Amparo|7101|-70757|0
+Horichuna|7156|-70782|0
+Quebrada Seca|8700|-70319|0
+La Caramuca|8598|-70320|0
+Tierra Blanca|8688|-70296|0
+Los Guasimitos|8666|-70235|0
+Tostós|9192|-70329|0
+Niquitao|9111|-70403|0
+La Barinesa|8769|-70370|0
+El Corozo|8568|-70359|0
+La Mula|8573|-70376|0
+Las Palmitas|8539|-70404|0
+El Pagüey|8518|-70454|0
+Calderas|8916|-70445|0
+La Quebrada|9156|-70577|0
+Tuñame|9061|-70603|0
+Mendoza Fría|9205|-70671|0
+Jajó|9078|-70658|0
+El Canutal|8967|-70639|0
+Mutus|8922|-70671|0
+Pueblo Llano|8915|-70659|0
+Curbatí|8455|-70554|0
+Mijaguas|8265|-70567|0
+Bumbún|8275|-70764|0
+Las Acequias|8390|-70680|0
+La Cañada|9010|-70736|0
+Santo Domingo|8861|-70695|0
+La Mesa de Esnujaque|9039|-70708|0
+Los Cerrillos|9178|-70680|0
+La Puerta|9126|-70711|0
+La Joya|9021|-70732|0
+Chachopo|8936|-70770|0
+Monte Carmelo|9188|-70813|0
+Sabana Grande|9403|-70798|0
+Sabana de Mendoza|9439|-70773|0
+Santa Isabel|9634|-70813|0
+El Jagüito|9563|-70728|0
+El Dividive|9474|-70735|0
+Las Cocuizas|9485|-70725|0
+Betijoque|9384|-70734|0
+Isnotú|9366|-70702|0
+El Alto de Escuque|9323|-70671|0
+La Mata|9311|-70647|0
+Sabana Libre|9338|-70648|0
+Agua Santa|9515|-70670|0
+Motatán|9391|-70592|0
+Santiago de Trujillo|9244|-70528|0
+San Lázaro|9279|-70516|0
+Valerita|9659|-70558|0
+Sabana Grande|9703|-70530|0
+El Paradero|9774|-70616|0
+Sicare|10092|-70594|0
+Quebrada Arriba|10239|-70539|0
+Palmarito|10107|-70694|0
+Capatárida|11173|-70619|0
+Villa Marina|11821|-70274|0
+Los Taques|11825|-70252|0
+Amuay|11775|-70241|0
+Río Seco|11353|-70206|0
+Soledad|11045|-70229|0
+Urumaco|11202|-70256|0
+Altagracia|10337|-70203|0
+Burere|10101|-70243|0
+San Francisco|10285|-70313|0
+El Batatillo|9758|-70421|0
+La Viciosa|9727|-70490|0
+San Antonio|9725|-70446|0
+Silos de Monay|9623|-70433|0
+Monay|9540|-70461|0
+Flor de Patria|9459|-70475|0
+Pampán|9446|-70474|0
+Pampanito|9412|-70494|0
+La Uanada|9633|-70416|0
+Torococo|9579|-70383|0
+Mitón|9585|-70360|0
+Chejendé|9619|-70357|0
+Bolivia|9556|-70316|0
+Santa Ana|9466|-70336|0
+El Empedrado|9870|-70282|0
+Cuicas|9702|-70299|0
+Pie de Cuesta|9886|-70243|0
+Carache|9628|-70229|0
+La Concepción|9556|-70252|0
+La Pastora|9826|-70187|0
+El Jabón|9807|-70122|0
+San Pedro|9864|-70082|0
+Barbacoas|9826|-70053|0
+Biscucuy|9356|-69986|0
+Las Piñas|9382|-70007|0
+Humocaro Alto|9604|-69987|0
+Paraíso de Chabasquén|9433|-69947|0
+Bucaral|9298|-69961|0
+Sabana Grande|9592|-69868|0
+Anzoátegui|9603|-69899|0
+Curarigua|9980|-69936|0
+Humocaro Bajo|9678|-69974|0
+Río Tocuyo|10270|-69936|0
+Arenales|10150|-69903|0
+Puente Torres|10189|-69893|0
+Baragua|10583|-69948|0
+Pedregal|11024|-70117|0
+Judibana|11759|-70184|0
+Guanadito|11778|-70181|0
+Adaure|11872|-69988|0
+Moruy|11822|-69983|0
+Santa Ana|11782|-69947|0
+El Vínculo|12069|-69950|0
+Dakota|12514|-70021|0
+Wayaca|12504|-70003|0
+Cura Cabai|12443|-69928|0
+Pueblo Nuevo|11948|-69921|0
+Buena Vista|11874|-69942|0
+El Cayude|11701|-69957|0
+Sabaneta|11258|-69991|0
+La Cruz de Taratara|11063|-69715|0
+Tacuato|11708|-69841|0
+Baraived|11887|-69853|0
+El Hato|11949|-69840|0
+Adícora|11940|-69809|0
+Buchuaco|11985|-69821|0
+El Supí|12010|-69834|0
+Tiraya|12046|-69854|0
+La Vela de Coro|11457|-69568|0
+Sabana Larga|11442|-69596|0
+La Negrita|11310|-69634|0
+Curimagua|11170|-69675|0
+San Luis|11120|-69684|0
+Aracua|10983|-69586|0
+Cabure|11146|-69612|0
+La Chapa|11256|-69609|0
+Zambrano|11332|-69562|0
+Siquisique|10574|-69703|0
+Atarigua|10109|-69810|0
+Guárico|9625|-69793|0
+Córdoba|9390|-69857|0
+Guadalupe|10032|-69680|0
+El Hato|9894|-69647|0
+Cubiro|9788|-69584|0
+El Molino|9859|-69612|0
+San Antonio|9882|-69617|0
+Cuara|9883|-69606|0
+El Pozón|9927|-69565|0
+Campo Lindo|9955|-69572|0
+Tintorero|9986|-69564|0
+Los Cerritos|10000|-69551|0
+La Costa|9939|-69559|0
+Troncón Negro|9835|-69572|0
+Las Mesitas|9302|-69559|0
+Las Matas|9178|-69598|0
+San Rafael de las Guasduas|9153|-69607|0
+Las Cocuizas|9095|-69635|0
+San Miguel|8850|-69667|0
+Arauquita|8704|-69653|0
+Santa Rosa de Barinas|8439|-69700|0
+La Morita|8740|-69570|0
+Dolores|8286|-69568|0
+Libertad|8329|-69631|0
+Santa Lucía|8102|-69777|0
+Colonia Mijagual|8607|-69843|0
+Fanfurria|8770|-69811|0
+Mijagual|8573|-69793|0
+La Luz|8394|-69824|0
+San Nicolás|8798|-69763|0
+La Curva (Las Brujitas)|8937|-69718|0
+Gato Negro|8988|-69731|0
+La María|9127|-69716|0
+El Potrero|9171|-69726|0
+Mesa de Cavacas|9076|-69816|0
+Mesa Alta|9067|-69786|0
+Sabana de San José|8976|-69796|0
+Quebrada de La Virgen|8956|-69786|0
+Barrancones|8921|-69785|0
+La Guafilla|8987|-69832|0
+Tucupido|8951|-69846|0
+Desembocadero|9150|-69879|0
+Las Cruces|9189|-69912|0
+El Guamal|9212|-69919|0
+Sipororo|8886|-69929|0
+Las Tinajitas|8895|-69893|0
+La Veguita|8824|-69997|0
+Boconoíto|8849|-69985|0
+Barrancas|8766|-70109|0
+Campo Alegre|8603|-70134|0
+Las Guayabitas|8737|-70146|0
+La Yuca|8731|-70180|0
+Morrocoy|8631|-70182|0
+Jobalito|8638|-70156|0
+Caroní|8540|-70142|0
+Torunos|8500|-70082|0
+Obispos|8609|-70104|0
+San Silvestre|8277|-70110|0
+Palmarito|7619|-70161|0
+San Rafael de Canaguá|8028|-70010|0
+Santa Inés|8264|-69899|0
+La Trinidad de Orichuna|7114|-69787|0
+La Estacada|7407|-69083|0
+Mantecal|7567|-69147|0
+Poblado Tres|8994|-68955|0
+El Tigre|9193|-68904|0
+Canoitas|9199|-68926|0
+Poblado Dos|9040|-68967|0
+Chorrerones|9190|-68989|0
+Poblado Uno|9037|-69013|0
+Nueva Florida|8944|-69017|0
+Campo Lindo|9015|-69019|0
+Corozal|9012|-69048|0
+El Playón|9101|-69046|0
+El Playón (Santa Rosalía)|9101|-69046|0
+Micro Sur 2|9162|-69028|0
+San Pablo|9069|-69069|0
+Felicidad|9050|-69080|0
+Uveral|9171|-69117|0
+Corralito|9203|-69134|0
+Cardenillo|9105|-69099|0
+Los Lloros|8987|-69099|0
+Cogote|9005|-69074|0
+Paso Real|8708|-69215|0
+La Aduana|8921|-69205|0
+Matapalo Abajo|9126|-69143|0
+Los Cardones|9226|-69154|0
+Negrones Abajo|9177|-69166|0
+Paujicito|9196|-69203|0
+Botucal|8704|-69360|0
+Bruzual|8048|-69333|0
+Puerto de Nutrias|8074|-69302|0
+Vegón de Nutrias|8239|-69420|0
+San Vicente|8001|-69497|0
+Maporal|8290|-69524|0
+San Pedro (Corozo Largo)|8765|-69419|0
+Papelón|8942|-69460|0
+La Trinidad|9205|-69463|0
+Tierra Buena|9209|-69506|0
+Morador|9264|-69523|0
+El Caro|9264|-69496|0
+La Estación|9403|-69490|0
+La Escalera|9719|-69511|0
+La Fe|9980|-69540|0
+Buena Vista|9888|-69484|0
+Villa Rosa|9980|-69460|0
+Aparición|9396|-69382|0
+Are|9379|-69386|0
+Camburito|9599|-69321|0
+El Pereño|9406|-69312|0
+Santa Lucía del Llano|9298|-69316|0
+Mata de Palma Oeste|9398|-69285|0
+Choro|9426|-69248|0
+Sabana del Medio|9636|-69233|0
+La Rojeña|9502|-69263|0
+Mata de Palma Este|9451|-69266|0
+Río Acarigua|9515|-69274|0
+Los Tanques|9692|-69274|0
+La Lucía|9693|-69250|0
+Sabana Alta|9734|-69240|0
+El Tamarindo|10044|-69220|0
+Chorobobo|10065|-69220|0
+Agua Viva|10025|-69292|0
+Las Cuibitas|10010|-69309|0
+Guayamure|9907|-69378|0
+Río Claro|9921|-69361|0
+Los Cocos|9985|-69354|0
+Titicare Norte|10023|-69346|0
+Carorita Abajo|10161|-69342|0
+Uribana|10191|-69350|0
+Colmenárez|10274|-69301|0
+Las Playitas|10249|-69301|0
+Toroy|10248|-69327|0
+La Fila del Retén|10205|-69335|0
+Valle Bermejo|10140|-69284|0
+Las Veritas|10154|-69285|0
+Las Tunitas|10167|-69289|0
+Tamaquita|10189|-69282|0
+Los Rastrojitos|10237|-69269|0
+Castillero|10247|-69269|0
+El Potrero|10182|-69260|0
+Cordero|10172|-69240|0
+El Cercado|10115|-69248|0
+El Pegón|10242|-69228|0
+Valle Hondo|10215|-69254|0
+Malecón|10240|-69250|0
+Tacarigüita|10283|-69276|0
+Santa Inés|10613|-69282|0
+Moroturo|10613|-69282|0
+La Vega|10591|-69341|0
+El Paují|10560|-69370|0
+La Plaza|10796|-69450|0
+Mapararí|10797|-69438|0
+La Unión|10598|-69448|0
+SECTOR CERRO BLANCO|10137|-69400|0
+El Portachuelo|10091|-69419|0
+Pavia|10100|-69440|0
+El Obispo|10122|-69442|0
+Potrero Bucaré|10309|-69463|0
+Bobare|10271|-69474|0
+La Puerta|10227|-69484|0
+El Desecho|10583|-69505|0
+Aguada Grande|10587|-69485|0
+Pueblo Nuevo|11195|-69524|0
+El Moyepo|11248|-69453|0
+San Ignacio|11450|-69385|0
+Quebrada de Huto|11477|-69380|0
+Guaibacoa|11417|-69479|0
+La Aguada|11483|-69493|0
+Taratara|11486|-69502|0
+Mataruca|11460|-69538|0
+Tocópero|11501|-69258|0
+Ciénaga Lejos|11514|-69274|0
+San Francisco|11447|-69274|0
+La Ciénaga|11456|-69365|0
+Bariquis|11434|-69355|0
+La Trinidad|11428|-69331|0
+Tucupido|11507|-69314|0
+Los Tablones|11294|-69362|0
+Píritu|11366|-69137|0
+Sabanas Altas|11488|-69109|0
+Chimpire|11351|-69118|0
+Guamacho|11356|-69078|0
+Poapoa|10233|-68904|0
+Palo Verde|10182|-68916|0
+Teteiba (El Peñón)|10213|-68902|0
+El Ceibal|10156|-68922|0
+Campo Elías|10226|-68927|0
+El Copey|10191|-68953|0
+San Ramón|10209|-68941|0
+Alto del Río|10217|-68939|0
+La Virgen|10177|-68962|0
+El Picure|10109|-68966|0
+Aguaruca|10124|-68967|0
+Cocuaima|10202|-68957|0
+Camunare Rojo|10164|-68979|0
+El Diamante|10089|-68982|0
+La Blanquera|10094|-69032|0
+Sabana de Parra|10121|-69036|0
+Las Vegas del Tuy|10708|-69164|0
+El Charal|10850|-69202|0
+El Toro|10246|-69187|0
+El Eneal|10264|-69190|0
+Perarapa|10245|-69204|0
+El Carrizal|10252|-69210|0
+Las Veras|10224|-69217|0
+Las Palmitas|10184|-69206|0
+Tacarigua|10162|-69214|0
+La Ensenada|10098|-69187|0
+Cambural|10104|-69167|0
+La Piedra|10094|-69069|0
+Agua Blanca|9663|-69106|0
+Barrio Nuevo|9946|-69133|0
+El Palmar|9906|-69122|0
+La Lucha|10051|-69113|0
+Las Velas|9977|-69138|0
+Arenales|10008|-69136|0
+Agua Negra|10059|-69161|0
+Coco e' Mono|10035|-69186|0
+Los Mamones|10010|-69198|0
+La Morita|9943|-69213|0
+La Miel|9756|-69184|0
+El Cerrito|9763|-69201|0
+Montañuelas|9661|-69212|0
+Sarare|9784|-69163|0
+Algodonal|9619|-69155|0
+Sabanetica|9446|-69147|0
+El Mamón|9499|-69151|0
+Quebrada de Armo|9611|-69167|0
+Sabaneta|9646|-69211|0
+La Tapa de Piedra|9617|-69216|0
+Pirital|9476|-69184|0
+Mijagüito|9457|-69188|0
+La Misión|9387|-69145|0
+Las Marías Norte|9371|-69139|0
+Las Marías|9352|-69140|0
+La Ceiba|9383|-69122|0
+Los Puertos|9462|-69089|0
+Payara|9493|-69080|0
+Turén Viejo|9366|-69087|0
+La Aduana|9345|-69081|0
+La Colonia|9261|-69097|0
+Turencito|9323|-69066|0
+El Ajicito|9237|-69049|0
+Chispa|9434|-69024|0
+El Carretero|9275|-69033|0
+El Palmar|9240|-69008|0
+San José del Candil|9315|-69001|0
+Caño Seco|9395|-69006|0
+Tocuyano|9540|-68982|0
+Quebrada Honda|9594|-68997|0
+Apisa|9562|-69014|0
+Las Majaguas Oeste|9579|-69012|0
+El Morro|9621|-69010|0
+El Tamarindo|9496|-69029|0
+Masato Sur|9543|-69033|0
+Los Mamones|9459|-69041|0
+La Esperanza|9602|-69040|0
+El Hijito|9697|-69042|0
+Cabimba|9968|-69049|0
+Maluenda|9963|-69016|0
+Padilla|10028|-69010|0
+El Merey|9913|-68994|0
+Apartaderos|9683|-68943|0
+La Manzanita|9962|-68976|0
+Puente Onoto|9687|-68903|0
+Pimpinela|9487|-68920|0
+Cojedito|9623|-68917|0
+Las Cocuizas|9554|-68945|0
+Algarrobito|9614|-68972|0
+Santa Fe|9565|-68972|0
+Centro L|9498|-68959|0
+Paricua|9292|-68955|0
+San José de Pimpinela|9430|-68909|0
+La Flecha|9257|-68865|0
+La Reforma|9263|-68830|0
+La Chorrera|9497|-68837|0
+Santa Teresa|9555|-68863|0
+Camoruco|9651|-68819|0
+Santa Cruz|9268|-68778|0
+El Amparo|9307|-68759|0
+El Estero|9433|-68765|0
+Sabana Larga|9514|-68715|0
+Ojo de Agua|9525|-68701|0
+Campo Alegre|9471|-68681|0
+Caño Hondo|9531|-68665|0
+Tirarigua (El Genareño)|9393|-68677|0
+El Muertico|9431|-68682|0
+Libertad|9357|-68692|0
+Santoyero|9336|-68652|0
+La Blanca|9590|-68606|0
+La Vigía|9487|-68650|0
+San José de Mapuey|9647|-68639|0
+El Potrero|9687|-68619|0
+Barro Negro|9709|-68605|0
+El Cacao|9695|-68663|0
+Santa María|10241|-68707|0
+Tacarte|10255|-68729|0
+La Marroquina|10320|-68686|0
+San Javier|10372|-68666|0
+San José|10333|-68665|0
+Guarataro|10348|-68601|0
+Pica del Chino|10437|-68581|0
+Crucito|10559|-68638|0
+Poblado Ocho|10629|-68648|0
+Lacero|10629|-68692|0
+Poblado Siete|10648|-68727|0
+Socremo|10623|-68803|0
+Los Uveros|10549|-68781|0
+Manuelito|10692|-68736|0
+Carabobo|10559|-68738|0
+La Esperanza|10290|-68761|0
+La Morita|10297|-68746|0
+El Cañaveral|10308|-68738|0
+Agua Blanca|10256|-68767|0
+Boraure|10248|-68770|0
+Buena Vista|10245|-68781|0
+Palito Blanco|10252|-68793|0
+El Caliche|10130|-68789|0
+Faltriquera|10199|-68796|0
+Campo Nuevo|10216|-68801|0
+Guarabao|10240|-68808|0
+Jaime|10304|-68803|0
+La Burra|10284|-68838|0
+Guama|10268|-68819|0
+Tartagal|10206|-68825|0
+Cumaripa|10156|-68833|0
+Los Horcones|10166|-68838|0
+San Pablo|10249|-68844|0
+Tibana|10231|-68863|0
+Guararute|10246|-68866|0
+Los Colorados|10224|-68873|0
+Sabana Larga|10194|-68883|0
+La Bartola|10213|-68879|0
+La Gotera|10255|-68880|0
+Campo Solo|10260|-68887|0
+La Grillera|10235|-68886|0
+Palo Grande|10241|-68893|0
+Quigua|10292|-68861|0
+La Luz|10472|-68884|0
+Jacura|11075|-68856|0
+Marcillal de la Costa|11200|-68840|0
+Pueblo Nuevo|11105|-68840|0
+La Vaca|11094|-68854|0
+Agüide|11350|-68686|0
+Mirimire|11161|-68727|0
+Araurima|10939|-68666|0
+Capadare|11159|-68573|0
+Quebrada Honda|11174|-68547|0
+El Alto|10943|-68475|0
+San Lorenzo|11043|-68490|0
+Rincon|12239|-68330|0
+San Juan de Los Cayos|11173|-68411|0
+Boca de Mangle|11147|-68397|0
+Tocuyo de La Costa|11036|-68374|0
+Boca del Tocuyo|11051|-68341|0
+El Pasadero|10943|-68309|0
+Morrocoy|10859|-68275|0
+Las Delicias|10678|-68297|0
+Boca de Aroa|10695|-68302|0
+Alpargatón|10466|-68259|0
+Canoabo|10303|-68282|0
+El Rincón|10194|-68254|0
+Alto de Reyes|10156|-68284|0
+Sabana de Aguirre|10168|-68288|0
+Aguirre|10227|-68274|0
+Sabaneta|10163|-68319|0
+Montalbán|10212|-68325|0
+Sanguijuela|10463|-68294|0
+Urama|10456|-68320|0
+Canoabito Abajo|10453|-68360|0
+Miranda|10149|-68395|0
+Las Lapas|10777|-68401|0
+Agua Linda|10717|-68440|0
+Zona C|10687|-68483|0
+Pueblo Nuevo|10593|-68552|0
+El Farriar|10470|-68559|0
+Salom|10177|-68487|0
+El Guayabo|10433|-68476|0
+Vallecito|9880|-68451|0
+El Topo|9736|-68420|0
+Macapo|9825|-68438|0
+Lomas del Viento|9715|-68489|0
+La Hondonada|9750|-68527|0
+Orupe|9682|-68500|0
+Sabaneta|9805|-68374|0
+La Aguadita|9814|-68387|0
+El Jabillo|9799|-68402|0
+Monagas|9814|-68408|0
+Carache|9931|-68397|0
+La Guamita|9839|-68339|0
+Caño de Indio|9899|-68263|0
+Sucre|8974|-68392|0
+Arismendi|8481|-68370|0
+Apurito|7919|-68477|0
+Bejuquero|9049|-68508|0
+Santa Rosa|9219|-68726|0
+Poblado Cuatro|9051|-68889|0
+El Samán de Apure|7914|-68697|0
+El Yagual|7479|-68419|0
+Guachara|7293|-68364|0
+Los Algarrobos|7786|-67843|0
+La Colonia|7800|-67761|0
+El Viento|7809|-67727|0
+Guasimote|7743|-67694|0
+La Morita|7817|-67662|0
+La Madrina|8866|-67639|0
+La Romereña|8949|-67628|0
+Guardatinajas|9037|-67632|0
+Monte Oscuro|8862|-67709|0
+Los Caros|8833|-67760|0
+Santa María de Tiznados|8674|-67803|0
+Guadarrama|8537|-68051|0
+Guasimal|7701|-67995|0
+Morrocoy|7795|-68047|0
+Jobito|9027|-68161|0
+La Cruz|9195|-68154|0
+Aguirre|9909|-68247|0
+Zambrano|9654|-68175|0
+Campo Carabobo|10009|-68159|0
+Barrera|10022|-68149|0
+El Mosquitero|9924|-68093|0
+La Guama|9747|-68114|0
+El Pueblito|9539|-68119|0
+El Pao|9641|-68130|0
+Matapalos|9357|-68161|0
+La Arenosa|9995|-68088|0
+Barrerita|10033|-68087|0
+Las Trincheras|10306|-68086|0
+El Salto|10304|-68076|0
+Guaiguaza|10436|-68057|0
+La Entrada|10300|-68054|0
+San Esteban|10425|-68013|0
+La Cumaca|10286|-67943|0
+Gañango|10467|-67957|0
+Borburata|10444|-67963|0
+El Cambur|10396|-68105|0
+El Palito|10478|-68110|0
+Taborda|10464|-68112|0
+Las Tablas|10443|-68112|0
+La Pastora|10429|-68114|0
+La Paredeña|10189|-68175|0
+Casupito|10169|-68187|0
+Tierra Blanca|10195|-68246|0
+Palma Sola|10500|-68180|0
+Puerto Colombia|10504|-67608|0
+Choroní|10488|-67612|0
+Magdaleno|10097|-67613|0
+La Cabrera|10254|-67678|0
+Yuma|10105|-67700|0
+El Milagro|10086|-67737|0
+Vigirima|10332|-67882|0
+Patanemo|10430|-67916|0
+Quebrada Honda|10279|-67919|0
+Central Tacarigua|10087|-67921|0
+El Frío|10074|-67912|0
+Maruria|10080|-67903|0
+Chaguaramos|10085|-67894|0
+Verdún|10089|-67882|0
+García|10090|-67871|0
+El Portachuelo|10093|-67864|0
+Las Tiamitas|10094|-67852|0
+Guaica|10088|-67830|0
+El Venado|10087|-67811|0
+Cumboto|10404|-67792|0
+Independencia|10481|-67773|0
+Ocumare de La Costa|10462|-67768|0
+San Juan de Dios|10086|-67800|0
+Pedernales|10040|-67769|0
+El Piñal|10047|-67788|0
+Manuare|9964|-67807|0
+Noguera|10049|-67915|0
+Boquerón|10064|-67926|0
+Los Naranjos|9956|-67901|0
+Belén|9989|-67687|0
+La Unión de Canuto|9766|-67696|0
+Guacamaya|10049|-67659|0
+San Francisco de Tiznados|9520|-67606|0
+Corozal|9320|-67542|0
+San José de Tiznados|9379|-67562|0
+Rancho Grande|10064|-67541|0
+La Lagunita|10058|-67455|0
+Los Chigüires|9263|-67517|0
+Mapoco|9255|-67339|0
+Parapara|9704|-67288|0
+Pedregalito|9966|-67383|0
+Píritu|9958|-67375|0
+Los Flores|9841|-67396|0
+Cantagallo|9788|-67434|0
+El Cortijo|10076|-67416|0
+El Cambur|10277|-67443|0
+La Gavillana|10269|-67369|0
+El Castaño|10189|-67364|0
+La Ceiba|10179|-67378|0
+Los Cucharos|10217|-67386|0
+Zuata|10164|-67393|0
+Pozo Azul|10108|-67385|0
+Los Bagres|10072|-67379|0
+Guacamaya|10199|-67311|0
+El Tigre|10299|-67326|0
+Bella Vista|10124|-67447|0
+Múcura|10079|-67491|0
+Corocito|10161|-67495|0
+Turagua|10138|-67513|0
+Santa Cruz|10179|-67511|0
+Las Vegas|10157|-67549|0
+San Francisco de Asís|10075|-67553|0
+La Quinta|10152|-67562|0
+Tocorón|10092|-67587|0
+La Media Agua|10330|-66964|0
+Sabaneta|10182|-66964|0
+Palo Negro|10259|-67011|0
+Tácata|10203|-67001|0
+Guaremal|10299|-67033|0
+El Junquito|10461|-67081|0
+Altagracia de La Montaña|10129|-67060|0
+Lagunética|10335|-67090|0
+San Pedro de Los Altos|10365|-67086|0
+Carayaca|10529|-67120|0
+Taguao|10576|-67104|0
+Las Salinas|10572|-67117|0
+Terrazas de Alto Picure|10572|-67087|0
+La Niebla|10495|-67093|0
+Puerto Carayaca|10567|-67132|0
+El Conde|10287|-67240|0
+El Tigre|10467|-67243|0
+Sabaneta|10245|-67244|0
+Quebrada Seca|10281|-67260|0
+El Consejo|10237|-67272|0
+La Candelaria|10118|-67247|0
+Trapiche del Medio|10249|-67224|0
+Santo Domingo|10250|-67207|0
+Curiepe|10246|-67150|0
+La Esperanza|10207|-67156|0
+Tiara|10130|-67156|0
+Tigüigüe|9537|-67247|0
+Sosa|9331|-67208|0
+Las Lajitas|9359|-67051|0
+Vallecito|9925|-67071|0
+San Casimiro|10002|-67014|0
+Güiripa|10047|-67016|0
+Barbacoas|9480|-66973|0
+Quita Calzón|9447|-66977|0
+La Cachama|9416|-66994|0
+Manzanares|8817|-66993|0
+El Calvario|8979|-66997|0
+La Encrucijada|9222|-67037|0
+Cazorla|8015|-66999|0
+Paso El Caballo|8316|-67134|0
+Palo Seco|9059|-67232|0
+Las Lomitas|8967|-67322|0
+Rascamula|8655|-67289|0
+Píritu|8751|-67393|0
+Los Patos|8834|-67374|0
+Paso del Orituco|8813|-67378|0
+Las Flores|8941|-67363|0
+Matafrailes|9224|-67381|0
+Las Lajas|9192|-67440|0
+Lecherito V|8845|-67458|0
+Lecherito II|8813|-67497|0
+Uverito|8850|-67601|0
+Los Bancos de San Pedro|8750|-67536|0
+Corozo Pando|8513|-67587|0
+Uverito|8130|-67479|0
+La Negra|8070|-67563|0
+El Negro|7819|-67530|0
+Rabanal|7845|-67542|0
+Mamonal|7838|-67604|0
+La Enea|7840|-67583|0
+Guayabal|8001|-67397|0
+San Rafael de Atamaica|7517|-67404|0
+Cunaviche|7365|-67414|0
+Puerto Páez|6216|-67450|0
+Las Claritas|6181|-61424|0
+Kilómetro 88|6156|-61431|0
+Canaima|6236|-62853|0
+Santa Rita|8135|-66256|0
+Cabruta|7648|-66246|0
+Santa Rosalía|7487|-65653|0
+Parmana|7838|-65759|0
+Zuata|8361|-65194|0
+San Francisco del Aro|7090|-63628|0
+San Francisco|7090|-63628|0
+La Filomena|7429|-63277|0
+Ciudad Piar|7450|-63320|0
+Atapirire|8435|-64369|0
+Santa Cruz del Orinoco|8050|-64450|0
+Boca del Pao|8125|-64308|0
+Mapire|7743|-64711|0
+Uverito|8112|-64689|0
+San Diego de Cabrutica|8415|-64892|0
+Las Matas|8786|-64664|0
+Buena Vista|9380|-64507|0
+San Joaquín|9310|-64485|0
+Cachipo|8969|-64633|0
+El Pao de Barcelona|8789|-64628|0
+Santa Clara|8499|-64612|0
+San Tomé|8938|-64132|0
+Joaquín|8978|-63267|0
+El Pueblito|9217|-63254|0
+Casco Central Aguasay|9430|-63727|0
+Periquito|9260|-63873|0
+Urica|9709|-64007|0
+El Samán|9804|-64136|0
+Mundo Nuevo|9946|-64061|0
+Potrerito|9704|-63497|0
+Morón|9613|-63529|0
+Boquerón de Amana|9612|-63264|0
+La Candelaria|9684|-63408|0
+Aragua de Maturín|9968|-63488|0
+San Félix de Caicara|9956|-63654|0
+Santa María|10287|-63591|0
+Guarapiche|10513|-63391|0
+Pantoño|10488|-63446|0
+Marigüitar|10447|-63904|0
+San Antonio del Golfo|10442|-63787|0
+San Antonio de Capayacuar|10121|-63727|0
+Las Piedras|10161|-63804|0
+San Lorenzo|10225|-63926|0
+Aricagua|10240|-63898|0
+Guaranache|10323|-64208|0
+Barbacoas|10359|-64274|0
+El Tacal|10397|-64238|0
+Bella Vista|10329|-64302|0
+Santa Fe|10279|-64418|0
+Playa Colorada|10252|-64452|0
+Arapo|10240|-64493|0
+Los Altos de Sucre|10216|-64470|0
+El Chaparro|10223|-64534|0
+San Diego|10115|-64581|0
+Putucual|10140|-64612|0
+El Rincón|10128|-64594|0
+Portugual|10106|-64566|0
+Bajo Negro|10165|-64339|0
+Nurucual|10284|-64382|0
+Yaguaracual|10309|-64343|0
+Cancamure|10293|-64211|0
+Bergantín|10015|-64374|0
+Santa Inés|9909|-64355|0
+Santa Rosa de Ocopia|9580|-64300|0
+San Mateo|9740|-64552|0
+Curataquiche|9953|-64575|0
+Barbacoas|10016|-64639|0
+Caigua|9951|-64849|0
+El Pilar|9941|-64785|0
+El Carito|9787|-64739|0
+San Pablo|9777|-65053|0
+San Miguel|9906|-64992|0
+Pueblo Viejo|10007|-65037|0
+Pachaquito|9978|-65101|0
+Píritu|10046|-65030|0
+El Hatillo|10103|-65232|0
+Paparo|10383|-65988|0
+Paparito|10383|-65988|0
+Río Chico|10320|-65979|0
+Los Canales de Río Chico|10356|-65957|0
+Puerto Tuy|10340|-65933|0
+Tacarigua de La Laguna|10307|-65882|0
+Palmira Arriba|10272|-65957|0
+La Guapa|10301|-65967|0
+San Fernando del Guapo|10199|-65950|0
+El Guapo|10148|-65972|0
+Cúpira|10159|-65701|0
+Palo Blanco|10172|-65707|0
+Machurucuto|10203|-65654|0
+El Guacuco|10165|-65653|0
+Las Chaguaramas|9897|-65621|0
+Santa Bárbara|9973|-65691|0
+Arenitas|9828|-66009|0
+Uveral|9736|-65840|0
+Guaribe|9759|-65486|0
+San Antonio|10010|-65557|0
+Sabana de Uchire|10020|-65521|0
+Guanape|9916|-65510|0
+La Encantada|9698|-65168|0
+San José de Unare|9467|-65234|0
+Tacalito|9349|-65407|0
+Santa María de Ipire|8815|-65322|0
+Altamira|8584|-65571|0
+Espino|8566|-66022|0
+Corozal|9162|-66007|0
+Cují Negro|9238|-65800|0
+El Chupadero|9036|-65811|0
+El Caro de la Negra|9269|-65598|0
+Las Campechanas|9309|-66059|0
+El Corozo|9248|-66047|0
+Chaguaramas|9336|-66256|0
+Palenque|8993|-66900|0
+Memo|9394|-66609|0
+El Roble|9441|-66599|0
+Guásima|9633|-66867|0
+El Totumo|9563|-66867|0
+El Playón|9542|-66877|0
+San Francisco de Cara|9662|-66836|0
+Ñare|9713|-66760|0
+Los Dos Montes|9720|-66811|0
+Paso de Cura|9756|-66830|0
+Valle Morín|9918|-66920|0
+Las Ollas|9986|-66807|0
+Carmen de Cura|9796|-66834|0
+Taguay|9778|-66669|0
+El Médano|9642|-66568|0
+La Peñita|9558|-66580|0
+Pan de Azúcar|9588|-66584|0
+La Libertad de Orituco|9511|-66406|0
+Lezama|9717|-66393|0
+San Andrés|9692|-66411|0
+Mamonal|9525|-66360|0
+Los Negros|9565|-66320|0
+Casianero|9548|-66218|0
+La Esperanza|9607|-66248|0
+San Antonio de Tamanaco|9675|-66045|0
+Jabillal|9878|-66174|0
+El Guamo|9852|-66164|0
+Paso Real de Macaira|9809|-66174|0
+Paso del Medio|9779|-66184|0
+Cruz|9902|-66125|0
+Sabana Grande de Orituco|9917|-66094|0
+San Francisco de Macaira|9961|-66267|0
+Apamate|9851|-66274|0
+San Rafael de Orituco|9822|-66407|0
+Aragüita|10225|-66462|0
+El Trapiche|10210|-66440|0
+Ibarra|10251|-66389|0
+Tapipa Grande|10223|-66342|0
+Parcelamiento Caraballo|10302|-66330|0
+Cupo de Marizapa|10265|-66338|0
+Caño Negro|10238|-66292|0
+El Mango de Ocoita|10184|-66130|0
+Pueblo Nuevo|10216|-66128|0
+Cumbo|10229|-66088|0
+Pueblo Nuevo|10246|-66042|0
+Los Galpones|10306|-66038|0
+El Clavo|10224|-66174|0
+La Maroma|10196|-66157|0
+Panaquire|10217|-66242|0
+Río Negro|10320|-66249|0
+Las Morochas|10414|-66246|0
+La Marturelera|10410|-66234|0
+Las González|10404|-66184|0
+Las Martínez|10401|-66194|0
+Gamelotal|10404|-66202|0
+Tacarigua de Mamporal|10401|-66152|0
+La Fundación|10392|-66174|0
+San Vicente|10374|-66159|0
+El Bambú|10360|-66153|0
+La Maravilla|10361|-66169|0
+Mamporal|10366|-66133|0
+La Troja|10318|-66071|0
+San Juan|10311|-66063|0
+Sotillo|10395|-66086|0
+Las Colonias|10399|-66097|0
+Carenero|10533|-66114|0
+Birongo|10482|-66237|0
+Capaya|10429|-66274|0
+El Peñón|10416|-66278|0
+Yaguapa|10388|-66291|0
+El Café|10409|-66284|0
+El Paují|10402|-66273|0
+La Caramera|10376|-66286|0
+El Blanquillo|10368|-66279|0
+La Coruña|10374|-66296|0
+Araminita|10376|-66308|0
+La Cruz|10361|-66315|0
+Santa Elena|10346|-66332|0
+Mesa de Urape|10337|-66332|0
+Merecure de La Vega|10321|-66352|0
+Chuspita|10336|-66446|0
+Aragüita|10396|-66489|0
+Cupo|10392|-66476|0
+Araira|10452|-66484|0
+Santa Rosalía|10448|-66475|0
+Agua Sal|10524|-66490|0
+Mampote|10475|-66673|0
+La Estrella|10474|-66662|0
+San Vicente|10398|-66682|0
+La Florida|10365|-66643|0
+Boca de Siquire (Concepción)|10319|-66630|0
+Moca|10343|-66594|0
+Agua Amarilla|10331|-66570|0
+El Placer de Siquire|10346|-66576|0
+El Palmar|10345|-66606|0
+Vuelta Grande|10416|-66515|0
+Kempis|10404|-66502|0
+San Vicente|10258|-66600|0
+Tocorón|10153|-66719|0
+Piñango|10205|-66715|0
+La Pica|10224|-66713|0
+Santa Rita|10282|-66613|0
+Las Adjuntas|10297|-66638|0
+La Virginia|10273|-66680|0
+Las Lagunas|10252|-66693|0
+Cartanal|10268|-66712|0
+Tomuso|10252|-66705|0
+El Rosario de Soapire|10284|-66701|0
+El Carmen|10294|-66728|0
+La Verota|10255|-66759|0
+Caujarito|10255|-66784|0
+Vallecito|10178|-66816|0
+Salamanca|10202|-66810|0
+La Aguada del Medio|10210|-66754|0
+El Tigre|10223|-66736|0
+San Antonio de Yare|10216|-66730|0
+La Aguadita|10207|-66734|0
+Quebrada Seca|10205|-66743|0
+Súcuta|10100|-66739|0
+Caracarapa|10096|-66745|0
+Mendoza|10125|-66833|0
+Loverita|10117|-66810|0
+Santa Bárbara|10134|-66807|0
+Piloncito|10153|-66793|0
+La Cabrera|10172|-66806|0
+Los Grifales|10150|-66819|0
+Piñate|10144|-66830|0
+La Mata|10176|-66834|0
+San Antonio|10147|-66846|0
+La Aguada de Tovar|10145|-66867|0
+Nueva Cúa|10136|-66880|0
+Las Mercedes|10142|-66856|0
+El Portachuelo|10105|-66906|0
+Quebrada de Cúa|10192|-66898|0
+Tierra Blanca|10274|-66864|0
+Las Brisas del Tuy|10286|-66869|0
+El Algarrobo|10281|-66861|0
+Cortada de Maturín|10307|-66899|0
+Los Lirios|10278|-66935|0
+El Peñón|10324|-66931|0
+San José de Los Altos|10349|-66915|0
+San Diego de Los Altos|10344|-66955|0
+Hoyo de La Puerta|10384|-66889|0
+Alto de La Loma|10372|-66871|0
+Agua Fría|10338|-66896|0
+Macuto|10606|-66892|0
+Naiguatá|10620|-66739|0
+Camurí Grande|10621|-66715|0
+Todasana|10625|-66460|0
+Oritapo|10622|-66480|0
+Caruao|10618|-66382|0
+La Sabana|10618|-66382|0
+Chuspa|10616|-66314|0
+Chirimena|10607|-66170|0
+El Manglillo|10959|-64315|0
+Boca del Pozo|11011|-64377|0
+El Robledal|11028|-64372|0
+San Francisco de Macanao|11026|-64293|0
+Guayacancito|10941|-64215|0
+Araya|10580|-64257|0
+San Pedro de Coche|10782|-63994|0
+Taguapire|10630|-64020|0
+Caimancito|10626|-63899|0
+Guayacán|10648|-63831|0
+El Guamache|10742|-63900|0
+Güinima|10740|-63921|0
+Conuco Viejo|10944|-63929|0
+San Antonio|10956|-63921|0
+Macho Muerto|10943|-63888|0
+Doña Elisa|10940|-63903|0
+El Piache|10955|-63878|0
+Apostadero|11012|-63813|0
+Agua de Vaca|11022|-63819|0
+Sabana de Guacuco|11041|-63824|0
+El Cardón|11104|-63847|0
+La Plaza Paraguachí|11096|-63863|0
+El Salado|11082|-63864|0
+Guarame|11076|-63836|0
+Los Robles|10996|-63834|0
+Las Piedras|10991|-63864|0
+El Valle del Espíritu Santo|10985|-63886|0
+San Sebastián|11046|-63909|0
+El Maco|11048|-63943|0
+La Tagua|11057|-63928|0
+El Cercado|11049|-63921|0
+Tacarigua|11052|-63902|0
+Pedro González|11111|-63920|0
+Altagracia|11095|-63949|0
+La Guardia|10995|-64018|0
+El Dátil|10961|-63968|0
+El Espinal|10974|-63984|0
+Los Bagres|10947|-63980|0
+Cotoperíz|10944|-63967|0
+La Cruz del Pastel|10943|-63953|0
+Las Hernández|10938|-64051|0
+Las Marvales|10941|-64038|0
+La Giles|10952|-64031|0
+Las Guevaras|10956|-64004|0
+Los Gómez|10953|-64084|0
+Santa María|10952|-64101|0
+Laguna de Raya|10932|-64111|0
+El Guamache|10896|-64065|0
+Chacachacare|10961|-64152|0
+Guayacán|11136|-63912|0
+Aricagua|11123|-63862|0
+Viento Fresco|11131|-63865|0
+Playa El Agua|11146|-63868|0
+La Mira|11139|-63869|0
+Manzanillo|11154|-63886|0
+El Tirano|11116|-63852|0
+La Esmeralda|10640|-63490|0
+Guaca|10669|-63398|0
+Guaraguao|10646|-63471|0
+Playa Grande|10654|-63285|0
+Los Uveros|10671|-63348|0
+Güiria de la Playa|10667|-63332|0
+Cariaquito|10612|-63299|0
+Rio Seco|10596|-62899|0
+San Juan de las Galdonas|10709|-62846|0
+Guarataro|10720|-62806|0
+San Juan de Unare|10749|-62739|0
+Campo Claro|10600|-62541|0
+San Antonio|10628|-62503|0
+Yoko|10611|-62425|0
+San Juan|10649|-61451|0
+Diego Martin|10736|-61558|0
+Grenville|12123|-61623|0
+Gouyave|12167|-61730|0
+Calivigny|12017|-61725|0
+Grand Anse|12024|-61757|0
+Victoria|12195|-61705|0
+Ashton|12595|-61435|0
+Clifton|12596|-61418|0
+Dovers|12890|-61184|0
+Barrouallie|13237|-61272|0
+Vermont|13201|-61231|0
+Mesopotamia|13167|-61167|0
+Arnos Vale|13142|-61214|0
+Calliaqua|13133|-61195|0
+Port Elizabeth|13011|-61235|0
+Biabou|13196|-61139|0
+Colonarie|13240|-61118|0
+Choiseul|13774|-61050|0
+Georgetown|13287|-61117|0
+Chateaubelair|13290|-61241|0
+Canaries|13904|-61067|0
+Soufrière|13854|-61059|0
+Anse La Raye|13941|-61043|0
+Dennery|13911|-60890|0
+Charlestown|12701|-61332|0
+Charlotteville|11322|-60547|0
+Roxborough|11250|-60576|0
+Buccoo|11183|-60803|0
+Crown Point|11159|-60835|0
+Blanchisseuse|10798|-61313|0
+Tunapuna|10644|-61391|0
+Piarco|10605|-61334|0
+Arima|10637|-61283|0
+Valencia|10654|-61194|0
+Sangre Grande|10587|-61128|0
+Toco|10837|-60938|0
+Mayaro|10303|-61008|0
+Rio Claro|10306|-61174|0
+Moruga|10089|-61280|0
+Princes Town|10270|-61374|0
+La Brea|10237|-61616|0
+Fyzabad|10180|-61547|0
+Debe|10211|-61452|0
+Penal|10168|-61453|0
+Siparia|10144|-61507|0
+Soro|10542|-62446|0
+Irapa|10576|-62582|0
+El Pilar|10550|-63157|0
+Las Parcelas|10140|-63134|0
+El Tropical|9936|-63166|0
+Campo Miraflores|9961|-63180|0
+Puente Punceres|9908|-63153|0
+Amana del Tamarindo|9645|-63123|0
+La Morrocoya|9516|-62852|0
+San José de Buja|9548|-62702|0
+San Antonio de Tabasca|9042|-62381|0
+El Aceital|8716|-63033|0
+Los Pozos|8451|-62726|0
+San José de Coloradito|8494|-62650|0
+Piacoa|8562|-62133|0
+Coporito|8871|-61995|0
+Carapal|8893|-62051|0
+Volcán|8887|-62042|0
+Guarita|8892|-62070|0
+La Horqueta|9230|-62072|0
+La Florida|9132|-62076|0
+Paloma|8999|-62071|0
+Sierra Imataca|8394|-62453|0
+El Triunfo|8415|-62496|0
+Los Culíes|8278|-62474|0
+La Sabanita|8231|-62518|0
+Los Rosos|8170|-62441|0
+El Valle|8096|-62424|0
+Altagracia|8065|-62424|0
+San Lorenzo|7977|-62435|0
+Sabaneta|7980|-62502|0
+El Pao|8035|-62654|0
+Kilómetro 17|8233|-62613|0
+El Silvestre|8251|-62618|0
+El Rosario|8312|-62556|0
+Río Claro|8409|-62599|0
+Los Barrancos de Fajardo|8397|-62684|0
+La Ceiba|8250|-62938|0
+San Jacinto 1|8198|-62919|0
+Palital|8318|-62923|0
+Kilómetro 70|8150|-62940|0
+Guri|7776|-62998|0
+El Dorado|6715|-61637|0
+Arau|6388|-61159|0
+cabo Rojo|17921|-71645|0
+Mapioro|17942|-71404|0
+Los blancos|17945|-71194|0
+Puerto Nuevo (Trudillé)|17755|-71529|0
+La Cueva|17870|-71645|0
+Oranjestad|17482|-62983|0
+Frederiksted|17712|-64881|0
+Christiansted|17744|-64708|0
+Market Shop|17131|-62570|0
+Lodge|17364|-62748|0
+Mansion|17383|-62758|0
+Nichola Town|17380|-62753|0
+Brumaire|17298|-62738|0
+New Road|17313|-62725|0
+St. Peter's|17320|-62735|0
+Monkey Hill|17317|-62734|0
+Parham|17108|-61768|0
+Piggotts|17121|-61803|0
+Bolans|17067|-61877|0
+English Harbour|17012|-61768|0
+Freetown|17047|-61703|0
+Salem|16751|-62220|0
+Portsmouth|15576|-61456|0
+Canefield|15338|-61389|0

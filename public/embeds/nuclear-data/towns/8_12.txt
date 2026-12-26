@@ -1,0 +1,13 @@
+São Filipe|14895|-24497|94000
+Mindelo|16887|-24986|70000
+Ribeira Brava|16616|-24298|5550
+Ponta do Sol|17201|-25091|2143
+Nova Sintra|14871|-24696|0
+Furna|14888|-24681|0
+Mosteiros|15035|-24328|0
+Tarrafal|16566|-24357|0
+Cidade das Pombas|17149|-25014|0
+Coculi|17165|-25098|0
+Porto Novo|17019|-25065|0
+Ribeira das Patas|17044|-25212|0
+Ribeira Grande|17183|-25064|0

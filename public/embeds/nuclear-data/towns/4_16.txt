@@ -1,0 +1,146 @@
+Cape Town|-33929|18417|3740026
+Mitchells Plain|-34051|18618|400000
+Khayelitsha|-34041|18667|330000
+Blue Downs|-34000|18697|150000
+Bellville|-33884|18637|112507
+Paarl|-33731|18964|112045
+Worcester|-33646|19446|97098
+Elsiesriver|-33931|18586|85000
+Milnerton|-33879|18496|80000
+Parow|-33903|18587|80000
+Strand|-34106|18831|75000
+Oudtshoorn|-33590|22204|61507
+Kraaifontein|-33848|18716|60000
+Mossel Bay|-34183|22154|60000
+Somerset West|-34082|18849|55166
+Atlantis|-33567|18500|55000
+Knysna|-34036|23048|51078
+Kuils River|-33927|18686|45000
+Durbanville|-33840|18649|40000
+Malmesbury|-33460|18724|35897
+Hermanus|-34418|19236|32769
+Eersterivier|-34000|18722|30000
+Robertson|-33804|19882|27715
+Stellenbosch|-33934|18869|19068
+Hout Bay|-34043|18356|17900
+Franschhoek|-33909|19119|17556
+Fish Hoek|-34138|18425|16000
+Bredasdorp|-34533|20043|15524
+Montagu|-33787|20118|15176
+Caledon|-34230|19428|13020
+Gansbaai|-34583|19352|11598
+Melkbosstrand|-33722|18446|11586
+Villiersdorp|-33990|19290|10004
+Tulbagh|-33285|19141|8969
+Sir Lowry's Pass|-34118|18910|8496
+Heidelberg|-34090|20959|8259
+Touws River|-33338|20034|8126
+Clanwilliam|-32179|18891|7674
+Citrusdal|-32589|19015|7177
+Ladismith|-33492|21267|7127
+Prince Albert|-33223|22030|7054
+Simon's Town|-34193|18433|7000
+Mamre|-33513|18475|7000
+Prince Alfred Hamlet|-33292|19328|6810
+Carnarvon|-30968|22133|6612
+Albertinia|-34205|21588|6372
+Kranshoek|-34089|23297|5597
+Riviersonderend|-34150|19914|5245
+Britstown|-30587|23504|5145
+Murraysburg|-31963|23761|5069
+Stanford|-34439|19454|4797
+Uniondale|-33656|23126|4525
+Napier|-34475|19898|4214
+Barrydale|-33904|20721|4156
+Struisbaai|-34804|20054|3877
+Stilbaai|-34368|21411|3541
+Gouda|-33306|19041|3441
+Williston|-31339|20916|3368
+Fraserburg|-31916|21514|3029
+Slangrivier|-34137|20862|3011
+Noordhoek|-34103|18379|3000
+Leeu-Gamka|-32776|21977|2727
+Danabaai|-34199|22042|2590
+Suurbraak|-34008|20656|2252
+Garies|-30561|17989|2105
+Nieuwoudtville|-31376|19113|2093
+Nelspoort|-32093|23011|1699
+Merweville|-32668|21513|1592
+Elim|-34592|19759|1412
+Tesselaarsdal|-34375|19526|1395
+Ebenhaeser|-31586|18243|1305
+Arniston|-34668|20231|1261
+Doringbaai|-31817|18236|1260
+Loxton|-31477|22350|1053
+Lepelsfontein|-31044|17849|0
+Vredendal|-31679|18492|0
+Klawer|-31775|18626|0
+Vanrhynsdorp|-31609|18742|0
+Porterville|-33014|18996|0
+Piketberg|-32904|18757|0
+De Hoek|-32941|18759|0
+Moorreesburg|-33155|18656|0
+Graafwater|-32153|18605|0
+Lambert's Bay|-32093|18307|0
+Elands Bay|-32311|18345|0
+Tierkloof|-32909|17983|0
+Paternoster|-32807|17893|0
+Saldanha|-32998|17946|0
+Langebaan|-33091|18035|0
+Vredenburg|-32907|17990|0
+Velddrif|-32786|18181|0
+Dwarskersbos|-32696|18228|0
+Oudekraalfontein|-33069|18339|0
+Hopefield|-33063|18350|0
+Darling|-33376|18379|0
+Yzerfontein|-33346|18160|0
+Wellington|-33643|19011|0
+Hermon|-33437|18968|0
+Kleinmond|-34339|19025|0
+Grabouw|-34153|19014|0
+Betty's Bay|-34354|18918|0
+Botrivier|-34227|19202|0
+Genadendal|-34033|19558|0
+Greyton|-34051|19608|0
+McGregor|-33949|19827|0
+De Doorns|-33479|19671|0
+Botha|-33564|19258|0
+Goudini|-33667|19258|0
+Rawsonville|-33685|19315|0
+Nduli|-33356|19346|0
+Bella Vista|-33328|19320|0
+Ceres|-33368|19309|0
+Op die Berg|-33020|19311|0
+Cederberg|-32501|19257|0
+Tankwa Town|-32515|19950|0
+Sutherland|-32394|20661|0
+Matjiesfontein|-33232|20580|0
+Buffeljagsrivier|-34044|20525|0
+Swellendam|-34021|20442|0
+Ashton|-33834|20055|0
+Witsand|-34394|20846|0
+Melkhoutfontein|-34326|21437|0
+Jongensfontein|-34425|21342|0
+Riversdale|-34095|21261|0
+Volmoed|-33653|22087|0
+Herbertsdale|-34015|21762|0
+Calitzdorp|-33533|21688|0
+Laingsburg|-33195|20859|0
+Van Wyksvlei|-30351|21824|0
+Brandvlei|-30463|20486|0
+Calvinia|-31469|19777|0
+Loeriesfontein|-30955|19444|0
+Richmond|-31413|23944|0
+Vosburg|-30575|22880|0
+Victoria West|-31403|23121|0
+Kurland|-30950|23496|0
+Willowmore|-33295|23488|0
+Rietbron|-32899|23151|0
+Beaufort West|-32354|22581|0
+Sedgefield|-34016|22803|0
+De Rust|-33490|22535|0
+Dysselsdorp|-33574|22433|0
+Touwsranten|-33953|22622|0
+Plettenberg Bay|-34053|23369|0
+Keurboomstrand|-34002|23457|0
+Joubertina|-33825|23858|0

@@ -1,0 +1,3039 @@
+Mexico City|19433|-99133|9209944
+Ecatepec de Morelos|19599|-99049|1645352
+León|21122|-101683|1579803
+Puebla|19044|-98198|1542232
+San Antonio|29425|-98495|1434625
+Guadalajara|20672|-103338|1385621
+Zapopan|20721|-103391|1257547
+Nezahualcóyotl|19408|-99018|1077208
+Chihuahua City|28637|-106077|925762
+Saltillo|25423|-100993|864431
+Aguascalientes City|21880|-102297|863893
+San Luis Potosí City|22152|-100976|845941
+Culiacán|24798|-107393|808416
+Querétaro|20592|-100392|804663
+Naucalpan|19479|-99233|792211
+Morelia|19703|-101192|743275
+Reynosa|26093|-98278|691557
+Torreón|25543|-103411|690193
+Tlalnepantla|19537|-99196|653410
+Tlaquepaque|20640|-103312|650123
+Guadalupe|25675|-100215|635862
+Monterrey|25680|-100315|630000
+Chimalhuacán|19434|-98958|612383
+Apodaca|25782|-100189|536436
+Atizapán de Zaragoza|19544|-99235|523674
+Durango|24022|-104655|518709
+Matamoros|25881|-97507|510739
+Ciudad Adolfo Lopez Mateos|19573|-99244|489160
+Cuautitlán Izcalli|19653|-99215|484573
+General Escobedo|25809|-100322|454967
+Irapuato|20676|-101352|452090
+Xalapa|19541|-96915|443063
+Tonalá|20624|-103242|442440
+Mazatlán|23204|-106421|441975
+Nuevo Laredo|27493|-99506|416055
+San Nicolás de los Garza|25756|-100290|412199
+Veracruz City|19200|-96138|405952
+Ojo de Agua|19674|-99008|386290
+Celaya|20522|-100814|378143
+Tepic|21512|-104892|371387
+Uruapan|19415|-102052|356786
+Xico|19282|-98942|356352
+Cuernavaca|18922|-99234|341029
+Ciudad Victoria|23739|-99144|332100
+Ixtapaluca|19313|-98884|322271
+Corpus Christi|27764|-97403|317863
+Soledad de Graciano Sánchez|22187|-100937|310192
+Benito Juárez|25647|-100091|308285
+Santa Catarina|25675|-100462|304052
+Gómez Palacio|25573|-103495|301742
+Pachuca|20117|-98741|297848
+Tampico|22216|-97858|297562
+Tehuacán|18460|-97390|293825
+Villa Nicolás Romero|19618|-99304|281799
+Coacalco|19636|-99095|277959
+Laredo|27502|-99506|255205
+Monclova|26900|-101417|237169
+García|25812|-100593|234698
+Puerto Vallarta|20641|-105220|224166
+Toluca|19293|-99657|223876
+Buenavista|19602|-99166|206081
+Ciudad Madero|22247|-97837|205933
+San Pablo de las Salinas|19671|-99086|189453
+Brownsville|25902|-97498|186738
+Poza Rica|20532|-97454|180057
+San Juan del Río|20395|-99986|177719
+Chalco de Díaz Covarrubias|19261|-98896|174704
+Jiutepec|18882|-99177|174629
+Piedras Negras|28691|-100540|173959
+Chicoloapan|19416|-98901|172919
+Guadalupe|22747|-102516|170029
+Miramar|22333|-97871|161820
+Salamanca|20571|-101192|160682
+Ciudad Acuña|29321|-100960|160225
+Manzanillo|19051|-104316|159853
+Cuautla|18829|-98943|157336
+Zamora|19983|-102284|154546
+Villa de Álvarez|19265|-103736|147496
+Colima City|19243|-103728|146965
+Fresnillo|23181|-102873|143281
+McAllen|26204|-98230|142210
+Hacienda Santa Fe|20518|-103379|139174
+Córdoba|18894|-96935|139075
+Zacatecas City|22775|-102572|138444
+Ciudad Valles|21992|-99010|136351
+Cuauhtémoc|28401|-106867|135586
+Iguala|18347|-99538|132854
+San Pedro Garza García|25665|-100402|132169
+Delicias|28191|-105470|128548
+Orizaba|18850|-97106|120500
+Matamoros|25529|-103232|118337
+El Pueblito|20540|-100441|115264
+Ramos Arizpe|25541|-100947|114010
+Hidalgo del Parral|26929|-105667|113843
+Ciudad Guzmán|19700|-103464|111975
+Lagos de Moreno|21357|-101935|111569
+Ciudad Río Bravo|25989|-98095|111314
+Cuautitlán|19673|-99169|108449
+La Piedad de Cabadas|20343|-102031|106490
+Tulancingo|20084|-98364|106163
+Temoaya|19469|-99595|105766
+Texcoco de Mora|19514|-98882|105165
+Temixco|18845|-99224|104461
+Tuxtepec|18082|-96118|103609
+Tepexpan|19614|-98936|102667
+Apatzingán|19091|-102354|102362
+Cholula|19068|-98311|102260
+Edinburg|26301|-98162|100243
+San Bernardino Tlaxcalancingo|19029|-98275|99736
+Tepatitlán|20815|-102759|98842
+Ciudad Lerdo|25537|-103525|96243
+Ocotlán|20351|-102769|94978
+Tesistán|20799|-103477|91631
+New Braunfels|29703|-98126|90403
+Tuxpan|20952|-97405|89557
+Tecoman|18911|-103873|88337
+Zitácuaro|19434|-100355|86901
+Atlixco|18909|-98438|86690
+Matehuala|23646|-100644|86686
+Linares|24860|-99568|84666
+Los Reyes Acaquilpan|19359|-98976|84298
+Silao|20944|-101427|83352
+Altamira|22392|-97936|79824
+San Francisco del Rincón|21017|-101855|79772
+Ciudad Mante|22741|-98971|79515
+Amozoc de Mota|19045|-98044|77106
+Cadereyta Jiménez|25588|-100001|75721
+Texmelucan|19284|-98435|75518
+Fuentes del Valle|19633|-99139|74087
+Valle de Santiago|20392|-101194|72633
+San Miguel de Allende|20914|-100744|72452
+Harlingen|26191|-97696|71829
+San Pablo del Monte|19119|-98169|70224
+Guanajuato City|21016|-101253|70068
+Temascalcingo|19916|-100004|70000
+Frontera|26926|-101452|69462
+Cortazar|20480|-100961|69351
+San Mateo Atenco|19264|-99530|67890
+Dolores Hidalgo|21158|-100934|67101
+Victoria|28800|-97006|65534
+Tultepec|19687|-99128|65338
+Sahuayo de Morelos|20057|-102722|64431
+Jesús María|21961|-102345|63805
+Mission|26216|-98325|63272
+Jacona de Plancarte|19951|-102308|61510
+Uriangato|20138|-101179|61494
+Pharr|26195|-98184|61360
+Ciudad Hidalgo|19692|-100556|60542
+Martínez de la Torre|20062|-97055|60074
+Huamantla|19313|-97923|59871
+Huauchinango|20174|-98051|58957
+Teziutlán|19817|-97360|58699
+Acámbaro|20029|-100723|56597
+Pátzcuaro|19514|-101610|55298
+Zacapu|19818|-101793|55287
+Sabinas|27852|-101118|54905
+San Miguel Zinacantepec|19284|-99735|54220
+Coatepec|19454|-96960|53621
+Papantla de Olarte|20447|-97323|53546
+San Juan de los Lagos|21245|-102335|53539
+Rioverde|21932|-99993|53128
+Purísima de Bustos|21032|-101878|52257
+Taxco|18557|-99605|52217
+Arandas|20706|-102348|52175
+San Luis de la Paz|21297|-100516|51984
+Zumpango|19797|-99101|50742
+Los Reyes de Salgado|19589|-102474|49940
+Apizaco|19416|-98140|49506
+San Agustín|20546|-103467|49402
+San Buenaventura|19302|-98863|49241
+Emiliano Zapata|18840|-99187|49193
+San Pedro de las Colonias|25759|-102984|48746
+Valle Hermoso|25670|-97814|48172
+Xalisco|21452|-104899|48170
+Pesquería|25785|-100052|48069
+Santa Ana Chiautempan|19314|-98193|48030
+Tierra Blanca|18448|-96361|47824
+Moroleón|20130|-101192|47261
+San Andrés Cholula|19052|-98298|46996
+Jerez|22649|-102990|46132
+Kyle|29989|-97877|45697
+Autlán de Navarro|19770|-104364|45382
+Montemorelos|25189|-99829|45108
+San Marcos|29883|-97941|44894
+Tlajomulco|20474|-103447|44103
+Tizayuca|19841|-98982|43250
+Izúcar|18602|-98466|43006
+Yautepec|18886|-99065|42731
+Juventino Rosas|20644|-100993|42264
+Nuevo México|20762|-103439|42226
+Camargo|27678|-105172|42019
+Schertz|29564|-98270|42002
+San Jerónimo Cuatro Vientos|19293|-98844|41791
+Xicotepec de Juárez|20277|-97961|41455
+San Miguel Topilejo|19201|-99141|41087
+Pánuco|22056|-98183|40754
+Río Blanco|18838|-97137|40611
+Weslaco|26159|-97991|40160
+Pénjamo|20431|-101724|40070
+Huejutla de Reyes|21140|-98415|40015
+San Juan de Ocotán|20710|-103454|40000
+Las Guacamayas|18018|-102210|39613
+Coyotepec|19776|-99209|39341
+Ixtapa|20715|-105207|39083
+Tepotzotlán|19717|-99223|39000
+San Vicente|20749|-105251|38666
+Melchor Ocampo|19706|-99143|38599
+Zacatelco|19216|-98240|38466
+Víctor Rosales|22949|-102702|38193
+Nueva Rosita|27938|-101219|38158
+Perote|19561|-97243|37516
+San Miguel Ajusco|19218|-99204|37282
+Colonia Santa Teresa|19850|-99235|36845
+Santiago|25424|-100151|36840
+Ameca|20549|-104047|36156
+Ciudad Mendoza|18804|-97181|35641
+San José del Valle|20765|-105228|35486
+Salvatierra|20213|-100877|35401
+Tala|20655|-103702|35396
+San Martín Azcatepec|19685|-98977|35390
+Tlapacoyan|19963|-97211|35338
+La Barca|20286|-102546|35219
+San Pablo Autopan|19358|-99662|35141
+Jiménez|27126|-104912|35087
+Múzquiz|27878|-101516|35060
+Río Grande|23827|-103034|35050
+Zacualtipán|20649|-98657|35000
+Ixmiquilpan|20482|-99218|34814
+Del Rio|29358|-100899|34673
+Maravatio|19892|-100443|34381
+Tepeji del Río|19909|-99343|34151
+Coatzintla|20482|-97461|34036
+Escuinapa|22834|-105778|33924
+Parras de la Fuente|25444|-102178|33817
+Zacatlán|19934|-97960|33736
+Calpulalpan|19588|-98569|33263
+Marfil|20994|-101288|33184
+Sabinas Hidalgo|26504|-100179|33068
+Nueva Italia de Ruíz|19023|-102093|32467
+Zapotlanejo|20621|-103067|32376
+Puruándiro|20089|-101515|32333
+San Juan|26189|-98155|32319
+Juriquilla|20713|-100458|32244
+Pabellón de Arteaga|22146|-102279|32035
+Ciudad Fernández|21942|-100015|32006
+Rincón de Romos|22229|-102323|31963
+Tultitlán|19642|-99171|31936
+Amecameca|19125|-98766|31687
+Huatusco de Chicuéllar|19149|-96968|31305
+Capulhuac de Mirafuentes|19192|-99465|30838
+Tantoyuca|21351|-98226|30587
+Axochiapan|18502|-98754|30576
+Tacámbaro de Codallos|19236|-101459|30519
+Tequisquiapan|20523|-99891|29799
+Coyula|20661|-103229|29674
+San Fernando|24847|-98147|29665
+Seguin|29569|-97965|29433
+Tula|20052|-99345|29390
+Actopan|20269|-98943|29223
+Tequila|20882|-103837|29203
+Navolato|24763|-107698|29153
+El Tepeguaje Gordo|19071|-103679|28704
+Tecamachalco|18881|-97730|28679
+Ciudad Sahagún|19771|-98580|28556
+San Felipe|21479|-101216|28452
+Metepec|19252|-99605|28205
+San Sebastián El Grande|20534|-103426|28138
+Eagle Pass|28709|-100499|28130
+San Martín Hidalgo|20436|-103930|28102
+Ciudad de Ajalpan|18378|-97259|28031
+San Juan Ixtayopan|19241|-98996|28027
+Apaseo el Alto|20456|-100621|27991
+San Francisco Acuautla|19346|-98852|27960
+Sanctorum|19099|-98254|27936
+San Antonio Tecómitl|19217|-98994|27768
+Contla|19333|-98168|27610
+Tuxpan|19556|-103376|27523
+Tepeaca|18968|-97903|27449
+Abasolo|20449|-101529|27389
+Santa María Moyotzingo|19245|-98405|27137
+Villagrán|20514|-100997|27079
+Nava|28422|-100767|26963
+Atotonilco el Alto|20550|-102509|26874
+Santa Cruz del Valle|20547|-103336|26866
+Xalatlaco|19184|-99415|26865
+Misantla|19927|-96854|26827
+Sayula|19882|-103599|26789
+Apan|19710|-98450|26642
+Francisco I. Madero (Chávez)|25773|-103271|26632
+Las Pintitas|20559|-103306|26500
+Loreto|22271|-101987|26287
+Ixtaczoquitlán|18851|-97063|26187
+Apaseo el Grande|20545|-100688|26121
+Santiago Papasquiaro|25046|-105421|26121
+Allende|25280|-100020|26065
+San Lorenzo Acopilco|19331|-99326|26042
+Ocoyoacac|19272|-99460|26015
+Acatzingo de Hidalgo|18981|-97784|25811
+Valente Díaz|19168|-96218|25700
+Huejotzingo|19159|-98407|25684
+Tejupilco de Hidalgo|18905|-100151|25631
+Valle de Bravo|19194|-100132|25554
+Mixquiahuala|20231|-99210|25510
+Ixtlán del Río|21038|-104370|25477
+Yuriria|20213|-101131|25216
+Ciudad Altamirano|18358|-100668|25168
+Álamo|20917|-97675|25159
+San Juan Cuautlancingo|19090|-98273|25104
+Sombrerete|23635|-103641|25068
+Encarnación de Díaz|21527|-102240|25010
+San Benito|26133|-97631|25005
+Costa Rica|24590|-107392|24874
+Tamazunchale|21262|-98791|24562
+Jalostotitlán|21166|-102468|24423
+Kingsville|27516|-97856|24394
+Ocotlán|19313|-98222|24342
+Mezcales|20731|-105283|24309
+Ébano|22217|-98379|24296
+El Salto|23780|-105362|24241
+Jiquilpan de Juárez|19990|-102719|24233
+Licenciado Benito Juárez|24657|-107545|24185
+Santa Lucía|20799|-103499|24140
+San Miguel el Alto|21029|-102405|23982
+Yurécuaro|20335|-102282|23843
+Ciudad Serdán|18990|-97448|23824
+Santa Ana Tepetitlán|20622|-103456|23785
+Teocaltitche|21433|-102571|23726
+Comonfort|20720|-100761|23683
+Castaños|26794|-101429|23649
+Teloloapan|18367|-99871|23549
+San José Iturbide|21000|-100386|23471
+Teotihuacán|19688|-98876|23325
+Tepalcingo|18595|-98845|23209
+Papalotla|19169|-98204|22969
+Xonacatlán|19404|-99530|22953
+Zapotiltic|19626|-103416|22833
+Atlacomulco de Fabela|19799|-99874|22774
+Tequixquiac|19906|-99143|22676
+San Miguel Coatlinchán|19451|-98873|22619
+Meoqui|28271|-105481|22574
+Ojocaliente|22571|-102252|22295
+Cerro Azul|21194|-97744|22268
+Nogales|18823|-97163|22085
+Ojinaga|29565|-104416|22066
+Tuxpan|21941|-105298|22013
+Los Reyes Acozac|19774|-98983|21910
+Huetamo de Núñez|18625|-100896|21864
+Tenango de Arista|19104|-99591|21765
+El Salto|20520|-103181|21644
+Chapala|20295|-103190|21596
+Zacatepec de Hidalgo|18653|-99191|21586
+Fortín de las Flores|18899|-96998|21370
+Paracho de Verduzco|19647|-102048|21215
+Romita|20871|-101518|21176
+Puente de Ixtla|18617|-99319|21098
+San Pedro Totoltepec|19313|-99576|21076
+Xoxocotla|18685|-99246|21074
+Calvillo|21847|-102719|21049
+El Grullo|19806|-104218|20924
+Acajete|19104|-97950|20923
+San Rafael|19209|-98757|20873
+Allende|28342|-100852|20694
+San Buenaventura|27060|-101547|20480
+Jaral del Progreso|20372|-101065|20457
+Portland|27882|-97319|20383
+Zacoalco de Torres|20230|-103572|20345
+Amanalco de Becerra|19253|-100020|20343
+Compostela|21238|-104899|20322
+Malinalco|18948|-99494|20157
+Naranjos|21350|-97687|20073
+Acaponeta|22493|-105362|19976
+San Salvador Atenco|19552|-98916|19823
+La Cruz de Elota|23922|-106893|19742
+Banderilla|19593|-96947|19649
+San Juan Zitlaltepec|19811|-99145|19600
+Lomas del Sur|20491|-103407|19413
+Xochitepec|18783|-99231|19164
+Alice|27752|-98070|19104
+José Cardel|19371|-96377|19092
+Cotija de La Paz|19808|-102704|19018
+Jojutla|18615|-99179|18867
+Jocotepec|20286|-103430|18852
+Cuautepec de Hinojosa|20037|-98312|18835
+San Francisco de Los Romo|22075|-102271|18799
+Tamazula de Gordiano|19675|-103254|18787
+Cihuatlán|19239|-104562|18787
+Arcelia|18319|-100282|18685
+Xico|19423|-97008|18652
+Juan Aldama|28838|-105916|18642
+Miguel Alemán|26400|-99030|18592
+Salinas de Hidalgo|22627|-101715|18586
+Universal City|29548|-98291|18530
+Santa Rosa Jáuregui|20742|-100447|18406
+Alamo|26184|-98123|18353
+Tlaquiltenango|18635|-99162|18334
+Altepexi|18367|-97299|18217
+Villa Milpa Alta|19191|-99023|18213
+Converse|29518|-98316|18198
+Ario de Rosales|19207|-101709|18097
+Santiago Ixcuintla|21813|-105208|18023
+Tres de Mayo|18868|-99209|17966
+Altotonga|19765|-97245|17922
+Tlaltenango de Sánchez Román|21783|-103306|17882
+Santa María Ajoloapan|19762|-98964|17784
+San Pablo Oztotepec|19187|-99073|17715
+San José el 15|20543|-103286|17699
+Peribán de Ramos|19520|-102416|17652
+Ixtapan de la Sal|18844|-99676|17640
+Santiago Teyahualco|19659|-99121|17594
+Progreso|20248|-99189|17486
+Ciudad de Huitzuco|18304|-99334|17475
+Huilango|19682|-99254|17399
+Tres Valles|18241|-96135|17299
+San Salvador el Seco|19135|-97642|17263
+Casa Blanca|19046|-98117|17262
+Palmarito Tochapan|18903|-97636|17213
+Jamay|20294|-102709|17204
+Santa María Acuitlapilco|19277|-98236|17197
+Trancoso|22735|-102367|17021
+Palaú|27891|-101421|16970
+San Salvador Cuauhtenco|19192|-99090|16847
+Cherán|19684|-101953|16841
+La Magdalena Tlaltelulco|19276|-98194|16834
+Nochistlán de Mejía|21364|-102847|16814
+Yecapixtla|18882|-98862|16811
+Santa Clara del Cobre|19405|-101639|16748
+Nuevo San Juan Parangaricutiro|19417|-102130|16745
+Ozumba de Alzate|19039|-98795|16700
+Santa Rosa 30|18704|-99183|16691
+Los Reyes de Juárez|18946|-97813|16683
+Hidalgo|25974|-100451|16524
+San Francisco Tlalcilalcalpan|19294|-99767|16509
+Guadalupe Victoria|24444|-104122|16506
+Donna|26170|-98052|16449
+Live Oak|29563|-98333|16449
+San Antonio Acahualco|19277|-99774|16442
+Anáhuac|27241|-100133|16414
+Tamuín|22006|-98780|16318
+San José el Verde|20555|-103278|16275
+Ampliación San Mateo|19616|-99146|16250
+Teolocholco|19243|-98191|16240
+Magdalena|20907|-103977|16214
+Tepatlaxco de Hidalgo|19081|-97971|16085
+Santiago Tulantepec|20036|-98357|16078
+Juchitepec|19101|-98879|16021
+El Rosario|22992|-105857|16001
+San Rafael Tlanalapan|19292|-98468|15998
+San Martín Cuautlalpan|19273|-98833|15994
+Vicente Guerrero|23733|-103984|15982
+San José del Castillo|20509|-103237|15946
+Tecámac|19712|-98968|15911
+Zinapécuaro de Figueroa|19858|-100827|15875
+Santiago Tlacotepec|19226|-99671|15853
+Palmview|26233|-98371|15830
+Villa Hidalgo|21676|-102589|15594
+San Sebastián Zinacatepec|18335|-97245|15592
+Palmira|18884|-97108|15570
+Ciudad de Libres|19464|-97688|15536
+Ahualulco de Mercado|20701|-103974|15512
+Santa Maria Atarasquillo|19327|-99461|15486
+Yerbabuena|20970|-101284|15476
+Benito Juárez|22202|-97839|15472
+Cárdenas|22001|-99643|15469
+Tangancícuaro de Arista|19887|-102206|15414
+San Mateo Huitzilzingo|19229|-98925|15389
+Ciudad de Armería|18939|-103966|15368
+Cibolo|29571|-98233|15349
+Independencia|20054|-97052|15297
+Jalpa|21633|-102978|15291
+Coscomatepec de Bravo|19072|-97046|15252
+Quiroga|19664|-101524|15249
+Tepeapulco|19788|-98552|15244
+Alborada Jaltenco|19662|-99068|15235
+Tepalcatepec|19192|-102845|15221
+Uvalde|29210|-99786|15217
+Ciénega de Flores|25956|-100166|15162
+Tetla|19441|-98103|15161
+Colotlán|22113|-103266|15129
+Fracc. Santo Tomás Chiconautla|19659|-98995|15061
+Juan Aldama|24291|-103392|15045
+Alto Lucero|20953|-97444|15011
+San Miguel Octopan|20574|-100747|14969
+Coquimatlán|19201|-103811|14892
+Santa Ana Nextlapan|19741|-99076|14871
+Santa María Coronango|19132|-98307|14859
+Miguel Auza|24293|-103451|14815
+Tlaxco|19614|-98119|14806
+Cerritos|22430|-100284|14804
+Mercedes|26150|-97914|14734
+Etzatlán|20766|-104079|14697
+Ruiz|21951|-105146|14678
+Cocula|20362|-103822|14548
+Progreso|18882|-99145|14525
+Yahualica de González Gallo|21180|-102886|14497
+Ojuelos de Jalisco|21865|-101594|14424
+Tihuatlán|20717|-97535|14417
+Anáhuac|22201|-97855|14391
+Lockhart|29883|-97674|14379
+San Martín de las Pirámides|19704|-98834|14283
+Villa de El Carmen Tequexquitla|19324|-97656|14249
+Tlaxcoapan|20090|-99222|14241
+Tepoztlán|18986|-99100|14130
+San José el Alto|20654|-100384|14094
+Ezequiel Montes|20666|-99898|14053
+Empalme Escobedo|20673|-100746|13991
+Fraccionamiento Real del Valle|20545|-103368|13949
+Cuerámaro|20625|-101672|13948
+San Francisco Tecoxpa|19199|-99006|13919
+San Andrés Mixquic|19225|-98965|13910
+Apaxco de Ocampo|19976|-99172|13836
+Rio Grande City|26383|-98821|13836
+Purépero de Echaíz|19911|-102007|13821
+Ayotlán|20529|-102329|13810
+Tizapán El Alto|20159|-103045|13755
+La Joya|18889|-99125|13715
+Aldama|22920|-98074|13661
+Villanueva|22354|-102883|13641
+Beeville|28401|-97748|13634
+Tecuala|22398|-105457|13620
+Poncitlán|20379|-102925|13581
+Valparaíso|22769|-103571|13577
+Tenencia Morelos|19647|-101235|13565
+Tlaxcala City|19317|-98239|13555
+Colonia Manitoba|28553|-106904|13499
+Villa Unión|23188|-106216|13404
+Tres de Mayo|18867|-99207|13396
+Cadereyta de Montes|20695|-99815|13347
+Jalacingo|19804|-97307|13310
+Filomeno Mata|20199|-97703|13304
+Tepetlixpa|19028|-98821|13239
+Eldorado|24323|-107363|13197
+Fraccionamiento Puente Moreno|19103|-96164|13037
+Acatic|20781|-102910|13033
+22 de Febrero|19613|-99349|13021
+Valtierrilla|20532|-101128|12986
+San Julián|21010|-102180|12949
+Villa Cuauhtémoc|19416|-99559|12863
+La Mira|18035|-102327|12845
+San Marcos|20028|-99337|12779
+Juan Morales|18813|-98920|12756
+Charcas|23130|-101114|12748
+Manuel Doblado|20727|-101955|12716
+Tempoal de Sánchez|21520|-98388|12526
+Tototlán|20542|-102792|12516
+El Arenal|20777|-103695|12438
+Vista Hermosa de Negrete|20272|-102475|12434
+La Tijera|20584|-103439|12425
+Robstown|27790|-97669|12422
+Tecalitlán|19471|-103307|12411
+Alton|26287|-98314|12341
+Lombardía|19159|-102051|12309
+Xicohtzinco|19174|-98233|12255
+Ciudad de Lázaro Cárdenas|20462|-97699|12253
+San Marcos Huixtoco|19297|-98864|12200
+Tarimoro|20288|-100756|12188
+Amatitán|20832|-103729|12180
+Ciudad de Nanacamilpa|19492|-98535|12177
+Tetela del Volcán|18893|-98729|12162
+San Gabriel Chilac|18326|-97348|12149
+San Salvador Huixcolotla|18922|-97771|12148
+Estación Manuel|22727|-98319|12077
+Gustavo Díaz Ordaz|26233|-98596|12067
+Santa María del Río|21799|-100737|12002
+Nahuatzen|19655|-101917|11799
+Huehuetoca|19833|-99204|11760
+Santa Ana Tlacotenco|19176|-98998|11715
+Port Lavaca|28615|-96626|11696
+Plan de Ayala|20548|-97475|11657
+Santa Catarina Yecahuízotl|19309|-98968|11644
+Tenancingo|19148|-98202|11636
+San Francisco Ocotlán (Ocotlán)|19132|-98285|11636
+Jesús Gómez Portugal (Margaritas)|21996|-102290|11589
+Carmen|25937|-100361|11583
+Roma|26409|-99014|11561
+San Pedro Mártir|20620|-100471|11552
+La Resolana|19604|-104436|11543
+Degollado|20447|-102134|11376
+Hidalgo|26102|-98258|11357
+Opopeo|19412|-101605|11304
+Progreso Industrial|19636|-99360|11289
+Raymondville|26481|-97783|11284
+San Miguel Xoxtla|19169|-98309|11269
+Santa Cruz de las Flores|20481|-103506|11204
+Acatlán de Juárez|20422|-103592|11110
+Chignautla|19814|-97388|11096
+Jaltenco|19753|-99094|11093
+San Juan de Abajo|20815|-105192|11090
+Tepatepec|20247|-99090|11084
+San Matías Tlalancaleca|19324|-98498|11076
+Rincón de Tamayo|20423|-100755|11026
+Mineral del Monte|20138|-98673|11015
+Jalpan de Serra|21219|-99474|11010
+Saucillo|28029|-105292|11004
+Pajacuarán|20118|-102566|10988
+Atlautla|19029|-98780|10967
+San Blas|21543|-105285|10935
+Villas del Pedregal|19676|-101305|10934
+El Campo|29197|-96270|10816
+Coalcomán de Vázquez Pallares|18776|-103160|10784
+Platón Sánchez|21273|-98374|10758
+Villa Unión|23974|-104047|10753
+Huixquilucan de Degollado|19360|-99351|10735
+Chocamán|19011|-97033|10727
+San Nicolas Galeana|18639|-99214|10726
+San Mateo Tezoquipan Miraflores|19223|-98812|10698
+Unidad Morelos|18823|-99256|10625
+Soto la Marina|23771|-98206|10620
+San Pedro Cahro|20116|-102652|10607
+La Peñita de Jaltemba|21041|-105250|10593
+San Juan de la Vega|20626|-100762|10559
+Arteaga|18358|-102291|10537
+San Juanito|27974|-107602|10535
+Huautla de Jiménez|18130|-96846|10528
+San Ignacio Cerro Gordo|20743|-102537|10521
+San Mateo Tlaixpan|18915|-97735|10513
+La Cañada|20610|-100328|10506
+San Agustín Tlaxiaca|20115|-98887|10496
+Boerne|29795|-98732|10471
+Santiago Tangamandapio|19954|-102433|10463
+Zaragoza|28493|-100921|10461
+Ciudad del Maíz|22402|-99603|10391
+Buenavista Tomatlán|19211|-102588|10390
+Villa de Reyes|21804|-100934|10383
+Cuatro Ciénegas de Carranza|26986|-102063|10309
+Rafael Delgado|18809|-97072|10298
+Cocotitlán|19231|-98862|10290
+Nuevo Progreso|26054|-97952|10272
+Antúnez (Morelos)|19013|-102204|10271
+El Colomo|19062|-104259|10255
+Las Juntas|20700|-105244|10242
+Cuitzeo del Porvenir|19969|-101141|10239
+La Ruana|19162|-102707|10217
+Quecholac|18957|-97661|10216
+Xaloztoc|19404|-98049|10191
+Jalapilla|18826|-97088|10162
+Leon Valley|29495|-98619|10151
+Tanquián de Escobedo|21605|-98664|10127
+San Andrés Ahuashuatepec|19378|-98103|10114
+Talpa de Allende|20381|-104823|10112
+Tacoaleche|22820|-102404|10083
+Rockport|28021|-97054|10070
+Ciudad de Rafael Lara Grajales|19225|-97805|10054
+Ciudad Tula|22997|-99714|10043
+Ingleside|27877|-97210|10000
+Boca del Río|19103|-96106|9988
+Teocelo|19386|-96974|9967
+Valle Dorado|20526|-103361|9966
+Oriental|19376|-97620|9957
+Pedro Escobedo|20501|-100144|9946
+Quesería|19387|-103573|9931
+Villa de Zaragoza|22037|-100732|9915
+General Zuazua|25895|-100108|9898
+San Marcos Tlacoyalco|18673|-97603|9881
+Buenos Aires|18019|-102282|9868
+Concordia|23288|-106065|9864
+San Francisco Tetlanohcan|19260|-98163|9858
+Tomatlán|19943|-105247|9842
+Chiautla|19549|-98882|9839
+General Ángel Flores|24819|-107657|9812
+Cuauhtémoc|19329|-103602|9746
+Las Vigas de Ramírez|19637|-97098|9684
+Mazatecochco|19178|-98188|9671
+Tecolotlán|20203|-104050|9668
+Ciudad Cuauhtémoc|22184|-97836|9663
+Comala|19323|-103758|9649
+Xicoténcatl|22996|-98942|9593
+Ixtlahuacán de los Membrillos|20349|-103192|9561
+Pleasanton|28967|-98479|9554
+Unión de Tula|19957|-104267|9529
+Álvaro Obregón|19823|-101041|9513
+Jorge Jiménez Cantú|19310|-98847|9480
+Villa Hidalgo|21741|-105231|9478
+San Pedro Piedra Gorda|22450|-102348|9463
+Las Jarretaderas|20691|-105275|9462
+Jesús María|20605|-102222|9436
+La Huacana|18965|-101805|9395
+Hondo|29347|-99141|9387
+Urireo|20213|-100841|9383
+Ciudad Camargo|26316|-98833|9373
+Wharton|29312|-96098|9345
+Tlapehuala|18240|-100536|9331
+Mascota|20526|-104787|9272
+Zempoala|19444|-96408|9249
+San Pedro Atocpan|19201|-99049|9234
+Naolinco de Victoria|19655|-96873|9233
+San Antonio del Coyote|25695|-103285|9213
+Santa María Ajoloapan|19978|-99046|9185
+Lone Oak|29368|-98248|9156
+Tingambato|19501|-101854|9140
+Amatlán de los Reyes|18845|-96916|9123
+Amaxac de Guerrero|19349|-98168|9114
+Selma|29585|-98306|9108
+Querendaro|19810|-100884|9105
+Santa María Magdalena|20598|-100448|9099
+Huichapan|20376|-99649|9051
+Tlatlauquitepec|19848|-97497|9047
+Cocoyoc|18882|-98980|9026
+La Alameda|20495|-103249|9013
+San Hipólito Xochiltenango|18941|-97874|8999
+Santiago Tilapa|19187|-99423|8989
+Salinas Victoria|25963|-100292|8979
+San Mateo Xoloc|19704|-99252|8958
+San Francisco Chimalpa|19442|-99344|8953
+Atzacan|18907|-97083|8947
+San Sebastián del Sur|19794|-103475|8909
+Tlacotepec de Benito Juárez|18683|-97654|8908
+Tarecuato|19844|-102465|8863
+Aguililla|18737|-102788|8801
+Villa Ávila Camacho (La Ceiba)|20386|-97880|8780
+Piedras Negras|18770|-96173|8767
+Santa Bárbara|26803|-105819|8765
+Valle de Banderas|20807|-105248|8730
+Emiliano Zapata|19655|-98545|8722
+Tanhuato de Guerrero|20284|-102327|8707
+Tetepango|20103|-99158|8705
+Fracc. Misión del Valle|19766|-101117|8663
+China|25702|-99236|8624
+Colonia Santa Bárbara|19501|-96876|8617
+San Lucas el Grande|19307|-98479|8546
+Cuacnopalan|18817|-97511|8516
+San Andrés Azumiatla|18902|-98255|8509
+Tlahuelilpan|20130|-99230|8498
+Villa Corona|20417|-103665|8485
+San Gregorio Cuautzingo|19257|-98858|8485
+Acayuca|20025|-98840|8470
+Ario de Rayón|20026|-102348|8464
+Arteaga|25450|-100852|8446
+Coyutla|20247|-97659|8413
+Santa Rita Tlahuapan|19332|-98578|8412
+Cuapiaxtla|19296|-97769|8398
+Zacapoaxtla|19873|-97589|8384
+Lakehills|29584|-98949|8381
+Nazareno|25400|-103421|8378
+Jacarandas|19497|-96851|8351
+Cosolapa|18599|-96682|8320
+Tepetitla|19267|-98378|8316
+Chilchota|19847|-102118|8280
+San Juan Tepulco|19119|-97988|8232
+Juanacatlán|20510|-103169|8206
+Aransas Pass|27910|-97150|8204
+Rinconada|19355|-96567|8173
+Atotonilco de Tula|20008|-99220|8154
+Isla del Bosque|22733|-105844|8145
+Tancítaro|19337|-102363|8133
+Jonacatepec|18680|-98803|8123
+Tabasco|21864|-102913|8092
+Totolapa|20556|-97477|8060
+San José Miahuatlán|18291|-97288|8016
+Cerro Gordo|20384|-99910|8000
+Kirby|29461|-98386|8000
+Jaltepec|20113|-98417|7973
+Concordia (La Rosita)|25780|-103115|7972
+San Diego de la Unión|21467|-100872|7946
+Col. Guadalupe la Cienega|19295|-99517|7942
+Cosalá|24413|-106691|7888
+Mazamitla|19916|-103020|7865
+Galeana|24825|-100077|7844
+Minas de Barroterán|27653|-101282|7842
+Tingüindín|19739|-102481|7788
+Santa Clara de Valladares|19638|-102490|7785
+Santa Teresa|20959|-101317|7785
+La Ribera|20349|-102283|7780
+Vicente Guerrero|28550|-107483|7751
+Javier Rojo Gómez|20071|-98418|7749
+Jerécuaro|20153|-100509|7748
+Santiago Alseseca|18846|-97702|7744
+Francisco I. Madero (Puga)|21582|-104824|7708
+Amealco de Bonfil|20188|-100145|7698
+San Isidro Buen Suceso|19156|-98105|7688
+Duarte|21085|-101519|7683
+Hidalgo|22234|-97829|7676
+Capacuaro|19547|-102053|7674
+Vega de Alatorre|20028|-96650|7653
+Tequisistlán|19596|-98940|7648
+Valle de Los Olivos|20442|-103237|7647
+Valle de Los Olivos|20441|-103241|7647
+Juárez|25492|-103592|7643
+Unión de San Antonio|21128|-102006|7620
+Santiago Acatlán|18997|-97931|7601
+Cerro de Ortega|18752|-103721|7598
+Teotitlán de Flores Magón|18132|-97070|7598
+Villa de Arista|22644|-100848|7575
+Cuautlapan|18878|-97023|7549
+Morelos|22863|-102609|7538
+San Miguel Cuyutlán|20417|-103391|7533
+Tuzamapan|19403|-96863|7522
+Tlanalapa|19816|-98602|7518
+Gonzales|29507|-97450|7496
+Fracc. Los Ruiseñores|20708|-103696|7493
+Paso de Ovejas|19284|-96441|7468
+Acuitzio del Canje|19508|-101338|7439
+Crystal City|28683|-99827|7362
+Barrio de San Miguel|18885|-98691|7352
+Helotes|29564|-98688|7341
+Pearsall|28892|-99095|7325
+Ocampo|21647|-101480|7324
+Coahuayana de Hidalgo|18696|-103662|7307
+Santa Catarina Ayometla|19198|-98214|7306
+La Feria|26159|-97824|7302
+Usmajac|19874|-103542|7269
+Atotonilco el Grande|20287|-98668|7261
+Ahuacatlán|21053|-104484|7259
+San Marcos de León|19423|-96965|7256
+Atotonilquillo|20392|-103123|7249
+Ajacuba|20091|-99122|7245
+Ayutla|20130|-104346|7244
+COLONIA CEDROS 4000|19313|-99538|7240
+San Gabriel Cuauhtla|19312|-98233|7220
+San Bartolomé Atlatlahuca|19069|-99612|7203
+Floresville|29134|-98156|7203
+Cerralvo|26086|-99616|7169
+Xocotla|19015|-97101|7168
+Vicente Camalote|18514|-96526|7164
+Puruarán|19095|-101523|7162
+Actipan de Morelos (Santa María Actipan)|18961|-97801|7144
+Cuapiaxtla de Madero|18917|-97823|7139
+Santa Eulalia|28595|-105887|7135
+Taretan|19335|-101918|7117
+Chiconcuac|18780|-99211|7071
+Doxey|20091|-99243|7066
+Acultzingo|18719|-97303|7040
+Ciudad Apaxtla de Castrejón|18131|-99933|7037
+Alamo Heights|29483|-98468|7031
+Hualahuises|24884|-99674|7026
+Colón|20783|-100048|7014
+Villa García|22163|-101955|7011
+Luis Moya|22433|-102248|6983
+San Juan Cosalá|20287|-103341|6973
+San Gregorio Zacapechpan|19055|-98351|6959
+San Buenaventura|29844|-107460|6957
+Oaxtepec|18911|-98972|6939
+El Diez|24728|-107448|6939
+Súchil|23623|-103923|6917
+Santa María Tonanitla|19688|-99054|6915
+Concepción del Oro|24614|-101419|6915
+Copalillo|18033|-99041|6910
+Yehualtepec|18794|-97663|6903
+El Sauz|20479|-100116|6886
+Coyuca de Catalán|18325|-100700|6857
+Tarímbaro|19795|-101178|6853
+Morelos|28407|-100887|6839
+San Antonio Mihuacán|19153|-98305|6826
+Delegación de la Pila|22032|-100867|6722
+Valle de Guadalupe|21011|-102615|6705
+Orizatlán|21171|-98608|6686
+Santa Ana Maya|20008|-101022|6669
+Pihuamo|19254|-103379|6668
+Ponciano Arriaga|22262|-98590|6665
+Cuero|29094|-97290|6632
+Santa Ana Jilotzingo|19454|-99488|6625
+San Jerónimo Coyula|18897|-98515|6622
+Tochtepec|18840|-97825|6615
+Villa González Ortega|22513|-101915|6611
+Elsa|26297|-97993|6608
+Estación Santa Engracia|24014|-99201|6606
+San José Tetel|19432|-98156|6588
+Chapultepec|19201|-99562|6581
+Villa Madero|19393|-101282|6577
+Temascal|18242|-96402|6566
+Soltepec|19120|-97708|6547
+San Rafael|20189|-96868|6515
+Tehuixtla|18560|-99271|6500
+Atequiza|20393|-103139|6498
+San Juan Huactzinco|19233|-98252|6497
+Temoac|18773|-98777|6447
+San Vicente Tancuayalab|21718|-98587|6444
+Atemajac de Brizuela|20141|-103728|6434
+Tenango del Aire|19157|-98861|6426
+La Magdalena Tetela Morelos|19050|-97941|6421
+Huandacareo|19989|-101276|6395
+La Lira|20476|-100162|6394
+Ajuchitlán del Progreso|18156|-100500|6388
+Carapan|19859|-102037|6379
+Cañitas de Felipe Pescador|23604|-102726|6378
+Santa Anita Huiloac|19388|-98149|6364
+Panotla|19315|-98267|6354
+San Mateo Atarasquillo|19322|-99460|6341
+General Terán|25259|-99684|6333
+Villa Mariano Matamoros|19327|-98377|6329
+Zitlaltépec|19205|-97908|6314
+Palo Alto|21918|-101964|6307
+Pinos|22297|-101575|6304
+Tepecoacuilco de Trujano|18286|-99464|6298
+San Lucas Ojitlán|18059|-96397|6289
+Fraccionamiento Los Ángeles|23188|-106328|6282
+Zapote del Valle|20506|-103295|6269
+Venustiano Carranza|20505|-97669|6263
+San Matías Cuijingo|19085|-98853|6260
+Pericos|25082|-107702|6244
+El Zacatón|22797|-102035|6240
+Tlamacazapa|18497|-99502|6234
+Jaltocán|21133|-98538|6201
+Ixtlahuacán del Río|20865|-103240|6198
+San Felipe Jalapa de Díaz|18071|-96535|6174
+Ignacio Zaragoza|19291|-97920|6173
+San Agustín Tlaxco|19059|-97991|6163
+La Aldea|19746|-101138|6162
+Atoyatempan|18823|-97914|6154
+Sealy|29779|-96157|6150
+Pachuquilla|20072|-98696|6139
+Cameron Park|25967|-97476|6099
+Minatitlán|19386|-104049|6075
+Santa Ana Nopalucan|19299|-98334|6067
+Ciudad Mier|26430|-99152|6061
+Tarandacuao|20001|-100519|6058
+Plateros|23228|-102840|6055
+El Porvenir|20754|-105242|6046
+Acatlán de Pérez Figueroa|18539|-96606|6040
+San Diego de Alejandría|20994|-101993|6025
+Abasolo|24059|-98375|6008
+San Juan Tepecoculco|18983|-98788|6000
+Ramón López Velarde (Toribio)|23055|-102686|5993
+La Estancia|20421|-100065|5992
+San Pedro Zictepec|19037|-99577|5988
+Fair Oaks Ranch|29746|-98643|5986
+Villa Juárez|22093|-102071|5976
+Dulce Grande|23000|-102174|5967
+Villa Purificación|19717|-104605|5965
+Tapalpa|19945|-103758|5955
+Huejuquilla el Alto|22627|-103897|5949
+Villa de Cos|23294|-102347|5928
+Rayón|21843|-99645|5928
+Agua Dulce|20364|-97294|5910
+Yoakum|29289|-97149|5908
+Cuitzeo (La Estancia)|20342|-102784|5899
+Apozol|21018|-102825|5898
+González Ortega (Bañón)|23178|-102475|5875
+Cosío|22366|-102300|5870
+Edna|28977|-96646|5867
+Nieves|23996|-103020|5844
+Jala|21103|-104437|5844
+Juchipila|21409|-103116|5836
+San Miguel Tenochtitlán|19757|-99922|5805
+Quilá|24424|-107220|5793
+San José de Lourdes|23279|-103006|5786
+Angahuan|19548|-102225|5773
+San Andrés Ixtlán|19819|-103467|5768
+Amazcala|20701|-100262|5768
+Santa Úrsula Chiconquiac|19015|-97675|5751
+Rio Bravo|27365|-99489|5745
+San Sebastián Xolalpa|19682|-98837|5743
+Huanímaro|20368|-101497|5740
+Puente Grande|20569|-103154|5664
+Saldarriaga|20629|-100287|5661
+La Venta del Astillero|20727|-103546|5649
+Jaumave|23405|-99381|5633
+Temamatla|19204|-98870|5630
+Santa María Texcalac|19421|-98089|5630
+Tierra Nueva|21667|-100574|5621
+San José de Gracia|22147|-102413|5607
+Villa Progreso|20640|-99841|5604
+Luling|29680|-97647|5599
+La Valla|20499|-100027|5597
+San Juanito de Escobedo|20796|-104003|5595
+Cieneguitas|22715|-102494|5586
+San Nicolás|20476|-99938|5576
+Cuauhtémoc|22544|-98152|5563
+General Cepeda|25379|-101476|5535
+Nueva Villa de Padilla|24049|-98903|5517
+Sinton|28037|-97509|5512
+Santander Jiménez|24217|-98484|5504
+La Llave|20467|-99995|5497
+Colorines|19177|-100216|5495
+San Miguel Mimiapan|19440|-99472|5492
+Tungareo|19910|-100366|5484
+Ajuchitlán|20708|-100021|5483
+Mathis|28094|-97827|5473
+Tlacotepec|18813|-98749|5428
+Tres Marias|19055|-99243|5426
+Mocorito|25480|-107920|5426
+Villa de Arriaga|21908|-101383|5426
+San Esteban Tizatlán|19336|-98217|5415
+Atoyac|20009|-103517|5389
+Tezonapa|18604|-96688|5376
+Ocuituco|18878|-98775|5373
+Santiago Tolman|19728|-98791|5369
+Amacuzac|18598|-99369|5368
+Carrizo Springs|28525|-99862|5368
+Windcrest|29516|-98380|5364
+San Miguel Ameyalco|19307|-99458|5361
+Villa Unión|28223|-100727|5350
+Los Fresnos|26071|-97477|5345
+Santa María del Oro|21332|-104586|5343
+Gómez Farías|29361|-107737|5330
+Cajititlán|20433|-103309|5323
+Progreso|26092|-97957|5309
+Sain Alto|23581|-103250|5295
+San Luis Apizaquito|19419|-98119|5287
+Panindicuaro|19984|-101761|5267
+Asientos|22238|-102090|5248
+Los Arcos|18889|-99025|5246
+Bulverde|29744|-98453|5240
+Santa Ana Hueytlalpan|20174|-98310|5231
+Tepezalá|22224|-102171|5225
+Charo|19747|-101046|5207
+Paseos de Aguascalientes|21968|-102298|5191
+Ixhuatlancillo|18897|-97149|5182
+Mecatlán|20211|-97681|5181
+Santo Tomás Hueyotlipan|18891|-97868|5176
+Pocitos|21927|-102339|5169
+Palacios|28707|-96218|5160
+Tecali de Herrera|18901|-97969|5156
+Benito Juárez|19587|-98428|5152
+Doctor Mora|21142|-100320|5140
+San José Xicohténcatl|19354|-97831|5130
+Concepción de Buenos Aires|19979|-103261|5113
+Tepepa (Santiago Tepepa)|20125|-98179|5113
+San Mateo Texcalyacac|19132|-99503|5111
+San Gabriel|19748|-103766|5109
+Xochitlán|18705|-97776|5097
+Ciudad Ocampo|22843|-99338|5095
+Ixtlán de los Hervores|20169|-102394|5091
+Doffing|26275|-98386|5091
+Zapata|26911|-99269|5089
+Lampazos de Naranjo|27026|-100506|5086
+Pozo de Gamboa|22948|-102570|5082
+Jungapeo|19458|-100494|5073
+La Candelaria Tlapala|19241|-98847|5067
+Jantetelco|18717|-98777|5050
+Angamácutiro de la Unión|20150|-101713|5044
+Palmhurst|26258|-98318|5032
+Port Isabel|26073|-97209|5028
+Cuquío|20929|-103023|5011
+Tocatlán|19389|-98030|5011
+San Martín Caltenco|18886|-97820|5003
+Naica|27856|-105492|5000
+COL. EMILIANO ZAPATA|19290|-99531|4975
+Sanctórum|19492|-98472|4970
+Primero de Mayo (Los Mangos)|22222|-97819|4962
+Zapotlán de Juárez|19971|-98860|4961
+San Francisco Pichátaro|19571|-101807|4952
+Tenamaxtlán|20219|-104165|4940
+San Bartolomé Xicomulco|19207|-99068|4933
+Tepexi de Rodríguez|18581|-97926|4933
+Tilzapotla|18489|-99275|4932
+San José Teacalco|19336|-98064|4927
+Colonia Venustiano Carranza|28634|-100556|4921
+San Nicolás Tetelco|19217|-98973|4919
+San Benito Xaltocan|19407|-98171|4908
+General Pánfilo Natera|22664|-102110|4894
+Tepechitlán|21671|-103326|4883
+Santa Fe de la Laguna|19673|-101556|4879
+San Luis Tehuiloyocan|19039|-98339|4878
+Terrell Hills|29477|-98447|4878
+Palmar de Bravo|18837|-97547|4870
+Santiago Tenango|19004|-97643|4870
+Devine|29140|-98905|4865
+Puntilla Aldama|20189|-96908|4855
+San Clemente|20515|-100084|4852
+Villa Hidalgo|22354|-101713|4851
+Suchitlán|19375|-103709|4836
+San José Chiapa|19242|-97769|4821
+Falfurrias|27225|-98146|4812
+San Ignacio|23940|-106425|4810
+San Jerónimo Ocotitlán|19033|-97960|4809
+Moctezuma|22747|-101083|4792
+San Lorenzo Axocomanitla|19224|-98249|4792
+Escalerillas|22111|-101076|4778
+Santa Catarina de Tepehuanes|25338|-105725|4761
+Cuanajo|19485|-101509|4758
+Colonia Alvaro Obregón|19375|-99495|4716
+Tlanepantla|18866|-97886|4707
+Chaparrosa|23083|-102277|4692
+La Grange|29908|-96873|4645
+Santa Clara de Juárez|19721|-99608|4638
+Paso de Mata|20339|-99926|4632
+Villa Alta|19291|-98400|4631
+La Joya|26247|-98481|4625
+El Barril|23075|-102153|4620
+San Vicente|21950|-105297|4583
+San Nicolás Peralta|19360|-99487|4573
+Hércules|28043|-103792|4573
+San Cayetano|21450|-104818|4568
+Terrenate|19477|-97919|4567
+Santa María Ixtulco|19324|-98203|4565
+Naranjal|18812|-96963|4559
+Hidalgo|24248|-99438|4558
+Hebbronville|27310|-98680|4558
+San Felipe|25693|-103383|4552
+Santa Cruz Tlaxcala|19356|-98150|4548
+San Felipe Aztatán|22383|-105419|4546
+Comachuén|19572|-101905|4537
+General Enrique Estrada|22996|-102742|4520
+Caltzontzin|19428|-102005|4503
+San Pablo Tecalco|19672|-98958|4500
+Mina|26003|-100530|4495
+San Diego|27764|-98239|4488
+Calvillito|21825|-102188|4481
+San Francisco Atexcatzinco|19467|-98144|4466
+San Pedro Huaquilpan|19990|-98868|4459
+Francisco I. Madero|24403|-104319|4450
+San Damián Texoloc|19277|-98284|4450
+San Juan Totolac|19326|-98258|4450
+La Piedad|20579|-100256|4441
+Santa María Acuexcomac|19039|-98385|4432
+Graciano Sánchez|22655|-98556|4426
+Edcouch|26294|-97961|4414
+Charapan|19650|-102251|4409
+Hueyotlipan|19469|-98348|4408
+Jalcocotán|21480|-105099|4400
+Tlacote el Bajo|20661|-100507|4396
+San Gregorio Atzompa|19027|-98345|4378
+Estación Yago|21836|-105063|4365
+Ecuandureo|20163|-102193|4358
+Zóquite|22785|-102422|4356
+Jourdanton|28918|-98546|4353
+Hidalgo|25491|-103139|4351
+Nadadores|27027|-101593|4343
+Santa Úrsula Zimatepec|19419|-98164|4342
+Lopezville|26238|-98160|4333
+Tamasopo|21921|-99394|4326
+Metlaltoyuca|20734|-97852|4324
+Pabellón de Hidalgo|22177|-102340|4316
+General Lázaro Cárdenas (El Colorado)|20563|-100245|4315
+San Miguel Totolapan|18158|-100391|4310
+Culiacancito|24825|-107533|4309
+Chiquilistlán|20089|-103862|4299
+La D|20440|-100154|4298
+Ocampo|19584|-100340|4296
+San Lorenzo Tlacoyucan|19176|-99031|4288
+Jumiltepec|18913|-98776|4281
+Bellville|29950|-96257|4274
+La Fuente|20551|-100036|4272
+Churumuco de Morelos|18663|-101645|4270
+Teacapán|22540|-105737|4252
+San Francisco del Oro|26865|-105848|4249
+Monte Escobedo|22303|-103562|4247
+La Presa|21799|-105201|4241
+Bajío de San José|21676|-102116|4238
+San Lucas Cuauhtelulpan|19295|-98259|4230
+La Loma|25464|-103673|4229
+Benito Juárez|19371|-97909|4229
+La Partida|25590|-103301|4222
+Zapotitlán de Vadillo|19548|-103813|4215
+Badiraguato|25362|-107550|4194
+Santa Justina Ecatepec|19311|-98355|4194
+Santa Ana Amatlán|19159|-102540|4189
+La Griega|20666|-100239|4181
+San Sebastián Atlahapa|19287|-98223|4175
+Sullivan City|26278|-98564|4170
+Chichimequillas|20765|-100335|4169
+San Matías Grande|19721|-100606|4166
+Coxquihui|20185|-97586|4160
+Dilley|28670|-99167|4145
+Cotulla|28436|-99235|4137
+El Chote|20405|-97338|4124
+Huitzilac|19028|-99267|4123
+Cañada Morelos|18739|-97422|4121
+Santa Isabel Xiloxoxtla|19267|-98212|4118
+Castle Hills|29523|-98516|4116
+Buenavista|20823|-100469|4115
+Lázaro Cárdenas (Rancho Grande)|23454|-102962|4111
+Pie de Gallo|20785|-100494|4089
+Tetlatlahuca|19231|-98295|4089
+San Ángel Zurumucapio|19449|-101889|4085
+San Nicolás Tetelco|19208|-98970|4078
+Fraccionamiento Los Molinos|20819|-103444|4077
+San Bartolomé Matlalohcan|19448|-98126|4070
+San Jerónimo Zacualpan|19241|-98261|4060
+Lomas de Tepemecatl|19238|-99240|4058
+Miguel Hidalgo|23076|-102722|4056
+General Bravo|25793|-99181|4036
+Villa Guerrero|21981|-103594|4033
+Colonia González Ortega|23959|-103454|4032
+Hacienda Nueva|22825|-102608|4029
+Coroneo|20198|-100365|4024
+Santa María Nenetzintla|19056|-97966|4024
+Estación San José|23190|-102788|4010
+Nextipac|20767|-103526|4008
+San Nicolás Coatepec|19137|-99431|4007
+San Pedro Lagunillas|21218|-104753|4007
+Valle de Juárez|19934|-102944|4006
+Cuentepec|18861|-99326|4001
+Teocuitatlan de Corona|20092|-103377|3986
+Río Florido|23344|-102991|3981
+San Francisco Xochicuautla|19371|-99446|3980
+Ayapango|19127|-98802|3975
+Villa Jiménez|19923|-101747|3974
+Contepec|19955|-100165|3973
+San Lorenzo|19525|-102105|3971
+Llera de Canales|23318|-99026|3968
+Santiago Maravatío|20172|-100994|3966
+Bernal|20739|-99941|3965
+Santiago Analco|19330|-99452|3952
+Zacate Colorado|20498|-97524|3952
+Las Palmas de Arriba|20823|-105100|3949
+Cuesta Blanca|18846|-97468|3946
+Cloete|27923|-101176|3930
+La Trinidad Chautenco|19090|-98264|3927
+Columbus|29707|-96540|3926
+Jomulco|21103|-104425|3922
+Malpaso|22624|-102762|3910
+Santa Cruz|20710|-100305|3902
+Parácuaro|19146|-102220|3898
+Huitzitzilingo|21172|-98654|3898
+Santa Cruz Quilehtla|19212|-98221|3884
+Arcila|20413|-100109|3881
+La Solana|20743|-100394|3871
+León Guzmán|25500|-103660|3862
+Apetatitlán|19332|-98196|3859
+Briseñas de Matamoros|20267|-102562|3857
+San Jorge Tezoquipan|19318|-98313|3848
+Montenegro|20762|-100429|3844
+San Miguel Contla|19362|-98133|3844
+La Unión del Cuatro|20531|-103368|3841
+El Tuito|20320|-105324|3835
+Tzintzuntzan|19629|-101577|3830
+Huiramba|19547|-101439|3830
+Aljojuca|19099|-97529|3821
+Chalchihuites|23475|-103882|3816
+San Luis Soyatlán|20197|-103306|3814
+San Isidro Miranda|20570|-100324|3810
+San Juan Xochiaca|19013|-99540|3807
+San Lucas Amalinalco|19269|-98863|3802
+Agostitlán|19538|-100618|3794
+La Concha|25635|-103380|3794
+Santa Apolonia Teacalco|19238|-98311|3794
+Matlapa|21337|-98828|3792
+Coeneo de la Libertad|19821|-101585|3776
+El Cambio|25640|-103328|3773
+Hostotipaquillo|21058|-104051|3762
+La Zacatecana|22729|-102475|3757
+Port Aransas|27833|-97062|3757
+Agua Buena|21958|-99394|3753
+Zacualpan de Amilpas|18788|-98768|3742
+Garden Ridge|29635|-98305|3742
+Norias de Ojocaliente|21889|-102218|3741
+San Estéban|20799|-103375|3726
+Eagle Lake|29590|-96331|3723
+Rosamorada|22121|-105208|3718
+Tejaro de Los Izquierdo|19833|-101098|3716
+San Francisco de La Soledad|20568|-103183|3713
+Ahuatitla|21166|-98666|3710
+Tonaya|19786|-103972|3706
+Jesús María|22251|-104518|3695
+Coacuilco|21103|-98585|3689
+San Juan de Otates|21114|-101557|3687
+Zirándaro de los Chávez|18478|-100980|3679
+Ocampo|27315|-102397|3679
+Tochimilco|18894|-98573|3676
+Huejúcar|22359|-103211|3672
+Salitral de Carrera|22865|-102083|3669
+San Pablo Tolimán|20857|-99898|3667
+Huajicori|22640|-105320|3666
+Singuilucan|19967|-98519|3665
+San Antonio Atotonilco|19374|-98466|3655
+La Goleta|19739|-101080|3654
+Cuto del Porvenir|19870|-101143|3653
+San Antonio del Ciprés|22938|-102485|3647
+Bustamante|26533|-100506|3640
+Cocula|18239|-99660|3637
+San Fandila|20504|-100215|3623
+Sauceda de la Borda|22830|-102503|3621
+Chalchocoyo|21316|-98789|3614
+San Lorenzo Malacota|19650|-99614|3607
+La Palma de Jesús|20148|-102759|3601
+Santa Rosa|18877|-97782|3597
+Ticumán|18763|-99119|3592
+Chula Vista|28654|-100423|3588
+San Nicolás Zoyapetlayoca|18924|-97865|3579
+Santa Rosa Xajay|20437|-99899|3578
+Ihuatzio|19566|-101618|3575
+Mariano Escobedo|19964|-101060|3571
+Pueblo Nuevo|20529|-101371|3562
+Santa Cruz Aquiahuac|19239|-98282|3560
+Chililico|21134|-98436|3559
+Tambaca|21960|-99299|3550
+La Gotera|20866|-100375|3536
+San Jerónimo|22653|-102492|3535
+Tlalpujahua De Rayón|19806|-100174|3530
+Juchitlán|20084|-104096|3528
+Antonio Amaro (Saucillo)|24277|-104018|3526
+Viesca|25341|-102805|3522
+Ignacio Zaragoza|29643|-107764|3518
+San Antonio Portezuelo|18999|-97714|3515
+Atongo|20772|-100238|3513
+San Marcos Contla|19199|-98198|3511
+Mixtlán|20439|-104409|3500
+Ex-Viñedos Guadalupe|21957|-102276|3499
+Francisco Villa|25018|-98075|3498
+La Capilla del Refugio|20444|-103202|3495
+Chipilo de Francisco Javier Mina (Chipilo)|19006|-98331|3493
+Ciudad de Pahuatlán de Valle|20276|-98151|3490
+Rosita|28623|-100425|3483
+San Marcos|20792|-104196|3478
+Villa Juárez|22324|-100267|3474
+San Dionisio Yauhquemehcan|19406|-98182|3462
+Teúl de González Ortega|21463|-103461|3461
+San Marcos|19444|-103508|3457
+Nueva Ciudad Guerrero|26563|-99227|3451
+Zapotitán de Hidalgo|20326|-103479|3449
+Chapulhuacanito|21209|-98671|3445
+Atlzayanca|19431|-97796|3436
+San Bartolomé Cuahuixmatlac|19293|-98148|3433
+Taft|27979|-97398|3432
+Visthá|20447|-99975|3421
+La Rinconada|20042|-102289|3420
+Quimichis|22360|-105538|3409
+La Popular|25679|-103466|3406
+Karnes City|28885|-97901|3406
+El Cazadero|20301|-99872|3401
+Barretal|24084|-99126|3400
+Santa Cruz Tehuixpango|18936|-98402|3391
+Pozo de Ibarra|21866|-105280|3386
+Kenedy|28816|-97849|3378
+San Juan Xoconusco|19312|-100259|3372
+Anáhuac|25776|-97782|3371
+El Saucito (El Horno)|22731|-102096|3370
+Penjamillo de Degollado|20105|-101936|3357
+Mexticacán|21264|-102777|3349
+Ciénega Grande|22194|-102019|3348
+Pujal Coy|22175|-98507|3346
+San Antonio|22229|-102250|3345
+Sevina|19629|-101901|3344
+Hollywood Park|29601|-98487|3342
+Placeritos|18412|-100587|3334
+San Francisco Mazapa|19691|-98834|3332
+Zapotlán del Rey|20467|-102924|3330
+El Trapiche|19278|-103661|3328
+La Purísima|18831|-97573|3322
+Nuevo Tampaón|22063|-98564|3321
+Colonia Independencia (Chinitos)|25057|-107915|3318
+Entabladero|20276|-97549|3316
+San Agustín del Pulque|19963|-101066|3313
+Fracc. Arboledas de Paso Blanco|21963|-102300|3313
+Mariano Escobedo|18913|-97130|3312
+Colonia Lázaro Cárdenas|20020|-102323|3309
+El Nayar|23959|-104700|3308
+San Carlos|29029|-100902|3303
+San Pedro Tlacotepec|19397|-98043|3294
+Baborigame|26428|-107266|3294
+Primera|26226|-97758|3281
+Atecucario de la Constitución|20067|-102235|3279
+Ixtlilco el Grande|18524|-98833|3274
+Amatlán de Cañas|20808|-104405|3267
+San Antonio Alpanocan|18875|-98710|3267
+Presidio|29564|-104372|3264
+Poteet|29039|-98575|3260
+San Lucas|18591|-100785|3243
+Ajuchitlancito|20476|-100215|3238
+Vicente Riva Palacio|18367|-100662|3234
+Pantanal|21428|-104861|3231
+Copala|19612|-103772|3228
+Guadalupe Tlachco|19327|-98110|3227
+Tonila|19410|-103549|3226
+San Diego Xocoyucan|19307|-98373|3225
+Zozocolco de Hidalgo|20141|-97577|3221
+Zicuirán|18878|-101970|3215
+Bishop|27586|-97799|3211
+San Ildefonso Tultepec|20144|-99957|3204
+San Marcos Nepantla|19669|-98933|3200
+Xitlama|18305|-97016|3198
+Santiago Michac|19218|-98338|3196
+San Pedro Tlalcuapan de Nicolás Bravo|19285|-98161|3196
+Pueblo Nuevo Tlalmimilolpan|19392|-99501|3191
+La Cruz de Huanacaxtle|20751|-105383|3171
+Leopoldo Sánchez Celis|24447|-107376|3168
+Epazoyucan|20018|-98636|3168
+Tlapanalá|18695|-98535|3163
+Comanjilla|21065|-101472|3162
+San Pablo de las Tunas|18993|-97709|3162
+Corral de Barrancos|21951|-102334|3158
+San Pedro Benito Juárez|18947|-98551|3153
+Epigmenio González|20551|-100168|3151
+Santa MarÍa Tlalmimilolpan|19392|-99470|3146
+Coahuitlan|20261|-97729|3145
+Chupaderos|23160|-102328|3144
+San Miguelito|20737|-100502|3133
+San Gregorio Aztotoacan|19265|-98500|3133
+Huaquechula|18771|-98543|3128
+El Blanco|20611|-100100|3126
+Tierra Blanca|20781|-100380|3126
+El Limón|19827|-104158|3125
+El Rosario|21735|-100926|3121
+Villachuato|20146|-101639|3120
+San Pedro Muñoztla|19281|-98166|3118
+Chantepec (El Chante)|20290|-103393|3107
+Antiguo Morelos|22551|-99084|3104
+San Simón el Alto|18996|-99504|3094
+Almoloya de Juárez|19370|-99759|3091
+El Walamo|23140|-106246|3085
+San José Galindo|20396|-100097|3079
+Tampamolón Corona|21559|-98817|3079
+Villa las Nieves|26400|-105389|3079
+Marín|25879|-100031|3075
+La Laja|20581|-103122|3069
+Guadalupe Victoria|21678|-105328|3066
+Acatepec (San Antonio)|18372|-97037|3066
+Tirindaro|19771|-101744|3059
+San Lucas Pio|19795|-100927|3056
+La Ciénega|19287|-99022|3050
+Freer|27878|-98614|3047
+Magdalena|18759|-97048|3043
+Nautla|20208|-96774|3040
+Shavano Park|29585|-98553|3035
+San Pedro Huiztizilapan|19402|-99475|3033
+Naranja de Tapia|19776|-101759|3026
+Amacueca|20011|-103600|3025
+Turícuaro|19571|-101937|3025
+Cañadas de Obregón|21150|-102689|3024
+Carlos Real (San Carlos)|25506|-103520|3021
+Ziracuaretiro|19417|-101911|3019
+Tepeyanco|19245|-98235|3019
+Castroville|29356|-98879|3018
+Tlazazalca|19972|-102056|3002
+La Cofradía de la Luz|20405|-103769|3000
+Villa Juárez|21690|-105389|3000
+Camichín de Jauja|21463|-104801|2992
+Jesús del Monte|19651|-101152|2989
+La Luz|20153|-102485|2988
+Ixtlahuacán|19001|-103738|2985
+Chicola|18905|-97108|2983
+Colonia Swift Current|28753|-107057|2982
+Jesús María|20623|-100254|2978
+Mesa de Nayar|22215|-104651|2976
+Santa Rosa|26257|-97825|2974
+Huáncito|19849|-102069|2964
+San Marcos|22278|-101951|2964
+Toluca de Guadalupe|19469|-97955|2961
+Atlapexco|21018|-98348|2960
+San José El Saladillo|22684|-102038|2959
+Santa Cruz Tanaco|19738|-102080|2947
+Zirahuén|19453|-101732|2942
+Metepec|18880|-98745|2942
+Balcones Heights|29490|-98550|2941
+San José Atotonilco|19598|-98054|2940
+Ichán|19857|-102054|2931
+Lytle|29233|-98798|2927
+San Salvador el Verde|19270|-98517|2921
+Las Esperanzas|27742|-101352|2915
+Villaldama|26501|-100427|2912
+Florencia|21504|-103555|2905
+Fuentezuelas|20556|-99981|2895
+Col. INFONAVIT|19291|-99509|2892
+El Realito|25665|-97876|2890
+Las Raíces|19169|-99158|2884
+El Palmar|20696|-99710|2884
+Combes|26249|-97734|2881
+Santa Mónica|18991|-99423|2872
+Villa Emiliano Zapata|20166|-102993|2869
+San Jacinto|19158|-98261|2865
+Zoquitlán|18336|-97018|2865
+Copándaro de Galeana|19893|-101214|2859
+Techaluta de Montenegro|20075|-103551|2856
+Colonia General Manuel Ávila Camacho|19325|-98761|2855
+Schulenburg|29680|-96905|2852
+Miguel Hidalgo|28152|-105396|2850
+Tolimán|20907|-99930|2847
+Santiago Puriatzícuaro|19884|-100589|2846
+Laguna Vista|26101|-97290|2843
+Puruagua|20081|-100448|2838
+La Ascención (La Chona)|24324|-99914|2823
+Tlacamilco|19075|-97918|2819
+Jarácuaro|19561|-101678|2817
+Paso de Hidalgo|20272|-102544|2816
+Premont|27361|-98124|2816
+Maravillas|22402|-102019|2809
+Col. Emiliano Zapata|19391|-99525|2806
+Tumbiscatío de Ruiz|18525|-102378|2801
+Cuautitlán de García Barragán|19452|-104358|2791
+San Miguel Zacaola|18887|-97845|2791
+Napoles|21026|-101470|2790
+Betania|20581|-102379|2782
+Tlalmanco|19165|-98999|2781
+Hidalgo|25817|-103283|2779
+Rincón de Guayabitos|21026|-105265|2777
+Refugio|28305|-97275|2777
+Lomas de Tejeda|20466|-103404|2773
+Seis de Enero|23369|-103075|2766
+Alfaro|21150|-101608|2764
+Tlatempan|19332|-98203|2760
+Nuevo Morelos|22535|-99219|2758
+La Trinidad Tenexyecac|19334|-98314|2755
+Cieneguillas|22760|-102663|2753
+Charco Blanco|23863|-103661|2749
+Tepanco de López|18555|-97560|2747
+San Lorenzo Tlalmimilolpan|19221|-98803|2730
+Francisco Villa|19585|-98462|2730
+La Manzanilla de la Paz|20006|-103155|2728
+El Platanal|19931|-102256|2727
+Ramírez|25949|-97782|2724
+Erongarícuaro|19589|-101721|2721
+La Estanzuela|21210|-103465|2721
+San Antonio de la Cal|20767|-99937|2721
+La Purísima de Hidalgo|18829|-97795|2717
+Estipac|20362|-103724|2711
+Buenavista|20453|-103522|2711
+Bordo Blanco|20498|-99929|2709
+El Huarache|25521|-103488|2709
+Santa Clara Huitziltepec|18770|-97881|2709
+Constitución|29921|-106796|2709
+Pueblo Luchana|25791|-103192|2708
+Wimberley|29998|-98099|2703
+El Tejocote|20621|-100035|2701
+San Felipe Santiago|19389|-100107|2700
+Pastor Rouaix|25681|-103509|2696
+Carboneras|24623|-97720|2693
+San Tadeo Huiloapan|19382|-98270|2692
+El Cabezón|20495|-103951|2683
+Santa Inés Tecuexcomac|19292|-98347|2683
+Belén Atzitzimititlán|19348|-98190|2679
+Espinal|20258|-97399|2676
+San Martín Chalchicuautla|21371|-98657|2672
+Arantepacua|19595|-101969|2667
+Loreto|23850|-103011|2665
+Lagunillas|19563|-101416|2664
+Tzintzingareo|19763|-100485|2642
+Pedregoso|22253|-101757|2642
+Mezquitic|22389|-103728|2639
+Pamatácuaro|19691|-102345|2638
+San Francisco Cuapan|19071|-98369|2637
+Guadalupe Septién|20525|-100110|2635
+El Roble|23245|-106206|2627
+La Concepción Xochicuautla|19381|-99442|2621
+Santiago Tejocotillos|19432|-99455|2620
+Alfajayucan|20753|-100221|2617
+El Control|25961|-97813|2612
+Lyford|26412|-97790|2611
+San Diego Metepec|19280|-98257|2610
+Apozol|21470|-103090|2608
+La Punta|22323|-102292|2607
+La Venta de Ajuchitlancito|20487|-100187|2604
+Chichimequillas|21038|-101443|2601
+Toreo El Bajo|19446|-102004|2600
+Ahuehuetitla|20084|-98417|2600
+Estancia de Ánimas|22490|-101993|2598
+Huaniqueo de Morales|19898|-101506|2595
+Santa María Huiramangaro (San Juan Tumbio)|19511|-101766|2590
+Parres El Guarda|19136|-99175|2589
+Tepeyahualco de Cuauhtémoc|18814|-97878|2583
+Emiliano Zapata|19559|-97917|2581
+Churintzio|20151|-102066|2580
+Caleta de Campos|18077|-102756|2580
+San Hipólito Chimalpa|19320|-98246|2580
+San Gabriel Zepayautla|19013|-99553|2579
+Guadalupe Texmolac|19420|-98046|2579
+San Antonio de Las Alazanas|25271|-100579|2576
+San Mateo Ayecac|19279|-98395|2575
+San Rafael Tenanyecac|19245|-98366|2573
+San Vicente Xiloxochitla|19284|-98315|2573
+Xochimilco|18842|-97726|2572
+Obrajuelo|20594|-100560|2564
+Victoria|21213|-100216|2564
+San Jacinto|22349|-102234|2554
+Santo Tomás la Concordia|19229|-98319|2553
+Odem|27950|-97583|2547
+Cumuatillo|20149|-102623|2544
+Acxotla del Río|19324|-98238|2544
+San Rafael|25030|-100551|2543
+El Cenizo|27332|-99503|2540
+Hallettsville|29444|-96941|2538
+Esperanza|20646|-100113|2537
+La Ermita (Nueva Jerusalén)|19074|-101508|2533
+Portezuelo|20413|-102519|2529
+Villa Morelos|20003|-101414|2526
+Col. Guadalupe Victoria|19402|-99455|2522
+Colonia Venustiano Carranza|19400|-98059|2522
+El Vegil|20431|-100348|2521
+Uruétaro|19791|-101086|2519
+Los Ramírez|23846|-103036|2514
+Lagunillas|20462|-100294|2513
+Escolásticas|20428|-100213|2510
+San Lucas Evangelista|20408|-103361|2505
+El Salvador|21016|-103716|2502
+San Luis Coyotzingo|19198|-98441|2500
+Apango de Zaragoza|19068|-97940|2500
+Santo Niño Aguanaval|25432|-103279|2487
+La Paz|25593|-103358|2485
+San Jerónimo Almoloya|18941|-98011|2482
+Colonia Agricola Analco|19349|-99473|2478
+Ricardo Flores Magon|20514|-97495|2475
+Progreso de Zaragoza|20274|-97712|2474
+El Sauz|20293|-100350|2470
+Rascón|21973|-99257|2469
+San Lucas Tecopilco|19485|-98256|2464
+La Victoria|22257|-101630|2461
+Janitzio|19574|-101652|2458
+San José de Raíces|24570|-100239|2457
+Coxcatlán|21541|-98905|2457
+Hidalgo|23978|-103661|2455
+San Simeón Xipetzinco|19479|-98293|2455
+Cuautinchán|18957|-98018|2454
+El Nabo|20694|-100480|2448
+Cerrito de Guadalupe|19422|-98131|2447
+Primero de Mayo|22962|-98956|2445
+George West|28332|-98117|2445
+Aquila|18599|-103504|2444
+Tzurumútaro|19547|-101590|2443
+Nuevo Progreso (Kilometro 12)|20617|-97507|2443
+El Capulín|20228|-102490|2438
+Ermita de Guadalupe|22587|-103028|2434
+La Luz|25726|-103245|2432
+Paseos del Pedregal|20664|-100398|2432
+Coronel Tito Hernandez (Maria Andrea)|20455|-97737|2432
+Comales|26180|-98920|2429
+Pisaflores|21195|-99006|2428
+Quinceo|19593|-101999|2426
+Coahuayana Viejo|18751|-103668|2425
+San José Navajas|20634|-100204|2417
+Santiago el Chique (El Chique)|22007|-102886|2415
+Las Varas|28154|-105342|2410
+Pueblillo|20253|-97258|2409
+San Ildefonso|20567|-100172|2406
+San José Aztatla|19309|-98129|2406
+Tierra Blanca|22348|-102064|2402
+Palo Alto|20867|-100399|2399
+San José la Peñuela|20644|-100146|2392
+San Antonio Tacátzcuaro|19731|-102547|2388
+Soyatlán del Oro|20301|-104281|2386
+Val Verde Park|29375|-100832|2384
+Cuauchichinola|18664|-99375|2383
+Los Aztecas|22500|-98612|2382
+Nueva Apolonia|22496|-98631|2382
+San Luis Ajajalpan|18934|-97937|2380
+Zopoco|19841|-102075|2376
+Villa de Guadalupe|25515|-103489|2376
+Santa Cruz del Astillero|20747|-103646|2376
+Santiago Cuaula|19602|-98649|2373
+San Andrés Metla|19217|-98842|2372
+Laguna del Rey|27031|-103367|2369
+Zacamulpa Huitzizilapan (San Isidro)|19392|-99451|2365
+Comfort|29968|-98905|2363
+Galeras|20615|-100158|2358
+El Bordo de Buenavista (El Bordo)|22908|-102413|2352
+El Salto|23196|-103067|2347
+El Pital|20157|-96897|2346
+El Volador|20641|-97249|2343
+Benito Juárez|19451|-99860|2342
+Puente de Camotlán|21697|-104081|2341
+Nixon|29270|-97763|2341
+Santa Cruz Tetela|19291|-98207|2340
+Las Esperanzas (El Ranchito)|23849|-103131|2339
+Tamazula de Victoria|24969|-106967|2337
+Zipiajo|19794|-101554|2329
+El Carmen Aztama|19230|-98219|2324
+Estancia de los López|20857|-104433|2318
+La Primavera|20725|-103563|2310
+San Pedro Xochiteotla|19307|-98140|2308
+Purísima de Arista|21311|-99511|2304
+Los Reyes Quiahuixtlán|19334|-98244|2299
+Españita|19461|-98423|2297
+Sacramento|27003|-101724|2297
+Moyahua de Estrada|21266|-103166|2294
+Santiago Zula|19219|-98891|2292
+Bellavista|21562|-104883|2291
+Cima del Sol|20475|-103418|2290
+La Calera|20451|-103253|2287
+San Juan Evangelista|20402|-103314|2280
+Sayulilla|22438|-105391|2277
+San Antonio de Rivas|20350|-102427|2274
+Quebrantadero|18522|-98790|2273
+Gregory|27922|-97290|2267
+Testerazo|21401|-104894|2266
+Los Pocitos|20799|-100313|2264
+San Simón Tlatlahuquitepec|19399|-98222|2261
+Loma Bonita|19187|-100215|2260
+Temascaltepec de González|19043|-100041|2253
+Cheranástico|19701|-102016|2251
+El Ceñidor|19002|-102190|2250
+5 de Mayo|24101|-104574|2249
+Chaparaco|19960|-102260|2248
+Río de Medina|23500|-103017|2248
+Santa Catarina|19400|-99496|2241
+Rubio|28749|-106907|2241
+Nuevo Zirosto|19549|-102347|2239
+Acopinalco del Peñón|19658|-98163|2237
+Olmos Park|29479|-98488|2237
+Vizarrón de Montes|20833|-99720|2235
+Fraccionamiento y Club de Golf los Encinos|19292|-99483|2233
+Tayahua|22096|-102871|2231
+Concepción Hidalgo|19398|-97819|2227
+Saint Hedwig|29414|-98201|2227
+Yorktown|28982|-97502|2227
+East Bernard|29527|-96065|2218
+Colonia 28 de Mayo|20166|-98390|2214
+Lázaro Cárdenas|19537|-97982|2212
+Ixcuinquitlapilco|20110|-98939|2210
+Maravillas|21952|-102324|2208
+Los Cerritos|20562|-100063|2202
+San Miguel Mecatepec (Manantial)|20531|-97488|2197
+El Encanto del Cerril|18931|-98425|2191
+Santa María Atlihuetzian|19372|-98177|2191
+San Nicolás Obispo|19652|-101316|2190
+Acteopan|18765|-98713|2187
+Cuaxomulco|19356|-98103|2187
+Los Cavazos|26147|-98347|2187
+Alfredo V. Bonfil (Periquitos)|25561|-98240|2184
+Benito Juárez|19630|-100603|2180
+San Sebastián|19572|-102482|2177
+Puerta de Palmillas|20316|-99919|2176
+San Vicente Ferrer|20727|-100346|2173
+Uvalde Estates|29165|-99832|2171
+Montemariana|23326|-103112|2169
+Tepehuaje de Morelos|20433|-103912|2163
+Loma Linda|20082|-100067|2161
+San Rafael|27487|-107891|2160
+San José de la Laja|20618|-99973|2156
+Nepantla de Sor Juana Inés de la Cruz|18982|-98842|2153
+Colonia Progreso de Alfonso Medina|23817|-103339|2152
+Weimar|29703|-96781|2151
+Rio Hondo|26235|-97582|2149
+Zalamea|20314|-102510|2148
+San Francisco Temetzontla|19350|-98289|2140
+San Martín de Bolaños|21682|-103814|2138
+Loma Alta|22887|-99027|2137
+Acxotla del Monte|19252|-98165|2133
+Damián Carmona|22097|-99291|2131
+Topilco de Juárez|19423|-98204|2131
+Guachinango|20576|-104381|2124
+San Agustín Tetlama|18831|-99284|2124
+San Cosme Atlamaxac|19238|-98226|2122
+Cuexcomatitlán|20428|-103363|2117
+El Rosario|20391|-100065|2117
+Abdenago C. García (Lagunitas)|29988|-107552|2113
+Las Higuerillas|25265|-97431|2112
+El Obraje|22184|-101592|2108
+San Pablo Ixquitlán|19711|-98789|2108
+Col. Adolfo López Mateos|19401|-99458|2107
+San Juan Jiquipilco|19558|-99608|2106
+La Palma|20522|-100173|2100
+Villa Lopez|27003|-105034|2099
+San Andrés Coru|19468|-101944|2093
+Doctor González|25859|-99942|2092
+Río Grande|20344|-102008|2089
+Metate Viejo Tlalmimilolpan|19393|-99482|2089
+Margaritas|20454|-102474|2087
+San Francisco (Baños de Agua Caliente)|21075|-101473|2085
+Acachuén|19846|-102093|2082
+Agualeguas|26313|-99537|2080
+Bocaneo|19836|-100819|2076
+Turicato|19054|-101420|2075
+Santa Bárbara de la Cueva|20295|-99968|2074
+Hormiguero|25684|-103342|2069
+Shiner|29430|-97172|2069
+Barrio de Nuevo León|19089|-98290|2067
+South Padre Island|26104|-97165|2066
+Ejido San Ignacio|25736|-103091|2062
+San Lucas Tlacochcalco|19343|-98148|2062
+San José Casas Caídas|20421|-102441|2061
+Tierra Blanca|21100|-100158|2058
+La Unidad Huitzizilpan|19422|-99398|2057
+Santa Fé|25567|-103332|2057
+San Francisco Peribán|19556|-102399|2054
+Topia|25212|-106572|2051
+El Rosario|19659|-98228|2051
+Tiripetío|19551|-101345|2050
+Goliad|28669|-97391|2042
+Quiringuicharo|20210|-102179|2037
+El Cahulote de Santa Ana|19077|-101581|2036
+Tepec|19990|-103641|2033
+Zináparo|20173|-101998|2028
+Coatlán del Río|18745|-99434|2028
+Paso Puente Santa Ana|19070|-97603|2025
+La Ferrería|23957|-104663|2021
+Carrizal|20597|-97258|2019
+Cantabria|19838|-101727|2018
+CONJUNTO HABITACIONAL HACIENDA SANTA CLARA|19314|-99545|2016
+Hualcaltzinco|19400|-98160|2010
+Valadeces|26232|-98676|2009
+Ganado|29040|-96512|2003
+San Diego|21915|-100103|2000
+San Buenaventura Atempan|19327|-98222|2000
+Santa María de la Paz|21513|-103409|1995
+San Francisco Corupo|19610|-102235|1994
+Janamuato|20100|-101585|1992
+Abasolo|25946|-100396|1992
+Camotlán de Miraflores|19220|-104235|1986
+San José de Viñedo|25649|-103402|1984
+San Antonio Tecolco|18853|-97778|1984
+Los Campos|22028|-101845|1983
+Emiliano Zapata (San José)|23573|-103299|1982
+Pareo|19334|-102452|1981
+Oso Viejo|24398|-107172|1980
+Cohuecan|18783|-98721|1979
+San Miguel Xochitecatitla|19239|-98357|1978
+San Juan Atenco|19090|-97541|1977
+San Matías Tepetomatitlán|19352|-98192|1974
+Rafael Yáñez Sosa (El Mezquite)|23328|-102609|1972
+Atapaneo|19740|-101115|1965
+Emiliano Zapata (La Bomba)|20548|-97525|1965
+Loma Bonita|19180|-100260|1964
+Santa Juana|19430|-101561|1956
+Ocuilan de Arteaga|18979|-99418|1954
+Abelardo L. Rodríguez|18738|-98985|1948
+Jesús María|23155|-102193|1947
+Catarino Rodríguez|24845|-100320|1946
+El Nigromante|22154|-101710|1941
+El Zamorano|20808|-100119|1938
+San Felipe Cuauhtenco|19313|-98122|1936
+Güémez|23919|-99008|1925
+Aquila|18796|-97309|1924
+San Antonio Tizostoc|19331|-98334|1922
+Unión Ejidal Tierra y Libertad|19657|-98338|1922
+Sebastian|26343|-97790|1917
+Casahuatlán|18573|-99388|1915
+Rancho Nuevo|22408|-102348|1915
+San Rafael Tepatlaxco|19298|-98120|1915
+Ejido Lequeitio|25846|-103279|1914
+Hacienda Vieja del Castillo|20538|-103245|1913
+El Higueral|24311|-107348|1913
+Estancia de Guadalupe|22281|-101659|1913
+San Joaquín|20914|-99568|1906
+Tzompantepec|19376|-98091|1906
+El Capire|19123|-102018|1903
+San Cristóbal|22591|-102234|1903
+Jicalán|19392|-102067|1899
+San Antonio Juárez|18792|-97995|1899
+Tocumbo|19703|-102522|1889
+Mazapa|19539|-98556|1889
+Santa Elena (Francisco Zarco)|22592|-102072|1882
+Aranza|19663|-102024|1881
+Muñoz|19475|-98208|1880
+Atapan|19651|-102424|1879
+El Pardillo Tercero|23142|-102717|1879
+El Puesto|21625|-101965|1874
+Zozocolco de Guerrero|20103|-97570|1873
+San Antonio la Portilla|18796|-97763|1870
+Martínez Domínguez|22749|-102478|1866
+Tenayuca|21502|-102658|1866
+Agua Caliente de Gárate|23162|-106086|1865
+Ibarrilla|21186|-101651|1864
+Elmendorf|29256|-98333|1862
+Ejido Venecia|25779|-103353|1861
+Matatlán|20710|-103150|1852
+Jiménez del Teul|23254|-103800|1847
+Zacamulpa Tlalmimilolpan|19388|-99445|1842
+Macedonio Alonso|20274|-97692|1840
+Chula Vista|27041|-103365|1840
+Villa de García Márquez|20431|-102496|1839
+San Juan Tlacotenco|19018|-99092|1839
+El Perú|25603|-103344|1836
+San Francisco Uricho|19572|-101716|1832
+Brackettville|29314|-100416|1832
+San Francisco Tlacuilohcan|19402|-98193|1831
+Nuevo Tantoán|22427|-98571|1830
+González Villarreal|25395|-97984|1829
+Adolfo Ruiz Cortines (El Aguacate)|20596|-97305|1828
+Olintepec|18741|-98988|1827
+Col Sonora|18735|-99415|1827
+La Grulla|26270|-98647|1826
+Ejido Copalita|20829|-103450|1824
+San Mateo Almomoloa|19147|-99927|1820
+Poth|29073|-98081|1819
+Rancho Viejo|26040|-97556|1814
+Las Lomas|20260|-97615|1811
+Charlotte|28861|-98707|1811
+Francisco García Salinas|23812|-103182|1807
+Ejido El Retiro|25828|-103130|1806
+Huanusco|21772|-102973|1806
+Lamadrid|27051|-101795|1801
+Dolores de Ajuchitlancito|20455|-100206|1800
+Santo Domingo Ocotitlán|19014|-99061|1799
+San Jerónimo Purenchécuaro|19678|-101613|1798
+San José de Castellanos|22109|-101552|1798
+Caurio de Guadalupe|19923|-101858|1797
+Tetillas (Ex-Hacienda de Tetillas)|23718|-102910|1797
+El Refugio|22369|-101760|1797
+Salazar|19308|-99390|1792
+COL. ISIDRO FABELA|19292|-99524|1790
+CONJUNTO HABITACIONAL REAL SANTA CLARA|19312|-99530|1788
+Huajintlán|18610|-99425|1788
+Las Catarinas|23091|-102616|1785
+La Florida|25768|-103325|1782
+El Estudiante|18578|-99297|1779
+Santa Cruz Huitzizilapan|19397|-99447|1774
+La Capilla (San Isidro de Moradillas)|22686|-102237|1774
+Medina|29797|-99246|1774
+Col. El Calvario|19282|-99507|1772
+La Laborcita|21107|-101553|1772
+Las Rajas Huitzizilapan (San Martin)|19416|-99407|1771
+Purísima|25679|-103321|1771
+Acalpican de Morelos|18018|-102341|1770
+La Pesca|23788|-97776|1764
+Iturbide|24726|-99905|1759
+Colonia San Isidro|19411|-98113|1757
+Sicuicho|19661|-102333|1755
+San Francisco Ocotelulco|19330|-98238|1754
+José María Morelos y Pavón (La Almoloya)|23861|-103139|1750
+San Felipe de los Herreros|19617|-102182|1748
+El Carmen Xalpatlahuaya|19392|-97980|1748
+Buenavista de Trujillo|23150|-103186|1739
+San Bartolo Morelos|19786|-99667|1737
+Ajuno|19512|-101724|1737
+Milpillas|20502|-102535|1727
+Chumatlán|20207|-97595|1724
+Oxtomal I|21126|-98461|1723
+La Cofradía|19865|-102158|1720
+Río Tamiahua|22504|-98056|1718
+Sebastián Lerdo de Tejada|23954|-104637|1712
+La Cuchilla|20775|-103466|1712
+Santa Cruz Techachalco|19327|-98301|1712
+Atonalisco|21665|-104839|1711
+Pueblo Nuevo|23991|-106956|1709
+Michac|19853|-98051|1707
+Boquilla de las Perlas|25328|-103289|1705
+Emilio Carranza|24103|-103667|1705
+Uzeta|21114|-104602|1704
+Santa Elena|19858|-100408|1701
+Tampacán|21403|-98728|1699
+López Rayón|22496|-98460|1695
+Albia|25665|-103362|1694
+EL Habillal|18007|-102373|1691
+Acontitla|20682|-97385|1691
+La Trinidad Tepehitec|19313|-98257|1681
+Tacuro|19857|-102050|1678
+San Andrés Cohamiata|22189|-104241|1676
+Tuxcacuesco|19698|-103984|1674
+Hidalgo|27788|-99876|1674
+El Porvenir de Arriba|25777|-103324|1672
+El Alvareño|20301|-102438|1670
+Ejido San Marcos|19292|-98854|1670
+San Pedro Tenayac|19047|-100177|1670
+Col. Tomapa|19274|-99510|1669
+El Gallo|20672|-100047|1668
+Ben Bolt|27648|-98081|1662
+San Jacinto|25480|-103738|1661
+Tres Mezquites|20262|-101628|1660
+Tlacotepec de Porfirio Díaz|18405|-96850|1659
+Mexquitic de Carmona|22266|-101113|1657
+Molcaxac|18738|-97911|1657
+Tanques|24063|-107014|1652
+Tecuanipa|18881|-98619|1649
+Santa Ana|18988|-99414|1647
+San Mateo Huexoyucan|19376|-98284|1647
+José María Morelos Buenavista|19570|-98271|1646
+La Pryor|28944|-99844|1643
+Ricardo Flores Magón|20192|-97620|1642
+Orranteño|28183|-105338|1641
+San Nicolas|22567|-102006|1640
+Atengo|20272|-104235|1639
+Jilotlán de los Dolores|19371|-103019|1639
+Francisco Sarabia (Cerrito Pelón)|20031|-102702|1635
+Illescas|23240|-102144|1635
+Santiago Azajo|19707|-101686|1634
+Ibarra|20229|-102624|1633
+Noria de Ángeles|22443|-101909|1633
+Somerset|29226|-98658|1631
+Santa Martha|19060|-99382|1630
+Atacheo de Regalado|20062|-102188|1629
+Irapeo|19693|-101058|1629
+San Pedro Xalcaltzinco|19228|-98228|1626
+La Chaca|20297|-97605|1621
+San Agustin Huitzizilapan|19420|-99463|1619
+San Andrés Nicolás Bravo|18768|-99464|1619
+Apulco|21388|-102682|1619
+Woodsboro|28238|-97324|1619
+Los Ángeles|25521|-103568|1616
+Las Quintas Fronterizas|28691|-100469|1614
+Ejido Primero de Mayo|27236|-101224|1613
+Caristay|20644|-97306|1610
+Momax|21922|-103313|1608
+Momax|21922|-103314|1608
+San Bartolomé Tenango|19251|-98292|1607
+San José Atoyatenco|19251|-98355|1606
+Emiliano Zapata|21365|-104916|1605
+Huiluco|18789|-98449|1605
+Solima|25663|-103275|1602
+San Pablo|22559|-102100|1597
+La Flor|25683|-103367|1593
+Ejido San Lorenzo|25723|-103153|1593
+El Copetillo|22144|-102003|1592
+La Perla|25497|-103351|1591
+Atenguillo|20415|-104493|1589
+El Muey|20505|-103221|1587
+Santa Cruz Luján|25724|-103358|1585
+La Lagunilla|20069|-98478|1580
+Apo|19427|-102411|1579
+La Tesorera (Bajío de la Tesorera)|22695|-102116|1579
+El Refugio de Providencia|22347|-102258|1578
+Plan de Ayala|22543|-98766|1578
+Ocotlán de Venustiano Carranza|18791|-97669|1577
+Mezquitic de la Magdalena|21221|-102305|1576
+Los Conde|23839|-103078|1572
+Emiliano Zapata (Morones)|23717|-103194|1569
+Xichú|21299|-100059|1569
+San Marcos Guaquilpan|19598|-98631|1569
+Agua Nueva|25188|-101089|1566
+Los Herreras|25908|-99405|1565
+La Candelaria Teotlalpan|19333|-98226|1563
+Lagunilla|19637|-98275|1562
+Colonia Ignacio Allende|19357|-97784|1561
+Ejido San Rafael de Arriba|25880|-103133|1556
+Santiago|22455|-101460|1556
+Santa Rita|22912|-102416|1555
+Concepción Chimalpa|19216|-98198|1553
+La Concepción|22516|-102265|1552
+Santa Elena|21977|-101508|1552
+Acuamanala|19224|-98201|1552
+San Lorenzo|19989|-101648|1543
+El Fuerte|23854|-103121|1542
+La Manga (la laguna)|19330|-99482|1541
+Potrerillo del Norote|24021|-106974|1541
+El Salero|22387|-102324|1540
+Ahuacatlán|19882|-97544|1540
+Colonia Reforma Tlalmimilolpan|19390|-99487|1539
+Maclovio Herrera|22501|-98085|1538
+Rancho Santa María Atoyac|19244|-98857|1537
+Ursulo Galvan|20602|-97439|1534
+Crisóstomos|22228|-101996|1531
+Uripitío|19953|-100538|1530
+San José Ozumba|19233|-97728|1528
+Pinal de Amoles|21136|-99626|1525
+El Arco|19224|-100131|1520
+Huimilpan|20375|-100275|1517
+Colonia Hidalgo (El Tecolote)|22328|-102035|1514
+Milagros|22501|-102184|1512
+Huitrón|25858|-103349|1511
+Dieciocho de Marzo|19231|-102706|1510
+Ejido Mayrán|25673|-102843|1507
+San Francisco Oxtotilpan|19169|-99902|1506
+San Martín Totolán|19986|-102680|1503
+Teotlalco|18469|-98779|1502
+Emiliano Zapata|20381|-97183|1502
+Altamira|23382|-102988|1501
+El Pital|20584|-97376|1500
+La Colonia (Estación Colonias)|22438|-98017|1500
+Almoloya|20151|-98449|1499
+Tepetongo|22458|-103151|1497
+Comanja|19746|-101690|1495
+San Miguel Tecpan|19529|-99401|1495
+Ayometitla|19207|-98193|1494
+Candela|26839|-100665|1492
+Nicolás Bravo|19420|-97968|1490
+Colonia Santa Clara|29319|-106825|1489
+Aquiles Serdán|20004|-102217|1484
+Portaceli|24346|-107307|1483
+Coahuayutla de Guerrero|18314|-101736|1482
+Pozo de Jarillas|22654|-102196|1482
+Villa Insurgentes (El Calabazal)|23743|-103840|1480
+San Nicolás Tolentino|19184|-100241|1479
+San Juan|25542|-99842|1478
+La Ballena|22455|-101706|1478
+Temastián (La Cantera)|21977|-103526|1477
+El Colomo|20870|-105157|1476
+La Concepción|20649|-97403|1474
+Three Rivers|28465|-98181|1474
+Copándaro del Cuatro|19901|-101661|1473
+Santa María Urapicho|19682|-102111|1472
+Oacalco|18923|-99030|1471
+Santiaguillo|23147|-102654|1470
+Dolores Hidalgo|18756|-97861|1468
+Santa Ana Coapan|18831|-97893|1468
+La Angostura|20197|-102443|1467
+Quitupan|19927|-102876|1466
+Mafafas|19659|-96756|1465
+Santa Catarina|21141|-100072|1463
+El Tule|22642|-102038|1460
+Nuevo Urecho|19166|-101868|1459
+San Felipe Hidalgo|19468|-98559|1459
+La Villa|26299|-97929|1458
+Ejido Nuevo León|25719|-103295|1456
+Granadas|22103|-101865|1456
+Zaragoza|19319|-98264|1456
+El Salitrillo|21037|-101457|1453
+Tolimán|19600|-103915|1451
+Chichimequillas|23239|-102578|1449
+Tarejero|19819|-101716|1447
+La Esperanza|25567|-103280|1447
+Villa Gregorio García|25752|-103352|1446
+Atolinga|21809|-103465|1446
+San Isidro|20791|-103354|1446
+San Francisco Mixtla|18904|-97896|1444
+La Placita de Morelos|18531|-103590|1442
+Laguna Seca|23062|-102495|1440
+San Vincente el Alto|20569|-100164|1438
+La Laguna|18799|-97737|1438
+El Paraíso|19324|-98977|1436
+Tacubaya|25683|-103069|1433
+Lázaro Cárdenas (Santana)|20225|-97593|1433
+Las Virginias|25800|-103273|1432
+San José el Llanito|19301|-99479|1430
+Los Limones|19602|-102529|1429
+Ignacio Manuel Altamirano|19367|-98583|1429
+Genaro Codina|22488|-102457|1428
+Norias de Guadalupe|22271|-102014|1428
+Araró|19911|-100825|1427
+Agua Fría|21158|-99794|1427
+Mazapiltepec de Juárez|19120|-97702|1425
+Tuxcueca|20154|-103185|1424
+General Treviño|26223|-99485|1424
+Conjunto Habitacional Valle de Lerma|19289|-99515|1423
+Seadrift|28415|-96714|1423
+Tamazulita|20204|-103970|1422
+La Flor de Mayo y La Barca|25455|-103203|1422
+Mineral de la Luz (La Luz)|21065|-101337|1422
+Polvillos (San Bartolo 5ta Secc)|19236|-100080|1421
+Ejido 20 de Noviembre|25712|-103329|1420
+Landa de Matamoros|21184|-99321|1418
+Villarreal|19533|-97897|1417
+San Juan de Sabinas|27929|-101303|1415
+El Águila (La Mesa)|19167|-99408|1413
+Santa Mónica|22755|-102424|1413
+Stockdale|29234|-97961|1413
+Fraccionamiento la Virgen|19323|-98274|1412
+Ejido 21 de Marzo|25455|-103748|1408
+Orange Grove|27957|-97937|1408
+Arenal|20269|-97592|1406
+Burgos|24947|-98801|1404
+Colonia Abraham González (La Quemada)|28206|-105407|1404
+Chucándiro|19900|-101333|1401
+San Juan Quetzalcoapan|19379|-98070|1401
+Jucutacato|19377|-102080|1398
+Miquihuana|23575|-99754|1398
+Trejos|20791|-103193|1398
+Tziritzicuaro|19958|-100458|1396
+Coecillo|22383|-102238|1396
+Real de Catorce|23690|-100886|1395
+Santiago Undameo|19595|-101286|1393
+Chila de Juárez|20279|-98214|1390
+Tierra Blanca|23826|-103077|1389
+Venta de Bravo|19864|-100173|1388
+Tapias de Santa Cruz (Pedro Ruiz González)|23190|-103130|1387
+Colonia Los Jagueyes|29212|-107058|1385
+San José de la Era|22851|-102422|1384
+Ignacio Zaragoza|19567|-98377|1382
+Natívitas|19233|-98315|1381
+Santa María de los Ángeles|22284|-101867|1380
+Cuauhtemoc (El Jobo)|20177|-97602|1379
+Ejido Hidalgo|22300|-102038|1375
+El Lampotal|22897|-102421|1372
+El Sitio|21964|-101587|1372
+El Rodeo|20409|-103180|1367
+Ejutla|19906|-104163|1367
+Rodrigo M. Quevedo|29921|-107519|1367
+Cañada de Ramírez|20296|-101963|1366
+El Rosario|20891|-104469|1366
+San Martín|23671|-103751|1365
+Sabinal|29321|-99468|1364
+El Tajín|20430|-97381|1363
+Xochicalco (Cirenio Longares)|18784|-99300|1361
+Chamilpa|18972|-99237|1360
+Higuera Blanca|20798|-105469|1360
+Álvaro Obregón|25514|-103505|1359
+Los Charcos|20264|-102409|1358
+Fulton|28066|-97041|1358
+Santa Cruz Ajajalpan|18950|-97950|1357
+Colonia Guadalupe|20344|-97621|1356
+Tuxpan de Bolaños|21875|-104012|1355
+Las Enramadas|21886|-100786|1355
+Minas La Florida|27652|-101349|1355
+Río Bravo|28312|-100917|1349
+Santiago Tepeticpac|19335|-98227|1348
+San Antonio el Paso|20147|-98616|1348
+Santa Adelaida|25855|-97652|1348
+Tetela Del Monte|18963|-99260|1347
+Villagrán|24472|-99490|1343
+Ixtlilco El Chico|18558|-98847|1340
+Camalotita|22405|-105432|1340
+Río Seco Puente de Doria|20208|-98498|1339
+San Antonio Juanacaxtle|20530|-103155|1338
+Totatiche|21928|-103444|1338
+La Luz|22883|-102310|1336
+Tlachichila|21557|-102786|1336
+Cuautla|20202|-104406|1330
+Teremendo de Los Reyes|19787|-101479|1330
+San Juan Atezcapan|19167|-100185|1328
+Mesón Nuevo|19813|-101166|1324
+Los Ramones|25697|-99625|1323
+San José Cuaro|19987|-101255|1321
+San José de Zaragoza|25228|-103467|1321
+Colonia Hermenegildo Galeana|19412|-97955|1320
+Colonia José María Morelos|22368|-101794|1317
+San Juan Tomasquillo Herradura|19172|-99402|1315
+La Mintzita|19653|-101278|1314
+Huachichil (El Huache)|25211|-100826|1314
+Manalisco|21061|-102921|1314
+Residencial Tajín|20598|-97416|1314
+Progreso|19488|-97677|1313
+Lucio Blanco (Los Gavilanes)|21114|-101552|1312
+El Saladito|23868|-106849|1310
+Chapalilla|21187|-104638|1310
+Flatonia|29687|-97107|1308
+Estación Catorce|23687|-100985|1307
+San Blas|22299|-101954|1307
+San José Zacatepec|19266|-97533|1307
+Dos Ríos|19482|-96796|1307
+Natalia|29189|-98858|1307
+Curimeo|20021|-101698|1304
+Cupuán del Río|18779|-102187|1304
+Arroyo Seco|21549|-99689|1303
+Cucuchucho|19584|-101631|1302
+Nuevo Nayarit|20703|-105289|1302
+Cañas|23742|-103245|1301
+San Francisco de Rivas|20340|-102572|1300
+El Cazadero|23673|-103122|1300
+Paso de San Juan|19587|-96876|1300
+El Venado|21944|-105002|1299
+Aguas Buenas|20970|-101372|1298
+Chaucingo|18303|-99116|1297
+Santa Clara del Tule|19823|-100828|1294
+Santa Rosa|20415|-103236|1289
+El Rucio|23408|-102082|1288
+Palm Valley|26202|-97754|1288
+Santa Apolonia|25643|-97984|1288
+Higueras|25960|-100017|1287
+San Andrés Cuamilpa|19266|-98276|1287
+Granada|25641|-103268|1286
+Lobatos|22823|-103406|1286
+Gilita|25394|-103200|1285
+Fraccionamiento del Magisterio Tulancinguense|20076|-98400|1283
+Wallis|29631|-96065|1282
+Caleras de Amexhe|20563|-100556|1281
+Isla del Viejo Soyaltepec|18202|-96483|1280
+El Rodeo|18777|-99325|1278
+La Carbonera|20806|-100171|1277
+San Pedro Ecatepec|19522|-98154|1273
+Colonia San Francisco (San Francisco)|22303|-101821|1272
+Ex-Hacienda Chintón (La Quina)|22042|-98336|1271
+Los Guajes|20260|-102142|1270
+Lázaro Cárdenas (San Diego)|19890|-102834|1268
+San Juan de los Plátanos|19137|-102438|1268
+Alfredo V. Bonfil|25202|-97945|1265
+Acuapa|21121|-98486|1264
+San Miguel Oxtotilpan|19149|-99886|1263
+Center Point|29942|-99037|1263
+Mazapil|24639|-101553|1262
+La Pendencia|22437|-101576|1262
+José Refugio Salcido|23964|-104518|1261
+San Carlos|24583|-98943|1260
+Col. Centro Lerma|19286|-99511|1258
+Presa de Rayas|20806|-100222|1257
+Ojitos de Santa Lucía|24310|-103345|1256
+San José de Gracia|24473|-104741|1256
+Gabriel Hernández|23812|-104024|1256
+Las Pilas|22840|-102612|1255
+Colonia Felipe Ángeles|28385|-105512|1254
+Pueblo Nuevo (Tepehuaje)|25488|-99763|1253
+San José del Carmen|22769|-102273|1253
+Martindale|29841|-97844|1253
+Port O'Connor|28446|-96414|1253
+Casa de Cerros|22885|-102520|1249
+Ejido Magdaleno Cedillo|22789|-99937|1249
+Adolfo López Mateos|28200|-103640|1246
+Cerro Grande|20239|-97682|1245
+El Panorama|20289|-97636|1244
+San Antonio Farías|20089|-98394|1244
+San Miguel Analco|19181|-98338|1243
+La Palma|25608|-103320|1242
+Col. Nueva Ameyalco|19301|-99505|1240
+San Diego|24382|-107330|1240
+San Dionisio|20127|-98464|1240
+La Higuera|19423|-103410|1238
+Guadalupe Hidalgo|19226|-98188|1237
+Ignacio Zaragoza (San Diego)|22338|-101825|1236
+Peñamiller|21053|-99814|1234
+Puerto las Cruces|19295|-99347|1233
+Vicente Herrera|20575|-97350|1233
+Tanaquillo|19845|-102098|1232
+Ejido Rancho Alegre|25503|-103327|1228
+Atzala|18545|-98554|1228
+Santa Cruz el Porvenir|19330|-98347|1227
+San Rafael Zaragoza|18641|-99005|1226
+La Esperanza|20056|-102411|1225
+El Remolino|20388|-97213|1225
+San José de Aura|27588|-101372|1219
+Paso del Correo|20315|-97273|1217
+Santa María Pipioltepec|19241|-100097|1216
+El Molino de Sataya|24570|-107665|1215
+Metepec Primero|20142|-98435|1215
+Colonia Guadalupana|20568|-103219|1214
+Ejido Alejo González (Bilbao)|25822|-103196|1214
+Mier Y Noriega|23423|-100119|1214
+Monteleón|20309|-102209|1213
+Presa del Rosario|19068|-102409|1213
+Colonia Ignacio Zaragoza|23944|-103418|1210
+Olmito|26019|-97535|1210
+Colonia el Panteón|19288|-99505|1209
+Guadalcázar|22618|-100400|1209
+San Juan Yurécuaro|19921|-100433|1208
+Urén|19845|-102105|1208
+Puente de Piedra|20605|-97197|1207
+San Antonio Tariacuri|19877|-101749|1206
+Santa Cruz Pocitos|19379|-97761|1206
+El Lobo|22236|-101897|1203
+San Francisco de Ixcatán|20861|-103342|1203
+José María Morelos|23322|-103015|1202
+Loma de Yerbabuena|21060|-101450|1201
+Capulac|19535|-98041|1201
+La Tapona|21996|-100179|1200
+José María Morelos (Santa Mónica)|23607|-103110|1198
+Etúcuaro|19892|-102132|1197
+Santa Casilda|19153|-101955|1197
+La Trinidad Chimalpa|19330|-98245|1195
+Chontalcoatlán|18653|-99574|1193
+Paso de Valencia|20272|-97335|1193
+Los Nogales|19856|-102156|1192
+Palizada|19505|-100101|1190
+Lomas de Santa Cruz|18925|-97729|1190
+Gildardo Magaña|19548|-102460|1187
+Terminal de Providencia|24691|-101466|1186
+Tzicatlacoyan|18841|-98048|1185
+Peñitas|26231|-98445|1185
+El Galaneño|25761|-97543|1185
+Ejido La Fe|25848|-103201|1183
+Benavides|27596|-98412|1183
+General Juan José Ríos|24324|-103406|1182
+Jaula de Abajo|22030|-101588|1181
+Zumpango|19556|-98220|1179
+Xolostitla de Morelos|20067|-98637|1179
+China Grove|29389|-98349|1179
+San Miguel de las Palmas|18252|-99200|1178
+Puente de la Torreña|25636|-103584|1177
+Pánuco|22877|-102541|1177
+Jamaica|19855|-101135|1175
+General Guadalupe Victoria (Estación la Honda)|22396|-101831|1175
+Colonia Hidalgo|22507|-102241|1174
+Von Ormy|29287|-98648|1174
+Los Pilares|19270|-97946|1173
+Santo Tomás|19845|-102086|1171
+San José Cuamantzingo|19515|-98254|1168
+La Vernia|29356|-98116|1168
+Cerrito de la Cruz|22657|-102273|1167
+Ejido La Pinta|25902|-103264|1165
+Calderones (Mineral de Calderones)|20989|-101226|1163
+Jiménez|29067|-100679|1162
+General Lauro G. Caloca (El Rascón)|22377|-102057|1159
+Francisco I. Madero|19520|-98489|1159
+San Felipe Sultepec|19591|-98615|1159
+San Esteban de Abajo|25708|-103000|1158
+Ranchería de Pocitos|19391|-97760|1157
+Tepexititla|21131|-98450|1157
+Colonia San Isidro|22476|-102472|1156
+Santa Isabel|20192|-97529|1156
+El Aguila|20631|-97456|1155
+Santa Ana Zirosto|19535|-102325|1152
+Jaboncillo|25748|-103266|1152
+Polutla|20528|-97260|1152
+Coahuixtla|18574|-99370|1151
+Carrillo|23201|-102987|1151
+Ventoquipa|20034|-98338|1150
+La Isla (Kilometro 10)|20608|-97501|1149
+Unidad Habitacional AURIS|19290|-99513|1148
+El Huaco|19067|-102057|1147
+Cedros|24679|-101772|1147
+San Germán|25217|-97922|1146
+El Baluarte|23403|-103036|1143
+El Consuelo|25571|-103276|1142
+José María Morelos|19317|-97977|1142
+Guadalupe del Lerma|20343|-102361|1140
+Zirimicuaro|19408|-101958|1140
+Santa Ana|22393|-101474|1140
+Las Cieneguitas|20250|-102245|1139
+Conjunto Habitacional la Toscana|19290|-99504|1137
+Mezquital del Oro|21217|-103362|1136
+Rancho San Nicolás el Chico|20097|-98388|1136
+Colonia Francisco Javier Mina|19190|-97926|1135
+Pastoría|22482|-102082|1133
+Los Álamos|28356|-100946|1133
+5 de Febrero|24076|-104504|1131
+Tierra y Libertad Uno|24464|-107220|1130
+Cuto de la Esperanza|19731|-101340|1129
+San José|21069|-98594|1129
+San Gabriel Popocatla|19315|-98389|1128
+Michapa|18703|-99480|1127
+Santa Cruz Otlatla|19372|-98623|1127
+Santa Cruz Chignahuapan|19313|-99480|1126
+Melchor Ocampo|20345|-97535|1126
+Las Cuevas|25498|-103550|1125
+La Alquería|22272|-101823|1125
+Zapotán|21089|-104863|1125
+Manzana Cuarta|19549|-99614|1123
+Cruztitla|19215|-99003|1123
+Amomolulco|19285|-99488|1122
+Colonia Felipe Ángeles|22546|-102791|1121
+La Higuerita|19619|-102484|1118
+Mieleras|25400|-103267|1116
+Corona|19527|-102449|1114
+Vetagrande|22834|-102555|1113
+La Palma|21491|-105178|1113
+Caldera|22159|-102194|1112
+La Trinidad|19959|-98709|1110
+Guanajuatillo|22714|-102143|1109
+Sabanas de Xalostoc|20222|-97534|1109
+Jauja|25929|-103371|1101
+Miguel Hidalgo (Kilometro 17)|20553|-97502|1101
+Ampliacion 2 La Esperanza,Colonia 3 de Mayo|18833|-99001|1100
+Charapendo|19265|-102066|1099
+Ejido 20 de Noviembre|25789|-103151|1097
+Boquilla de Arriba|23565|-102892|1097
+Paso de Méndez|22516|-102468|1097
+Santa María de la Paz|22388|-102257|1096
+Alcocer|20867|-100704|1094
+Francisco Murguia|23947|-103665|1093
+Cinco Señores|18371|-97078|1093
+Arenal|20251|-97516|1091
+General Félix U. Gómez|23045|-102772|1090
+Colonia Plenitud|23233|-103076|1089
+Eterna Primavera|18845|-99260|1088
+Lomas de Romero|18914|-97716|1087
+Bolaños|21831|-103781|1086
+Estación Rosales|24837|-107580|1085
+Chicualoque|20383|-97662|1085
+Asherton|28446|-99762|1084
+Dolores (Rancheria Dolores) (Huitzizilapan)|19406|-99491|1083
+Agua Gorda|22107|-101922|1082
+Tequepexpan|21215|-104571|1082
+Palos Altos|20871|-103152|1080
+Runge|28883|-97713|1079
+San Juan de la Vaquería|25254|-101216|1077
+San Martín Mazateopan|18453|-96816|1077
+Las Cañas|18567|-101976|1076
+San Baltazar Torija|18934|-98103|1076
+San José Buena Vista|18405|-97268|1073
+Ejido Banco Nacional|25871|-103357|1072
+José María Morelos y Pavón|24076|-104655|1072
+Santa Úrsula|18887|-99276|1069
+Rancho Nuevo de Morelos (De Guadalupe)|22341|-101785|1069
+Villa Victoria|18759|-103369|1068
+Col. La Estación|19283|-99514|1067
+La Soledad|18810|-97764|1067
+Escuadrón 201|25675|-103348|1066
+San José de Félix|23722|-103746|1066
+Marion|29571|-98140|1066
+El Palmar Kilómetro 40|20642|-97366|1065
+Rancho Alegre|20207|-97639|1065
+Bellas Fuentes|19821|-101679|1064
+San Isidro Cuatepec|19219|-99008|1063
+Obraje de Ixtla (El Obraje)|20670|-100608|1062
+Ixtla (San Miguel de Ixtla)|20652|-100589|1062
+Buenavista|22489|-103029|1061
+Mompaní|20694|-100506|1059
+Pastelera|23745|-103098|1053
+Guadalupe Ocotán|21890|-104355|1051
+El Barrancón|25013|-97719|1050
+Oxtomal II|21124|-98470|1049
+Chalcuitongo|19183|-99145|1048
+Jesús Huitznáhuac|19341|-98128|1048
+Residencial Bosques de LERMA|19287|-99504|1045
+FRACCIONAMIENTO BOSQUES DE LERMA|19296|-99533|1045
+Maravillas|25658|-103340|1045
+Guadalupe Victoria|28333|-105428|1045
+La Laguna (La Laguna Valenciana)|24213|-103181|1044
+El Tepozán|22335|-101867|1043
+Santa Ana Chapitíro|19526|-101654|1042
+San Luis de Custique|21978|-102873|1041
+Guadalupe Texcalac|19439|-98077|1040
+Lasara|26465|-97911|1039
+Estación Camacho|24440|-102373|1037
+La Concepción|22236|-101855|1036
+Francisco Villa|18845|-97763|1033
+Lázaro Cárdenas|19357|-97987|1033
+Ejido De Llano Grande (Planta Piloto)|19572|-99666|1032
+Huajimic|21682|-104316|1028
+Sosnabar|20860|-100657|1028
+Chandio (Ejido la Concha)|19089|-102409|1027
+Piedra Gorda|22508|-102331|1027
+San José Tepeyahualco|19599|-98269|1026
+La Nopalera Oriente|19042|-102326|1025
+Romero de Guzmán|20030|-102259|1024
+Santa Rita|23944|-102918|1023
+Los Cajones|19209|-101914|1022
+Buenavista de Arriba|25815|-103316|1021
+La Noria|20755|-100039|1021
+Ejido San Martín|19713|-98828|1020
+Bimbaletes|22248|-102003|1020
+Ignacio Zaragoza|25137|-103384|1019
+Fraccionamiento Santo Santiago|21783|-103272|1019
+Guadalupe Victoria|19232|-98334|1019
+Compuertas|25747|-103303|1017
+Candelaria Portezuelo|19042|-97700|1013
+La Luz|19980|-101655|1011
+Zapotal Santa Cruz|20841|-97492|1011
+La Florida|23805|-103076|1010
+San Francisco Cuexcontzi|19321|-97711|1010
+San Leoncio Jamaya|20313|-97579|1010
+San Mateo|22888|-103486|1009
+Los Indios|26050|-97745|1008
+Cantuna|23626|-103343|1007
+Fraccionamiento San Felipe|23181|-102809|1006
+San Felipe de Híjar|20901|-104721|1005
+San Francisco Mitepec|19438|-98445|1005
+Miguel Alemán Valdés (Poblado)|20258|-97452|1005
+Miguel Aleman Valdes|20257|-97454|1005
+Solidaridad|18852|-99266|1003
+Paredón|25947|-100936|1003
+Barrancas|23629|-103203|1003
+Santiago Atzitzihuacán|18824|-98584|1002
+La Guásima|20540|-97250|1002
+Colón|25849|-103267|1000
+San Martin|21924|-100102|1000
+Atotonilco|21994|-100442|1000
+Labor Vieja|22013|-100142|1000
+San Jose de Gallinas|22025|-100206|1000
+La Noria|22015|-100118|1000
+Ojo de Agua de Solano|21985|-100080|1000
+Las Adjuntas|21961|-100059|1000
+San Jose de Las Flores|21961|-100152|1000
+Cieneguilla|21955|-100128|1000
+El Huamuchil|20116|-103924|0
+Las Calaveras (Ejido Tenextitlán)|20200|-104022|0
+Los Cuartos|20266|-103936|0
+Linda Vista|20248|-103953|0
+Ajijic|20300|-103262|0
+Quililla|20296|-103897|0
+Quila|20355|-104084|0
+Boca de Tomatlán|20512|-105315|0
+Estanzuela|20522|-104340|0
+La Laja|20586|-104525|0
+San Martín de Las Flores|20600|-103285|0
+Concepción del Valle|20527|-103374|0
+El Refugio|20527|-103287|0
+Jacales|20416|-104648|0
+Xidhi|20610|-99640|0
+Cardonal|20613|-99116|0
+Tasquillo|20551|-99312|0
+Santiago de Anaya|20382|-98963|0
+Mezcala|20336|-103020|0
+Pastor Ortiz|20302|-101597|0
+Cojumatlán de Régules|20118|-102852|0
+Polotitlán de La Ilustración|20224|-99816|0
+El Arenal|20223|-98908|0
+Atitalaquia|20059|-99222|0
+Aculco de Espinoza|20099|-99829|0
+San Francisco Soyaniquilpan|20015|-99529|0
+Tolcayuca|19957|-98920|0
+Villa de Acambay de Ruíz Castañeda|19956|-99844|0
+Jilotepec de Molina Enriquez|19953|-99537|0
+Tlapanaloya|19934|-99098|0
+San Francisco Zacacalco|19929|-98981|0
+Hueypoxtla|19907|-99078|0
+San José de Gracia|19990|-103022|0
+Villamar|20020|-102596|0
+Chavinda|20007|-102459|0
+El Timbinal|20093|-101049|0
+Palo Blanco|20096|-104171|0
+Unión de TVLA|19957|-104268|0
+El Chante|19716|-104201|0
+Ciudad Peluche|19650|-101194|0
+El Oro de Hidalgo|19800|-100130|0
+Temascalapa|19830|-98901|0
+Teoloyucan|19746|-99182|0
+La Concepción De Los Baños|19682|-99862|0
+City of Jocotitlán|19711|-99786|0
+San José del Rincón|19661|-100152|0
+San Pedro De Los Baños|19662|-99829|0
+Acolman|19639|-98911|0
+Santa Isabel Ixtapan|19586|-98946|0
+Tezoyuca|19590|-98908|0
+Nexquipayac|19581|-98930|0
+Tepetlaoxtoc de Hidalgo|19573|-98819|0
+Papalotla|19563|-98858|0
+San Miguel Chiconcuac|19558|-98895|0
+El Madroño (Loma del Madroño)|19535|-99646|0
+Tuxpan|19568|-100463|0
+San José Villa de Allende|19373|-100149|0
+Villa Victoria|19438|-99996|0
+Jesús del Monte|19384|-99292|0
+San Blas Otzacatipan|19381|-99564|0
+San Martin Totoltepec|19353|-99706|0
+Guadalupe Totoltepec|19348|-99564|0
+La Constitución|19350|-99553|0
+San Andrés Cuexcontitlán|19354|-99631|0
+Pueblo Santiago Acahualtepec|19354|-99004|0
+San Lorenzo Tepaltitlán|19313|-99624|0
+San Luis Mextepec|19302|-99731|0
+El Cerrillo Vista Hemosa|19323|-99543|0
+San Mateo Otzacatipan|19328|-99604|0
+San Miguel Totoltepec|19330|-99580|0
+Arroyo Vista Hermosa|19335|-99544|0
+Calixtlahuaca|19334|-99689|0
+Cacalomacan|19252|-99703|0
+Mexicaltzingo|19211|-99587|0
+San Pedro Tlaltizapan|19199|-99499|0
+Santiago Tianguistenco de Galeana|19181|-99468|0
+Calimaya de Díaz González|19163|-99618|0
+San Antonio La Isla|19164|-99570|0
+San Francisco Tetetla|19116|-99601|0
+La Lagunilla|19097|-99408|0
+Atlantlacpac|19127|-99432|0
+Santa Maria Rayon|19148|-99581|0
+Otzoloapan|19119|-100299|0
+La Manzanilla|19281|-104788|0
+Melaque|19225|-104712|0
+El Tecuán|19473|-103739|0
+Careyes|19443|-105024|0
+La Huerta|19482|-104641|0
+Zacazonapan|19073|-100255|0
+Santa Lucia|19028|-99388|0
+Coyoltepec|19075|-99396|0
+Tlalnepantla|19008|-98997|0
+San Juan Atzingo|19011|-99385|0
+Santa María Nativitas|19006|-99390|0
+Puente Ancho|18992|-99406|0
+Las Trojes|18982|-99395|0
+San Sebastian|18981|-99483|0
+San Pedro Ejido Tecomatlán|18967|-99530|0
+Santa Ana Ixtlahuatzingo|18970|-99625|0
+Totolapan|18987|-98920|0
+Tlayacapan|18957|-98986|0
+Atlatlahucan|18936|-98899|0
+La Ladrillera|18928|-99483|0
+Xalmolonco|18918|-99494|0
+Chalma|18933|-99436|0
+Chalmita|18935|-99425|0
+Pueblo Nuevo|18949|-99585|0
+Tenancingo de Degollado|18962|-99593|0
+Villa Guerrero|18963|-99641|0
+Tiquicheo|18901|-100738|0
+Villa Luvianos|18920|-100298|0
+Texcatitlan|18930|-99941|0
+Sultepec de Pedro Ascencio de Alquisiras|18858|-99966|0
+Zumpahuacan|18837|-99576|0
+Amador Salazar|18885|-99120|0
+Lomas del Carril|18863|-99233|0
+Azteca|18845|-99235|0
+3 de Mayo|18829|-98999|0
+Colonia 3 de Mayo, CP:62755|18824|-98996|0
+Tezoyuca|18804|-99202|0
+Acatlipa|18824|-99230|0
+Diez de Abril|18824|-99243|0
+Rubén Jaramillo|18835|-99239|0
+Tonatico|18802|-99670|0
+Ciudad Ayala|18766|-98985|0
+Miacatlan|18766|-99359|0
+Coatetelco|18729|-99328|0
+Tetecala|18729|-99399|0
+Mazatepec|18726|-99363|0
+Zacualpan|18719|-99778|0
+Pilcaya|18748|-99676|0
+Amatepec|18686|-100188|0
+Tlaltizapan|18686|-99119|0
+Chinameca|18624|-98998|0
+Cutzamala de Pinzón|18467|-100580|0
+Tlalchapa|18408|-100477|0
+Los Sauces|18269|-99835|0
+Jolalpan|18320|-98844|0
+Tuliman|18029|-99256|0
+Juan Aldama ( El Tigre )|24940|-107821|0
+Juan Escutia|24941|-107734|0
+Guamuchilera Segunda|24944|-107729|0
+El Limón de los Ramos|24916|-107526|0
+Recoveco|24994|-107728|0
+Caimanero|24953|-107747|0
+Jesús María|25089|-107452|0
+Guadalupe y Calvo|26092|-106962|0
+Palo Blanco|25718|-103522|0
+El Lucero|25879|-103401|0
+Bermejillo|25890|-103620|0
+Mapimí|25834|-103848|0
+Guanaceví|25933|-105955|0
+Santa Maria del Oro|25954|-105367|0
+Revolución|26206|-105083|0
+Tlahualilo de Zaragoza|26112|-103443|0
+San Francisco de Horizonte|25937|-103416|0
+San Luis del Cordero|25419|-104278|0
+Nazas|25226|-104115|0
+Paso Nacional|25264|-104019|0
+General Lázaro Cárdenas|25294|-103998|0
+Rodeo|25179|-104559|0
+Chinacates|25014|-105209|0
+Nuevo Ideal|24888|-105072|0
+Cuencamé|24870|-103698|0
+Pasaje|24928|-103806|0
+Santa Clara|24474|-103357|0
+Emiliano Zapata|24442|-103889|0
+Ramón Corona|24186|-103630|0
+Canatlán|24525|-104775|0
+Ignacio Ramirez|24508|-104088|0
+San José de Avino|24523|-104298|0
+Pánuco de Coronado|24540|-104329|0
+San Juan de Guadalupe|24630|-102783|0
+General Jesús Agustín Castro|24606|-103926|0
+Peñón Blanco|24791|-104034|0
+San Juan del Rio del Centauro del Norte|24778|-104460|0
+Diez de Octubre|24729|-104636|0
+Sanalona|24802|-107140|0
+San Pedro|24773|-107550|0
+Guadalupe Victoria (El Atorón)|24299|-107270|0
+Pueblos Unidos|24294|-107153|0
+San Francisco del Mezquital|23474|-104397|0
+La Ciudad|23732|-105690|0
+Tayoltita|24104|-105931|0
+La Honda Mennonite Community|24046|-103408|0
+La Honda|24046|-103408|0
+Nombre de Dios|23848|-104244|0
+Vanegas|23883|-100952|0
+Aramberri|24103|-99818|0
+General Zaragoza|23974|-99773|0
+Cedral|23821|-100724|0
+Doctor Arroyo|23673|-100179|0
+Villa de La Paz|23676|-100713|0
+Bustamante|23436|-99760|0
+Palmillas|23302|-99550|0
+Colonia La Batea|23224|-103537|0
+Villa de Ramos|22831|-101908|0
+Venado|22933|-101094|0
+Ahualulco|22401|-101167|0
+Villa Hidalgo|22449|-100679|0
+Peotillos|22496|-100611|0
+El Naranjo S.L.P.|22521|-99324|0
+Alaquines|22128|-99601|0
+Santa Catarina|22052|-100462|0
+Villa de Pozos|22096|-100875|0
+Ojocaliente|21877|-102675|0
+Jaltomate|22016|-102142|0
+Aquismón|21624|-99020|0
+Tancanhuitz|21598|-98967|0
+San Ciro de Acosta|21649|-99818|0
+Axtla de Terrazas|21440|-98874|0
+Xilitla|21387|-98992|0
+Chapulhuacán|21155|-98904|0
+La Misión|21098|-99123|0
+Jacala|21007|-99193|0
+Zacualpan|21247|-105166|0
+Las Varas|21181|-105137|0
+San Cristóbal de la Barranca|21044|-103428|0
+Pegueros|20954|-102667|0
+San Martín De Las Cañas|20947|-103857|0
+San Sebastian del Oeste|20762|-104854|0
+Valle Marlín|20736|-105254|0
+San Clemente|20734|-105270|0
+Tondoroque|20745|-105295|0
+Bucerías|20756|-105334|0
+La Mision|20768|-105255|0
+Teuchitlán|20684|-103847|0
+Pueblo Abandonado Las Juntas|20723|-103281|0
+Antiguo Pueblo de Arcediano|20737|-103287|0
+Ex Hacienda de los Ibarra|20747|-103307|0
+Capilla de Guadalupe|20827|-102592|0
+Tlahuiltepa|20922|-98950|0
+Zimapán|20737|-99382|0
+La Pradera|20654|-100341|0
+Ixcamilpa|18028|-98697|0
+Acaxtlahuacán de Albino Zertuche|18017|-98540|0
+Xicotlán|18059|-98526|0
+Chila de la Sal|18110|-98484|0
+Santa María Cohetzala|18207|-98806|0
+Huehuetlán el Chico|18372|-98688|0
+Chiautla|18300|-98603|0
+San Pedro Cuayuca|18488|-98183|0
+Tehuitzingo|18331|-98276|0
+Chinantla|18201|-98263|0
+Piaxtla|18198|-98260|0
+Ahuehuetitla|18212|-98221|0
+Axutla|18189|-98390|0
+Tecomatlán|18112|-98315|0
+Tulcingo de Valle|18046|-98441|0
+San Pedro Yeloixtlahuaca|18117|-98077|0
+Guadalupe|18091|-98121|0
+San Pablo Anicano|18124|-98083|0
+Acatlán de Osorio|18203|-98049|0
+Xayacatlán de Bravo|18237|-97976|0
+San Jerónimo Xayacatlán|18221|-97916|0
+Totoltepec de Guerrero|18222|-97855|0
+Cosoltepec|18142|-97790|0
+Petlalcingo|18082|-97917|0
+San Pedro y San Pablo Tequixtepec|18060|-97719|0
+Santa Catarina Zapoquila|18064|-97602|0
+Caltepec|18183|-97479|0
+Santiago Chazumba|18189|-97681|0
+Zapotitlán Salinas|18329|-97474|0
+San Martín Atexcal|18398|-97736|0
+San Juan Ixcaquixtla|18461|-97831|0
+San Vicente Coyotepec|18406|-97831|0
+Santa Inés Ahuatempan|18412|-98018|0
+Santa Catarina Tlaltempan|18616|-98081|0
+Zacapala|18592|-98065|0
+Huatlatlauca|18680|-98051|0
+La Magdalena Tlatlauquitepec|18759|-98101|0
+San Juan Atzompa|18747|-98023|0
+Atenayuca|18543|-97772|0
+Santiago Miahuatlán|18554|-97442|0
+San Francisco Totimehuacán|18969|-98185|0
+Santa Clara Ocoyucan|18977|-98301|0
+Santa Isabel Cholula|18997|-98379|0
+Tianguismanalco|18979|-98448|0
+Tochimiltzingo|18810|-98331|0
+Santo Domingo Huehuetlán|18740|-98167|0
+Teopantlán|18715|-98261|0
+Coatzingo|18615|-98174|0
+Ahuatlán|18575|-98256|0
+Tepeojuma|18725|-98451|0
+Chietla|18520|-98579|0
+Ecatzingo|18958|-98752|0
+Tlalmanalco|19206|-98802|0
+San Felipe Teotlalcingo|19232|-98502|0
+San Lorenzo Chiautzingo|19204|-98468|0
+San Buenaventura Nealtican|19052|-98429|0
+San Andrés Calpan|19106|-98464|0
+Domingo Arenas|19142|-98457|0
+Nopaltepec|19779|-98710|0
+Axapusco|19726|-98760|0
+Otumba de Gómez Farías|19699|-98758|0
+Santo Domingo Aztacameca|19782|-98770|0
+Zempoala|19916|-98669|0
+Ahuazotepec|20046|-98163|0
+Ixtacamaxtitlan|19623|-97816|0
+Aquixtla|19798|-97936|0
+Chignahuapan|19838|-98031|0
+Ahuacatlán|20007|-97859|0
+Amixtlán|20049|-97799|0
+Tepango de Rodríguez|20003|-97796|0
+Tepetzintla|19970|-97840|0
+San Esteban Cuautempan|19914|-97796|0
+Ciudad de Tetela de Ocampo|19816|-97807|0
+Cinco de Mayo|19822|-97659|0
+Zongozotla|19980|-97727|0
+Camocuautla|20038|-97758|0
+Hueytlalpan|20029|-97697|0
+Zapotitlán de Méndez|20002|-97714|0
+Atlequizayan|20013|-97624|0
+Ixtepec|20026|-97647|0
+Xochitlán de Vicente Suárez|19969|-97629|0
+Huitzilan|19971|-97695|0
+Nauzontla|19961|-97603|0
+Zoquiapan|20011|-97596|0
+Jonotla|20031|-97575|0
+Cuetzalan|20019|-97521|0
+Hueyapan|19883|-97445|0
+Yaonáhuac|19872|-97466|0
+Atempan|19840|-97459|0
+Zaragoza|19773|-97557|0
+Santiago Zautla|19715|-97672|0
+Cuyoaco|19605|-97621|0
+Ocotepec|19555|-97649|0
+Tepeyahualco|19493|-97492|0
+Nopalucan de la Granja|19216|-97823|0
+San Miguel Canoa|19152|-98103|0
+Santa María Xonacatepec|19089|-98104|0
+Ciudad Modelo|19221|-97778|0
+San Nicolás Buenos Aires|19163|-97549|0
+Tlachichuca|19115|-97419|0
+Chilchotla|19255|-97184|0
+Quimixtlán|19254|-97135|0
+Alpatláhuac|19120|-97094|0
+Calcahualco|19122|-97085|0
+Ixhuatlán del Café|19051|-96984|0
+Tomatlán|19031|-97010|0
+Comapa|19164|-96887|0
+Tlacotepec de Mejía|19187|-96838|0
+Tenampa|19251|-96883|0
+Totutla|19211|-96960|0
+Sochiapa|19192|-96939|0
+Chichiquila|19200|-97068|0
+Cosautlán de Carvajal|19332|-96991|0
+Tlaltetela|19315|-96902|0
+Jalcomulco|19332|-96762|0
+Ayahualulco|19352|-97148|0
+Ixhuacán de los Reyes|19356|-97117|0
+Saltillo|19298|-97298|0
+Guadalupe Victoria|19291|-97342|0
+Villa Aldama|19649|-97223|0
+Las Minas|19691|-97147|0
+Tatatila|19694|-97111|0
+Atzalan|19789|-97243|0
+San Juan Xiutetelco|19797|-97324|0
+Hueytamalco|19941|-97288|0
+Yecuatla|19866|-96776|0
+Tenochtitlán|19809|-96916|0
+Chiconquiaco|19742|-96819|0
+Tepetlán|19673|-96797|0
+Landero y Coss|19734|-96852|0
+Miahuatlán|19709|-96871|0
+Acatlán|19697|-96842|0
+Tonayán|19683|-96921|0
+Coacoatzintla|19652|-96944|0
+Jilotepec|19611|-96949|0
+Tlacolulan|19667|-97002|0
+Tlalnelhuayocan|19567|-96975|0
+Acajete|19587|-97010|0
+Rafael Lucio|19591|-96991|0
+Alto Lucero|19622|-96734|0
+Juchique de Ferrer|19839|-96696|0
+Colipa|19924|-96727|0
+Úrsulo Galván|19405|-96362|0
+Actopan|19504|-96617|0
+Apazapan|19321|-96718|0
+Puente Nacional|19328|-96482|0
+Soledad de Doblado|19045|-96423|0
+Manlio Fabio Altamirano|19094|-96334|0
+El Tejar|19076|-96161|0
+Cotaxtla|18834|-96397|0
+Cuitláhuac|18814|-96722|0
+Tamarindo|18800|-96572|0
+Camarón de Tejeda|19020|-96615|0
+Paso del Macho|18971|-96723|0
+Atoyac|18912|-96779|0
+General Miguel Alemán (Potrero Nuevo)|18891|-96800|0
+Yanga|18831|-96799|0
+Cuichapa|18772|-96869|0
+Coetzala|18786|-96917|0
+San Andrés Tenejapan|18789|-97094|0
+La Perla|18928|-97134|0
+Atzitzintla|18898|-97325|0
+Esperanza|18858|-97375|0
+Maltrata|18811|-97277|0
+Tlilapan|18806|-97099|0
+Huiloapan de Cuauhtémoc|18817|-97152|0
+Soledad Atzompa|18755|-97151|0
+Nicolás Bravo|18618|-97308|0
+Chapulco|18620|-97410|0
+Astacinga|18566|-97102|0
+Tehuipango|18517|-97055|0
+Mixtla de Altamirano|18595|-96991|0
+Texhuacán|18621|-97039|0
+Los Reyes|18672|-97044|0
+Tequila|18729|-97070|0
+Zongolica|18667|-96998|0
+Omealca|18746|-96786|0
+Santa María Coyomeapan|18285|-96993|0
+San Antonio Cañada|18498|-97290|0
+Coxcatlán|18264|-97146|0
+San Antonio Nanahuatípam|18135|-97124|0
+San Juan de los Cués|18046|-97058|0
+San Martín Toxpalan|18102|-97058|0
+Santiago Texcalcingo|18207|-96968|0
+San Francisco Huehuetlán|18197|-96947|0
+Santa María Teopoxco|18166|-96955|0
+San Mateo Yoloxochitlán|18142|-96868|0
+Santa Cruz Acatepec|18161|-96875|0
+Eloxochitlán de Flores Magón|18176|-96876|0
+San Jerónimo Tecóatl|18166|-96913|0
+San Lorenzo Cuaunecuiltitla|18207|-96911|0
+Santa Ana Ateixtlahuaca|18210|-96906|0
+Santa María Chilchotla|18233|-96830|0
+Huautepec|18101|-96797|0
+Santa María la Asunción|18108|-96819|0
+San Juan Coatzóspam|18050|-96763|0
+San Bartolomé Ayautla|18032|-96671|0
+San Pedro Ixcatlán|18145|-96510|0
+San José Independencia|18239|-96646|0
+San José Tenango|18150|-96717|0
+Otatitlán|18177|-96034|0
+Tlalixcoyan|18800|-96061|0
+Gutiérrez Zamora|20450|-97085|0
+Tecolutla|20477|-97008|0
+San José Acateno|20130|-97210|0
+Ayotoxco de Guerrero|20098|-97411|0
+Tenampulco|20171|-97406|0
+Cazones de Herrera|20704|-97309|0
+Ixhuatlán de Madero|20688|-98013|0
+Castillo de Teayo|20750|-97633|0
+Tuzamapan de Galeana|20066|-97576|0
+Caxhuacán|20064|-97606|0
+Jopala|20163|-97693|0
+Huehuetla|20107|-97623|0
+Olintla|20101|-97684|0
+Coatepec|20061|-97732|0
+Bienvenido|20122|-97744|0
+Zihuateutla|20251|-97887|0
+Tlapacoya|20125|-97851|0
+San Felipe Tepatlán|20093|-97796|0
+Chiconcuautla|20097|-97940|0
+Tlaola|20139|-97923|0
+Naupan|20231|-98110|0
+Nuevo Necaxa|20213|-98005|0
+Tlacuilotepec|20327|-98071|0
+Tlaxco|20424|-98027|0
+Jalpan|20481|-97943|0
+Pantepec|20522|-97939|0
+Zacualpan|20433|-98351|0
+Agua Blanca de Iturbide|20351|-98355|0
+Tenango de Doria|20337|-98225|0
+Honey|20241|-98212|0
+Acaxochitlán|20159|-98200|0
+Omitlán de Juárez|20169|-98648|0
+Huayacocotla|20537|-98479|0
+Mezquititlán|20533|-98639|0
+Metztitlán|20596|-98763|0
+Molango|20786|-98729|0
+Xochicoatlán|20776|-98678|0
+Tianguistengo|20727|-98629|0
+Texcatepec|20585|-98365|0
+Tlachichilco|20621|-98199|0
+Xochiatipan|20834|-98284|0
+Zontecomatlán de López y Fuentes|20762|-98343|0
+Ilamatlán|20781|-98443|0
+Yahualica|20949|-98382|0
+Benito Juárez|20886|-98206|0
+Chicontepec de Tejeda|20971|-98168|0
+Huautla|21034|-98289|0
+Huazalingo|20981|-98508|0
+Lolotla|20842|-98717|0
+Tlanchinol|20988|-98661|0
+Chiconamel|21231|-98460|0
+Motoltepec|21167|-98366|0
+Chalma|21208|-98398|0
+Ixcatepec|21237|-98004|0
+Chontla|21294|-97922|0
+Citlaltépec|21328|-97879|0
+Tantima|21331|-97833|0
+Tamalín|21338|-97813|0
+Tancoco|21286|-97792|0
+Tepetzintla|21165|-97852|0
+Tamiahua|21279|-97447|0
+Chinampa de Gorostiza|21357|-97735|0
+Ozuluama de Mascareñas|21661|-97851|0
+Tampico Alto|22113|-97801|0
+El Higo|21767|-98453|0
+González|22828|-98431|0
+Villa de Casas|23726|-98737|0
+Colonia Menonita Los Magueyes|24267|-97978|0
+Flores Magón|29944|-106958|0
+Coyame de Sotol|29462|-105095|0
+Colonia Santa Rita|29168|-106700|0
+Colonia Ojo de la Yegua|28961|-106699|0
+Doctor Belisario Dominguez|28154|-106477|0
+Santa Cruz de Rosales|28188|-105556|0
+San Nicolas de Carretas|28250|-106509|0
+Colonia Revolución|28239|-105443|0
+Julimes|28424|-105428|0
+Lázaro Cárdenas|28391|-105623|0
+Santa Isabel|28343|-106369|0
+Anáhuac|28483|-106747|0
+San Andrés|28546|-106503|0
+Matachí|28840|-107754|0
+Bachíniva|28774|-107258|0
+Santo Tomás|28683|-107574|0
+Basúchil|28523|-107402|0
+La Junta|28478|-107330|0
+Temósachic|28956|-107830|0
+Santa Ana de Bavícora|29032|-107471|0
+Colonia Manzanillas|29175|-107105|0
+El Terrero|29177|-107389|0
+El Molino|29193|-107408|0
+Namiquipa|29251|-107415|0
+Cruces|29434|-107388|0
+Morelos|26672|-107677|0
+Guachochi|26819|-107075|0
+Batopilas|27027|-107739|0
+Carichí|27917|-107056|0
+Maguarichi|27859|-107994|0
+Creel|27753|-107634|0
+Urique|27212|-107915|0
+Valle del Rosario|27319|-106296|0
+Valle de Zaragoza|27450|-105808|0
+Nonoava|27473|-106736|0
+San Francisco de Conchos|27588|-105334|0
+San Francisco de Borja|27901|-106684|0
+San Francisco Javier de Satevó|27956|-106106|0
+Estacion Conchos|27972|-105288|0
+La Cruz|27867|-105210|0
+Talise|27811|-99456|0
+El Tule|27053|-106266|0
+Mariano Balleza|26951|-106349|0
+Valle de Allende|26937|-105393|0
+Villa Matamoros|26764|-105585|0
+Coronado|26738|-105159|0
+Ceballos|26526|-104130|0

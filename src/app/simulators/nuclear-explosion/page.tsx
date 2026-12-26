@@ -14,10 +14,10 @@ const simConfig = {
 export const metadata = generateSimulatorMetadata(simConfig);
 
 const CARDS = [
-  { title: "Any city, in 3D", text: "Search for any city or town. Its buildings, rivers, roads and population load from open maps." },
+  { title: "Any city, in 3D", text: "Search for any city or town. Its buildings, rivers, roads and population load from open maps, and zooming out gives a plain map of roads and towns." },
   { title: "From flash to fallout", text: "Play or drag through the first two days, from the first fraction of a second." },
-  { title: "Stand somewhere", text: "Pick a spot to see how long the blast takes to arrive and what it does there." },
-  { title: "Checked against records", text: "Compare its results with what was recorded in Hiroshima and Nagasaki." },
+  { title: "What would help", text: "Compare shelters, masks, clothing and medicines, with what each one does not do, from official guidance." },
+  { title: "Stand somewhere", text: "Pick a spot for what happens there and when, and check the model against Hiroshima and Nagasaki." },
 ];
 
 export default function NuclearExplosionPage() {

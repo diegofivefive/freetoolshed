@@ -1,0 +1,210 @@
+Manaus|-3132|-59983|2063689
+Belém|-1451|-48468|1303403
+Ananindeua|-1374|-48402|478778
+Macapá|40|-51057|442933
+Santarém|-2438|-54700|331942
+Marabá|-5346|-49101|266533
+Paramaribo|5825|-55170|242946
+Abaetetuba|-1722|-48879|158188
+Cametá|-2243|-49498|134184
+Barcarena|-1511|-48619|126650
+Altamira|-3204|-52210|126279
+Itaituba|-4263|-55988|123314
+Marituba|-1360|-48336|111785
+Santana|-31|-51179|107618
+Breves|-1680|-50479|106968
+Itacoatiara|-3148|-58446|103598
+Parintins|-2634|-56732|96372
+Tucuruí|-3766|-49666|91306
+Moju|-1890|-48767|84094
+Santa Izabel do Pará|-1297|-48161|73019
+Tailândia|-2936|-48952|72493
+Alenquer|-1946|-54738|69377
+Oriximiná|-1767|-55868|68294
+Tomé-Açu|-2417|-48152|67585
+Cayenne|4937|-52326|65956
+Igarapé-Miri|-1979|-48963|64831
+Benevides|-1356|-48252|63567
+Portel|-1938|-50823|62503
+Maués|-3380|-57720|61204
+Novo Repartimento|-4252|-49952|60732
+Monte Alegre|-1999|-54073|60012
+Acará|-1961|-48199|59023
+Rondon do Pará|-4780|-48070|53143
+Óbidos|-1901|-55521|52229
+Baião|-2790|-49670|51641
+Juruti|-2157|-56090|50881
+Vigia|-855|-48143|50832
+Itupiranga|-5134|-49332|49754
+Saint-Laurent-du-Maroni|5497|-54030|49173
+Breu Branco|-3779|-49568|45712
+Muaná|-1532|-49222|45368
+Uruará|-3719|-53739|43558
+Autazes|-3583|-59130|41564
+Pacajá|-3835|-50640|41097
+Porto de Moz|-1750|-52236|40597
+Outeiro|-1264|-48461|38731
+Afuá|-159|-50392|37765
+Jacundá|-4446|-49115|37707
+Rurópolis|-4101|-54909|35769
+Prainha|-1807|-53480|35577
+Laranjal do Jari|-842|-52516|35114
+Paje|-4821|-49215|35000
+Matoury|4850|-52327|34474
+Almeirim|-1529|-52579|34280
+Curralinho|-1814|-49798|33903
+Oeiras do Pará|-2004|-49860|33844
+Mosqueiro|-1164|-48473|33232
+Borba|-4395|-59589|33080
+Araguatins|-5653|-48116|31918
+Bagre|-1899|-50210|31892
+Anapu|-3467|-51206|31850
+Gurupá|-1406|-51643|31786
+Barreirinha|-2799|-57068|31051
+Limoeiro do Ajuru|-1896|-49383|29569
+Anajás|-988|-49939|28011
+Melgaço|-1803|-50715|27881
+Oiapoque|3843|-51835|27482
+Santo Antônio do Tauá|-1152|-48131|27461
+Mocajuba|-2583|-49504|27198
+Medicilândia|-3444|-52889|27094
+Nova Olinda do Norte|-3894|-59088|27062
+Goianésia do Pará|-3838|-49098|26362
+Remire-Montjoly|4905|-52277|25793
+São Sebastião da Boa Vista|-1718|-49532|25643
+Ponta de Pedras|-1391|-48871|24984
+Rio Preto da Eva|-2699|-59701|24936
+Kourou|5158|-52642|24805
+Brasil Novo|-3306|-52539|24718
+Bujaru|-1517|-48041|24383
+Soure|-728|-48519|24204
+Salvaterra|-758|-48514|24129
+Cachoeira do Arari|-1014|-48962|23981
+Urucurituba|-3130|-58155|23945
+Boa Vista do Ramos|-2972|-57587|23785
+Mojuí dos Campos|-2682|-54643|23501
+Senador José Porfírio|-2594|-51948|22576
+Mazagão|-116|-51286|21924
+São Domingos do Araguaia|-5541|-48730|21092
+Santa Bárbara do Pará|-1226|-48295|21087
+Chaves|-164|-49987|20757
+Nhamundá|-2192|-56711|20136
+Careiro da Várzea|-3197|-59826|19637
+Macouria|5013|-52474|19087
+Lelydorp|5694|-55214|19000
+Terra Santa|-2104|-56488|18782
+Placas|-3869|-54215|18668
+Urucará|-2537|-57759|18631
+Aveiro|-3603|-55328|18290
+Belterra|-2636|-54937|18099
+Bom Jesus do Tocantins|-5047|-48598|18005
+Porto Grande|703|-51404|17848
+São Caetano de Odivelas|-747|-48025|16666
+Vitória do Xingu|-2883|-52011|15607
+Trairão|-4700|-55997|15242
+Curuá|-1888|-55117|14117
+Normandia|3879|-59629|13986
+Nova Ipixuna|-4916|-49082|13955
+Bonfim|3361|-59843|13923
+São João do Araguaia|-5362|-48791|13664
+São Pedro da Água Branca|-5083|-48430|13444
+Nieuw Nickerie|5942|-56989|13000
+Tartarugalzinho|1505|-50912|12945
+Colares|-936|-48280|12868
+Pedra Branca do Amapari|777|-51952|12847
+São Sebastião do Uatumã|-2572|-57870|11670
+Mana|5669|-53779|11605
+Corriverton|5895|-57138|11574
+Silves|-2837|-58211|11559
+Vitória do Jari|-926|-52424|11291
+Caroebe|881|-59696|10656
+Calçoene|2498|-50954|10612
+Monte Dourado|-865|-52540|10590
+Vila Nova dos Martírios|-5188|-48138|10362
+Buriti do Tocantins|-5319|-48226|10307
+Itapiranga|-2746|-58025|10162
+Maripasoula|3642|-54030|9768
+Apatou|5155|-54343|9582
+Grand-Santi|4277|-54380|8859
+São João da Baliza|952|-59913|8858
+Faro|-2174|-56746|8728
+Amapá|2050|-50792|7943
+Esperantina|-5366|-48537|7530
+Santa Cruz do Arari|-664|-49173|7445
+Abel Figueiredo|-4953|-48396|7030
+Porto Trombetas|-1467|-56379|7000
+Palestina do Pará|-5742|-48319|6885
+Brejo Grande do Araguaia|-5701|-48404|6783
+Ferreira Gomes|858|-51181|6666
+Papaichton|3809|-54151|5684
+Itaubal|603|-50700|5599
+Albina|5498|-54057|5247
+Juaba|-2396|-49549|5000
+Serra do Navio|899|-52003|4673
+Cutias|971|-50800|4461
+Americano|-1305|-48055|4434
+São Miguel do Pracuúba|-1539|-49494|4404
+Saint-Georges|3891|-51801|4303
+São Sebastião do Tocantins|-5259|-48206|4100
+Pracuúba|1743|-50785|3803
+Roura|4726|-52326|3436
+Lago Preto|-3155|-57898|3431
+Ilha de Cotijuba|-1262|-48557|3356
+Carrasco Bonito|-5321|-48038|3318
+Montsinéry-Tonnegrande|4892|-52493|3141
+Pau d'Arco|-1242|-48270|3041
+Comunidade Indígena Uirapuru|3822|-59861|2973
+Tabocal|-2619|-54732|2906
+Sinnamary|5377|-52957|2855
+Fidélis|-1274|-48432|2060
+Campo Verde|-4344|-55785|2046
+Santíssima Trindade (Cachoeira)|-725|-48024|1910
+Camopi|3166|-52334|1894
+Iracoubo|5478|-53207|1729
+São José|-2590|-54722|1602
+Km 29 (Patauateua)|-1039|-48124|1574
+Aldeia Tiriós|2232|-55961|1500
+Lourenço|2309|-51628|1490
+Awala-Yalimapo|5737|-53913|1482
+Vila Progresso|873|-50057|1482
+Boa Esperança|-2719|-54504|1426
+Kumarumã|3381|-51300|1404
+Serra Pelada|-5946|-49661|1300
+São Francisco|-5395|-48478|1280
+Caiçaua|-1242|-48325|1280
+Piracauera de Baixo|-2220|-54752|1265
+São Raimundo de Borralhos|-1022|-48240|1203
+Nieuw-Amsterdam|5880|-55085|1200
+Itapuã|-828|-48139|1140
+Penha Longa|-996|-48188|1079
+Espírito Santo do Tauá|-1102|-48222|1074
+Caraparu|-1371|-48156|1040
+Aishalton|2478|-59321|1018
+Mamirpawa|1949|-59737|0
+Karasabai|4034|-59543|0
+Monkey Mountain|4454|-59603|0
+Kurukubaru|4744|-59896|0
+Paramakatoi|4699|-59712|0
+Chenapau|4985|-59578|0
+Kopanang|4959|-59859|0
+Kaibarupai|5039|-59972|0
+Ricardo|3648|-54009|0
+Pokigron|4491|-55365|0
+Brokopondo|5057|-54977|0
+Moengo|5619|-54401|0
+Onverwacht|5590|-55194|0
+Groningen|5793|-55476|0
+Totness|5877|-56331|0
+Orealla|5313|-57342|0
+Crabwood Creek|5841|-57155|0
+Kwakwani|5267|-58061|0
+Ituni|5532|-58257|0
+Rockstone|5991|-58537|0
+Lancaster|5826|-58249|0
+Mahdia|5282|-59150|0
+Mabura Hill|5296|-58697|0
+Kaieteur|5167|-59492|0
+Kurupukari|4665|-58668|0
+Toka|3906|-59384|0
+Sand Creek|2993|-59521|0
+Kasuela|3278|-57600|0

@@ -2,7 +2,8 @@
 // two open archives: Overture Maps (buildings, water, roads) and the EU's GHS-POP population grid.
 (function () {
 "use strict";
-const DATA = "nuclear-data/", TILES = "https://overturemaps-extras-us-west-2.s3.amazonaws.com/", POP = "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-pop/r2023a/4326/3asec/2025/GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0.tif";
+const DATA = "nuclear-data/", TILES = "https://overturemaps-extras-us-west-2.s3.amazonaws.com/";
+const POPS = { fine: ["3asec", "3ss", 32], wide: ["30asec", "30ss", 128] }, POP = (k) => `https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-pop/r2023a/4326/${POPS[k][0]}/2025/GHS_POP_E2025_GLOBE_R2023A_4326_${POPS[k][1]}_V1_0.tif`;
 const rest = () => new Promise((r) => setTimeout(r)), KY = 111.132, KX = (lat) => 111.32 * Math.cos(lat * Math.PI / 180);
 async function range(url, from, len) { for (let i = 0; ; i++) try { const r = await fetch(url, { headers: { Range: `bytes=${from}-${from + len - 1}` } }); if (r.status !== 206) throw new Error("HTTP " + r.status); return new Uint8Array(await r.arrayBuffer()); } catch (e) { if (i >= 2) throw e; await new Promise((k) => setTimeout(k, 400 * (i + 1))); } }
 async function unzip(bytes, kind) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream(kind))).arrayBuffer()); }
@@ -67,15 +68,23 @@ function boxes(t, feats, out, ctx) {
 function pack(list) { const n = Math.min(list.length, 90000); if (list.length > n) list.sort((a, b) => b[2] * b[3] * b[5] - a[2] * a[3] * a[5]); const pos = new Int16Array(n * 2), dim = new Uint8Array(n * 4), u8 = (v) => Math.max(1, Math.min(255, Math.round(v))); for (let i = 0; i < n; i++) { const b = list[i]; pos[i * 2] = b[0]; pos[i * 2 + 1] = b[1]; dim[i * 4] = u8(Math.sqrt(b[2]) * 12); dim[i * 4 + 1] = u8(Math.sqrt(b[3]) * 12); dim[i * 4 + 2] = Math.floor(b[4] / Math.PI * 256) % 256; dim[i * 4 + 3] = u8(Math.sqrt(b[5]) * 10.7); } return { pos, dim, n }; }
 
 /* ---- Population: a window of the global 3 arc-second grid, summed into 250 m squares ---- */
-let tif;
-async function popHeader() { const b = await range(POP, 0, 65536), d = new DataView(b.buffer), u = (o) => Number(d.getBigUint64(o, true)); if (d.getUint16(2, true) !== 43) throw new Error("Unexpected population file"); const at = u(8), n = u(at), t = {}, size = { 1: 1, 2: 1, 3: 2, 4: 4, 12: 8, 16: 8 }; for (let i = 0; i < n; i++) { const o = at + 8 + i * 20, id = d.getUint16(o, true), ty = d.getUint16(o + 2, true), c = u(o + 4), inl = size[ty] * c <= 8, p = inl ? o + 12 : u(o + 12); t[id] = { ty, c, p, v: ty === 3 ? inl && d.getUint16(p, true) : ty === 4 ? inl && d.getUint32(p, true) : ty === 12 && p + c * 8 <= b.length ? Array.from({ length: c }, (_, k) => d.getFloat64(p + k * 8, true)) : null }; } return { w: t[256].v, tw: t[322].v, th: t[323].v, comp: t[259].v, pred: t[317] ? t[317].v : 1, off: t[324], len: t[325], sx: t[33550].v[0], sy: t[33550].v[1], x0: t[33922].v[3], y0: t[33922].v[4] }; }
-async function people(c) {
-  tif ||= popHeader().catch((e) => { tif = null; throw e; }); const H = await tif, N = 256, half = 32, kx = KX(c.lat), out = new Float32Array(N * N); if (H.comp !== 8 && H.comp !== 32946 || H.pred > 1 && H.pred !== 3 && H.pred !== 2) throw new Error("Unexpected population file");
+const tifs = {};
+async function popHeader(POP) { // enough of a TIFF reader to find the tiles we need; handles plain TIFF and BigTIFF
+  const b = await range(POP, 0, 65536), d = new DataView(b.buffer), kind = d.getUint16(2, true); if (kind !== 42 && kind !== 43) throw new Error("Unexpected population file");
+  const big = kind === 43, u = (o, wide) => wide || big ? Number(d.getBigUint64(o, true)) : d.getUint32(o, true);
+  const at = big ? u(8) : d.getUint32(4, true), n = big ? u(at) : d.getUint16(at, true), head = big ? 8 : 2, esz = big ? 20 : 12, voff = big ? 12 : 8, size = { 1: 1, 2: 1, 3: 2, 4: 4, 12: 8, 16: 8 }, t = {};
+  for (let i = 0; i < n; i++) { const o = at + head + i * esz, id = d.getUint16(o, true), ty = d.getUint16(o + 2, true), c = big ? u(o + 4) : d.getUint32(o + 4, true), inl = (size[ty] || 8) * c <= (big ? 8 : 4), p = inl ? o + voff : u(o + voff);
+    t[id] = { ty, c, p, big, v: ty === 3 ? inl && d.getUint16(p, true) : ty === 4 ? inl && d.getUint32(p, true) : ty === 12 && p + c * 8 <= b.length ? Array.from({ length: c }, (_, k) => d.getFloat64(p + k * 8, true)) : null }; }
+  for (const id of [256, 322, 323, 259]) if (!t[id] || !t[id].v) throw new Error("Unexpected population file");
+  return { w: t[256].v, tw: t[322].v, th: t[323].v, comp: t[259].v, pred: t[317] ? t[317].v : 1, off: t[324], len: t[325], sx: t[33550].v[0], sy: t[33550].v[1], x0: t[33922].v[3], y0: t[33922].v[4], bits: t[258].v || 64 };
+}
+async function people(c, kind = "fine") {
+  const url = POP(kind); tifs[kind] ||= popHeader(url).catch((e) => { tifs[kind] = null; throw e; }); const H = await tifs[kind], N = 256, half = POPS[kind][2], cell = half * 2 / N, kx = KX(c.lat), out = new Float32Array(N * N); if (H.comp !== 8 && H.comp !== 32946 || H.pred > 1 && H.pred !== 3 && H.pred !== 2) throw new Error("Unexpected population file");
   const px = (lon) => (lon - H.x0) / H.sx, py = (lat) => (H.y0 - lat) / H.sy, across = Math.ceil(H.w / H.tw), a = Math.max(0, Math.floor(px(c.lon - half / kx) / H.tw)), b = Math.min(across - 1, Math.floor(px(c.lon + half / kx) / H.tw)), jobs = [];
-  const nums = async (tag, i, n) => { const s = tag.ty === 16 ? 8 : 4, d = new DataView((await range(POP, tag.p + i * s, n * s)).buffer); return Array.from({ length: n }, (_, k) => s === 8 ? Number(d.getBigUint64(k * 8, true)) : d.getUint32(k * 4, true)); };
+  const nums = async (tag, i, n) => { const s = tag.ty === 16 ? 8 : 4, w = s === 8, d = new DataView((await range(url, tag.p + i * s, n * s)).buffer); return Array.from({ length: n }, (_, k) => s === 8 ? Number(d.getBigUint64(k * 8, true)) : d.getUint32(k * 4, true)); };
   for (let r = Math.floor(py(c.lat + half / KY) / H.th); r <= Math.floor(py(c.lat - half / KY) / H.th); r++) jobs.push(async () => { const n = b - a + 1, [off, len] = await Promise.all([nums(H.off, r * across + a, n), nums(H.len, r * across + a, n)]);
-    await Promise.all(off.map(async (o, k) => { if (!len[k]) return; const raw = await unzip(await range(POP, o, len[k]), "deflate"); if (H.pred !== 1) throw new Error("Unexpected population file"); const v = new Float64Array(raw.buffer);
-      for (let j = 0; j < H.th; j++) { const y = (H.y0 - (r * H.th + j + 0.5) * H.sy - c.lat) * KY, Y = Math.floor((y + half) * 4); if (Y < 0 || Y >= N) continue; for (let i = 0; i < H.tw; i++) { const q = v[j * H.tw + i]; if (!(q > 0)) continue; const X = Math.floor(((H.x0 + ((a + k) * H.tw + i + 0.5) * H.sx - c.lon) * kx + half) * 4); if (X >= 0 && X < N) out[Y * N + X] += q; } } })); });
+    await Promise.all(off.map(async (o, k) => { if (!len[k]) return; const raw = await unzip(await range(url, o, len[k]), "deflate"); if (H.pred !== 1) throw new Error("Unexpected population file"); const v = H.bits === 32 ? new Float32Array(raw.buffer) : new Float64Array(raw.buffer);
+      for (let j = 0; j < H.th; j++) { const y = (H.y0 - (r * H.th + j + 0.5) * H.sy - c.lat) * KY, Y = Math.floor((y + half) / cell); if (Y < 0 || Y >= N) continue; for (let i = 0; i < H.tw; i++) { const q = v[j * H.tw + i]; if (!(q > 0)) continue; const X = Math.floor(((H.x0 + ((a + k) * H.tw + i + 0.5) * H.sx - c.lon) * kx + half) / cell); if (X >= 0 && X < N) out[Y * N + X] += q; } } })); });
   await pool(jobs, 4); return out;
 }
 // lighten built-up land on the wide sheet, using where people live
@@ -83,13 +92,19 @@ function settle(s, grid) { const c = document.createElement("canvas"); c.width =
 
 /* ---- The wider map, from Natural Earth ---- */
 let world; const b64 = (s) => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < a.length; i++) a[i] = b.charCodeAt(i); return a; };
-async function region(c) {
-  world ||= fetch(DATA + "world.json").then((r) => { if (!r.ok) throw new Error("world map"); return r.json(); }).then((w) => { for (const k in w) { const n = new Uint16Array(b64(w[k][0]).buffer), p = new Int16Array(b64(w[k][1]).buffer); w[k] = { n, p }; } return w; }).catch((e) => { world = null; throw e; });
-  const w = await world, s = sheet(1024, 1200), { g } = s, kx = KX(c.lat); g.fillStyle = INK.water; g.fillRect(0, 0, 1024, 1024);
-  const draw = (o, fill) => { let q = 0; g.beginPath(); for (const n of o.n) { let x = 0, y = 0, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const pts = []; for (let i = 0; i < n; i++, q += 2) { x += o.p[q]; y += o.p[q + 1]; let lon = x / 90 - c.lon; pts.push(lon, y / 90 - c.lat); }
-      for (const shift of Math.abs(c.lon) > 170 ? [0, 360, -360] : [0]) { x0 = y0 = 1e9; x1 = y1 = -1e9; const P = []; for (let i = 0; i < n; i++) { const X = 512 + (pts[i * 2] + shift) * kx * g.k, Y = 512 - pts[i * 2 + 1] * KY * g.k; P.push(X, Y); if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } if (x1 < 0 || y1 < 0 || x0 > 1024 || y0 > 1024) continue; for (let i = 0; i < n; i++) i ? g.lineTo(P[i * 2], P[i * 2 + 1]) : g.moveTo(P[0], P[1]); if (fill) g.closePath(); } }
-    if (fill) { g.fillStyle = fill; g.fill("evenodd"); } else g.stroke(); };
-  draw(w.land, INK.land); draw(w.lakes, INK.water); g.strokeStyle = "#5a5047"; g.lineWidth = 0.7; draw(w.states); g.strokeStyle = "#85786a"; g.lineWidth = 1.3; draw(w.borders); return s.c;
+const json = (f) => fetch(DATA + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+// distances and directions stay true from the city, however far out the map goes
+function project(c, lat, lon) { const R = 6371, d = Math.PI / 180, a = lat * d, b = c.lat * d, l = (lon - c.lon) * d, cosc = Math.sin(b) * Math.sin(a) + Math.cos(b) * Math.cos(a) * Math.cos(l), g = Math.acos(Math.max(-1, Math.min(1, cosc))), k = g < 1e-6 ? R : R * g / Math.sin(g); return [k * Math.cos(a) * Math.sin(l), k * (Math.cos(b) * Math.sin(a) - Math.sin(b) * Math.cos(a) * Math.cos(l))]; }
+async function region(c, step) {
+  world ||= Promise.all([json("world.json"), json("roads.json")]).then(([w, r]) => { for (const k in w) w[k] = { n: new Uint16Array(b64(w[k][0]).buffer), p: new Int16Array(b64(w[k][1]).buffer), u: 90 }; w.roads = { c: b64(r[0]), n: new Uint16Array(b64(r[1]).buffer), p: new Int16Array(b64(r[2]).buffer), u: 180 }; return w; }).catch((e) => { world = null; throw e; });
+  const w = await world, sheets = [["region", sheet(2048, 3200)], ["mid", sheet(2048, 400)]], reach = 26;
+  const lines = (o, each) => { let q = 0; o.n.forEach((n, i) => { let x = 0, y = 0, near = false; const at = q; for (let k = 0; k < n; k++, q += 2) { x += o.p[q]; y += o.p[q + 1]; if (!near && Math.abs(y / o.u - c.lat) < reach) { let d = Math.abs(x / o.u - c.lon) % 360; d = Math.min(d, 360 - d); near = d * Math.cos(c.lat * Math.PI / 180) < reach + 8; } } if (!near && !(o === w.land && n > 4000)) return; const P = new Float32Array(n * 2); x = y = 0; for (let k = 0; k < n; k++) { x += o.p[at + k * 2]; y += o.p[at + k * 2 + 1]; const v = project(c, y / o.u, x / o.u); P[k * 2] = v[0]; P[k * 2 + 1] = v[1]; } each(P, i); }); };
+  const got = {}; for (const k of ["land", "lakes", "states", "borders", "roads"]) { got[k] = []; lines(w[k], (P, i) => got[k].push([P, k === "roads" ? w.roads.c[i] : 0])); await rest(); }
+  for (const [name, s] of sheets) { const { g, size } = s, h = size / 2, big = name === "region";
+    const path = (list, close) => { g.beginPath(); for (const [P] of list) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < P.length; i += 2) { const X = h + P[i] * g.k, Y = h - P[i + 1] * g.k; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } if (x1 < 0 || y1 < 0 || x0 > size || y0 > size) continue; for (let i = 0; i < P.length; i += 2) i ? g.lineTo(h + P[i] * g.k, h - P[i + 1] * g.k) : g.moveTo(h + P[0] * g.k, h - P[1] * g.k); if (close) g.closePath(); } };
+    const stroke = (list, ink, width) => { g.strokeStyle = ink; g.lineWidth = width; path(list); g.stroke(); };
+    g.fillStyle = INK.water; g.fillRect(0, 0, size, size); g.fillStyle = INK.land; path(got.land, true); g.fill("evenodd"); g.fillStyle = INK.water; path(got.lakes, true); g.fill("evenodd");
+    stroke(got.states, "#5a5047", big ? 1.1 : 1.5); if (!big) stroke(got.roads.filter((r) => r[1]), "#665d53", 1.7); stroke(got.roads.filter((r) => !r[1]), big ? "#6a5f53" : "#8f7c68", big ? 1 : 2.8); stroke(got.borders, "#a08f7c", big ? 2 : 3); step(name, s.c); await rest(); }
 }
 
 /* ---- Places to search ---- */
@@ -105,32 +120,43 @@ async function search(q) {
   return hit.sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, p, sub], i, all) => ({ name: p.name, lat: p.lat, lon: p.lon, sub: /^(US|CA|AU)$/.test(p.c) || all.some((o) => o[1] !== p && o[1].c === p.c && o[1].name === p.name) ? sub : cc(p.c) }));
 }
 async function nameAt(lat, lon) { const P = await loadPlaces(), kx = KX(lat); let best = null, bd = 6; for (const p of P) { const d = Math.hypot((p.lon - lon) * kx, (p.lat - lat) * KY) - Math.log10(p.k + 1) * 0.5; if (d < bd) { bd = d; best = p; } } return { name: best ? best.name : `${lat.toFixed(3)}, ${lon.toFixed(3)}`, lat, lon }; }
-async function nearby(c) { const P = await loadPlaces(), kx = KX(c.lat), out = []; for (const p of P) { if (p.k < 60) break; let d = p.lon - c.lon; if (d > 180) d -= 360; if (d < -180) d += 360; const x = d * kx, y = (p.lat - c.lat) * KY; if (Math.hypot(x, y) < 560 && Math.hypot(x, y) > 14 && !out.some((q) => Math.hypot(q[1] - x, q[2] - y) < 34)) { out.push([p.name, x, y]); if (out.length > 60) break; } } return out; }
+// small towns around a place, in 12 degree squares; largest first: [name, x, y, people]
+const cells = new Map();
+function cell(a, b) { const k = a + "_" + ((b + 30) % 30); if (!cells.has(k)) cells.set(k, fetch(DATA + `towns/${k}.txt`).then((r) => r.ok ? r.text() : "").then((t) => t ? t.split("\n").map((l) => { const [name, la, lo, k] = l.split("|"); return { name, lat: la / 1000, lon: lo / 1000, k: +k, f: fold(name) }; }) : []).catch(() => { cells.delete(k); return []; })); return cells.get(k); }
+async function around(c, km) { const dy = km / KY, dx = Math.min(24, km / KX(c.lat)), a0 = Math.floor((c.lat - dy + 90) / 12), a1 = Math.floor((c.lat + dy + 90) / 12), b0 = Math.floor((c.lon - dx + 180) / 12), b1 = Math.floor((c.lon + dx + 180) / 12), jobs = []; for (let a = Math.max(0, a0); a <= Math.min(14, a1); a++) for (let b = b0; b <= b1; b++) jobs.push(cell(a, b)); return (await Promise.all(jobs)).flat(); }
+async function nearby(c) {
+  const out = [], add = (p, k) => { const [x, y] = project(c, p.lat, p.lon), r = Math.hypot(x, y); if (r > 4 && r < 1600) out.push([p.name, x, y, k]); };
+  for (const p of await loadPlaces()) { if (p.k < 100) break; add(p, p.k * 1000); } for (const p of await around(c, 220)) if (p.k < 99500 && Math.abs(p.lat - c.lat) < 2.2) add(p, p.k); return out.sort((a, b) => b[3] - a[3]);
+}
+async function findTown(c, q) { // towns near the city first, then anywhere on the map
+  const m = q.match(/^\s*-?\d+(\.\d+)?\s*[, ]\s*-?\d+(\.\d+)?\s*$/), head = fold(q).split(",")[0].trim(); if (!head) return []; const out = (m ? [] : (await around(c, 350)).filter((p) => p.f.startsWith(head)).map((p) => ({ ...p, sub: "" })).slice(0, 40)).concat(await search(q));
+  const seen = new Set(); return out.map((p) => { const [x, y] = project(c, p.lat, p.lon); return { ...p, x, y, r: Math.hypot(x, y) }; }).filter((p) => { const k = p.name + Math.round(p.x / 8) + "," + Math.round(p.y / 8); if (p.r > 1550 || seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => a.r - b.r).slice(0, 8);
+}
 
 /* ---- Loading a place. step(part) is called as each part arrives: near, far, buildings, people ---- */
 const image = (b) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = "data:image/webp;base64," + b; });
 async function prepared(id, c, step) {
   const r = await fetch(`${DATA}cities/${id}.json`); if (!r.ok) throw new Error("HTTP " + r.status); const j = await r.json(), raw = b64(j.buildings), n = raw.length / 8, pos = new Int16Array(n * 2), dim = new Uint8Array(n * 4), dv = new DataView(raw.buffer);
   for (let i = 0; i < n; i++) { pos[i * 2] = dv.getInt16(i * 8, true); pos[i * 2 + 1] = dv.getInt16(i * 8 + 2, true); for (let k = 0; k < 4; k++) dim[i * 4 + k] = raw[i * 8 + 4 + k]; }
-  const g = b64(j.pop), grid = Float32Array.from(g, (v) => (v / 255) ** 2 * j.popMax); step("people", grid); const [near, far] = await Promise.all([image(j.near), image(j.far)]); step("near", near); step("far", far); step("buildings", { pos, dim, n }); return { heights: 1 };
+  const g = b64(j.pop), grid = Float32Array.from(g, (v) => (v / 255) ** 2 * j.popMax); step("people", grid); if (j.wide) step("wide", Float32Array.from(b64(j.wide), (v) => (v / 255) ** 2 * j.wideMax)); const [near, far] = await Promise.all([image(j.near), image(j.far)]); step("near", near); step("far", far); step("buildings", { pos, dim, n }); return { heights: 1 };
 }
 async function live(c, step, alive) {
   const near = sheet(2048, 14), far = sheet(2048, 64), list = [], errors = []; let grid = null, known = 0;
   const guard = (p, what) => p.catch((e) => { console.warn(what, e); errors.push(what); });
-  const popJob = guard(people(c).then((g) => { grid = g; if (alive()) step("people", g); }), "people");
+  const popJob = guard(people(c).then((g) => { grid = g; if (alive()) step("people", g); }), "people"), wideJob = guard(people(c, "wide").then((g) => alive() && step("wide", g)), "wide population");
   const base = await archive("base"), get = async (a, t, want, keys) => { const b = await a.tile(t.z, t.x, t.y); await rest(); return b && alive() ? layers(b, want, keys) : {}; };
   const nearRoads = [], tiles = async (a, ts, want, keys, fn, n) => { let bad = 0; await pool(ts.map((t) => async () => { if (!alive()) return; try { fn(t, await get(a, t, want, keys)); } catch (e) { bad++; console.warn(e); } }), n); if (bad > ts.length / 2) throw new Error("tiles missing"); };
   await tiles(base, cover(c, 7, 12), ["land_use", "water"], ["subtype", "class"], (t, l) => drawBase(near, t, l)); if (!alive()) return; step("near", near.c);
   const roads = guard((async () => { const a = await archive("transportation"); await tiles(a, cover(c, 7, 12), ["segment"], ["class"], (t, l) => nearRoads.push([t, l])); })(), "roads");
-  const wide = guard((async () => { await tiles(base, cover(c, 32, 10), ["land_use", "water"], ["subtype", "class"], (t, l) => drawBase(far, t, l), 4); if (alive()) step("far", far.c); const a = await archive("transportation"); await tiles(a, cover(c, 32, 9), ["segment"], ["class"], (t, l) => drawRoads(far, t, l, 1.5), 3); })(), "wide map");
+  const wideMap = guard((async () => { await tiles(base, cover(c, 32, 10), ["land_use", "water"], ["subtype", "class"], (t, l) => drawBase(far, t, l), 4); if (alive()) step("far", far.c); const a = await archive("transportation"); await tiles(a, cover(c, 32, 9), ["segment"], ["class"], (t, l) => drawRoads(far, t, l, 1.5), 3); })(), "wide map");
   const blds = guard((async () => { const a = await archive("buildings"), z14 = cover(c, 2.6, 14), inner = new Set(z14.map((t) => (t.x >> 1) + "/" + (t.y >> 1))), all = [];
     for (const k of inner) { const [x, y] = k.split("/").map(Number); for (const t of cover(c, 8, 14)) if (t.x >> 1 === x && t.y >> 1 === y) all.push(t); }
     const outer = cover(c, 8.5, 13).filter((t) => !inner.has(t.x + "/" + t.y)), keys = ["height", "num_floors", "is_underground"], add = (t, l) => boxes(t, l.building || [], list, near); let seen = 0;
     await tiles(a, all, ["building"], keys, (t, l) => { add(t, l); if (++seen % 5 === 0 && alive()) step("buildings", pack(list.slice())); }); known = list.length ? list.reduce((s, b) => s + b[6], 0) / list.length : 0; if (alive()) step("buildings", pack(list.slice())); await tiles(a, outer, ["building"], keys, add); if (alive()) step("buildings", pack(list)); })(), "buildings");
   await Promise.all([roads, blds]); if (!alive()) return; nearRoads.forEach(([t, l]) => drawRoads(near, t, l, 3)); step("near", near.c);
-  await Promise.all([wide, popJob]); if (!alive()) return; if (grid) settle(far, grid); step("far", far.c); return { heights: list.length ? known : 1, errors };
+  await Promise.all([wideMap, popJob, wideJob]); if (!alive()) return; if (grid) settle(far, grid); step("far", far.c); return { heights: list.length ? known : 1, errors };
 }
 let token = 0;
-async function load(c, step) { const my = ++token, alive = () => my === token, s = (k, v) => alive() && step(k, v); region(c).then((r) => s("region", r)).catch((e) => console.warn(e)); nearby(c).then((p) => s("places", p)).catch(() => {}); const r = c.id ? await prepared(c.id, c, s).catch((e) => { console.warn(e); return live(c, s, alive); }) : await live(c, s, alive); return alive() ? r : null; }
-window.World = { load, search, nameAt, loadPlaces };
+async function load(c, step) { const my = ++token, alive = () => my === token, s = (k, v) => alive() && step(k, v); region(c, s).catch((e) => console.warn(e)); nearby(c).then((p) => s("places", p)).catch(() => {}); const r = c.id ? await prepared(c.id, c, s).catch((e) => { console.warn(e); return live(c, s, alive); }) : await live(c, s, alive); return alive() ? r : null; }
+window.World = { load, search, nameAt, findTown, project, loadPlaces };
 })();

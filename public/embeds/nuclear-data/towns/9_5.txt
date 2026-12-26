@@ -1,0 +1,205 @@
+Hermosillo|29095|-110969|855563
+Ciudad Obregón|27485|-109934|329404
+Los Mochis|25793|-108990|298009
+La Paz|24162|-110316|250141
+Cabo San Lucas|22894|-109920|202694
+San José del Cabo|23060|-109703|136285
+Navojoa|27072|-109444|120926
+Guaymas|27922|-110899|117253
+Guasave|25574|-108467|71196
+Guamúchil|25458|-108076|63743
+Ciudad Constitución|25032|-111658|43805
+Miguel Alemán (La 12)|28844|-111494|39474
+Esperanza|27579|-109931|39164
+Empalme|27958|-110815|38886
+Huatabampo|26825|-109642|30475
+Gabriel Leyva Solano (Benito Juárez)|25659|-108637|24914
+Juan José Ríos|25758|-108822|23553
+Loreto|26010|-111345|16311
+Madera|29193|-108145|15447
+Santa Rosalía|27336|-112268|14357
+Pueblo Yaqui|27354|-110033|14234
+Villa Juárez|27129|-109839|13770
+Guerrero Negro|27971|-114036|13596
+Adolfo Ruiz Cortines|25705|-108720|12978
+El Fuerte|26416|-108617|12566
+Villa de Ahome|25918|-109170|11331
+Álamos|27023|-108935|10961
+Villa Alberto Andrés Alvarado Arámburo (Vizcaíno)|27642|-113381|10897
+Choix|26709|-108325|10328
+Etchojoa|26911|-109627|9710
+Vícam|27644|-110295|9364
+Ciudad Insurgentes|25262|-111776|8741
+Marte R. Gómez (Tobarito)|27368|-109892|8700
+Bacobampo|26982|-109654|8539
+Cócorit|27575|-109960|7752
+San Ignacio Río Muerto|27415|-110245|7718
+Estación Bamoa (Campo Wilson)|25707|-108312|6733
+La Reforma|25084|-108058|6596
+Pótam|27626|-110417|6417
+Topolobampo|25601|-109054|6361
+Francisco Javier Mina (Campo 60)|27461|-110108|6242
+Bahía de Kino|28825|-111937|6050
+San Miguel Zapotitlán|25948|-109049|6048
+Estación Naranjo|25806|-108482|6040
+Pesqueira|29376|-110901|5699
+Sinaloa de Leyva|25823|-108223|5524
+Angostura|25366|-108162|5457
+Villa Benito Juárez|25481|-108162|5216
+Bagojo Colectivo|25873|-109116|4997
+Gustavo Díaz Ordaz (El Carrizo)|26268|-109037|4926
+La Unión|26818|-109608|4812
+El Centenario|24105|-110419|4696
+Carbó|29684|-110958|4516
+Providencia|27512|-109990|4501
+Buaysiacobe|27066|-109686|4356
+Moctezuma|29807|-109680|4326
+San José de Bácum|27515|-110143|4318
+La Trinidad|25733|-108483|4230
+Bácum|27550|-110082|4227
+Los Ángeles|25603|-108480|4217
+Ejido Compuertas|25841|-109019|4156
+Sahuaripa|29055|-109235|4041
+El Burrión|25541|-108410|3942
+Ures|29426|-110388|3894
+Heroica Mulegé|26891|-111983|3834
+Primero de Mayo|25740|-108934|3710
+Yavaros (Isla las Viejas)|26704|-109520|3692
+El Largo|29687|-108278|3552
+Bacame Nuevo|27159|-109591|3501
+Genaro Estrada|25936|-108396|3355
+Tamazula|25446|-108454|3217
+León Fonseca (Estación Verdura)|25729|-108348|3124
+León Fonseca (Estación Verdura)|25730|-108346|3124
+Nío|25626|-108399|3032
+Nuevo San Miguel|25966|-109056|3025
+Cumpas|29994|-109780|3003
+Quetchehueca|27264|-109950|3001
+San Pedro el Saucito|29178|-110885|2938
+Basconcobe|26956|-109669|2926
+Yécora|28371|-108929|2920
+Bahía de Lobos|27352|-110453|2867
+Rosario|27843|-109370|2815
+Puerto Libertad|29906|-112682|2782
+Alhuey|25377|-108131|2686
+Bahía Tortugas|27694|-114899|2671
+Paredón Colorado|27079|-109932|2665
+Pueblo Mayo|27206|-109556|2658
+Cuauhtémoc (Campo 5)|27433|-110018|2629
+El Pescadero|23369|-110173|2500
+Chávez Talamantes|26333|-109029|2447
+Ruiz Cortines Número 3|25702|-108677|2384
+Antonio Rosales|27352|-109851|2287
+Loma de Etchoropo|26759|-109679|2286
+San Carlos Nuevo Guaymas|27969|-111032|2264
+Paredoncito|27059|-109912|2251
+Primero de Mayo (Campo 77)|27387|-110121|2225
+Chametla|24100|-110375|2178
+Poblado Morelos (La Atravezada)|28097|-110690|2098
+El Tazajal|29145|-110886|2062
+La Victoria|29121|-110893|1966
+Chínipas|27395|-108536|1934
+Agiabampo 1|26366|-109144|1929
+Baviácora|29713|-110162|1890
+Bacorehuis|26318|-109086|1882
+Colonia Allende (El 18)|27192|-109907|1810
+Estación Corral|27631|-109966|1788
+Aconchi|29826|-110225|1741
+Colonia Calafia|24021|-110284|1690
+Pueblo Viejo|25613|-108417|1649
+Chucarit|27030|-109584|1609
+Guadalupe de Juárez|27360|-109721|1595
+Melitón Albáñez Domínguez|23661|-110420|1588
+El Rodeo|27017|-109640|1543
+Llano Grande|25752|-108087|1540
+Santiago de Ocoroni|25947|-108416|1525
+Masiaca|26763|-109237|1514
+Loma De Bácum|27589|-110085|1503
+La Escalera Pueblo Amigo|25633|-108472|1500
+Bahía Asunción|27140|-114296|1484
+Tres Garantías|25885|-108719|1474
+Santa María de Guaymas|28141|-110693|1469
+San Pedro Nuevo|27023|-109629|1466
+Mi Patria es Primero|28050|-110678|1455
+Júpare|26802|-109702|1451
+San Pedro de Ures|29432|-110364|1431
+The Beach|23062|-109670|1417
+Francisco I. Madero (Campo 30)|27483|-110057|1391
+Rayón|29712|-110567|1382
+Bacabachi|26896|-109393|1380
+Isla de Cedros|28096|-115189|1339
+El Portón (Vicente Guerrero)|27538|-109977|1317
+Tepache|29532|-109530|1305
+Los Bahuises|27120|-109469|1303
+Guaymitas|27112|-109437|1301
+Mazatán|29006|-110139|1285
+Villa Ignacio Zaragoza|25398|-111843|1266
+Bacadéhuachi|29808|-109141|1251
+Ladrilleras de Ocoro|25598|-108452|1226
+Rosales|27134|-109438|1214
+Los Buayums|26863|-109435|1198
+Colonia Jecopaco|27199|-109769|1196
+Campo Plata|25268|-108095|1193
+Progreso (Campo 47)|27340|-110093|1170
+El Saneal|26912|-109388|1164
+Etchoropo|26770|-109683|1162
+La Palma|28052|-110703|1160
+La Presita|25707|-108585|1147
+Granados|29861|-109311|1144
+Loma de Guamúchil|27611|-109988|1135
+Suaqui Grande|28394|-109888|1121
+Molino de Camou (San Isidro)|29202|-110764|1116
+Ortiz|28288|-110714|1112
+Jitonhueca|27062|-109605|1112
+Mora Villalobos (Campo 29)|27511|-110056|1105
+Concentración 5 de Febrero|25856|-108630|1080
+San Bernardo|27398|-108845|1067
+Quiriego|27520|-109253|1064
+Tierra Blanca|27189|-109345|1061
+San Pedro de la Cueva|29289|-109742|1056
+El Recodo|27075|-109526|1050
+Zamora|29260|-110886|1049
+Las Bocas|26589|-109335|1049
+Santa María del Buaraje|27302|-109802|1044
+Batury|25272|-108242|1039
+Milpillas|27205|-108644|1025
+El Siviral (Jigica)|27102|-109501|1021
+Sinahuisa|26911|-109439|1008
+Loma del Refugio|27126|-109460|1008
+Antonio Rosales|28078|-110612|1006
+Puerto Adolfo López Mateos|25192|-112116|0
+Villa Morelos|24930|-111629|0
+Mochicahui|25949|-108928|0
+Constancia|25963|-108901|0
+Higuera de Zaragoza|25969|-109304|0
+Charay|26021|-108829|0
+San Blas|26078|-108760|0
+Alfonso G. Calderon|26064|-109020|0
+Gustavo Díaz Ordaz|26270|-109036|0
+Adolfo López Mateos (Jahuara Segundo)|26227|-108954|0
+Chihuahuita|26155|-109055|0
+Bachoco|25697|-108814|0
+Las Moras|25658|-108458|0
+Corerepe (El Gallo)|25628|-108715|0
+Callejones de Guasavito|25570|-108445|0
+Portugués de Gálvez|25729|-108395|0
+Puerto San Carlos|24790|-112108|0
+Todos Santos|23450|-110225|0
+La Ribera|23593|-109584|0
+Los Barriles|23682|-109700|0
+Las Veredas|23139|-109707|0
+Miraflores|23369|-109777|0
+Moris|28154|-108527|0
+Basaseachi|28208|-108208|0
+Cadejé|26376|-112513|0
+Chinobampo|26389|-108364|0
+Agua Caliente Grande (De Gastélum)|26539|-108348|0
+Colonia La Nueva|27326|-112262|0
+Colonia Nopalera|27346|-112272|0
+Colonia Mesa Mexico|27332|-112276|0
+Colonia Mesa Mexico|27333|-112264|0
+Colonia Centro|27336|-112270|0
+Uruachi|27868|-108216|0
+Guazapares|27372|-108281|0
+San Francisco Javier de Cerocahui|27298|-108055|0
+Témoris|27276|-108278|0

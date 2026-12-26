@@ -1,0 +1,227 @@
+Acapulco|16868|-99894|658609
+Oaxaca City|17060|-96725|258913
+Chilpancingo|17554|-99505|225728
+Lázaro Cárdenas|17959|-102199|83637
+Santa Cruz Xoxocotlán|17026|-96733|81848
+Zihuatanejo|17647|-101552|67408
+Huajuapan|17809|-97778|56163
+Santa Lucía del Camino|17062|-96693|50362
+Tlapa de Comonfort|17543|-98579|46975
+San Marcos|16796|-99385|45000
+Santiago Pinotepa Nacional|16341|-98054|33726
+Chilapa de Álvarez|17594|-99178|31157
+Miahuatlán|16328|-96595|29130
+Santa María Atzompa|17101|-96778|28586
+Ometepec|16686|-98405|27607
+Puerto Escondido|15869|-97073|25902
+Zumpango del Río|17650|-99526|24719
+Tixtla de Guerrero|17568|-99400|22826
+Petatlán|17538|-101269|21659
+Atoyac de Álvarez|17208|-100433|21407
+San Antonio de la Cal|17028|-96701|20198
+La Orilla|17999|-102227|20126
+La Crucecita|15769|-96135|19252
+Tlaxiaco|17269|-97679|18915
+Asunción Nochixtlán|17457|-97225|15851
+Río Grande|16011|-97435|15373
+Ayutla de los Libres|16966|-99096|15370
+Ocotlán de Morelos|16791|-96675|15016
+Marquelia|16583|-98815|15000
+San Pedro Pochutla|15744|-96465|14071
+Coyuca de Benítez|17009|-100087|13866
+San Jacinto Amilpas|17101|-96761|13860
+Tlacolula|16956|-96476|13821
+Putla|17026|-97928|12729
+Petaquillas|17487|-99456|12551
+Cuajinicuilapa|16471|-98412|11245
+Ejutla|16565|-96732|11168
+Zimatlán de Álvarez|16867|-96785|10986
+Chichihualco|17657|-99675|10690
+San Francisco Telixtlahuaca|17297|-96906|10618
+Santiago Juxtlahuaca|17334|-98011|10611
+Santa María Huatulco|15834|-96321|10504
+Santiago Jamiltepec|16282|-97822|10107
+Brisas de Zicatela|15837|-97043|9771
+Ixtapa Zihuatanejo|17667|-101591|8992
+Santa María del Tule|17048|-96633|8939
+Tlalixtac de Cabrera|17071|-96648|8881
+San Pablo Huixtepec|16820|-96782|8786
+San José Ixtapa (Barrio Viejo)|17702|-101619|8698
+San Luis Acatlán|16809|-98735|8276
+San Pablo Villa de Mitla|16921|-96362|8167
+Hacienda Blanca|17137|-96775|7758
+San Lorenzo Cacaotepec|17128|-96802|7351
+Villa de Etla|17206|-96798|7285
+Santiago Suchilquitongo|17250|-96867|7276
+San Jerónimo de Juárez|17138|-100470|7200
+Xaltianguis|17099|-99714|6965
+Ocotito|17245|-99515|6882
+El Coacoyul|17640|-101478|6850
+Tlacotepec|17788|-99979|6848
+San Jeronimito (San Jerónimo)|17568|-101345|6830
+Tamazulápam|17675|-97572|6642
+Copala|16605|-98973|6619
+Kilómetro 30|16996|-99782|6301
+Santa Catarina Juquila|16237|-97291|6220
+Bajos del Ejido|16961|-99971|6165
+Zitlala|17691|-99186|6065
+Huamuxtitlán|17803|-98563|6063
+San Miguel Panixtlahuaca|16260|-97378|5930
+San Pedro y San Pablo Ayutla|17027|-96077|5602
+San Pablo Huitzo|17278|-96887|5519
+San Juan Bautista Valle Nacional|17775|-96304|5488
+Bajos de Chila|15923|-97120|5425
+Santos Reyes Nopala|16106|-97144|5201
+San Baltazar Guelavila|16796|-96302|5000
+San Felipe Usila|17886|-96526|4838
+San Pedro Mixtepec|15983|-97080|4453
+Mesones Hidalgo|16915|-97967|4380
+Teotitlán del Valle|17029|-96520|4357
+Magdalena Teitipac|16904|-96559|4297
+San José del Progreso|16095|-97696|4110
+San Cristóbal Amatlán|16319|-96409|4097
+San Pedro Ixtlahuaca|17063|-96818|3888
+La Unión|17983|-101807|3197
+Playa Azul|17982|-102349|3139
+San Martín Peras|17359|-98238|3051
+San Sebastián Tecomaxtlahuaca|17347|-98031|2708
+Tezoatlán de Segura y Luna|17654|-97811|2374
+Coicoyán de las Flores|17272|-98275|2293
+Tututepec|16130|-97608|1894
+San Juan Bautista Lo de Soto|16510|-98348|1890
+San Juan Mixtepec -Dto. 08-|17307|-97830|1624
+Pueblo Viejo|17098|-99989|1539
+San Antonio Huitepec|16928|-97147|1462
+Santo Tomás de Arriba|16777|-96236|1200
+Tanetze de Zaragoza|17376|-96301|1096
+Yutanduchi de Guerrero|17040|-97298|1077
+San Miguel Peras|16938|-97010|1055
+Mezcala|17933|-99604|0
+Apango|17742|-99329|0
+Ahuacuotzingo|17714|-98933|0
+Atlixtac|17564|-98941|0
+Tepetixtla|17214|-100117|0
+Técpan de Galeana|17217|-100630|0
+Tixtlancingo|17057|-99960|0
+Tierra Colorada|17166|-99529|0
+Cruz Grande|16723|-99131|0
+Santo Tomás Tamazulapan|16272|-96585|0
+Monjas|16367|-96636|0
+San Simón Almolongas|16407|-96719|0
+San Nicolás|16419|-96741|0
+San Vicente Coatlán|16386|-96844|0
+San Pablo Coatlán|16223|-96783|0
+San Sebastián Coatlán|16201|-96826|0
+San Miguel Suchixtepec|16093|-96467|0
+San Andrés Paxtlán|16215|-96507|0
+San Mateo Río Hondo|16143|-96448|0
+San Pedro el Alto|16035|-96474|0
+Pluma Hidalgo|15926|-96418|0
+Candelaria Loxicha|15925|-96492|0
+San Miguel del Puerto|15922|-96174|0
+Santa María Tonameca|15746|-96547|0
+Santa María Colotepec|15898|-96939|0
+Santa María Huazolotitlán|16301|-97913|0
+San Andrés Huaxpaltepec|16328|-97916|0
+La Palma|16393|-97934|0
+Santa Catarina Mechoacán|16336|-97836|0
+San Miguel Tlacamama|16416|-98064|0
+San Sebastián Ixcapa|16544|-98145|0
+San Juan Cacahuatepec|16614|-98156|0
+San Pedro Amuzgos|16654|-98090|0
+Santa María Zacatepec|16762|-97989|0
+Yogana|16461|-96788|0
+San Dionisio Ocotepec|16798|-96396|0
+San Pablo Guilá|16803|-96441|0
+San Antonino Castillo Velasco|16803|-96684|0
+Santiago Apóstol|16804|-96722|0
+Cuilápam|16996|-96780|0
+San Lorenzo Albarradas|16906|-96259|0
+Villa Díaz Ordaz|16998|-96431|0
+San Jerónimo Tlacochahuaya|17009|-96581|0
+Vicente Guerrero|16933|-96701|0
+San Bartolo Coyotepec|16958|-96707|0
+Villa de Zaachila|16951|-96749|0
+San Agustín de las Juntas|17005|-96709|0
+San Sebastián Tutla|17060|-96672|0
+Santa Cruz Amilpas|17058|-96683|0
+El Rosario|17044|-96692|0
+San Francisco Tutla|17071|-96668|0
+Santa Cruz Etla|17153|-96754|0
+San Pablo Etla|17145|-96764|0
+San Juan Tamazola|17160|-97226|0
+Putla Villa de Guerrero|17026|-97928|0
+Iliatenco|17046|-98686|0
+Cochoapa El Grande|17193|-98456|0
+Malinaltepec|17245|-98670|0
+Atlamajalcingo del Monte|17311|-98605|0
+San Martín Itunyoso|17228|-97881|0
+San Martín Huamelúlpam|17397|-97602|0
+San Miguel Tlacotepec|17454|-98006|0
+Santiago Yolomécatl|17473|-97571|0
+San Pedro y San Pablo Teposcolula|17511|-97488|0
+Xalpatláhuac|17471|-98606|0
+Copanatoyac|17463|-98712|0
+Alpoyeca|17671|-98510|0
+Zapotitlán Lagunas|17755|-98390|0
+Cualác|17743|-98660|0
+Olinalá|17779|-98740|0
+Xochihuehuetlán|17906|-98488|0
+Olomatlán|17946|-98270|0
+Fresnillo de Trujano|17907|-98136|0
+Mariscala de Juárez|17860|-98140|0
+San Juan Cieneguilla|17851|-98280|0
+San Jerónimo Silacayoapilla|17809|-97846|0
+San Miguel Amatitlán|17891|-98024|0
+Santiago Ayuquililla|17934|-97958|0
+San José Ayuquila|17941|-97969|0
+Chila|17972|-97862|0
+Zapotitlán Palmas|17890|-97818|0
+Santa María Camotlán|17899|-97693|0
+Asunción Cuyotepeji|17930|-97673|0
+San Juan Bautista Suchitepec|17972|-97659|0
+Santiago Miltepec|17984|-97689|0
+Santiago Huajolotitlán|17826|-97732|0
+Santiago Cacaloxtepec|17721|-97742|0
+San Andrés Dinicuiti|17688|-97727|0
+Villa Tejúpam de la Unión|17662|-97471|0
+San Juan Bautista Coixtlahuaca|17724|-97323|0
+San Cristóbal Suchixtlahuaca|17727|-97367|0
+San Miguel Tequixtepec|17802|-97341|0
+Santa María Ixcatlán|17853|-97193|0
+Tepelmeme Villa de Morelos|17875|-97362|0
+Concepción Buenavista|17878|-97400|0
+Santa María Tecomavaca|17956|-97024|0
+San Juan Bautista Cuicatlán|17799|-96960|0
+San José Chiltepec|17947|-96171|0
+Santa María Jacatepec|17860|-96211|0
+Santiago Camotlán|17444|-96185|0
+San Juan Evangelista Analco|17406|-96539|0
+San Juan Atepec|17427|-96540|0
+San Pablo Macuiltianguis|17534|-96553|0
+Santiago Comaltepec|17565|-96548|0
+San Pedro Yólox|17587|-96552|0
+San Juan Bautista Atatlahuca|17531|-96828|0
+Santiago Nacaltepec|17503|-96918|0
+San Bartolo Soyaltepec|17590|-97309|0
+San Juan Teposcolula|17551|-97425|0
+Santo Domingo Yanhuitlán|17527|-97342|0
+Santiago Tillo|17459|-97320|0
+San Andrés Sinaxtla|17467|-97281|0
+Santiago Tenango|17324|-97005|0
+San Jerónimo Sosola|17366|-97033|0
+Magdalena Zahuatlán|17388|-97228|0
+Magdalena Jaltepec|17321|-97220|0
+Magdalena Apasco|17241|-96821|0
+San Juan Bautista Guelache|17226|-96778|0
+Santa Catarina Ixtepeji|17266|-96563|0
+San Juan Chicomezúchil|17287|-96495|0
+Santa María Jaltianguis|17363|-96528|0
+Ixtlan de Juárez|17331|-96488|0
+San Ildefonso Villa Alta|17337|-96151|0
+Totontepec Villa de Morelos|17257|-96027|0
+Santa María Tlahuitoltepec|17096|-96064|0
+Tamazulápam del Espíritu Santo|17055|-96065|0
+Santo Domingo Tepuxtepec|16956|-96055|0
+San Pedro Quiatoni|16783|-96031|0
+San Miguel Ixitlán|17999|-97774|0

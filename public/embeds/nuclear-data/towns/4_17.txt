@@ -1,0 +1,149 @@
+Gqeberha|-33962|25619|1050000
+KuGompo City|-33019|27900|267007
+iBhayi|-33849|25547|235000
+Mthatha|-31590|28788|210783
+Motherwell|-33801|25591|140000
+Bethelsdorp|-33872|25511|130000
+KwaNobuhle|-33808|25395|107474
+Kariega|-33768|25398|103639
+Komani|-31896|26871|68872
+Makhanda|-33307|26526|67264
+Jeffreys Bay|-34051|24922|27107
+Port Alfred|-33598|26891|25859
+Mohale's Hoek|-30152|27477|24992
+KwaNojoli|-32718|25588|18825
+Dutywa|-32097|28304|11076
+Bedford|-32678|26088|8770
+Cradock|-32164|25621|8626
+Xamdeboo|-32477|24066|7162
+Cookhouse|-32744|25803|5707
+Jansenville|-32943|24671|5612
+Trompsburg|-30032|25783|5338
+Pearston|-32582|25138|4516
+Maletswai|-30694|26710|4000
+Philippolis|-30265|25274|3648
+Philipstown|-30437|24472|3365
+Luxolweni|-31643|25809|3354
+Rietvlei|-30486|29833|2509
+Tarkastad|-32007|26261|1604
+Kwa Noheleni|-31865|24554|1540
+Ndevana|-32911|27509|1283
+Ramsgate|-30894|30344|1080
+Thembinkosi|-30079|24672|0
+Colesberg|-30721|25097|0
+Noupoort|-31180|24952|0
+Middelburg|-31494|25007|0
+Hanover|-31068|24444|0
+De Aar|-30651|24007|0
+Petrusville|-30081|24659|0
+Steytlerville|-33329|24345|0
+Robert Sobukwe Town|-32249|24535|0
+Klipplaat|-33018|24342|0
+Wolwefontein|-33294|24827|0
+Nqweba|-33394|25444|0
+Kleinpoort|-33330|24883|0
+Humansdorp|-34030|24770|0
+Despatch|-33798|25469|0
+Addo|-33522|25712|0
+Paterson|-33440|25973|0
+Kenton-on-Sea|-33682|26675|0
+Bushman's River Mouth|-33685|26655|0
+Alexandria|-33653|26409|0
+Adelaide|-32706|26295|0
+Alice|-32788|26837|0
+KwaMaqoma|-32778|26631|0
+Seymour|-32556|26766|0
+Whittlesea|-32175|26823|0
+Alicedale|-33316|26084|0
+Bethulie|-30496|25975|0
+Gariep Dam|-30593|25492|0
+Springfontein|-30263|25703|0
+Smithfield|-30217|26530|0
+Smithfield|-30213|26531|0
+Rouxville|-30418|26837|0
+Burgersdorp|-30992|26325|0
+Molteno|-31397|26363|0
+Sterkstroom|-31557|26553|0
+James Calata|-31125|26806|0
+Dordrecht|-31373|27046|0
+Indwe|-31468|27339|0
+Cacadu|-31703|27233|0
+Cala|-31523|27696|0
+Ekhephini|-30968|27596|0
+Dilli-Dilli|-30528|27671|0
+Quthing|-30400|27703|0
+Qomoqomong|-30433|27747|0
+Alwynskop|-30395|27625|0
+Lady Grey|-30712|27216|0
+Zava|-30597|27098|0
+Marakaneng|-30589|27095|0
+Cowville|-30622|27122|0
+Naledi|-30602|27118|0
+Mbonisweni|-30614|27134|0
+Ntsimekweni|-30607|27196|0
+Zastron|-30301|27085|0
+Matlakeng|-30293|27100|0
+Old Hoek|-30107|27474|0
+Brakfontein|-30245|27439|0
+Phamong|-30243|27803|0
+Mount Moorosi|-30274|27873|0
+Mphaki|-30195|28143|0
+Ha Sekake|-30047|28360|0
+Tlokoeng|-30691|28506|0
+Khowa|-31335|27850|0
+Ngcobo|-31675|27996|0
+Ugie|-31198|28234|0
+Nqanqarhu|-31066|28346|0
+Cuba|-32319|28200|0
+Vully Valley|-32314|28205|0
+Zizamele|-32335|28199|0
+Willowvale|-32266|28498|0
+Gonubie|-32944|28013|0
+Komga|-32579|27893|0
+Bholani|-32201|27937|0
+Gcuwa (Butterworth)|-32332|28144|0
+Msobomvu|-32321|28176|0
+Siyanda|-32317|28162|0
+Zidenge|-32674|27321|0
+Qonce|-32880|27394|0
+Tolofiyeni|-32866|27331|0
+Nofeliti|-32858|27299|0
+Gwaba|-32909|27278|0
+Dimbaza|-32835|27216|0
+Zindenge|-32670|27287|0
+Zwelitsha|-32920|27423|0
+Bhisho|-32849|27446|0
+Phakamisa|-32933|27454|0
+Stutterheim|-32570|27426|0
+Ntabozuko|-32885|27581|0
+Potsdam|-32929|27667|0
+Mdantsane|-32932|27743|0
+Tsolo|-31309|28755|0
+KwaBhaca (Mount Frere)|-30900|28993|0
+Matatiele|-30342|28812|0
+Maluti|-30263|28792|0
+Qacha's Nek|-30113|28681|0
+Cedarville|-30387|29041|0
+Ngqeleni|-31673|29035|0
+Tabankulu|-30959|29302|0
+eMaXesibeni (Mount Ayliff)|-30809|29367|0
+Kokstad|-30548|29424|0
+Port St Johns|-31620|29545|0
+Lusikisiki|-31363|29573|0
+Flagstaff|-31080|29494|0
+Harding|-30576|29885|0
+Bizana|-30859|29853|0
+Glenmore Beach|-31008|30256|0
+Portobello|-31002|30261|0
+Glenmore|-31013|30255|0
+Leisure Crest|-31019|30246|0
+Leisure Bay|-31025|30242|0
+Port Edward|-31056|30223|0
+Ixopo|-30154|30059|0
+Umzimkulu|-30263|29940|0
+Umkomaas|-30206|30796|0
+Scottburgh|-30286|30754|0
+Port Shepstone|-30743|30451|0
+Margate|-30864|30369|0
+KwaMakhutha|-30031|30861|0
+Umbogintwini|-30023|30912|0

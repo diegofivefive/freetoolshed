@@ -15,9 +15,14 @@ const vec3 DUST=vec3(.2,.165,.13);
 vec3 skyCol(vec3 bg,vec2 d,float h){ vec3 c=mix(bg,vec3(.012,.018,.032),smoothstep(0.,.5,h)); return c+vec3(.12,.06,.028)*exp(-h*10.)*(.55+.45*dot(normalize(d+1e-5),vec2(-.9,-.42))); }
 `;
 const GROUND_FS = COMMON + `
-in vec3 vP; out vec4 o; uniform sampler2D uNear,uFar,uReg; uniform vec4 uRings[7]; uniform vec3 uRingCol[7]; uniform float uRingOn, uFallOn, uPx, uFog;
-uniform vec4 uF1,uF2,uF3; uniform vec2 uDown; uniform vec3 uBg;
+in vec3 vP; out vec4 o; uniform sampler2D uNear,uFar,uMid,uReg; uniform float uCam; uniform vec4 uRings[7]; uniform vec3 uRingCol[7]; uniform float uRingOn, uFallOn, uPx, uFog;
+uniform vec4 uF1,uF2,uF3; uniform vec2 uDown; uniform vec2 uDirty; uniform vec3 uBg;
 float cdf(float x){ x=clamp(x,-4.,4.); return .5*(1.+tanh(.8*x+.0712*x*x*x)); }
+float plume(vec2 k){ // dirty bomb: a simple Gaussian plume, same formula as engine.js
+  float x=dot(k,uDown)*1000., y=(k.x*uDown.y-k.y*uDown.x)*1000.; if(x<=20.) return 0.;
+  float sy=.08*x/sqrt(1.+.0001*x), sz=.06*x/sqrt(1.+.0015*x);
+  return (uDirty.x/uDirty.y)*exp(-.5*(y/sy)*(y/sy))/(sy*sz*uDirty.y)/1000.;
+}
 float rate1(vec2 k){ // WSEG-10 dose rate at one hour, same formula as engine.js
   float x=dot(k,uDown)/1.609344, y=(k.x*uDown.y-k.y*uDown.x)/1.609344;
   float W=uF1.x,s02=uF1.y,sx=uF1.z,Tc=uF1.w,L0=uF2.x,L=uF2.y,n=uF2.z,P=uF2.w,a1=uF3.x,sh=uF3.y,shear=uF3.z,src=uF3.w;
@@ -30,8 +35,8 @@ float arrive(vec2 k){ float x=max(dot(k,uDown)/1.609344,-2.*uF1.z),sx2=uF1.z*uF1
 float line(float d,float w){ float f=max(fwidth(d),1e-6); return 1.-smoothstep(w*.5,w*.5+1.,abs(d)/f); }
 void main(){
   vec2 p=vP.xz, ll=vec2(p.x,-p.y); float a;
-  vec3 c=texture(uReg,ll/1200.+.5).rgb;
-  a=max(abs(ll.x),abs(ll.y)); c=mix(c,texture(uFar,ll/64.+.5).rgb,1.-smoothstep(30.,32.,a)); c=mix(c,texture(uNear,ll/14.+.5).rgb,1.-smoothstep(6.6,7.,a));
+  vec3 c=texture(uReg,ll/3200.+.5).rgb; if(max(abs(ll.x),abs(ll.y))>1598.) c=vec3(.067,.118,.165);
+  a=max(abs(ll.x),abs(ll.y)); c=mix(c,texture(uMid,ll/400.+.5).rgb,(1.-smoothstep(185.,199.,a))*(1.-smoothstep(900.,1500.,uCam))); c=mix(c,texture(uFar,ll/64.+.5).rgb,(1.-smoothstep(25.,31.5,length(ll)))*(1.-smoothstep(110.,260.,uCam))); c=mix(c,texture(uNear,ll/14.+.5).rgb,(1.-smoothstep(6.,7.,a))*(1.-smoothstep(45.,100.,uCam)));
   c=pow(c,vec3(2.05))*2.5; bool water=c.b>c.r*1.25; if(water) c*=vec3(.8,.72,.62); 
   vec2 g=p-uGz.xz; float r=length(g); vec4 f=fx(r); float hit=step(f.y,uT)*step(.0001,uT);
   // char from heat, then wreckage once the front has passed
@@ -45,11 +50,12 @@ void main(){
   // the front on the ground
   float w=max(min(uFront*.035,.11),uPx*1.5); float b=(uFront-r)/w; if(uFront>0.&&uT<400.) col+=vec3(.95,.86,.74)*exp(-b*b*2.)*.6*smoothstep(.15,3.,f.x);
   if(uFallOn>.5){
-    float t=uT/3600., r1=rate1(g), ta=arrive(g), now=t>.02? r1*pow(max(t,.5),-1.2)*smoothstep(ta*.75,ta*1.05,t):0.;
-    float lv=log(max(now,1e-6))/2.302585; // decades of R/h
+    bool dy=uDirty.x>0.; float t=uT/3600., r1=dy?plume(g):rate1(g), ta=dy?length(g)*1000./(uDirty.y/3.6)/3600.:arrive(g);
+    float now=t>.0003? r1*(dy?1.:pow(max(t,.5),-1.2))*smoothstep(ta*.75,ta*1.05,t):0.;
+    float lv=log(max(now,1e-9))/2.302585+(uDirty.x>0.?3.:0.); // decades of R/h
     vec3 fc=lv>3.?vec3(1.,.93,.78):lv>2.?vec3(.98,.62,.26):lv>1.?vec3(.78,.31,.16):vec3(.42,.17,.16);
     float al=lv<0.?0.:.74; col=mix(col,fc*(water?.55:.7),al*.8);
-    float h1=log(max(r1,1e-6))/2.302585-1.; col=mix(col,vec3(.75,.88,1.),line(h1,1.6)*.9);
+    float h1=log(max(r1,1e-9))/2.302585-1.+(uDirty.x>0.?3.:0.); col=mix(col,vec3(.75,.88,1.),line(h1,1.6)*.9);
   }
   col=mix(col,skyCol(uBg,vP.xz-cameraPosition.xz,0.)*(1.+uFlash*6.),smoothstep(.35,1.,length(vP-cameraPosition)/uFog));
   col=tone(col);
@@ -57,14 +63,14 @@ void main(){
   o=vec4(col,1.);
 }`;
 const BLD_VS = COMMON + `
-in vec3 position,normal; in vec2 iPos; in vec4 iDim; uniform mat4 modelViewMatrix,projectionMatrix; uniform float uGrow;
+in vec3 position,normal; in vec2 iPos; in vec4 iDim; uniform mat4 modelViewMatrix,projectionMatrix; uniform float uBld;
 out vec3 vC; out vec3 vW; flat out float vD;
 void main(){
   float h=iDim.w*255./10.7; h=h*h/1000.; vec2 wd=iDim.xy*255./12.; wd=wd*wd/1000.; float a=iDim.z*255./256.*3.14159265;
   vec2 c=vec2(iPos.x,-iPos.y)/1000., g=c-uGz.xz; float r=length(g); vec4 f=fx(r); float rnd=hash(iPos);
   float strong=h>.035?14.:h>.014?9.:5.; float dm=smoothstep(.5,1.3,f.x/(strong*(.75+.5*rnd)));
   float age=max(uT-f.y,0.)*step(.0001,uT); float fall=1.-exp(-pow(age/(1.2+h*22.),2.)); float k=dm*fall;
-  float H=h*(1.-k*(.8+.17*rnd)); 
+  float H=h*(1.-k*(.8+.17*rnd))*uBld; 
   vec3 q=position; q.xz*=wd*(1.+.12*k); q.y=(q.y+.5)*H;
   float lean=k*(rnd-.3)*.35; q.xz+=normalize(g+1e-4)*q.y*lean*0.;
   float ca=cos(a),sa=sin(a); vec3 p=vec3(q.x*ca+q.z*sa,q.y,-q.x*sa+q.z*ca); vec3 n=vec3(normal.x*ca+normal.z*sa,normal.y,-normal.x*sa+normal.z*ca);
@@ -126,17 +132,17 @@ function noise3(N) { // tiling fractal noise
 window.makeView = function (canvas) {
   const gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); gl.outputColorSpace = T.LinearSRGBColorSpace; gl.toneMapping = T.NoToneMapping; gl.sortObjects = true; gl.setClearColor(0x0b0a09);
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(42, 1, 0.01, 1000), ctl = new T.OrbitControls(cam, canvas);
-  ctl.enableDamping = true; ctl.dampingFactor = 0.12; ctl.maxPolarAngle = 1.545; ctl.minDistance = 0.4; ctl.maxDistance = 1500; ctl.zoomToCursor = false;
+  ctl.enableDamping = true; ctl.dampingFactor = 0.12; ctl.maxPolarAngle = 1.545; ctl.minDistance = 0.4; ctl.maxDistance = 3600; ctl.zoomToCursor = false;
   const fxData = new Uint16Array(FXW * 4), fxTex = new T.DataTexture(fxData, FXW, 1, T.RGBAFormat, T.HalfFloatType); fxTex.minFilter = fxTex.magFilter = T.LinearFilter; fxTex.needsUpdate = true;
   const blank = new T.DataTexture(new Uint8Array([58, 53, 48, 255]), 1, 1); blank.needsUpdate = true;
   const n3 = new T.Data3DTexture(noise3(40), 40, 40, 40); n3.format = T.RedFormat; n3.minFilter = n3.magFilter = T.LinearFilter; n3.wrapS = n3.wrapT = n3.wrapR = T.RepeatWrapping; n3.unpackAlignment = 1; n3.needsUpdate = true;
   const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), V4 = (...a) => new T.Vector4(...a);
-  const U = { uFx: fxTex, uGz: V3(), uT: 0, uFlash: 0, uFront: 0, uHeat: 0, uFire: 0, uDay: 0.62, uBall: V3(0, 1, 0), uNear: blank, uFar: blank, uReg: blank, uRings: Array.from({ length: 7 }, () => V4()), uRingCol: Array.from({ length: 7 }, () => V3(1, 1, 1)), uRingOn: 0, uFallOn: 0, uPx: 0.01, uFog: 200, uF1: V4(1, 1, 1, 1), uF2: V4(1, 1, 1, 1), uF3: V4(1, 1, 1, 0), uDown: new T.Vector2(1, 0), uBg: V3(0.05, 0.047, 0.052), uHot: 0, uBallR: 1, uDomeA: 0, uDomeC: V3(), uN: n3, uC: V4(1, 1, 1, 1), uC2: V4(1, 1, 0, 1), uBox: V3(1, 1, 1), uCloudA: 0, uGlow: 0, uSteps: 44, uGrow: 1 };
+  const U = { uFx: fxTex, uGz: V3(), uT: 0, uFlash: 0, uFront: 0, uHeat: 0, uFire: 0, uDay: 0.62, uBall: V3(0, 1, 0), uNear: blank, uFar: blank, uReg: blank, uMid: blank, uCam: 5, uBld: 1, uRings: Array.from({ length: 7 }, () => V4()), uRingCol: Array.from({ length: 7 }, () => V3(1, 1, 1)), uRingOn: 0, uFallOn: 0, uPx: 0.01, uFog: 200, uF1: V4(1, 1, 1, 1), uF2: V4(1, 1, 1, 1), uF3: V4(1, 1, 1, 0), uDirty: new T.Vector2(0, 16), uDown: new T.Vector2(1, 0), uBg: V3(0.05, 0.047, 0.052), uHot: 0, uBallR: 1, uDomeA: 0, uDomeC: V3(), uN: n3, uC: V4(1, 1, 1, 1), uC2: V4(1, 1, 0, 1), uBox: V3(1, 1, 1), uCloudA: 0, uGlow: 0, uSteps: 44, uGrow: 1 };
   const uni = {}; for (const k in U) uni[k] = { value: U[k] };
   const mat = (vs, fs, o = {}) => new T.RawShaderMaterial({ glslVersion: T.GLSL3, vertexShader: vs, fragmentShader: fs.replace("precision highp sampler3D;", "precision highp sampler3D; uniform vec3 cameraPosition;"), uniforms: uni, ...o });
   const pre = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor };
   const sky = new T.Mesh(new T.SphereGeometry(1, 32, 24), mat(VS, SKY_FS, { side: T.BackSide, depthWrite: false, depthTest: false })); sky.renderOrder = -5; sky.frustumCulled = false; scene.add(sky);
-  const pg = new T.PlaneGeometry(3000, 3000); pg.rotateX(-Math.PI / 2); const ground = new T.Mesh(pg, mat(VS, GROUND_FS)); ground.frustumCulled = false; scene.add(ground);
+  const pg = new T.PlaneGeometry(9000, 9000); pg.rotateX(-Math.PI / 2); const ground = new T.Mesh(pg, mat(VS, GROUND_FS)); ground.frustumCulled = false; scene.add(ground);
   const bmat = mat(BLD_VS, BLD_FS); let blds = null;
   const ball = new T.Mesh(new T.SphereGeometry(1, 48, 32), mat(VS, BALL_FS, pre)); ball.renderOrder = 4; scene.add(ball);
   const dome = new T.Mesh(new T.SphereGeometry(1, 64, 40), mat(VS, DOME_FS, { ...pre, side: T.DoubleSide })); dome.renderOrder = 3; scene.add(dome);
@@ -144,7 +150,7 @@ window.makeView = function (canvas) {
   let recs = null, front = null, bomb = null, ratio = Math.min(devicePixelRatio || 1, 1.75);
 
   const view = { cam, ctl, scene, uni, gl, dirty: true, steps: 44,
-    clear() { for (const k of ["uNear", "uFar", "uReg"]) { if (uni[k].value !== blank) uni[k].value.dispose(); uni[k].value = blank; } view.setBuildings({ pos: new Int16Array(2), dim: new Uint8Array(4), n: 0 }); },
+    clear() { for (const k of ["uNear", "uFar", "uMid", "uReg"]) { if (uni[k].value !== blank) uni[k].value.dispose(); uni[k].value = blank; } view.setBuildings({ pos: new Int16Array(2), dim: new Uint8Array(4), n: 0 }); },
     setGround(k, source) { const t = new T.Texture(source); t.colorSpace = T.NoColorSpace; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.anisotropy = 8; t.needsUpdate = true; if (uni[k].value !== blank) uni[k].value.dispose(); uni[k].value = t; view.dirty = true; },
     setBuildings({ pos, dim, n }) {
       if (blds) { scene.remove(blds); blds.geometry.dispose(); }
@@ -161,7 +167,8 @@ window.makeView = function (canvas) {
     },
     frontAt(t) { if (!front || t <= front[0][0]) return 0; for (let i = 1; i < front.length; i++) if (front[i][0] >= t) { const a = front[i - 1], b = front[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0] || 1); } return RM * 1000; },
     setRings(list) { for (let i = 0; i < 7; i++) { const r = list[i]; uni.uRings.value[i].set(r ? r.km : 0, r ? r.w || 2 : 0, r && r.dash ? 24 : 0, 0); if (r) { const n = parseInt(r.color.slice(1), 16); uni.uRingCol.value[i].set((n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); } } view.dirty = true; },
-    setFallout(m, dir) { uni.uF1.value.set(m.W, m.s02, m.sx, m.Tc); uni.uF2.value.set(m.L0, m.L, m.n, m.P); uni.uF3.value.set(m.a1, m.sh, m.shear, m.src); uni.uDown.value.set(Math.sin(dir), -Math.cos(dir)); view.dirty = true; },
+    setFallout(m, dir) { uni.uDirty.value.set(m.dirty ? m.k : 0, m.W || 16); if (m.dirty) { uni.uDown.value.set(Math.sin(dir), -Math.cos(dir)); view.dirty = true; return; }
+      uni.uF1.value.set(m.W, m.s02, m.sx, m.Tc); uni.uF2.value.set(m.L0, m.L, m.n, m.P); uni.uF3.value.set(m.a1, m.sh, m.shear, m.src); uni.uDown.value.set(Math.sin(dir), -Math.cos(dir)); view.dirty = true; },
     setTime(t, o = {}) {
       const b = bomb, s = (k, v) => uni[k].value = v, gz = uni.uGz.value; s("uT", t);
       const H = Math.max(b.h, 0) / 1000, rs = E.rise(t), top = Math.max(E.cloudTop(b.kt) / 1000, H * 1.3), fr = E.fireball(b, t) / 1000, fm = E.fireballMax(b) / 1000;
@@ -181,8 +188,8 @@ window.makeView = function (canvas) {
     resize(w, h) { gl.setPixelRatio(ratio); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); view.dirty = true; },
     slow() { if (ratio > 0.8) { ratio *= 0.8; const s = gl.getSize(new T.Vector2()); view.resize(s.x, s.y); } else if (view.steps > 24) view.steps -= 6; },
     render() {
-      const d = cam.position.distanceTo(ctl.target); cam.near = Math.max(0.002, Math.min(d, cam.position.y * 3 + 0.02) * 0.02); cam.far = 4000; cam.updateProjectionMatrix(); sky.position.copy(cam.position); sky.scale.setScalar(cam.near * 5);
-      uni.uSteps.value = view.steps; uni.uFog.value = Math.max(90, d * 5, cam.position.y * 9); uni.uPx.value = d * 2 * Math.tan(cam.fov * Math.PI / 360) / canvas.clientHeight; gl.render(scene, cam); view.dirty = false;
+      const d = cam.position.distanceTo(ctl.target); cam.near = Math.max(0.002, Math.min(d, cam.position.y * 3 + 0.02) * 0.02); cam.far = 9000; cam.updateProjectionMatrix(); sky.position.copy(cam.position); sky.scale.setScalar(cam.near * 5);
+      uni.uCam.value = d; uni.uBld.value = 1 - Math.min(1, Math.max(0, (d - 40) / 60)); if (blds) blds.visible = recs.n > 0 && uni.uBld.value > 0.01; uni.uSteps.value = view.steps; uni.uFog.value = Math.max(90, d * 5, cam.position.y * 9); uni.uPx.value = d * 2 * Math.tan(cam.fov * Math.PI / 360) / canvas.clientHeight; gl.render(scene, cam); view.dirty = false;
     },
     project(x, y, h = 0) { const v = V3(x, h, -y).project(cam); return { x: (v.x + 1) / 2, y: (1 - v.y) / 2, ok: v.z < 1 && v.z > -1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 }; },
     pick(px, py) { const rc = new T.Raycaster(); rc.setFromCamera(new T.Vector2(px * 2 - 1, 1 - py * 2), cam); const p = rc.ray.intersectPlane(new T.Plane(V3(0, 1, 0), 0), V3()); return p ? { x: p.x, y: -p.z } : null; } };

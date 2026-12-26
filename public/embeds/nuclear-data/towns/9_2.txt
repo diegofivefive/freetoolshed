@@ -1,0 +1,10 @@
+Hilo|19707|-155082|44186
+Volcano|19430|-155234|0
+Nanawale Estates|19505|-154911|0
+Kahaluu-Keauhou|19565|-155963|0
+Waimea|20022|-155669|0
+Waimea/Kamuela|20022|-155669|0
+Holualoa|19629|-155917|0
+Kailua-Kona|19642|-155997|0
+Kailua|19663|-155956|0
+Hana|20757|-155988|0

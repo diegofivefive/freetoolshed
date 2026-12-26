@@ -81,9 +81,9 @@ function promptDose(b, x) {
 const fireballMax = (b) => 55 * b.kt ** 0.4;           // m, widest (1 Mt: 5,700 ft across at 10 s)
 const touchesGround = (b) => b.h < 54.9 * b.kt ** 0.4;  // below this height local fallout is expected
 function fireball(b, t) { const m = fireballMax(b), T = 10 * (b.kt / 1000) ** 0.42; return m * clamp((t / T) ** 0.27, 0, 1); }
-const cloudCentre = (kt) => { const y = ln(kt / 1000), d = y + 2.42; return (44 + 6.1 * y - 0.205 * d * Math.abs(d)) * 304.8; };
+const cloudCentre = (kt) => { const y = ln(Math.max(kt, 0.3) / 1000), d = y + 2.42; return Math.max(300, (44 + 6.1 * y - 0.205 * d * Math.abs(d)) * 304.8); };
 const cloudTop = (kt) => cloudCentre(kt) * 1.46;
-const cloudRadius = (kt) => 1500 * (kt / 10) ** 0.42;
+const cloudRadius = (kt) => 1500 * (Math.max(kt, 0.05) / 10) ** 0.42;
 const RISE = [[0, 0], [18, .155], [42, .31], [66, .465], [150, .775], [228, .93], [420, 1]];
 function rise(t) { for (let i = 1; i < RISE.length; i++) if (t < RISE[i][0]) { const a = RISE[i - 1], b = RISE[i]; return lerp(a[1], b[1], (t - a[0]) / (b[0] - a[0])); } return 1; }
 
@@ -92,24 +92,42 @@ function rise(t) { for (let i = 1; i < RISE.length; i++) if (t < RISE[i][0]) { c
 function erf(x) { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * exp(-x * x); return x < 0 ? -y : y; }
 const cdf = (x) => 0.5 * (1 + erf(x / Math.SQRT2));
 function gammaFn(z) { const c = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]; z -= 1; let a = 0.99999999999980993; c.forEach((v, i) => a += v / (z + i + 1)); const t = z + 7.5; return Math.sqrt(2 * Math.PI) * t ** (z + 0.5) * exp(-t) * a; }
-function falloutModel(kt, fission, windKmh, shearMph = 0.23) {
+// Rain brings part of the cloud down early, in a smaller and much hotter patch (Glasstone and Dolan 9.67-9.74).
+// Only clouds low enough to meet the rain are scavenged: all of a cloud up to about 10 kt, part up to about 100 kt.
+const rainShare = (kt) => clamp(1 - ln(kt / 10) / ln(100 / 10), 0, 1) * 0.75;
+function falloutModel(kt, fission, windKmh, shearMph = 0.23, rain = 0) {
   const Y = kt / 1000, W = Math.max(windKmh / 1.609344, 1), y = ln(Y), Hc = cloudCentre(kt) / 304.8;
   const s0 = exp(0.7 + y / 3 - 3.25 / (4 + (y + 5.4) ** 2)), s02 = s0 * s0, sh = 0.18 * Hc, k = Hc / 60;
   const Tc = 1.0573203 * (12 * k - 2.5 * k * k) * (1 - 0.5 * exp(-((Hc / 25) ** 2)));
   const L0 = W * Tc, L02 = L0 * L0, sx2 = s02 * (L02 + 8 * s02) / (L02 + 2 * s02), sx = Math.sqrt(sx2);
   const L2 = L02 + 2 * sx2, L = Math.sqrt(L2), n = (L02 + sx2) / (L02 + 0.5 * sx2), P = 0.001 * Hc * W / s0, a1 = 1 / (1 + P);
-  const m = { W, s02, sx, Tc, L0, L, n, P, a1, sh, shear: shearMph, src: Y * 2e6 * fission / (L * gammaFn(1 + 1 / n)) };
+  const wet = rain ? rainShare(kt) : 0, dry = 1 - wet;
+  const m = { W, s02, sx, Tc, L0, L, n, P, a1, sh, shear: shearMph, wet, src: dry * Y * 2e6 * fission / (L * gammaFn(1 + 1 / n)) };
   m.rate1 = (xkm, ykm) => { // roentgen per hour, one hour after the burst, open ground, once everything has landed
     const x = xkm / 1.609344, yy = ykm / 1.609344, u = x + 2 * sx, au = Math.abs(u);
     const sy = Math.sqrt(s02 * Math.min(1 + 8 * au / L, 4) + 2 * (sx * Tc * sh * shearMph) ** 2 / L2 + (u * L0 * Tc * sh * shearMph) ** 2 / (L2 * L2));
     const a2 = 1 / (1 + P * (1 - cdf(2 * x / W))), q = yy / (a2 * sy);
     return m.src * cdf(L0 / L * x / (sx * a1)) * exp(-((Math.abs(x) / L) ** n)) * exp(-0.5 * q * q) / (2.5066283 * sy);
   };
+  if (wet) { // the scavenged part lands within about half an hour, so it travels roughly half an hour of wind
+    const spread = Math.max(cloudRadius(kt) / 1609, 1), reach = W * 0.5 + spread, area = Math.PI * spread * reach;
+    m.rainRate = (xkm, ykm) => { const x = xkm / 1.609344 - reach * 0.45, y = ykm / 1.609344, q = (x / reach) ** 2 + (y / spread) ** 2; return q > 1 ? 0 : wet * Y * 2e6 * fission / area * 2 * (1 - q); };
+    const plain = m.rate1; m.rate1 = (x, y) => plain(x, y) + m.rainRate(x, y);
+  }
   m.arrive = (xkm) => { const x = Math.max(xkm / 1.609344, -2 * sx); return Math.sqrt(0.25 + L02 * (x + 2 * sx) ** 2 * Tc * Tc / (L2 * (L02 + 0.5 * sx2)) + 2 * sx2 / (L02 + 0.5 * sx2)); }; // hours
   return m;
 }
-const decay = (h) => h ** -1.2; // rate relative to one hour after
+const decay = (h) => h ** -1.2; // within 25% of the real curve for the first 200 days // rate relative to one hour after
+const doseFlat = (r1, hours) => r1 * hours * 0.6; // long-lived dust, allowing for weathering
 const doseBetween = (r1, a, z) => z <= a ? 0 : 5 * r1 * (a ** -0.2 - z ** -0.2);
+// Dirty bomb: an explosion that scatters radioactive material, with no nuclear explosion.
+// Sized by its result, not by its contents: "strength" is the dose rate in milli-roentgen per hour at 100 m one hour later.
+function dirtyModel(strength, windKmh, stable = 2) {
+  const W = Math.max(windKmh, 2), sig = (x) => ({ y: 0.08 * x / Math.sqrt(1 + 0.0001 * x) * (stable === 1 ? 1.8 : stable === 3 ? 0.45 : 1), z: 0.06 * x / Math.sqrt(1 + 0.0015 * x) * (stable === 1 ? 1.6 : stable === 3 ? 0.4 : 1) });
+  const at = (x, y) => { if (x <= 20) return 0; const s = sig(x); return Math.exp(-0.5 * (y / s.y) ** 2) / (s.y * s.z * W); };
+  const k = strength / at(100, 0);
+  return { rate1: (xkm, ykm) => k * at(xkm * 1000, ykm * 1000) / 1000, arrive: (xkm) => Math.max(xkm, 0) * 1000 / (W / 3.6) / 3600, dirty: true, strength, k: k * W, W };
+}
 
 /* ---- People. Smooth curves through the overpressure bands used by the 1979 Office of Technology Assessment
    study, then burns for people with a direct view of the flash, then prompt radiation. ---- */
@@ -122,6 +140,6 @@ function harm(b, x, exposed = 0.1, tough = 1) {
   const dead = 1 - (1 - kb) * (1 - kt) * (1 - kr), hurt = 1 - (1 - cb) * (1 - Math.max(ct, kt)) * (1 - Math.max(kr, probit(d, 200, 0.4)));
   return { dead, injured: Math.max(0, hurt - dead) };
 }
-root.Engine = { PSI, psiAt, windAt, arrival, reach, fluence, burn, tMax, brightness, heatDelivered, heatShare, promptDose, fireballMax, touchesGround, fireball, cloudCentre, cloudTop, cloudRadius, rise, falloutModel, decay, doseBetween, harm, clamp, lerp, cdf,
+root.Engine = { PSI, rainShare, dirtyModel, doseFlat, psiAt, windAt, arrival, reach, fluence, burn, tMax, brightness, heatDelivered, heatShare, promptDose, fireballMax, touchesGround, fireball, cloudCentre, cloudTop, cloudRadius, rise, falloutModel, decay, doseBetween, harm, clamp, lerp, cdf,
   airHeight: (kt) => 240 * cbrt(kt) };
 })(typeof window !== "undefined" ? window : globalThis);

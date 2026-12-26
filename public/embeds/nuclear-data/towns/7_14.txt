@@ -1,0 +1,231 @@
+Abidjan|5320|-4016|7567409
+Accra|5557|-201|2388000
+Takoradi|4887|-1752|539548
+Sekondi-Takoradi|4927|-1749|445000
+San-Pédro|4759|-6646|390654
+Anyama|5496|-4051|389592
+Koumassi|5293|-3959|317562
+Divo|5841|-5355|294559
+Soubré|5785|-6593|272773
+Ashaiman|5694|-30|230000
+Bingerville|5358|-3889|204656
+Teshie|5582|-114|170000
+Lakota|5851|-5683|169330
+Tema|5660|-10|160000
+Cape Coast|5108|-1242|155000
+Méagui|5404|-6555|153483
+Sekondi|4937|-1713|150000
+Madina|5686|-168|140000
+Dabou|5324|-4372|138083
+Agboville|5931|-4213|135082
+Sous Préfecture de Agboville|5931|-4213|135082
+Grand-Béréby|4651|-6925|129340
+Grand-Bassam|5213|-3743|124567
+Treichville|5306|-4008|120526
+Okrouyo|5766|-6408|120053
+Bonoua|5274|-3597|118388
+Gabiadji|5020|-6559|113369
+Aboisso|5467|-3207|100903
+La|5560|-158|98683
+N’Douci|5865|-4763|97194
+Adenta|5704|-169|96478
+Doba|5201|-6831|95246
+Sago|5267|-5917|91140
+Songon|5325|-4252|89778
+Sassandra|4949|-6092|87945
+Nungua|5601|-70|84119
+Tiassale|5896|-4825|83648
+Grand-Lahou|5250|-5002|77479
+Agona Swedru|5534|-701|68216
+Tabou|4416|-7356|62719
+Dogbo|4942|-7044|61632
+Jackville|5208|-4420|55000
+Fresco|5104|-5586|48098
+Kasoa|5533|-437|44227
+Tai|5875|-7456|42909
+Tarkwa|5311|-1992|40397
+Dahiri|5283|-5526|34821
+Ayanfuri|5479|-869|29748
+Axim|4865|-2242|27719
+Pleebo|4589|-7673|23000
+Nyakrom|5612|-789|22911
+Achimota|5624|-228|22767
+Alomatuope|5063|-2943|20451
+Brofodoumé|5514|-3931|20357
+Sakumono|5625|-57|20172
+Adiaké|5287|-3302|18000
+Weija|5579|-331|12410
+Twifo Praso|5612|-1550|10000
+Gomoa Fetteh|5421|-469|5188
+Nouveau VIllage|5019|-7203|5000
+Morkwa-Bremeng|5704|-1604|5000
+Oyarifa|5744|-176|4283
+Tiagba|5261|-4723|4000
+Ahoué|5498|-3946|4000
+Kronoken City|4874|-7620|2337
+Akim Asanteman|5861|-854|2270
+Darkuman|5789|-312|1500
+Twifo Ntafrewaso|5559|-1546|1000
+Buchanan|5881|-10049|0
+Greenville|5011|-9039|0
+Barclayville|4680|-8233|0
+Grand Cess|4571|-8223|0
+Harper|4379|-7706|0
+Bonyere|5018|-2721|0
+Esiama|4937|-2348|0
+Nkroful|4968|-2323|0
+Bamiankor|5014|-2166|0
+Anyano|4900|-2090|0
+Abura|4909|-2057|0
+Nsuaem|5005|-2028|0
+Akwidaa|4760|-2035|0
+Agona-Nkwanta|4890|-1966|0
+Dixcove|4795|-1946|0
+Busua|4807|-1939|0
+Mpohor|4971|-1893|0
+Kejeberi|4909|-1834|0
+Kwesimintsim|4914|-1787|0
+Adiembra|4941|-1735|0
+Eshiem|5006|-1737|0
+Aboadze|4973|-1650|0
+Abuesi|4983|-1637|0
+Shama|5010|-1629|0
+Fish Town City|5198|-7876|0
+River Cess|5452|-9582|0
+Touih|5260|-6533|0
+New Town|5091|-3097|0
+Jaway Wharf|5086|-2941|0
+Half Assini|5051|-2885|0
+Aiyinasi|5042|-2463|0
+Banso|5119|-2238|0
+Assinie-Mafia|5135|-3292|0
+Bonsawire|5238|-1960|0
+Esuaso|5197|-1932|0
+Benso|5160|-1894|0
+Abrem|5186|-1427|0
+Efutu|5202|-1320|0
+Saltpond|5203|-1057|0
+Ekumfi Narkwa|5208|-934|0
+Abeyee|5144|-1479|0
+Daboase|5139|-1660|0
+Amantin|5123|-1854|0
+Elmina|5086|-1351|0
+Manso|5088|-1838|0
+Angu|5050|-1774|0
+Komenda|5052|-1490|0
+Ajumako|5428|-959|0
+Biseasi|5459|-976|0
+Nsuaem Kyekyewere|5458|-1158|0
+Wawase|5416|-1479|0
+Gyankobo|5400|-1458|0
+Gyankobo|5400|-1458|0
+Ankaako|5386|-1446|0
+Nyankumasi Ahenkro|5380|-1149|0
+Abaasa|5365|-948|0
+Esiam|5412|-983|0
+Senya Beraku|5392|-493|0
+Winneba|5350|-621|0
+Essarkyir|5318|-892|0
+Mankessim|5267|-1018|0
+Baifikrom|5292|-1014|0
+Apam|5283|-738|0
+Jukwa|5258|-1339|0
+Abura Dunkwa|5340|-1171|0
+Wassa Atobiase|5359|-1549|0
+Peposo|5330|-2146|0
+Nsuta|5273|-1982|0
+Noé|5290|-2794|0
+Elubo|5289|-2773|0
+Krinjabo|5396|-3212|0
+Prestea|5434|-2142|0
+Amoanda|5457|-1911|0
+Nyameasa|5461|-2888|0
+Dadiesso|5503|-2830|0
+Huni Valley|5471|-1914|0
+Kyekyewere|5504|-1881|0
+Bogoso|5569|-2005|0
+Moussue|5563|-2789|0
+Boinso|5555|-2721|0
+Omanpe|5611|-2734|0
+Ayamé|5606|-3157|0
+Kwawu|5669|-2744|0
+Bawdie|5636|-2096|0
+Bepoh|5603|-2061|0
+Hiawa|5621|-2163|0
+Insu|5591|-1934|0
+Assin Nsuta|5627|-1229|0
+BimponAgya|5668|-1542|0
+Afosua|5639|-1454|0
+Nuamakrom|5637|-1461|0
+Odoben|5636|-879|0
+Agona Nsaba|5645|-750|0
+Ablekuma|5628|-314|0
+Sowutuom|5624|-279|0
+Papaase No.1|5623|-470|0
+Breman Asikuma|5582|-999|0
+Gbawe|5585|-313|0
+Buduburam|5523|-478|0
+Ateiku|5562|-1691|0
+Twifo Mampong|5523|-1556|0
+Assin Manso|5523|-1165|0
+Damang|5514|-1863|0
+Twifo Hemang|5487|-1532|0
+Assin Ochiso|5470|-1087|0
+Gomoa Afransi|5508|-748|0
+Awutu Bereku|5513|-513|0
+Legon|5648|-196|0
+Dome|5655|-233|0
+Abokobi|5733|-206|0
+Aburi|5847|-175|0
+Dodowa|5880|-105|0
+Asamankese|5861|-658|0
+Assin Bereku|5868|-1339|0
+Achiase|5835|-997|0
+Adoagyiri|5819|-355|0
+Nsawam|5814|-346|0
+Sakyikrom|5810|-361|0
+Adeiso|5797|-487|0
+Dwaben|5796|-314|0
+Owinso|5792|-311|0
+Nsumia|5784|-350|0
+Medie|5762|-322|0
+Akroso|5772|-768|0
+Adjen Kotoku|5736|-361|0
+Amasaman|5703|-299|0
+Pokuase|5689|-283|0
+Bawjiase|5684|-556|0
+Breman Brakwa|5706|-990|0
+Assin Fosu|5700|-1277|0
+Opong Valley|5697|-1847|0
+Wassa Akropong|5783|-2086|0
+Wassa Dunkwa|5774|-2532|0
+Moseaso|5754|-2041|0
+Abokyea|5773|-2744|0
+Achimfo|5783|-2725|0
+Enchi|5823|-2824|0
+New Yakasi|5812|-2864|0
+Asankrangwa|5809|-2435|0
+Galalie|5827|-2094|0
+Saamang|5816|-2129|0
+Wassa Japa|5847|-2021|0
+Dadieso|5868|-1993|0
+Gbolouville|5791|-4664|0
+Guéyo|5690|-6071|0
+Gomon|5724|-4439|0
+Sikensi|5671|-4575|0
+Alépé|5497|-3664|0
+Attinguié|5467|-4185|0
+Guitry|5519|-5240|0
+Lessiri|5910|-6489|0
+Hermankono Garo|5927|-5020|0
+Bodo|5908|-4685|0
+Ayanfuri|5960|-1895|0
+Akotombra Nkwanta|5978|-2942|0
+Wassa Afransie|5906|-2128|0
+Dunkwa-on-Offin|5968|-1787|0
+Wompam|5974|-1873|0
+Ekoso|5910|-724|0
+Akim Oda|5920|-985|0
+Manso|5905|-884|0
+Teacher Mante|5903|-389|0
+Akropong|5971|-89|0

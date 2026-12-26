@@ -1,0 +1,455 @@
+Goiânia|-16681|-49253|1437366
+Cuiabá|-15599|-56099|650877
+Aparecida de Goiânia|-16823|-49245|527796
+Anápolis|-16333|-48953|398869
+Ceilândia|-15817|-48105|350347
+Palmas|-10184|-48334|302692
+Várzea Grande|-15646|-56132|300078
+Parauapebas|-6070|-49890|267836
+Samambaia|-15877|-48088|247629
+Rondonópolis|-16460|-54640|244911
+Rio Verde|-17792|-50919|225696
+Águas Lindas de Goiás|-15739|-48279|225693
+Taguatinga|-15834|-48057|210498
+Sinop|-11858|-55497|196312
+Araguaína|-7194|-48206|171301
+Senador Canedo|-16701|-49091|155635
+Trindade|-16655|-49488|142431
+Gama|-16017|-48065|137331
+Recanto das Emas|-15903|-48061|133564
+Santa Maria|-16017|-48013|130970
+Águas Claras|-15842|-48028|120107
+Sorriso|-12544|-55723|110635
+Tangará da Serra|-14621|-57491|106434
+Jataí|-17886|-51720|105729
+Novo Gama|-16055|-48036|103804
+Caldas Novas|-17745|-48625|98622
+Sol Nascente/Pôr do Sol|-15828|-48137|93217
+Cáceres|-16064|-57688|89681
+Redenção|-8030|-50031|85597
+Primavera do Leste|-15561|-54299|85146
+Gurupi|-11728|-49068|85125
+Lucas do Rio Verde|-13066|-55920|83798
+Vicente Pires|-15814|-48016|78561
+Canaã dos Carajás|-6530|-49852|77079
+Goianésia|-15312|-49116|73707
+Riacho Fundo II|-15907|-48049|72988
+Santo Antônio do Descoberto|-15946|-48263|72127
+Goianira|-16500|-49425|71916
+Mineiros|-17565|-52554|70081
+Barra do Garças|-15892|-52262|69210
+São Félix do Xingu|-6639|-51979|65418
+Porto Nacional|-10702|-48411|64418
+Alta Floresta|-9870|-56083|58613
+Brazlândia|-15681|-48194|55879
+Nova Mutum|-13826|-56085|55839
+Xinguara|-7100|-49942|52893
+Paraíso do Tocantins|-10175|-48887|52360
+Inhumas|-16361|-49500|52204
+Pontes e Lacerda|-15232|-59335|52018
+Morrinhos|-17733|-49106|51351
+Arniqueira|-15859|-48012|47045
+Campo Novo do Parecis|-13659|-57891|45899
+Juína|-11422|-58757|45869
+Jaraguá|-15753|-49334|45223
+Itaberaí|-16021|-49806|44734
+Araguaia River|-8270|-49268|44617
+Campo Verde|-15543|-55159|44585
+Riacho Fundo|-15883|-48017|44464
+Porangatu|-13445|-49142|44317
+Uruaçu|-14524|-49151|42546
+Tucumã|-6752|-51151|39550
+Santa Helena de Goiás|-17812|-50598|38492
+Iporá|-16441|-51118|35684
+Confresa|-10644|-51570|35075
+Padre Bernardo|-15168|-48284|34967
+Niquelândia|-14465|-48457|34964
+Juara|-11254|-57508|34906
+Bela Vista de Goiás|-16969|-48951|34445
+Colinas do Tocantins|-8061|-48472|34233
+São Luís de Montes Belos|-16521|-50373|33852
+Novo Progresso|-7037|-55419|33638
+Peixoto de Azevedo|-10243|-54992|32714
+Ourilândia do Norte|-6749|-51079|32467
+Araguaia River|-9335|-50343|32413
+Pires do Rio|-17301|-48279|32373
+Nerópolis|-16407|-49219|31932
+Palmeiras de Goiás|-16810|-49923|31858
+Colíder|-10810|-55454|31370
+Poconé|-16258|-56634|31217
+Guarantã do Norte|-9952|-54910|31024
+Água Quente|-15942|-48233|30000
+Barra do Bugres|-15065|-57179|29403
+Água Boa|-14052|-52162|29219
+Sapezal|-13548|-58815|28944
+Jaciara|-15952|-54976|28569
+Eldorado do Carajás|-6103|-49357|28192
+Hidrolândia|-16967|-49228|27742
+Minaçu|-13534|-48218|27075
+Alexânia|-16083|-48508|27008
+Mirassol d'Oeste|-15676|-58095|26785
+Querência|-12594|-52209|26769
+Pirenópolis|-15850|-48957|26690
+Paranatinga|-14430|-54050|26423
+Itapuranga|-15561|-49949|26113
+Canarana|-13556|-52269|25858
+Colniza|-9456|-59220|25766
+Ipameri|-17722|-48158|25548
+Cocalzinho de Goiás|-15776|-48773|25016
+Piracanjuba|-17302|-49017|24883
+Guaraí|-8835|-48511|24775
+Aripuanã|-10174|-59454|24626
+Nova Xavantina|-14679|-52352|24345
+São Geraldo do Araguaia|-6393|-48563|24255
+Goiás|-15941|-50147|24071
+Jacareacanga|-6220|-57759|24042
+Poxoréu|-15836|-54389|23283
+Silvânia|-16660|-48608|22245
+Ceres|-15310|-49603|22046
+Diamantino|-14404|-56436|21941
+São Miguel do Araguaia|-13273|-50163|21900
+Acreúna|-17396|-50375|21568
+Itapaci|-14952|-49551|21087
+Apui|-7194|-59883|20647
+Matupá|-10168|-54935|20091
+Curionópolis|-6099|-49606|19950
+Vila Rica|-10014|-51119|19888
+Rubiataba|-15163|-49801|19788
+Jussara|-15875|-50867|19620
+Guapó|-16831|-49534|19545
+Abadia de Goiás|-16758|-49438|19128
+Chapada dos Guimarães|-15464|-55750|18990
+Formoso do Araguaia|-11806|-49526|18881
+Miracema do Tocantins|-9562|-48397|18566
+Anicuns|-16461|-49957|18503
+Aragarças|-15896|-52251|18390
+Rio Maria|-7314|-50047|18384
+Pontalina|-17514|-49445|18309
+Comodoro|-13660|-59792|18238
+Água Azul do Norte|-6806|-50485|18080
+Pedra Preta|-16623|-54476|18066
+Floresta do Araguaia|-7560|-49703|17898
+São José dos Quatro Marcos|-15628|-58177|17849
+Abadiânia|-16194|-48707|17232
+Alto Araguaia|-17315|-53216|17193
+Crixás|-14542|-49969|17065
+Indiara|-17139|-49986|17061
+Brasnorte|-12122|-58004|17004
+Vila Bela da Santíssima Trindade|-15010|-59961|16774
+Santa Maria das Barreiras|-8871|-49717|16548
+Caiapônia|-16954|-51809|16513
+Orizona|-17033|-48296|16399
+Nova Olímpia|-14776|-57281|16352
+Nobres|-14720|-56335|15492
+Rosário Oeste|-14826|-56424|15453
+San Matías|-16360|-58400|15378
+Campinápolis|-14540|-52797|15347
+Lagoa da Confusão|-10788|-49622|15288
+Santo Antônio de Leverger|-15864|-56077|15246
+Castelo dos Sonhos|-8320|-55099|15000
+Vianópolis|-16748|-48513|14956
+São José do Rio Claro|-13447|-56721|14911
+Araputanga|-15471|-58347|14786
+Mozarlândia|-14746|-50571|14750
+Sonora|-17585|-54755|14516
+Tapurah|-12742|-56512|14370
+Pedro Afonso|-8976|-48173|14055
+Araguaia River|-7812|-50768|14036
+Goianápolis|-16507|-49021|13967
+Uruana|-15500|-49687|13729
+Nova Bandeirantes|-9849|-57814|13635
+São Félix do Araguaia|-11617|-50667|13621
+Alto Garças|-16947|-53530|13052
+Nossa Senhora do Livramento|-15772|-56344|12940
+Piçarra|-6448|-48863|12832
+Nova Crixás|-14097|-50340|12815
+Vera|-12286|-55297|12800
+Miranorte|-9529|-48592|12701
+Montividiu|-17450|-51174|12521
+Campinorte|-14310|-49155|12510
+Itiquira|-17209|-54150|12236
+Rialma|-15314|-49581|12165
+Porto Alegre do Norte|-10879|-51639|12127
+União do Norte|-10429|-54450|12000
+Aragoiânia|-16915|-49450|11890
+Edéia|-17341|-49929|11747
+Piranhas|-16425|-51823|11712
+Nova Canaã do Norte|-10637|-55709|11707
+Paranaíta|-9666|-56476|11671
+Nova Ubiratã|-13035|-55254|11530
+Juscimeira|-16052|-54889|11480
+Marcelândia|-11079|-54520|11396
+Cotriguaçu|-9903|-58566|11011
+Guiratinga|-16346|-53760|10966
+Alto Taquari|-17827|-53283|10904
+Mara Rosa|-14015|-49178|10700
+Paraúna|-16950|-50447|10659
+Santa Terezinha de Goiás|-14438|-49707|10645
+Terra Nova do Norte|-10600|-55117|10616
+Arenápolis|-14460|-56844|10576
+Corumbá de Goiás|-15924|-48808|10562
+Feliz Natal|-12380|-54939|10521
+Xambioá|-6408|-48534|10517
+Firminópolis|-16575|-50301|10419
+Barro Alto|-14970|-48919|10371
+Nova Olinda|-7632|-48425|10367
+Carlinda|-9969|-55820|10332
+Ananás|-6366|-48080|10325
+Maurilândia|-17972|-50339|10304
+Bonfinópolis|-16617|-48962|10296
+Juruena|-10325|-58495|10213
+Porto Esperidião|-15852|-58469|10204
+Ribeirão Cascalheira|-12937|-51825|10089
+Tabaporã|-11309|-56821|9818
+Carmo do Rio Verde|-15355|-49708|9710
+Cláudia|-11506|-54876|9593
+Petrolina de Goiás|-16101|-49336|9573
+Nova Veneza|-16371|-49321|9481
+Peixe|-12039|-48539|9317
+Colméia|-8734|-48751|8941
+Campos de Júlio|-13721|-59259|8822
+Alvorada|-12478|-49125|8802
+Vicentinópolis|-17735|-49804|8768
+Montes Claros de Goiás|-16006|-51398|8756
+Leopoldo de Bulhões|-16619|-48743|8745
+Gaúcha do Norte|-13181|-53254|8642
+Apiacás|-9568|-57395|8590
+Jauru|-15341|-58868|8367
+Nova Monte Verde|-9980|-57467|8313
+Nova Glória|-15148|-49577|8310
+Aruanã|-14916|-51072|8300
+Nazário|-16581|-49882|8189
+Araguaçu|-12929|-49823|8133
+Cezarina|-16972|-49776|8090
+Campo Limpo de Goiás|-16297|-49090|8081
+Alto Paraguai|-14514|-56494|8009
+Itapirapuã|-15821|-50609|8007
+Terezópolis de Goiás|-16484|-49095|7944
+Sanclerlândia|-16199|-50309|7918
+Dom Aquino|-15810|-54922|7872
+Bom Jardim de Goiás|-16206|-52173|7826
+Ipiranga do Norte|-12240|-56153|7815
+Itauçu|-16204|-49606|7736
+Santa Terezinha|-10470|-50514|7596
+Itanhangá|-12232|-56642|7539
+Castanheira|-11139|-58612|7506
+Tocantínia|-9563|-48374|7459
+Jangada|-15237|-56490|7426
+Santo Antônio de Goiás|-16486|-49309|7386
+Bom Jesus do Araguaia|-12173|-51507|7280
+Barão de Melgaço|-16196|-55967|7253
+Santa Fé do Araguaia|-7150|-48693|7216
+Joviânia|-17806|-49624|7159
+Araguapaz|-15094|-50626|7153
+Pium|-10442|-49175|7128
+Faina|-15446|-50363|7070
+Divinópolis do Tocantins|-9802|-49214|7024
+Denise|-14729|-57048|7014
+Palmeirópolis|-13043|-48407|6975
+Doverlândia|-16721|-52314|6956
+Pontal do Araguaia|-15904|-52257|6932
+Pau d'Arco|-7833|-50040|6931
+Novo São Joaquim|-14911|-53018|6919
+Taboca|-6095|-52239|6838
+Nova Lacerda|-14475|-59588|6670
+Novo Mundo|-9975|-55178|6520
+São Francisco de Goiás|-15933|-49261|6378
+Cristalândia|-10598|-49194|6371
+Dois Irmãos do Tocantins|-9254|-49067|6327
+Jandaia|-17048|-50148|6272
+Cocalinho|-14390|-51000|6220
+Mundo Novo|-13773|-50281|6189
+Santa Bárbara de Goiás|-16578|-49698|6149
+Alto Horizonte|-14195|-49337|6072
+General Carneiro|-15707|-52761|6037
+São José do Xingu|-10804|-52736|5964
+Nortelândia|-14452|-56804|5956
+Araguacema|-8807|-49556|5927
+Santa Rita do Araguaia|-17327|-53201|5924
+Fazenda Nova|-16186|-50780|5877
+Sapucaia|-6941|-49699|5847
+Nova Maringá|-13031|-57092|5846
+Vila Propício|-15456|-48886|5815
+Alto Boa Vista|-11672|-51374|5715
+Britânia|-15243|-51160|5695
+Monte do Carmo|-10765|-48112|5694
+Porto dos Gaúchos|-11533|-57413|5593
+Arapoema|-7658|-49064|5550
+Santa Carmem|-11975|-55279|5374
+Couto Magalhães|-8361|-49177|5331
+Aragominas|-7165|-48525|5290
+Americano do Brasil|-16252|-49981|5259
+Figueirópolis|-12135|-49174|5211
+Caturaí|-16447|-49492|5184
+Aliança do Tocantins|-11306|-48941|5147
+Silvanópolis|-11151|-48171|5108
+Itaúba|-11008|-55248|5020
+Acorizal|-15200|-56367|5014
+Turvelândia|-17853|-50305|4985
+Itaguari|-15918|-49607|4963
+Santa Fé de Goiás|-15771|-51102|4951
+Pequizeiro|-8595|-48933|4921
+Itaguaru|-15761|-49634|4904
+Curvelândia|-15611|-57919|4903
+Caseara|-9273|-49958|4847
+Barrolândia|-9837|-48726|4846
+São Luiz do Norte|-14862|-49332|4837
+Lambari d'Oeste|-15319|-58005|4790
+Goianorte|-8772|-48934|4738
+Brejinho de Nazaré|-11014|-48565|4725
+Formoso|-13650|-48878|4660
+Mossâmedes|-16126|-50210|4654
+Santa Rosa do Tocantins|-11447|-48122|4653
+Marianópolis do Tocantins|-9796|-49655|4615
+Nova Guarita|-10310|-55404|4590
+Rio Branco|-15240|-58116|4535
+Caldazinha|-16712|-49001|4507
+Canabrava do Norte|-11052|-51830|4485
+Turvânia|-16612|-50135|4480
+São Miguel do Passa Quatro|-17058|-48662|4464
+São Valério|-11974|-48235|4422
+Araguanã|-6580|-48643|4310
+Santo Antônio da Barra|-17559|-50635|4267
+Dueré|-11342|-49272|4248
+Nova Santa Helena|-10850|-55178|4239
+Bernardo Sayão|-7879|-48897|4229
+Nova Nazaré|-13990|-51800|4200
+São Pedro da Cipa|-16003|-54921|4191
+Torixoréu|-16200|-52555|4164
+Santo Antônio do Leste|-14804|-53610|4099
+Porteirão|-17814|-50165|4070
+Ouro Verde de Goiás|-16218|-49194|4057
+Pau d'Arco|-7542|-49369|4043
+Matrinchã|-15436|-50749|4042
+Bom Jesus do Tocantins|-8963|-48165|4038
+Araguaia River|-7351|-50406|4031
+Colinas do Sul|-14156|-48073|4030
+Taquaral de Goiás|-16052|-49604|4026
+Cariri do Tocantins|-11888|-49160|4007
+Campos Verdes|-14271|-49657|4005
+Edealina|-17424|-49664|4001
+Brazabrantes|-16429|-49386|3992
+Rianápolis|-15448|-49510|3980
+Riachinho|-6443|-48138|3960
+Nova Brasilândia|-14930|-54974|3932
+Cromínia|-17289|-49375|3883
+Rio Quente|-17807|-48765|3864
+Palminópolis|-16788|-50165|3851
+União do Sul|-11531|-54370|3838
+Araçu|-16356|-49682|3799
+Araguaiana|-15729|-51834|3795
+Montividiu do Norte|-13349|-48687|3779
+Conquista d'Oeste|-14538|-59544|3760
+Campestre de Goiás|-16762|-49695|3755
+Sandolândia|-12539|-49929|3723
+Varjão|-17045|-49633|3716
+Novo Planalto|-13242|-49508|3716
+Campinaçu|-13787|-48570|3708
+Salto do Céu|-15130|-58130|3679
+Professor Jamil|-17253|-49244|3649
+Itapiratins|-8383|-48106|3577
+Mutunópolis|-13730|-49275|3564
+Urutaí|-17464|-48202|3553
+Hidrolina|-14722|-49469|3545
+Santa Isabel|-15300|-49427|3538
+Nova Marilândia|-14365|-56971|3529
+Novo Brasil|-16034|-50711|3527
+Cristianópolis|-17201|-48706|3504
+Fátima|-10758|-48903|3467
+Gameleira de Goiás|-16485|-48645|3456
+Tabocão|-9057|-48522|3455
+Bandeirantes do Tocantins|-7764|-48579|3407
+Muricilândia|-7147|-48609|3367
+Nova Rosalândia|-10565|-48912|3362
+Lajeado|-9755|-48356|3357
+Heitoraí|-15719|-49827|3354
+Baliza|-16198|-52543|3351
+Novo Horizonte do Norte|-11390|-57316|3349
+Jaú do Tocantins|-12653|-48592|3334
+Bonópolis|-13649|-49833|3299
+Santa Tereza de Goiás|-13713|-49016|3293
+Aurilândia|-16677|-50464|3284
+Portelândia|-17357|-52678|3280
+Santa Rita do Trivelato|-13814|-55272|3276
+Amaralina|-13924|-49296|3268
+Porto Estrela|-15333|-57208|3224
+Estrela do Norte|-13869|-49069|3205
+Figueirópolis d'Oeste|-15444|-58739|3187
+Planalto da Serra|-14663|-54776|3166
+Palestina de Goiás|-16746|-51530|3132
+Trombas|-13508|-48742|3120
+Presidente Kennedy|-8534|-48506|3047
+Tesouro|-16079|-53552|3025
+Nova Iguaçu de Goiás|-14287|-49387|3010
+Amorinópolis|-16621|-51095|3007
+Santa Cruz de Goiás|-17316|-48481|3002
+Perolândia|-17527|-52062|2964
+Arenópolis|-16386|-51559|2946
+Jaupaci|-16184|-50952|2924
+Ipiranga de Goiás|-15174|-49673|2919
+Glória D'Oeste|-15768|-58311|2905
+Vale de São Domingos|-15297|-59066|2904
+São José do Povo|-16465|-54254|2875
+Avelinópolis|-16467|-49758|2868
+Santa Rosa de Goiás|-16084|-49495|2820
+Uirapuru|-14284|-49920|2798
+Marzagão|-17981|-48643|2758
+Rio dos Bois|-9341|-48535|2738
+Buriti de Goiás|-16181|-50429|2732
+Damolândia|-16255|-49368|2724
+Ivolândia|-16605|-50792|2693
+Santa Rita do Novo Destino|-15135|-49120|2689
+Santa Cruz do Xingu|-10153|-52392|2661
+Mimoso de Goiás|-15058|-48162|2614
+Ribeirãozinho|-16490|-52694|2593
+Abreulândia|-9622|-49156|2576
+Mairipotaba|-17295|-49496|2561
+Israelândia|-16317|-50905|2560
+Santo Afonso|-14496|-57005|2519
+Luciara|-11223|-50668|2509
+Morro Agudo de Goiás|-15318|-50055|2456
+Talismã|-12798|-49093|2456
+Córrego do Ouro|-16296|-50551|2454
+Itaporã do Tocantins|-8572|-48689|2404
+Monte Santo do Tocantins|-10005|-48993|2396
+São Salvador do Tocantins|-12750|-48235|2385
+Nova América|-15021|-49895|2337
+Pilar de Goiás|-14763|-49580|2328
+Adelândia|-16416|-50167|2297
+Piraquê|-6770|-48295|2282
+Palmelo|-17326|-48426|2259
+Juarina|-8119|-49097|2243
+Interlândia|-16189|-49033|2220
+Santa Rita do Tocantins|-10864|-48908|2219
+Indiavaí|-15494|-58577|2213
+Carmolândia|-7034|-48395|2201
+Aguaçu|-15280|-56123|2200
+Pugmil|-10426|-48897|2193
+Guaraíta|-15632|-50029|2188
+Guarinos|-14732|-49701|2161
+São Patrício|-15349|-49819|2143
+Jesúpolis|-15955|-49375|2123
+Reserva do Cabaçal|-15121|-58384|2122
+Diorama|-16236|-51258|2062
+Novo Santo Antônio|-12291|-50970|2015
+Ponte Branca|-16768|-52835|2008
+Brasilândia do Tocantins|-8389|-48484|1974
+Aloândia|-17728|-49481|1973
+Tupirama|-8975|-48189|1909
+Tupiratins|-8400|-48130|1874
+Serra Nova Dourada|-12089|-51401|1800
+São João da Paraúna|-16816|-50408|1774
+Moiporá|-16545|-50735|1685
+Ipueiras|-11241|-48444|1590
+Sucupira|-11985|-48911|1577
+Chapada de Areia|-10142|-49178|1501
+Crixás do Tocantins|-11104|-48919|1470
+Nereu|-6308|-52033|1408
+Cachoeira de Goiás|-16669|-50644|1405
+Luzimangues|-10174|-48460|1179
+Oliveira de Fátima|-10709|-48908|1164
+Ascensión de la Frontera|-16317|-59450|1141
+Araguainha|-16856|-53034|1010
+Boa Esperança do Norte|-13508|-55153|0
+Arantina|-17533|-50193|0
+Msarcelândia|-17724|-48909|0

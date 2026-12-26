@@ -1,0 +1,498 @@
+Nairobi|-1289|36817|3138295
+Mogadishu|2035|45342|2610000
+Meru|50|37650|1833000
+Mombasa|-4051|39667|1300000
+Arusha|-3370|36688|617631
+Tanga|-5072|39099|393429
+Nakuru|-280|36071|307990
+Moshi|-3349|37344|221733
+Tala|-1268|37324|218557
+Kismayo|-360|42541|166667
+Kitui|-1367|38017|155896
+Kiambu|-1166|36825|147870
+Kilifi|-3633|39850|122899
+Garissa|-457|39640|119696
+Malindi|-3217|40117|117735
+Machakos|-1521|37266|114109
+Handeni|-5428|38021|108968
+Ngong|-1367|36650|107188
+Ukunda|-4281|39566|100000
+Nyeri|-419|36952|98908
+Thika|-1037|37078|83000
+Wajir|1750|40059|82800
+Ruiru|-1147|36960|79741
+Gode|5953|43552|74546
+Korogwe|-5159|38452|62032
+Balanbale بالانبالي|5767|45766|60000
+Chake-Chake|-5244|39769|52047
+Ol Kalou|-267|36378|47795
+Isiolo|350|37583|45989
+Embu|-538|37458|41092
+Tseikuru|-312|38219|40871
+Kerugoya|-496|37279|39441
+Nanyuki|14|37075|32000
+Rumuruti|269|36540|31649
+Dolo|4179|42059|30970
+Mandera|3938|41857|30433
+Busley|1522|44461|30000
+Chogoria|-229|37632|28637
+Bule Hora|5640|38239|27820
+Doolow دولو|4164|42076|26800
+Habswein|1016|39493|21890
+Lamu|-2267|40901|18382
+Maralal|1100|36700|16281
+Hedaru|-4502|37914|14986
+Mbuguni|-3552|36916|14880
+Naivasha|-722|36439|14563
+Mabogini|-3412|37367|11855
+Taveta|-3400|37683|11500
+Murang'a|-724|37158|11021
+Dusmareb|5536|46383|10500
+Ndirigishi|-5569|36557|10115
+Oria|-3485|37433|9323
+Kajiado|-1846|36789|8128
+Engusero|-5544|36456|7578
+Gerba|5779|38271|7425
+Mziha|-5898|37781|7286
+Leshata|-5972|37062|7174
+Ekenywa, Oltrumet|-3287|36626|7138
+Naisinyai|-3518|37028|7047
+Hola|-1498|40035|6932
+Lengijave|-3233|36608|6759
+Kaloleni|-5305|36567|6734
+Korr|2004|37500|6700
+Ilera|-5346|36439|6564
+Bura East|-1093|39943|6496
+Archers Post|638|37667|6300
+Losinoni, Oldonyosambu|-3132|36720|6192
+Mrere|-3144|37600|6147
+Karansi|-3191|36986|6019
+Loitoktok|-2921|37501|6000
+Naberera|-4203|36933|5909
+Lemanyata, Olkokola|-3263|36618|5847
+Finchawa|5394|38271|5560
+Narakauo|-4222|36500|5514
+Katangara|-3137|37603|5495
+Laiseri|-5942|36848|5316
+Ilkurot, Olkokola|-3212|36627|5246
+Namalulu|-4344|36950|5160
+Melka Chireti|5337|41883|5152
+Loiborsiret|-4272|36376|5129
+Msitu wa tembo|-3617|37324|5046
+Marsabit|2338|37992|5000
+Laroi|-3491|36628|4937
+Mairowa|-2529|36485|4926
+Losikito, Mwandeti|-3301|36576|4921
+Limuru|-1116|36639|4800
+Filtu|5115|40659|4746
+Noondoto, Eleng'ata Dapash|-2989|36291|4727
+Marurani|-3495|36828|4716
+Nguruma|-3397|36763|4705
+Ndaleta|-5225|36496|4535
+Likamba, Mussa|-3324|36553|4533
+Ngurunit|1741|37313|4400
+Kwale|-4175|39453|4200
+Dosidosi|-5618|36423|4086
+Pemba|-6000|37516|4026
+Bwagamoyo|-5314|36579|4014
+Wundanyi|-3405|38367|4000
+Sukuro|-4048|36560|3795
+Wiri, Garararua|-3149|37020|3732
+Ngoswaki|-2496|36533|3692
+Chapakazi|-5482|36387|3692
+Imbibia, Mwandeti|-3265|36569|3636
+Magadini|-3163|37004|3586
+Bwambo|-4393|37941|3547
+Sereolipi|1127|37600|3500
+Ndedo|-4874|36790|3437
+Tore|5938|38157|3405
+Kyomu|-3474|37517|3334
+Engikaret|-3039|36696|3287
+Kiserian|-2849|36528|3240
+Manyire, Mlangarini|-3450|36806|3122
+Engorola, Kisongo|-3371|36547|3113
+Kalemawe|-4435|38094|3099
+Ilkiushin, Oltrumet|-3325|36613|3088
+Olkung'wado|-3180|36860|3000
+Olkung´wado, Ngarenanyuki|-3180|36860|3000
+Merille|1416|37722|3000
+Kalacha|3130|37427|3000
+Sinonik|-2498|36580|2989
+Katikati|-5005|36348|2923
+Ilkiding'a|-3317|36685|2850
+Themi ya Simba, Bwawani|-3569|36809|2832
+Kandashi, Karansi|-3187|36959|2796
+Mgandu|-4509|38083|2794
+Difinga|-5986|37664|2726
+Kisangesangeni|-3454|37452|2669
+Hoza|-5939|37445|2592
+Mawasiliano|-3150|36974|2567
+Oldonyowas, Oldonyosambu|-3157|36699|2534
+Masimba|-5935|37543|2518
+Ndorwe|-3728|37672|2356
+Mungushi, Bwawani|-3530|36834|2346
+Oljoro, Oljoro|-3590|36688|2287
+Mtolo|-5934|37308|2281
+Msolokelo|-5970|37600|2252
+Lesoit|-5577|37062|2251
+Ghona|-3450|37530|2208
+Songambele|-5678|36488|2163
+Ilkerin, Kisongo|-3358|36527|2160
+Mhero|-4289|37895|2146
+Majimoto, Nduruma|-3497|36852|2142
+Lemkuna|-3890|37449|2119
+Lemugur, Mateves|-3426|36566|2117
+Olkitikiti|-5514|37117|2109
+Bombo|-4267|38003|2071
+Mzimuni|-3505|36807|2002
+Mvaa, Bombo|-4253|37983|1958
+Mshewa|-3715|37671|1921
+Loovilukuny, Kisongo|-3412|36544|1898
+Mirongoine, Oljoro|-3608|36663|1894
+Gwang'A|-4261|37896|1876
+Kiterini|-3464|37499|1777
+Dhaa'ifo|2863|45482|1750
+Chomvu|-3715|37660|1703
+Ngabolo|-5118|36624|1666
+Magoma|-4801|38656|1600
+Mwakikonge|-4678|39060|1600
+Cali Deer|2910|45447|1600
+Lesiraa, Kisongo|-3398|36506|1598
+Mjema|-4262|37992|1500
+Bwage|-5970|37768|1488
+Olchoronyori|-3726|37256|1469
+Kimbale|-3703|37649|1465
+Mwangaria|-3511|37477|1443
+Mwanya|-5236|36572|1412
+Kambi ya chokaa|-3465|37186|1352
+Mbuta|-4546|38932|1300
+Kigongoni, Bwawani|-3537|36779|1296
+Lusane|-5922|37363|1296
+Dawa Digati|5329|38792|1264
+Karamba|-4477|38111|1149
+Butu|-3645|37716|1049
+Bwagamoyo Village-Pemba|-5107|39750|1000
+Mchangani Village|-5111|39748|1000
+Loiyangalani|2758|36719|1000
+Makuyuni|-3550|36102|0
+Eleng'ata Dapash|-2980|36266|0
+Kibaya|-5313|36561|0
+Longido|-2732|36696|0
+Namanga|-2545|36787|0
+Usa River|-3371|36858|0
+Mirerani|-3559|36984|0
+Sanya Juu|-3186|37067|0
+Namalok|-2717|37454|0
+Marangu|-3284|37523|0
+Himo|-3388|37547|0
+Mwika|-3281|37580|0
+Loitokitok|-2927|37509|0
+Mkuu|-3191|37617|0
+Holili|-3378|37635|0
+Mwanga|-3661|37578|0
+Same|-4068|37744|0
+Machinery|-2523|38030|0
+Msente|-5422|37921|0
+Mkata|-5787|38292|0
+Soni|-4846|38367|0
+Mlalo|-4579|38347|0
+Mombo|-4889|38290|0
+Lushoto|-4795|38291|0
+Maore|-4267|38050|0
+Maktau|-3400|38133|0
+Kambu|-2594|38076|0
+Mtito Andei|-2689|38168|0
+Mwatate|-3503|38380|0
+Lunguza|-4509|38393|0
+Manyani|-3087|38495|0
+Voi|-3398|38584|0
+Maungu|-3561|38751|0
+Pangani|-5424|38977|0
+Pongwe|-5125|38975|0
+Mafuriko|-5056|39054|0
+Muheza|-5176|38790|0
+Miasenyi|-3674|38942|0
+Taru|-3733|39150|0
+Mackinnon Road|-3733|39050|0
+Samburu|-3781|39275|0
+Mariakani|-3866|39474|0
+Vanga|-4659|39218|0
+Nungwi|-5727|39299|0
+Mahonda|-5988|39250|0
+Mkokotoni|-5875|39256|0
+Kiwengwa|-5990|39376|0
+Wete|-5056|39728|0
+Mkoani|-5360|39648|0
+Kaloleni|-3814|39632|0
+Mazeras|-3967|39552|0
+Chakama|-3117|39627|0
+Matano Manne|-3398|39776|0
+Baolala|-3181|39784|0
+Meraf|-3030|39962|0
+Watamu|-3350|40017|0
+Ngatatoek|-2278|36808|0
+Kiboko|-2210|37722|0
+Simba|-2155|37590|0
+Emali|-2082|37476|0
+Bisil|-2099|36794|0
+Bissil|-2096|36791|0
+Kumpa|-1977|36792|0
+Sultan Hamud|-2024|37371|0
+Salama|-1850|37263|0
+Konza|-1740|37133|0
+Wote|-1780|37629|0
+Kilala|-1767|37550|0
+Konza Technopolis|-1688|37185|0
+Isinya|-1686|36847|0
+Isinya|-1689|36853|0
+Magadi|-1900|36288|0
+Kiserian|-1430|36687|0
+Embakasi|-1463|36974|0
+Athi River|-1448|36972|0
+Kitengela|-1475|36959|0
+Birika town|-1560|36798|0
+Susana|-1536|37262|0
+Muthini|-1525|37264|0
+Masii|-1461|37439|0
+Masii Town|-1462|37439|0
+Masii|-1460|37440|0
+Mutituni|-1454|37249|0
+Machakos Town|-1517|37263|0
+Machakos Montezuma|-1519|37249|0
+Kwa Musyoka|-1488|37262|0
+Kiandani|-1520|37236|0
+Mwala|-1353|37456|0
+Mwala|-1352|37456|0
+Tala|-1269|37308|0
+Tala|-1269|37309|0
+Musini|-1312|37368|0
+Kangundo|-1303|37347|0
+Tala|-1270|37305|0
+Mlolongo|-1394|36943|0
+Ongata Rongai|-1396|36752|0
+Ngong|-1363|36653|0
+Ngong|-1364|36659|0
+Kikuyu|-1244|36665|0
+Kambaa|-1062|36721|0
+Githunguri|-1057|36778|0
+Gatundu|-1016|36906|0
+Juja|-1101|37016|0
+Turitu|-1171|36803|0
+karuri|-1175|36755|0
+Ruaka|-1206|36784|0
+Githurai|-1203|36917|0
+Munyu|-1114|37169|0
+Kenol|-939|37123|0
+KANGUU MARKET|-910|37683|0
+Chaani Market|-893|37681|0
+Kambiti Town|-830|37231|0
+Gatura|-864|36863|0
+Kangoo|-996|36927|0
+Kijabe|-946|36596|0
+Bathi|-969|36632|0
+Kimende|-981|36629|0
+Mai Mahiu|-983|36586|0
+Flyover|-879|36568|0
+Kongoni|-819|36259|0
+Suswa|-1049|36333|0
+Ntulele|-1100|36083|0
+Isiolo east|457|37704|0
+Nyahururu|33|36367|0
+Timau|86|37239|0
+Nkubu|-66|37664|0
+Chuka|-333|37650|0
+Kathageri|-391|37600|0
+Mweiga|-327|36902|0
+Chaka|-359|37000|0
+Kĩganjo|-393|37002|0
+Naro Moru|-169|37021|0
+Subukia|1|36232|0
+Solai|1|36153|0
+Gilgil|-498|36325|0
+Kasarani|-714|36298|0
+Kinungi|-804|36532|0
+Njabini|-726|36653|0
+Gakira|-795|36927|0
+Mariira|-799|36937|0
+Karuri|-713|37036|0
+Ndugamano|-492|36888|0
+Ihithe|-482|36870|0
+Wamagana|-477|36931|0
+Mukarara|-481|36898|0
+Kibingoti Town|-563|37188|0
+Baricho|-556|37240|0
+Kutus|-573|37328|0
+Karatina|-482|37125|0
+Runyenjes|-451|37556|0
+Karurumo|-473|37651|0
+Sagana|-667|37208|0
+Mutithi|-725|37322|0
+Maragua|-795|37132|0
+Nguni|-804|38310|0
+Bangali|-725|39018|0
+Kaningo town|-210|38335|0
+Mulangoni town|-346|38339|0
+Kathwana|-330|37868|0
+Mitunguu|-108|37781|0
+Lare|338|37938|0
+Mado Gashi|733|39167|0
+Garba Tula|527|38514|0
+Benane|503|38662|0
+Ifo Refugee Camp|113|40316|0
+Dadaab|53|40308|0
+Dhobley|410|41010|0
+Liboi|352|40874|0
+Sarif|597|40599|0
+Afmadow|515|42073|0
+Mcheruale|250|42780|0
+Bangeeni|40|42730|0
+Gaduud|-74|42572|0
+Hoosingo|-174|41270|0
+Badhaadhe بدهاذ|-1033|41496|0
+Bura West|-1194|39843|0
+Mwingi Central location|-916|38047|0
+Mwingi|-933|38067|0
+Mutitu|-1226|38189|0
+Masalani|-1692|40174|0
+Makindu|-2281|37820|0
+Kiunduani Town|-2334|37878|0
+Kibwezi|-2410|37966|0
+Garsen|-2268|40111|0
+Garsen Town|-2271|40109|0
+Kisingitini|-2073|41146|0
+Nyambogi|-2075|41128|0
+Bajumwali|-2077|41134|0
+Tundwa|-2079|41115|0
+Faza|-2056|41112|0
+Baragoi|1783|36783|0
+Laisamis|1590|37803|0
+Moyale|3516|39058|0
+Moyale|3524|39051|0
+Hidilola|3742|38579|0
+Mega|4059|38321|0
+Walda|3455|38516|0
+Dukana|3998|37271|0
+Woito|5376|36993|0
+Koibi|5773|36798|0
+Kolango|5492|37218|0
+Karati|5340|37442|0
+Gidole|5651|37366|0
+Segen|5589|37547|0
+Soyama|5485|37861|0
+Yabēlo|4893|38095|0
+Dubuluk|4366|38275|0
+WachIle|4545|39061|0
+Shakiso|5775|38903|0
+Hiyadima|5535|38809|0
+Kercha|5780|38405|0
+Dimtu Hambella|5997|38426|0
+Kibre Mengist|5873|38995|0
+Kele|5834|37898|0
+Garasse|5918|37309|0
+Gazer|5903|36577|0
+Keyafer|5523|36735|0
+Jinka|5786|36565|0
+Dimeka|5174|36548|0
+Omorate|4803|36050|0
+Ceel Barde|4828|43660|0
+Garas Wiine|4262|43483|0
+Rab Dhuure|4345|43163|0
+Waberi|4553|43045|0
+Yeed|4538|43025|0
+Hargele|5222|42181|0
+Bidre|5911|39639|0
+Wadera|5777|39311|0
+Negele|5333|39581|0
+Hudat|4757|39237|0
+Rhamu|3929|41222|0
+Dhamaso|3153|41336|0
+Wargadud|3184|40867|0
+El Wak|2808|40929|0
+Bore Hole|2710|40919|0
+Takaba|3399|40224|0
+Danaba|3340|39786|0
+El Ley|3771|39227|0
+Yaballo|3445|39176|0
+Gurar|3368|39572|0
+Erestino|3458|39556|0
+Korendile|2989|39316|0
+Eldas|2492|39567|0
+Sarman|2539|39953|0
+Dunto|2711|39989|0
+Mansa|2532|40221|0
+Abageranso|1773|40294|0
+Wagalla|1784|39939|0
+Dambas|2405|40017|0
+Lagboqol|1288|39839|0
+Machesa|1014|40272|0
+Ibrahim Ure|1579|40613|0
+Wargadud|2310|40362|0
+Kutulo|2408|40595|0
+Khorof Harar|2202|40754|0
+Kotulo|2446|40650|0
+Geriley|1701|41024|0
+Cows Qurun|2210|41151|0
+Saakow|1640|42453|0
+Faafaxdhuun|2206|41625|0
+El Adde|3036|41867|0
+Buraa|3170|42141|0
+Softu|3971|41855|0
+Tulo Barwaqo|3502|42155|0
+Meykaarebay|3448|42269|0
+Reys Qode|3364|42351|0
+Geedweyne|4030|42294|0
+Uffurow|2762|42887|0
+Qansax Dheere|2871|43004|0
+Berdale|3215|43198|0
+Ceel Boon|3728|42910|0
+Goobato|4025|43163|0
+Buur Dhuxunle|4054|43243|0
+Wajid|3809|43247|0
+Buurey|3316|43469|0
+Buulo-Jadiid|3255|43429|0
+Sarmaan-Dheer|3282|43353|0
+Aawdiinle|3172|43411|0
+Diinsoor|2407|42977|0
+Sablaale|1249|43804|0
+Barawa|1113|44031|0
+Mudul-Braawe|1147|44004|0
+Kurtunwaarey|1611|44332|0
+Shalaambood|1706|44695|0
+Buulo Mareer|1631|44522|0
+Gol-Weyn|1658|44580|0
+Janaale|1808|44696|0
+Dara Salaam|1923|44786|0
+Mubaarak|1917|44773|0
+Aw Dheegle|1977|44831|0
+Farsooley|2084|44545|0
+Wanlaweyn|2619|44894|0
+Balcad|2359|45388|0
+Mahadaay|2974|45535|0
+Warsheikh|2298|45799|0
+Afgoi|1984|44988|0
+Cadale|2762|46322|0
+El Buur|4682|46623|0
+Harardhere|4655|47857|0
+Ceel Dheer|3849|47180|0
+Adan Yabaal|3778|46246|0
+Moqokori|4062|46134|0
+Wabxo|4513|46284|0
+Maxaas|4391|46089|0
+Booco|4331|45394|0
+Buq Aqable|4058|45256|0
+Mukayle|3819|45222|0
+Bulo Burto|3852|45565|0
+Halgan|4211|45560|0
+Ceel-Baraf|3208|45760|0
+Miir-Taqwo|3106|45852|0
+Duduble|3148|45533|0
+Jalalaqsi|3387|45594|0
+Gambole|3084|45181|0
+Buulo|4152|44183|0
+Tayeeglow|4014|44512|0
+Buq Koosaar|4511|44818|0
+Mustakhil'|5245|44732|0
+Matabaan|5200|45526|0
+Guriel|5308|45880|0
+Ferfer|5085|45133|0
+Kellafo|5592|44203|0

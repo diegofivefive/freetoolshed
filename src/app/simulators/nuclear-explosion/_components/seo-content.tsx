@@ -24,8 +24,28 @@ export const NUCLEAR_FAQS: { q: string; a: string }[] = [
     a: "Official US advice is to get inside the nearest solid building, go to the basement or the middle of it, and stay for at least 24 hours unless told otherwise. Fallout radiation fades quickly, to about a tenth after 7 hours and a hundredth after 2 days.",
   },
   {
+    q: "Does potassium iodide protect you from fallout?",
+    a: "Only your thyroid. Potassium iodide fills the thyroid with ordinary iodine so it cannot take up radioactive iodine. It does nothing about cesium or strontium in fallout, nothing about gamma radiation from dust outside you, and nothing about blast or burns. US guidance is to take it only when officials say to, at the dose for your age, and the FDA notes that adults over 40 need it least because their risk of thyroid cancer from exposure is lowest.",
+  },
+  {
+    q: "Do masks and a Tyvek suit help against radiation?",
+    a: "They help against radioactive dust, not against gamma rays. An N95 is rated by OSHA to cut what you breathe in by about ten times and a full-face respirator by about fifty, which matters because fallout harms you most when it is inhaled or left on skin. Nothing you can wear stops gamma radiation from fallout on the ground around you; only distance, shielding and time do that. Taking off your outer clothing and shoes removes up to 90% of the contamination on you, which the CDC lists as the first step after getting inside.",
+  },
+  {
+    q: "What is a dirty bomb, and how is it different?",
+    a: "A dirty bomb is ordinary explosive that scatters radioactive material. There is no nuclear explosion, no fireball and no mushroom cloud, and the blast is the size of the explosive used. The harm is contamination and fear rather than mass casualties: the one official US planning study of such an attack expected about 180 deaths and 270 people needing treatment at each site, with up to 20,000 people carrying detectable dust. This simulator shows the contaminated area from published planning results and does not model how such a device would be made.",
+  },
+  {
+    q: "Does rain make fallout worse?",
+    a: "It concentrates it. Rain washes dust out of a small cloud quickly, so the fallout lands closer and heavier instead of spreading for a hundred miles downwind. Survivors of Hiroshima recorded this as black rain. A very large explosion pushes its cloud far above the weather, so rain reaches little of it and changes the pattern hardly at all.",
+  },
+  {
+    q: "How long does fallout stay dangerous?",
+    a: "Radiation from fallout falls fast at first, to about a tenth after 7 hours and a hundredth after 2 days, then slowly. What is left after a few months is the long-lived part, and in the worst areas it is enough to keep people from moving home. US guidance for deciding that is 2 rem in the first year and 0.5 rem in later years.",
+  },
+  {
     q: "How accurate is this simulator?",
-    a: "Blast distances are good to about 20% and prompt radiation to about 200 meters. Casualty figures are much rougher, so it shows a range. For 1 megaton on the ground at Detroit, a 1979 US government study estimated 220,000 deaths and this model gives 228,000. It leaves out shielding by hills and buildings, spreading fires, electromagnetic pulse and deaths from fallout.",
+    a: "Blast distances are good to about 20% and prompt radiation to about 200 meters. Casualty figures are much rougher, so it shows a range. For 1 megaton on the ground at Detroit, a 1979 US government study estimated 220,000 deaths and this model gives 228,000. It leaves out shielding by hills and buildings, spreading fires, electromagnetic pulse and deaths from fallout. Above about 10 megatons the published formulas are stretched well beyond the explosions they were fitted to, so those distances are rough.",
   },
   {
     q: "Where do the 3D cities come from?",
@@ -38,6 +58,12 @@ export const NUCLEAR_SOURCES: { label: string; url: string }[] = [
   { label: "US Office of Technology Assessment, The Effects of Nuclear War (1979)", url: "https://ota.fas.org/reports/7906.pdf" },
   { label: "D. W. Hanifen, Documentation and Analysis of the WSEG-10 Fallout Prediction Model (1980)", url: "https://www.osti.gov/biblio/7065796" },
   { label: "Ready.gov, what to do in a radiation emergency", url: "https://ready.gov/radiation" },
+  { label: "FEMA, Planning Guidance for Response to a Nuclear Detonation, 3rd edition (2022)", url: "https://www.fema.gov/sites/default/files/documents/fema_nuc-detonation-planning-guide.pdf" },
+  { label: "CDC, preparing for and responding to a nuclear detonation", url: "https://www.cdc.gov/radiation-emergencies/hcp/nuclear-detonations/preparing.html" },
+  { label: "US Department of Health and Human Services, Radiation Emergency Medical Management (REMM)", url: "https://remm.hhs.gov/" },
+  { label: "FDA, Potassium Iodide as a Thyroid Blocking Agent in Radiation Emergencies", url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/potassium-iodide-thyroid-blocking-agent-radiation-emergencies" },
+  { label: "EPA, Protective Action Guides and Planning Guidance for Radiological Incidents", url: "https://www.epa.gov/radiation/protective-action-guides-pags" },
+  { label: "OSHA, assigned protection factors for respirators, 29 CFR 1910.134", url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134" },
   { label: "Population: European Commission, Joint Research Centre, GHS-POP R2023A, year 2025, CC BY 4.0", url: "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php" },
   { label: "Buildings, roads, water and places: Overture Maps Foundation", url: "https://docs.overturemaps.org/attribution/" },
   { label: "Map data from OpenStreetMap contributors, Open Database License", url: "https://www.openstreetmap.org/copyright" },
@@ -64,7 +90,9 @@ export function SeoContent() {
           <p>
             This simulator puts all four on one timeline over a real city, using
             formulas published by US government researchers. It covers effects
-            only, and says where the science is uncertain.
+            only, and says where the science is uncertain. A separate tab covers
+            what would actually help afterwards, from official guidance, and is
+            plain about what each measure does not do.
           </p>
         </div>
       </section>
@@ -73,12 +101,14 @@ export function SeoContent() {
         <h2 className="text-xl font-semibold">Features</h2>
         <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
           <li>Any city or town, with 3D buildings, water, roads and population</li>
-          <li>Weapons from 1 kiloton to 5 megatons, including nine real examples</li>
+          <li>A wide map with main roads, state lines and small towns, out to a thousand miles</li>
+          <li>Weapons from a dirty bomb and a 1 kiloton device up to the 100 megaton Tsar Bomba design</li>
           <li>Air and ground bursts</li>
           <li>A timeline from the first instant to two days</li>
           <li>Damage rings for blast, burns and radiation</li>
           <li>Estimated deaths and injuries, with a range</li>
-          <li>Fallout that follows the wind you set</li>
+          <li>Fallout that follows the wind you set, with rain, and the dose over a year</li>
+          <li>A Survive tab: shelter, masks, clothing, medicines and supplies, from official guidance</li>
           <li>What happens at one spot, and the view from it</li>
           <li>Side-by-side check against Hiroshima and Nagasaki</li>
           <li>Links that reopen the same scenario</li>

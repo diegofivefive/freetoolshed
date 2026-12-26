@@ -1,0 +1,88 @@
+Ponta Delgada|37739|-25669|40661
+Ribeira Grande|37823|-25519|12663
+Rabo de Peixe|37814|-25582|8799
+Angra do Heroísmo|38659|-27220|8654
+Lagoa|37747|-25578|8080
+Ponta Delgada (São Pedro)|37747|-25656|7495
+Arrifes|37762|-25693|7294
+Praia da Vitória (Santa Cruz)|38729|-27066|5957
+Ponta Delgada (São José)|37744|-25679|5757
+Horta|38537|-28630|5553
+Lagoa (Nossa Senhora do Rosário)|37745|-25578|5408
+Fajã de Baixo|37760|-25645|4924
+Rosto do Cão (São Roque)|37756|-25631|4590
+Rosto do Cão (Livramento)|37755|-25608|4308
+Ponta Delgada (São Sebastião)|37749|-25670|4052
+Capelas|37837|-25689|3981
+Praia da Vitória|38731|-27060|3958
+São Mateus da Calheta|38657|-27270|3777
+Ribeira Grande (Matriz)|37823|-25519|3767
+Lagoa (Santa Cruz)|37745|-25565|3528
+Lajes|38767|-27103|3410
+Angra (Nossa Senhora da Conceição)|38656|-27215|3378
+Fajã de Cima|37769|-25660|3293
+Angra (São Pedro)|38658|-27231|3268
+Ponta Garça|37717|-25373|3156
+Pico da Pedra|37802|-25614|3053
+Vila do Porto|36948|-25145|3012
+Água de Pau|37720|-25511|2920
+Relva|37753|-25719|2890
+Terra Chã|38674|-27253|2888
+Madalena|38536|-28524|2886
+Santa Clara|37742|-25689|2804
+Ribeira Seca|37813|-25534|2771
+Ribeira Grande (Conceição)|37820|-25526|2634
+Ribeirinha|37829|-25496|2510
+São Vicente Ferreira|37818|-25666|2499
+Vila Franca do Campo (São Miguel)|37717|-25434|2486
+Ribeirinha|38663|-27180|2480
+Angra (Santa Luzia)|38661|-27224|2471
+Horta (Matriz)|38538|-28636|2435
+Porto Judeu|38655|-27122|2293
+Fenais da Luz|37826|-25641|2227
+Horta (Angústias)|38528|-28639|2133
+Vila de São Sebastião|38666|-27092|2048
+Cabouco|37761|-25568|1970
+São Bartolomeu de Regatos|38675|-27291|1936
+São Bento|38662|-27209|1909
+Povoação|37747|-25245|1877
+Maia|37827|-25394|1792
+Feteira|38524|-28678|1776
+Velas (São Jorge)|38680|-28205|1765
+Santa Cruz da Graciosa|39085|-28006|1739
+Lajes do Pico|38394|-28252|1726
+Água de Alto|37721|-25456|1656
+Santo António|37858|-25703|1574
+Flamengos|38552|-28650|1563
+Feteiras|37802|-25790|1557
+Santa Cruz das Flores|39454|-31129|1552
+Fontinhas|38742|-27107|1529
+Vila Nova|38782|-27151|1514
+Biscoitos|38793|-27258|1449
+Furnas|37772|-25313|1399
+Vila Franca do Campo (São Pedro)|37729|-25444|1380
+Feteira|38655|-27151|1343
+Santa Bárbara|38696|-27339|1279
+São Roque do Pico|38513|-28320|1275
+Calheta|38606|-28019|1275
+Castelo Branco|38524|-28724|1258
+Agualva|38772|-27174|1235
+Covoada|37771|-25723|1223
+Santa Bárbara|37798|-25533|1188
+Ginetes|37850|-25839|1184
+Porto Martins|38682|-27061|1173
+Fonte do Bastardo|38691|-27083|1171
+Nordeste|37833|-25147|1160
+Porto Formoso|37821|-25426|1096
+Nossa Senhora dos Remédios|37761|-25234|1062
+Lomba da Maia|37830|-25353|1048
+Horta (Conceição)|38549|-28623|1047
+São Brás|38766|-27127|1035
+Posto Santo|38678|-27232|1031
+Mosteiros|37894|-25817|1021
+Ribeira Seca|37721|-25423|1005
+Vila Franca do Campo|37717|-25434|0
+Velas|38680|-28205|0
+Vila do Corvo|39673|-31114|0
+Vila da Praia|39053|-27970|0
+Vila do Topo|38546|-27766|0

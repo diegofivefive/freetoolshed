@@ -1,0 +1,247 @@
+Recife|-8058|-34885|1488920
+Maceió|-9648|-35734|957916
+João Pessoa|-7122|-34882|833932
+Jaboatão dos Guararapes|-8175|-34947|644037
+Campina Grande|-7225|-35877|419379
+Caruaru|-8283|-35972|377911
+Olinda|-7999|-34846|349976
+Paulista|-7934|-34868|342167
+Cabo de Santo Agostinho|-8284|-35032|203440
+Santa Rita|-7128|-34985|149910
+Camaragibe|-8021|-34981|147771
+Vitória de Santo Antão|-8121|-35294|134084
+Igarassu|-7835|-34906|115196
+São Lourenço da Mata|-7996|-35039|111249
+Ipojuca|-8398|-35061|98932
+Abreu e Lima|-7901|-34898|98462
+Rio Largo|-9478|-35839|93927
+Gravatá|-8199|-35563|86516
+Bayeux|-7130|-34937|82742
+Goiana|-7561|-34996|81055
+Carpina|-7846|-35254|79293
+Cabedelo|-6973|-34835|66519
+Surubim|-7842|-35754|64183
+Bezerros|-8237|-35756|61794
+Marechal Deodoro|-9710|-35897|60370
+Escada|-8362|-35237|59872
+Guarabira|-6851|-35492|57484
+Paudalho|-7903|-35172|56665
+Limoeiro|-7873|-35440|56510
+Moreno|-8109|-35084|55292
+Palmares|-8684|-35589|54584
+Sapé|-7094|-35228|51306
+Queimadas|-7364|-35902|47658
+São José de Mipibu|-6075|-35237|47286
+Timbaúba|-7512|-35316|46147
+Mamanguape|-6834|-35121|44599
+Barreiros|-8816|-35183|40121
+Sirinhaém|-8592|-35116|37596
+Bom Jardim|-7796|-35587|37497
+Bonito|-8472|-35731|37316
+Aliança|-7603|-35226|35741
+Pilar|-9602|-35951|35370
+Itambé|-7411|-35110|34935
+Nova Cruz|-6482|-35433|34204
+Ribeirão|-8507|-35375|33507
+Maragogi|-9012|-35223|32174
+Catende|-8670|-35725|32156
+Nísia Floresta|-6090|-35209|31942
+Esperança|-7019|-35852|31231
+São Luís do Quitunde|-9318|-35561|30873
+Nazaré da Mata|-7745|-35229|30648
+Canguaretama|-6375|-35137|29668
+Pedras de Fogo|-7399|-35112|29662
+Glória do Goitá|-8000|-35287|28916
+Passira|-7976|-35582|28340
+Itapissuma|-7768|-34897|27749
+Lagoa Seca|-7157|-35854|27730
+João Alfredo|-7861|-35592|27725
+Conde|-7260|-34905|27605
+Pombos|-8140|-35396|27552
+Solânea|-6754|-35662|26774
+Goianinha|-6266|-35209|26741
+Água Preta|-8708|-35520|26461
+Vicência|-7657|-35322|26355
+Alagoa Grande|-7042|-35629|26062
+Murici|-9307|-35943|25187
+Condado|-7588|-35100|24587
+Rio Tinto|-6804|-35078|24581
+Ilha de Itamaracá|-7748|-34830|24540
+Satuba|-9569|-35823|24278
+Porto Calvo|-9052|-35399|24071
+Macaparana|-7556|-35442|23879
+Matriz de Camaragibe|-9154|-35524|23857
+Agrestina|-8456|-35944|23779
+Tamandaré|-8750|-35105|23561
+Cupira|-8605|-35953|23518
+Itabaiana|-7330|-35336|23182
+Bananeiras|-6754|-35634|23134
+Monte Alegre|-6070|-35334|23031
+Areia|-6968|-35699|22633
+Santo Antônio|-6312|-35482|22177
+Vertentes|-7906|-35989|21959
+Orobó|-7746|-35602|21841
+Alhandra|-7430|-34911|21730
+Mari|-7058|-35318|21512
+Feira Nova|-7951|-35388|21427
+Caaporã|-7510|-34915|21193
+Alagoa Nova|-7060|-35761|21013
+Riacho das Almas|-8136|-35857|20641
+Chã Grande|-8238|-35457|20546
+Rio Formoso|-8661|-35155|20009
+São Joaquim do Monte|-8432|-35808|19854
+Lagoa de Itaenga|-7934|-35292|19434
+Araçoiaba|-7786|-35090|19243
+São José da Coroa Grande|-8889|-35151|18825
+Aroeiras|-7546|-35708|18705
+Itapororoca|-6828|-35245|18382
+Gameleira|-8580|-35385|18214
+Amaraji|-8374|-35454|18205
+Lagoa do Carro|-7844|-35311|17981
+Remígio|-6969|-35793|17885
+Ingá|-7290|-35611|17692
+Camocim de São Félix|-8362|-35764|17419
+Araruna|-6532|-35740|17189
+Joaquim Gomes|-9137|-35752|17150
+Cruz do Espírito Santo|-7139|-35086|17095
+Tibau do Sul|-6187|-35091|16929
+Pitimbu|-7473|-34811|16751
+São Vicente Férrer|-7590|-35481|16677
+Araçagi|-6852|-35384|16646
+Itaquitinga|-7664|-35102|16554
+Belém|-6697|-35537|16401
+Barra de Santo Antônio|-9404|-35512|16365
+Cacimba de Dentro|-6643|-35793|16064
+Cumaru|-8006|-35699|15859
+Colônia Leopoldina|-8914|-35722|15717
+Messias|-9394|-35839|15405
+Ferreiros|-7450|-35243|15026
+Jacaraú|-6612|-35292|14477
+Puxinanã|-7148|-35961|14277
+Massaranduba|-7181|-35733|14139
+Lagoa dos Gatos|-8654|-35905|14076
+Santa Maria do Cambucá|-7833|-35883|14013
+Mogeiro|-7302|-35478|13899
+Tracunhaém|-7803|-35238|13867
+Primavera|-8331|-35352|13857
+Paripueira|-9463|-35552|13835
+Pedro Velho|-6436|-35220|13824
+Barra do Sirinhaém|-8611|-35052|13810
+Passo de Camaragibe|-9237|-35490|13804
+Gurinhém|-7124|-35425|13766
+Ibateguara|-8974|-35928|13731
+Alagoinha|-6948|-35546|13725
+Frei Miguelinho|-7943|-35921|13672
+Tangará|-6196|-35799|13281
+Joaquim Nabuco|-8623|-35526|13269
+Arez|-6197|-35164|13251
+Casinhas|-7745|-35725|13119
+São Benedito do Sul|-8811|-35933|13113
+Chã de Alegria|-7996|-35213|12984
+Buenos Aires|-7722|-35327|12808
+Lucena|-6898|-34871|12560
+Pilar|-7264|-35252|12311
+Barra de Guabiraba|-8417|-35663|12263
+Arara|-6827|-35761|12212
+Brejinho|-6196|-35358|12202
+Xexéu|-8804|-35624|11611
+Salgado de São Félix|-7357|-35438|11505
+Montanhas|-6487|-35285|11444
+Machados|-7688|-35513|11284
+São José do Campestre|-6315|-35713|11121
+Passa e Fica|-6436|-35643|11102
+Fagundes|-7358|-35784|11049
+São Sebastião de Lagoa de Roça|-7105|-35868|11040
+Sairé|-8328|-35709|10887
+Serra Caiada|-6107|-35709|10743
+Vera Cruz|-6049|-35431|10735
+Espírito Santo|-6332|-35310|10620
+Belém de Maria|-8624|-35839|10561
+Itatuba|-7376|-35626|10499
+Dona Inês|-6603|-35627|10380
+Cortês|-8472|-35543|10356
+Jaqueira|-8728|-35795|10247
+Novo Lino|-8942|-35664|10119
+Juripiranga|-7374|-35240|10012
+Bonança|-8107|-35191|9917
+Umburetama|-7699|-35665|9757
+Flexeiras|-9279|-35724|9618
+Maraial|-8782|-35811|9359
+Pirpirituba|-6781|-35497|9340
+Porto de Pedras|-9161|-35297|9295
+Baía da Traição|-6691|-34937|9224
+Japaratinga|-9087|-35263|9219
+Umbuzeiro|-7696|-35667|9124
+Marcação|-6770|-35012|8999
+Natuba|-7641|-35554|8945
+Baía Formosa|-6369|-35006|8825
+Mulungu|-7031|-35465|8791
+Boa Saúde|-6158|-35602|8591
+São Miguel dos Milagres|-9267|-35376|8482
+Lagoa Salgada|-6123|-35472|8319
+Mataraca|-6597|-35053|8244
+Sobrado|-7144|-35236|8236
+Gado Bravo|-7583|-35791|8179
+Barra de Santana|-7523|-35999|8059
+Tacima|-6490|-35636|8010
+Barra de São Miguel|-9826|-35884|7944
+Lagoa de Dentro|-6673|-35378|7819
+Juarez Távora|-7173|-35591|7796
+Camutanga|-7409|-35274|7750
+Santa Cecília|-7744|-35879|7670
+Vertente do Lério|-7773|-35850|7558
+Lagoa de Pedras|-6153|-35437|7338
+Areial|-7050|-35925|7128
+São Miguel de Taipu|-7250|-35209|7066
+Capim|-6917|-35172|6970
+Santa Luzia do Norte|-9604|-35823|6919
+Casserengue|-6780|-35818|6889
+Serra Negra|-8164|-35769|6880
+Serra Redonda|-7187|-35680|6828
+Pilões|-6868|-35613|6815
+Cuitegi|-6896|-35523|6730
+Campestre|-8848|-35566|6665
+Caiçara|-6615|-35468|6602
+Lagoa d'Anta|-6395|-35595|6513
+Roteiro|-9833|-35978|6474
+Serrinha|-6278|-35496|6436
+Cuité de Mamanguape|-6913|-35250|6251
+São José dos Ramos|-7249|-35380|5891
+Montadas|-7089|-35958|5812
+Senador Elói de Souza|-6036|-35692|5807
+Pedro Régis|-6640|-35287|5766
+Caldas Brandão|-7103|-35325|5753
+Salgadinho|-7940|-35634|5727
+Serra de São Bento|-6417|-35705|5703
+Coqueiro Seco|-9637|-35799|5581
+Ibiratinga|-8524|-35259|5443
+Jacuípe|-8840|-35459|5352
+Pilõezinhos|-6843|-35531|5329
+Curral de Cima|-6717|-35267|5254
+Várzea|-6346|-35373|5233
+Japi|-6463|-35946|5117
+Sertãozinho|-6752|-35441|5054
+Damião|-6632|-35905|4982
+Serraria|-6819|-35639|4885
+Logradouro|-6615|-35443|4797
+Riachão do Poço|-7147|-35265|4738
+Riachão do Bacamarte|-7253|-35669|4690
+Sítio Novo|-6106|-35909|4654
+Matinhas|-7122|-35771|4571
+Borborema|-6807|-35599|4214
+Logradouro de São Francisco|-6583|-35846|4157
+Jundiá|-8944|-35555|4092
+Senador Georgino Avelino|-6163|-35123|4065
+Jundiá|-6271|-35328|3739
+Umari|-7880|-35621|3333
+Duas Estradas|-6688|-35418|3327
+Vila Flor|-6316|-35076|3174
+Passagem|-6278|-35377|3115
+Serra da Raiz|-6687|-35442|3094
+Riachão|-6541|-35661|2927
+Upatininga|-7664|-35173|2777
+Lagoa de Velhos|-6003|-35871|2567
+Monte das Gameleiras|-6440|-35785|2276
+Leal-Lândia|-6959|-35411|2239
+Arenã|-6037|-35339|2144
+Porto de Galinhas|-8505|-35005|0

@@ -1,0 +1,602 @@
+Fortaleza|-3730|-38522|2428708
+São Luís|-2530|-44296|1037775
+Teresina|-5087|-42805|866300
+Caucaia|-3733|-38645|355679
+Imperatriz|-5527|-47478|273110
+Mossoró|-5190|-37344|264577
+São José de Ribamar|-2561|-44056|244579
+Maracanaú|-3878|-38625|234509
+Sobral|-3684|-40356|203023
+Castanhal|-1293|-47922|192256
+Timon|-5100|-42831|174465
+Parnaíba|-2915|-41766|162159
+Caxias|-4865|-43354|156973
+Paço do Lumiar|-2533|-44159|145643
+Itapipoca|-3482|-39566|131123
+Bragança|-1057|-46764|123082
+Codó|-4456|-43892|114275
+Açailândia|-4952|-47501|106550
+Paragominas|-2996|-47355|105550
+Maranguape|-3892|-38684|105093
+Bacabal|-4232|-44781|103711
+Santa Inês|-3665|-45383|85014
+Pinheiro|-2527|-45087|84621
+Barra do Corda|-5497|-45248|84532
+Quixadá|-4965|-39011|84168
+Quixeramobim|-5198|-39296|82177
+Pacatuba|-3984|-38618|81524
+Tianguá|-3717|-40981|81506
+Chapadinha|-3742|-43355|81386
+Aquiraz|-3906|-38388|80645
+Crateús|-5178|-40670|76390
+Aracati|-4558|-37768|75113
+Horizonte|-4096|-38497|74755
+Canindé|-4350|-39313|74174
+Eusébio|-3893|-38463|74170
+Grajaú|-5815|-46136|73872
+Russas|-4935|-37978|72928
+Cascavel|-4130|-38241|72720
+Pacajus|-4171|-38465|70983
+Capanema|-1193|-47183|70394
+Barreirinhas|-2754|-42826|65589
+Piripiri|-4273|-41779|65538
+Acaraú|-2887|-40119|65264
+Itaitinga|-3966|-38530|64650
+Camocim|-2901|-40843|62326
+Morada Nova|-5108|-38373|61443
+Itapecuru-Mirim|-3397|-44356|60440
+Viçosa do Ceará|-3565|-41092|59712
+Coroatá|-4128|-44136|59566
+Limoeiro do Norte|-5146|-38098|59560
+Viseu|-1205|-46139|58692
+Dom Eliseu|-4293|-47556|58484
+Trairi|-3278|-39268|58415
+Santa Luzia|-3963|-45664|57635
+Capitão Poço|-1745|-47064|56506
+Assu|-5584|-36914|56496
+Buriticupu|-4323|-46452|55499
+São Gonçalo do Amarante|-3610|-38969|54143
+Tutóia|-2761|-42276|53356
+Granja|-3121|-40828|53344
+Beberibe|-4181|-38130|53114
+São Miguel do Guamá|-1612|-47476|52894
+Viana|-3210|-45000|51442
+Boa Viagem|-5126|-39730|50411
+Barras|-4245|-42292|47938
+São Benedito|-4048|-40865|47640
+Altos|-5039|-42461|47453
+Itapajé|-3684|-39585|46426
+São Bento|-2700|-44833|46395
+União|-4589|-42859|46119
+Campo Maior|-4834|-42174|45793
+Presidente Dutra|-5290|-44495|45155
+Salinópolis|-626|-47344|44772
+Augusto Corrêa|-1023|-46640|44573
+Lago da Pedra|-4563|-45130|44403
+Vargem Grande|-3544|-43915|43261
+Itarema|-2922|-39915|42957
+Jose de Freitas|-4758|-42576|42559
+Amontada|-3363|-39828|42156
+Guaraciaba do Norte|-4163|-40750|42053
+Coelho Neto|-4254|-43015|41658
+Santa Helena|-2234|-45300|41561
+Curuçá|-722|-47865|41262
+Ipu|-4324|-40710|41081
+Esperantina|-3895|-42237|40970
+Zé Doca|-3270|-45655|40801
+Pedra Branca|-5456|-39717|40187
+Santa Quitéria|-4334|-40154|40183
+Araioses|-2891|-41905|39052
+Paracuru|-3414|-39030|38980
+São Mateus do Maranhão|-4029|-44467|38829
+Rosário|-2941|-44249|38475
+Ulianópolis|-3758|-47501|37972
+Pedro II|-4425|-41458|37894
+Pentecoste|-3795|-39267|37813
+Mombaça|-5745|-39629|37735
+Massapê|-3524|-40342|37697
+Turiaçu|-1671|-45368|37491
+Amarante do Maranhão|-5569|-46747|37085
+Pedreiras|-4569|-44600|37050
+Santa Rita|-3141|-44327|37035
+Ipueiras|-4543|-40717|36798
+Tuntum|-5263|-44645|36251
+Apodi|-5663|-37797|35897
+Igarapé-Açu|-1128|-47620|35797
+Baturité|-4329|-38882|35218
+Mãe do Rio|-2046|-47552|34353
+Brejo|-3680|-42753|34120
+São Domingos do Maranhão|-5580|-44384|34034
+Jaguaribe|-5885|-38621|33726
+Bom Jardim|-3541|-45606|33100
+Urbano Santos|-3204|-43393|32812
+Bela Cruz|-3053|-40168|32775
+Ubajara|-3853|-40919|32767
+Penalva|-3288|-45174|32511
+Paraipaba|-3438|-39148|32216
+Matões|-5521|-43204|32174
+Miguel Alves|-4173|-42896|32150
+Jaguaruana|-4832|-37781|31701
+Turilândia|-2223|-45306|31638
+Cururupu|-1824|-44873|31558
+Pindaré-Mirim|-3612|-45340|31429
+Parnarama|-5682|-43090|31250
+Irituia|-1771|-47440|30955
+Vitorino Freire|-4289|-45242|30845
+Raposa|-2441|-44110|30839
+Vitória do Mearim|-3462|-44870|30805
+Nova Russas|-4705|-40565|30699
+Tabuleiro do Norte|-5244|-38128|30652
+Luís Correia|-2882|-41666|30641
+Santana do Acaraú|-3460|-40213|30628
+São Domingos do Capim|-1679|-47772|30599
+Ipixuna do Pará|-2559|-47497|30329
+Cruz|-2918|-40176|29761
+Buriti|-3943|-42924|29685
+Arari|-3457|-44777|29472
+Piracuruca|-3930|-41715|28846
+Bom Jesus das Selvas|-4488|-46853|28599
+Tracuateua|-1077|-46903|28595
+Cocal|-3469|-41556|28212
+Monção|-3484|-45252|27751
+Novo Oriente|-5535|-40775|27545
+Macau|-5113|-36635|27369
+Redenção|-4224|-38728|27214
+São Bernardo|-3365|-42422|26943
+Baraúna|-5078|-37618|26913
+Concórdia do Pará|-1992|-47945|26881
+Marapanim|-713|-47699|26573
+Timbiras|-4255|-43939|26484
+Batalha|-4022|-42078|26300
+Maracanã|-767|-47454|25971
+Marco|-3122|-40151|25799
+Alto Alegre do Pindaré|-3670|-45846|25710
+Humberto de Campos|-2598|-43465|25680
+Jijoca de Jericoacoara|-2899|-40451|25555
+Aracoiaba|-4374|-38809|25553
+Arame|-4886|-46010|25517
+Luzilandia|-3465|-42369|25375
+Anajatuba|-3264|-44618|25322
+Tamboril|-4829|-40319|24815
+Icatu|-2775|-44064|24794
+João Lisboa|-5444|-47406|24709
+Garrafão do Norte|-1928|-47051|24703
+Santa Maria do Pará|-1346|-47578|24624
+Ocara|-4491|-38596|24493
+Guaiúba|-4041|-38637|24325
+Pedro do Rosário|-2973|-45349|24320
+Santa Luzia do Paruá|-2544|-45776|24307
+Cantanhede|-3636|-44378|24303
+Senador Pompeu|-5587|-39373|24266
+Carutapera|-1202|-46021|24238
+Forquilha|-3799|-40263|24173
+Areia Branca|-4951|-37126|24093
+Alto Alegre do Maranhão|-4206|-44453|24048
+Independência|-5396|-40311|24024
+Ibiapina|-3923|-40889|23965
+Santa Quitéria do Maranhão|-3497|-42564|23957
+Irauçuba|-3747|-39784|23915
+Miranda do Norte|-3566|-44583|23864
+Aurora do Pará|-2132|-47558|23774
+Pindoretama|-4028|-38306|23391
+Aldeias Altas|-4629|-43471|23286
+Governador Nunes Freire|-2130|-45890|23128
+Dom Pedro|-5040|-44439|23053
+Morrinhos|-3228|-40128|22753
+Itinga do Maranhão|-4453|-47525|22513
+Trizidela do Vale|-4569|-44614|22484
+Buriti Bravo|-5839|-43837|22455
+Barreira|-4288|-38641|22392
+Matinha|-3102|-45032|22034
+Barro Duro|-2896|-42308|22000
+Pio XII|-3891|-45171|21886
+Icapuí|-4716|-37354|21433
+Maracaçumé|-2049|-45959|21149
+Palmeirândia|-2647|-44898|21059
+Coreaú|-3552|-40653|20953
+Quixeré|-5074|-37989|20874
+São João de Pirabas|-773|-47177|20689
+Peritoró|-4372|-44332|20479
+Nova Esperança do Piriá|-2266|-46966|20478
+Itatira|-4531|-39621|20424
+Santa Luzia do Pará|-1522|-46902|20370
+Paulo Ramos|-4449|-45242|20341
+Quiterianópolis|-5846|-40702|20213
+Uruburetama|-3624|-39505|20189
+Chorozinho|-4301|-38498|20163
+Cândido Mendes|-1453|-45729|19932
+Buriti dos Lopes|-3178|-41871|19654
+Cachoeira do Piriá|-1760|-46545|19630
+Caraúbas|-5789|-37555|19614
+Bequimão|-2450|-44788|19584
+São Vicente Ferrer|-2893|-44880|19498
+Castelo do Piauí|-5323|-41555|19288
+Reriutaba|-4142|-40582|18606
+Morros|-2865|-44039|18554
+São João Batista|-2958|-44798|18544
+Alcântara|-2408|-44417|18467
+Governador Edison Lobão|-5746|-47363|18411
+São Benedito do Rio Preto|-3331|-43526|18364
+Esperantinópolis|-4875|-44880|18311
+Solonópole|-5733|-39010|18179
+Varjota|-4196|-40474|18105
+Olho d'Água das Cunhãs|-4140|-45118|17919
+Ourém|-1549|-47117|17855
+Hidrolândia|-4408|-40407|17855
+Itapiúna|-4565|-38921|17841
+São Luís Gonzaga do Maranhão|-4373|-44669|17818
+Pirapemas|-3727|-44227|17714
+Cariré|-3949|-40476|17632
+Agua Branca|-5895|-42637|17573
+São Miguel do Tapuio|-5502|-41321|17554
+Apicum-Açu|-1528|-45082|17519
+Presidente Sarney|-2591|-45362|17511
+Augustinópolis|-5466|-47890|17484
+Croatá|-4413|-40903|17481
+Umirim|-3678|-39349|17470
+Matões do Norte|-3627|-44555|17432
+Fortim|-4451|-37798|17294
+Capistrano|-4469|-38901|17254
+Jaguaretama|-5609|-38763|17232
+Carnaubal|-4162|-40942|17210
+Gonçalves Dias|-5153|-44300|17206
+Banabuiú|-5304|-38920|17195
+Poção de Pedras|-4751|-44943|17161
+Tejuçuoca|-3988|-39580|17154
+Monsenhor Tabosa|-4788|-40064|17149
+Mata Roma|-3621|-43116|17090
+Jenipapo dos Vieiras|-5368|-45635|17076
+Sítio Novo|-5881|-46702|17074
+Paulino Neves|-2723|-42540|17056
+Fortuna|-5733|-44154|16976
+Bacabeira|-2979|-44316|16966
+Madalena|-4854|-39577|16896
+São João do Soter|-5112|-43811|16889
+Piquet Carneiro|-5800|-39417|16616
+Cajari|-3321|-45012|16412
+Caridade|-4232|-39195|16377
+Demerval Lobão|-5364|-42674|16352
+Bacuri|-1729|-45142|16290
+Centro Novo do Maranhão|-2136|-46125|16267
+Frecheirinha|-3761|-40814|15657
+Tururu|-3599|-39436|15412
+Boa Esperança do Carú|-3589|-46137|15390
+Guamaré|-5108|-36320|15295
+Meruoca|-3539|-40455|15157
+Joselândia|-4986|-44697|14924
+Conceição do Lago-Açu|-3841|-44893|14915
+São Francisco do Pará|-1169|-47797|14894
+Lago Verde|-4043|-44936|14769
+Senador La Rocque|-5444|-47292|14700
+Barroquinha|-3020|-41134|14567
+Davinópolis|-5527|-47394|14404
+Nova Olinda do Maranhão|-2804|-45701|14314
+Santo Antônio dos Lopes|-4866|-44365|14304
+Miraíma|-3569|-39966|14196
+Nina Rodrigues|-3467|-43910|14176
+Alto Santo|-5519|-38272|14155
+Ipanguaçu|-5509|-36859|14131
+Milhã|-5683|-39197|14123
+Acarape|-4224|-38705|14027
+Iracema|-5811|-38303|14001
+Mirinzal|-2066|-44784|13978
+Igarapé do Meio|-3640|-45187|13974
+Santo Amaro do Maranhão|-2499|-43253|13949
+Governador Eugênio Barros|-5320|-44244|13930
+Joaquim Pires|-3508|-42193|13886
+Itaipava do Grajaú|-5142|-45788|13828
+Magalhães de Almeida|-3392|-42212|13807
+Graça|-4045|-40753|13801
+Anapurus|-3675|-43105|13793
+Maranhãozinho|-2243|-45859|13761
+São Pedro do Piauí|-5924|-42720|13755
+Uruoca|-3315|-40559|13746
+Mucambo|-3904|-40745|13666
+Primeira Cruz|-2508|-43439|13614
+Olinda Nova do Maranhão|-2996|-44995|13577
+Upanema|-5643|-37263|13577
+Alto Longá|-5255|-42207|13479
+Palmeirais|-5976|-43064|13264
+São Miguel do Tocantins|-5555|-47575|13241
+Serra do Mel|-5168|-37041|13091
+Apuiarés|-3946|-39431|12928
+Buritirana|-5590|-47015|12918
+Cidelândia|-5175|-47783|12878
+Nova Timboteua|-1205|-47394|12806
+Bonito|-1361|-47305|12622
+Alto do Rodrigues|-5291|-36762|12484
+Chaval|-3034|-41244|12462
+Santana do Matos|-5947|-36650|12456
+Centro do Guilherme|-2451|-46039|12342
+Pendências|-5257|-36718|12278
+São João do Carú|-3556|-46257|12251
+Bom Lugar|-4373|-45037|12212
+Água Doce do Maranhão|-2840|-42118|12142
+Choró|-4844|-39139|12113
+Poranga|-4745|-40925|12065
+Porto|-3893|-42708|12052
+Ibaretama|-4819|-38821|11956
+Governador Dix-Sept Rosado|-5458|-37521|11932
+Axixá|-2838|-44056|11790
+Bela Vista do Maranhão|-3742|-45251|11750
+Angicos|-5667|-36601|11632
+Ibicuitinga|-4975|-38637|11611
+Ipaporanga|-4903|-40760|11575
+Quatipuru|-895|-47005|11524
+Lagoa Grande do Maranhão|-4991|-45383|11411
+Capinzal do Norte|-4730|-44325|11374
+Alcântaras|-3586|-40546|11369
+Presidente Juscelino|-2926|-44065|11356
+Lima Campos|-4518|-44467|11297
+Aratuba|-4420|-39046|11224
+Pacoti|-4225|-38921|11186
+Araguanã|-2951|-45665|11181
+Peri Mirim|-2577|-44856|11108
+Capitão de Campos|-4458|-41942|11100
+Ararendá|-4750|-40830|11096
+Groaíras|-3916|-40386|10910
+Primavera|-941|-47117|10851
+Martinópole|-3224|-40696|10846
+Afonso Bezerra|-5500|-36506|10839
+Sítio Novo do Tocantins|-5603|-47635|10830
+São Luís do Curu|-3672|-39236|10822
+Governador Newton Bello|-3429|-45671|10713
+Matias Olímpio|-3715|-42555|10641
+Pires Ferreira|-4245|-40644|10606
+Mulungu|-4305|-38996|10569
+Santana do Maranhão|-3116|-42412|10567
+Presidente Vargas|-3407|-44027|10549
+Catunda|-4649|-40200|10444
+Camará|-3953|-38485|10408
+Terra Alta|-1040|-47909|10400
+Paramoti|-4096|-39239|10384
+Jaguaribara|-5454|-38468|10356
+Inhangapi|-1428|-47911|10325
+Guimarães|-2128|-44602|10290
+Axixá do Tocantins|-5613|-47770|10262
+Nazária|-5351|-42815|10262
+Monsenhor Gil|-5561|-42613|10255
+Palmácia|-4148|-38846|10242
+Igarapé Grande|-4662|-44855|10231
+Governador Archer|-5024|-44271|10231
+Duque Bacelar|-4153|-42946|10223
+Cabeceiras do Piauí|-4473|-42310|10212
+Cedral|-2000|-44528|10208
+Senador Alexandre Costa|-5260|-44054|10207
+Serrano do Maranhão|-1854|-45116|10202
+Godofredo Viana|-1415|-45771|10186
+Cajapió|-2878|-44675|10121
+Umarizal|-5986|-37819|10078
+São Tomé|-5973|-36074|9972
+Beneditinos|-5457|-42361|9929
+Grossos|-4984|-37151|9924
+Lajes|-5701|-36246|9866
+Murici dos Portelas|-3322|-42090|9797
+Cachoeira Grande|-2929|-44057|9732
+Campo Grande|-5862|-37313|9730
+Carnaubais|-5338|-36834|9714
+Lago do Junco|-4607|-45053|9506
+Sigefredo Pacheco|-4915|-41730|9460
+Palhano|-4745|-37961|9346
+Ilha Grande|-2852|-41817|9274
+Brejo de Areia|-4332|-45583|9218
+Montes Altos|-5832|-47066|9106
+São Francisco do Brejão|-5125|-47387|9051
+Praia Norte|-5396|-47811|9044
+Deputado Irapuan Pinheiro|-5917|-39267|8932
+Tapera|-3947|-38350|8835
+Milagres do Maranhão|-3582|-42608|8818
+Satubinha|-4036|-45238|8784
+Lago dos Rodrigues|-4612|-44980|8758
+Nossa Senhora dos Remédios|-3979|-42622|8525
+Belágua|-3160|-43509|8460
+Brasileira|-4131|-41782|8436
+Justiniano de Serpa|-4037|-38500|8435
+Peixe-Boi|-1194|-47324|8285
+Lagoa Alegre|-4514|-42625|8256
+Moraújo|-3466|-40679|8254
+São João do Arraial|-3813|-42451|8186
+Magalhães Barata|-796|-47601|8115
+Madeiro|-3483|-42499|8032
+Cajueiro da Praia|-2929|-41338|7957
+São Rafael|-5802|-36884|7711
+Assis Teixeira|-3970|-38411|7642
+Boa Vista do Gurupi|-1798|-46307|7574
+Jericó|-2143|-47076|7538
+Itaiçaba|-4676|-37821|7536
+Jatobá|-5820|-44223|7471
+Assunção do Piauí|-5861|-41049|7452
+Buriti dos Montes|-5314|-41097|7434
+Ribamar Fiquene|-5931|-47389|7420
+Campo Largo do Piauí|-3810|-42629|7419
+Itajá|-5637|-36871|7292
+Senador Sá|-3353|-40464|7262
+Amapá do Maranhão|-1676|-46011|7170
+Luís Domingues|-1328|-45898|7161
+Central do Maranhão|-2193|-44828|7094
+Governador Luiz Rocha|-5471|-44072|7063
+Cristalândia|-4012|-46289|7043
+Marajá do Sena|-4621|-45454|7027
+Jacaúna|-3944|-38291|6984
+São José dos Basílios|-5053|-44584|6957
+Boa Hora|-4410|-42125|6902
+General Sampaio|-4051|-39451|6734
+Santa Filomena do Maranhão|-5498|-44558|6697
+Barro Duro|-5818|-42511|6640
+Jandaíra|-5356|-36128|6562
+Boqueirão do Piauí|-4485|-42110|6545
+Milton Brandão|-4702|-41447|6542
+Altamira do Maranhão|-4164|-45467|6447
+Morro do Chapéu do Piauí|-3742|-42312|6425
+Croatá|-3674|-39118|6400
+Cocal dos Alves|-3600|-41445|6386
+Lagoa de São Francisco|-4393|-41599|6331
+Caiçara do Norte|-5065|-36056|6293
+Felipe Guerra|-5598|-37696|6259
+Pedro Avelino|-5522|-36385|6242
+Juá dos Vieiras|-3509|-41286|6215
+Pacujá|-3980|-40699|6175
+Afonso Cunha|-4133|-43323|6144
+Santarém Novo|-928|-47400|6116
+São João da Serra|-5516|-41897|6114
+Graça Aranha|-5406|-44333|6023
+Potiretama|-5723|-38154|5974
+Porto Rico do Maranhão|-1860|-44586|5954
+São João do Jaguaribe|-5272|-38272|5855
+Bernardo do Mearim|-4632|-44762|5840
+Guaramiranga|-4262|-38934|5654
+São Raimundo do Doca Bezerra|-5104|-45085|5650
+Bom Princípio do Piauí|-3191|-41643|5636
+Caraúbas do Piauí|-3476|-41841|5630
+São João da Fronteira|-3939|-41259|5522
+Tufilândia|-3673|-45636|5507
+Caxingó|-3421|-41893|5496
+Severiano Melo|-5781|-37958|5487
+Joca Marques|-3499|-42432|5394
+Tibau|-4835|-37254|5382
+Barracão de Madeira|-3433|-45985|5357
+Itaú|-5841|-37991|5320
+Bacurituba|-2708|-44738|5252
+Nossa Senhora de Nazaré|-4633|-42172|5228
+Porto do Mangue|-5067|-36781|5228
+Juazeiro do Piauí|-5171|-41707|5214
+São João do Abade|-713|-47876|5198
+Itaguatins|-5770|-47482|5172
+Junco do Maranhão|-1880|-46073|5146
+Fernandes Belo|-1112|-46310|5097
+Feiticeiro|-5949|-38828|5004
+Vila dos Crentes|-1921|-45707|5000
+Agricolândia|-5797|-42661|4940
+Cocal de Telha|-4555|-41972|4911
+São José do Divino|-3811|-41830|4841
+São Gonçalo do Piauí|-5997|-42704|4837
+Boa Vista|-814|-47024|4818
+Lagoa do Piauí|-5412|-42645|4810
+Presidente Médici|-2376|-45821|4696
+Serra do Félix|-4512|-38182|4660
+São Roberto|-5019|-44993|4544
+Boa Vista dos Monroe|-2678|-43846|4500
+Jatobá do Piauí|-4770|-41818|4494
+São João da Ponta|-853|-47922|4430
+Curralinhos|-5619|-42828|4413
+Bitupitá|-2894|-41274|4337
+Rodolfo Fernandes|-5790|-38061|4242
+Sampaio|-5354|-47878|4215
+Araticum|-3814|-40878|4210
+São Francisco do Oeste|-6000|-38168|4161
+Passagem Franca do Piauí|-5857|-42440|4135
+Coivaras|-5093|-42205|4117
+São Joaquim do Salgado|-5421|-39604|4117
+Domingos Mourão|-4254|-41272|4075
+Presa de Porco|-4031|-46299|4000
+Vila Novo Horizonte|-2361|-47065|4000
+Açaiteua|-1153|-46354|3995
+Olho-d'Água do Borges|-5957|-37706|3905
+Pau d'Arco do Piauí|-5252|-42388|3880
+Araras|-2936|-41162|3762
+Paraú|-5776|-37101|3579
+Pedras|-5134|-38241|3558
+Inhamuns|-5882|-39949|3542
+Uiraponga|-5282|-38362|3537
+Hugo Napoleão|-5990|-42559|3518
+Apeú|-1300|-47989|3482
+Santa Cruz dos Milagres|-5802|-41959|3435
+Triunfo Potiguar|-5867|-37186|3376
+Mata Fresca|-4831|-37415|3321
+São Bento do Norte|-5064|-36041|3304
+Caiçara do Rio do Vento|-5758|-36001|3268
+Vila do Treme|-992|-46672|3264
+Pratiús|-4035|-38274|3197
+Maurilândia do Tocantins|-5952|-47512|3095
+Prata do Piauí|-5669|-42207|3042
+São Lorenço|-4634|-44438|3000
+Aturiaí|-1065|-46554|2988
+Cangati|-5894|-39599|2987
+Lagoinha do Piauí|-5832|-42628|2939
+Fernando Pedroza|-5697|-36532|2938
+São Félix do Piauí|-5933|-42112|2842
+Carrapateiras|-5839|-40212|2834
+Novo Santo Antônio|-5287|-41936|2827
+Curupati|-1429|-46476|2803
+Bonfim|-5524|-39493|2798
+Praia de Marudá|-626|-47639|2723
+Riacho da Cruz|-5937|-37949|2701
+Nova Olinda – Emboraí|-1099|-46469|2689
+Olho d'Água do Piauí|-5849|-42574|2637
+Ema|-4051|-38298|2602
+Tucunduba|-3870|-38755|2543
+Bacuriteua|-988|-46749|2447
+Pedra Preta|-5581|-36104|2441
+Caratateua|-995|-46723|2373
+Taboleiro Grande|-5929|-38045|2338
+Bodó|-5987|-36413|2306
+Amarelas|-2937|-41041|2299
+São Miguel da Baixa Grande|-5865|-42186|2269
+João Cordeiro|-3540|-40126|2251
+São Francisco de Irituia|-1742|-47498|2246
+Nova Floresta|-5949|-38904|2214
+Santo Antonio do Cumaru|-1405|-47333|2190
+Araí|-1079|-46381|2131
+Galinhos|-5092|-36274|2104
+Caponga da Bernarda|-4049|-38365|2037
+Natal|-5060|-41874|2000
+Livramento|-2029|-46915|1964
+Prata|-1304|-47600|1962
+Viçosa|-5992|-37945|1822
+Passagem|-3132|-41174|1820
+Baixio|-5904|-39206|1816
+Km 74|-1682|-46709|1803
+Inhuporanga|-4097|-39055|1800
+Maravilha|-4877|-39222|1798
+Limondeua|-1176|-46207|1761
+Caripi|-1154|-47505|1753
+Barra do Longá|-3152|-41927|1671
+Novo Nilo|-4398|-42888|1671
+Boa Hora|-4893|-42875|1634
+Caponguinha|-4064|-38336|1605
+Povoado Brejinho|-4952|-43138|1601
+Alto do Meio|-4801|-42121|1592
+Redonda|-4651|-37476|1529
+Monte Alegre|-4445|-39387|1527
+Timboteua|-1035|-47352|1472
+Morro Branco|-4580|-39589|1446
+Marapinima|-1986|-46950|1388
+São Jorge do Jabuti|-1278|-47593|1376
+São Jerônimo|-4080|-38700|1338
+Arraial de Santa Luzia|-1765|-47177|1329
+Catolé|-5953|-39737|1328
+Miguel Leão|-5681|-42737|1318
+Tauarizinho|-1073|-47281|1314
+Castelo Branco|-1364|-47739|1309
+Bela Vista|-3916|-42227|1308
+Enche Concha|-2007|-46464|1299
+Taciateua|-1314|-47428|1299
+Vista Alegre do Pará|-649|-47713|1297
+Pedras|-4981|-43625|1273
+Getúlio Vargas|-983|-47883|1255
+Porto do Desígno|-4319|-42959|1210
+Arisco dos Marianos|-4640|-38551|1208
+Centro do Desígno|-4304|-42936|1207
+Cafezal|-742|-47675|1179
+Nazaré do Bruno|-4838|-42998|1177
+Cristal|-2062|-46682|1173
+Tauari|-1132|-47062|1161
+Campo Grande|-5003|-42976|1152
+Penha|-654|-47472|1121
+Mirasselvas|-1092|-46982|1104
+Vila Nova|-916|-47928|1095
+São Pedro do Tijoca|-825|-47857|1083
+Perimirim|-979|-46593|1082
+Japerica|-839|-47101|1064
+Coroa de São Remigio|-3220|-41977|1058
+Vila bonifácio, Vila dos Pescadores (Ajuruteua)|-847|-46611|1039
+Patal|-1083|-46636|1031
+Jiquiri|-1065|-46745|1004
+Martins Pinheiro|-791|-47566|1000
+Povoado Santo Afonso|-4590|-41912|0
+Povoado Passagem da Ema|-4579|-41935|0
+Povoado Calengue|-4577|-41924|0
+Povoado Linha|-4571|-41936|0
+Mestiça|-4567|-41917|0
+Buriti Corrente|-4759|-43654|0
+Novo Angical|-5119|-41833|0

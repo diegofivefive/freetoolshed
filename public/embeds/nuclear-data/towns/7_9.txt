@@ -1,0 +1,100 @@
+Boa Vista|2821|-60672|413486
+San Luis de Palenque|5422|-71731|200000
+Puerto Ayacucho|5655|-67600|106171
+Manacapuru|-3300|-60621|101883
+Tefé|-3349|-64710|73669
+Cumaribo|4447|-69798|72691
+Coari|-4089|-63143|70616
+Tabatinga|-4233|-69926|66764
+Leticia|-4213|-69943|66000
+Iranduba|-3276|-60187|61163
+Manicoré|-5805|-61289|53914
+São Gabriel da Cachoeira|-129|-67092|51795
+Santa Elena de Uairén|4596|-61111|42000
+Benjamin Constant|-4378|-70029|37648
+Paz de Ariporo|5882|-71893|36277
+São Paulo de Olivença|-3465|-68947|32967
+Rorainópolis|939|-60424|32647
+Careiro|-3819|-60362|30792
+Presidente Figueiredo|-2049|-60024|30668
+Carauari|-4877|-66896|28742
+Mitú|1259|-70237|28382
+Santo Antônio do Içá|-3095|-67946|28211
+Ramón Castilla|-3907|-70515|27478
+Gran Sabana|4596|-61111|26622
+Inírida|3865|-67926|26176
+Fonte Boa|-2515|-66095|25871
+Jutaí|-2747|-66772|25172
+Novo Aripuanã|-5126|-60373|23818
+Codajás|-3841|-62060|23549
+Alto Alegre|2990|-61309|21096
+Caracaraí|1827|-61125|20957
+Beruri|-3901|-61372|20718
+Tapauá|-5623|-63188|19599
+Pacaraima|4479|-61139|19305
+Tonantins|-2863|-67774|19247
+Barcelos|-973|-62926|18834
+Cantá|2610|-60606|18682
+Mucajaí|2449|-60920|18095
+Anori|-3744|-61661|17194
+Manaquiri|-3431|-60459|17107
+Alvarães|-3216|-64815|15866
+Novo Airão|-2626|-60943|15761
+Maraã|-1854|-65590|15529
+Atalaia do Norte|-4366|-70191|15314
+Uarini|-2983|-65158|14431
+Santa Isabel do Rio Negro|-416|-65015|14164
+Amajari|3652|-61419|13927
+San Pablo|-4020|-71103|13872
+Uiramutã|4596|-60162|13751
+Caapiranga|-3319|-61210|13469
+Trinidad|5407|-71662|13233
+Caballococha|-3907|-70515|12751
+Orocué|4789|-71341|12340
+Pore|5727|-71993|11967
+Pebas|-3321|-71862|11348
+Amaturá|-3364|-68199|10819
+Juruá|-3475|-66062|10742
+La Primavera|5490|-70410|10122
+Iracema|2166|-61051|10023
+Anamã|-3580|-61405|9962
+Puerto Nariño|-3780|-70364|9744
+Japurá|-1881|-66997|8858
+Isla Ratón|5069|-67813|8350
+Barrancominas|3494|-69813|8088
+São Luiz do Anauá|1017|-60037|7315
+Yavari|-4351|-70042|6805
+Miraflores|1337|-71951|6771
+Aripao|5571|-64613|4507
+Santa Rosa de Loreto|-4225|-69956|4459
+Santa Rosalía|5141|-70857|4059
+La Pedrera|-1318|-69586|3820
+Tarapacá|-2891|-69742|3801
+Maroa|2718|-67558|3031
+Carurú|1016|-71296|2915
+Taraira|-563|-69634|2215
+Bellavista Callaru|-4053|-70251|2082
+Iauaretê|608|-69194|2058
+Pana Pana|1865|-69010|1899
+Puerto Colombia|2728|-67568|1874
+Mirití-Paraná|-888|-70988|1850
+Ikabarú|4330|-61737|1828
+Maurak|4584|-61181|1500
+Yaguas|-2409|-71175|1429
+San Felipe|1913|-67068|1362
+Islandia|-4351|-70042|1306
+San Jose de Cochiquinas|-3760|-71624|1287
+Comunidade Indígena Ariabu|627|-66133|1097
+Yavaraté|609|-69203|1048
+Puerto Arica|-2148|-71754|1013
+Jagüeyes|5248|-71953|1000
+CASERIO TRES ESQUINAS|-3801|-70623|0
+San Fernando de Atabapo|4042|-67695|0
+San Carlos de Río Negro|1923|-67061|0
+Pipillipai|5360|-60373|0
+Imbaimadai|5704|-60296|0
+Waramadong|5807|-60769|0
+Kamarang|5865|-60613|0
+Jawalla|5669|-60481|0
+Paruima|5812|-61061|0
+San Juan de Manapiare|5328|-66057|0

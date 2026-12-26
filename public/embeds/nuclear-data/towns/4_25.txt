@@ -1,0 +1,7 @@
+Kalgoorlie|-30746|121473|29068
+Esperance|-33858|121893|10218
+Kambalda West|-31211|121623|1660
+Grass Patch|-33228|121716|0
+Salmon Gums|-32982|121644|0
+Kanowna|-30607|121602|0
+Boulder|-30782|121488|0

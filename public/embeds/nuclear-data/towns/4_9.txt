@@ -1,0 +1,1181 @@
+Santiago|-33438|-70651|6139087
+Cordoba|-31417|-64183|1655481
+Rosario|-32959|-60662|1029619
+Mendoza|-32889|-68845|937154
+San Juan|-31537|-68525|522029
+Santa Fe|-31619|-60702|408572
+Viña del Mar|-33024|-71552|332875
+Guaymallén|-32900|-68788|321966
+Bahía Blanca|-38718|-62265|301572
+Neuquén|-38952|-68059|288896
+Valparaíso|-33046|-71620|251177
+Paraná|-31733|-60530|247863
+Rancagua|-34170|-70741|231370
+Talca|-35427|-71666|206069
+San Luis|-33302|-66337|204019
+Godoy Cruz|-32925|-68844|191299
+Río Cuarto|-33124|-64349|158298
+Quilpué|-33050|-71442|147991
+Villa Krause|-31582|-68542|136617
+San Carlos de Bariloche|-41133|-71310|135755
+San Nicolás de los Arroyos|-33328|-60217|133602
+Curicó|-34985|-71239|125275
+Villa Alemana|-33044|-71373|125140
+San Rafael|-34613|-68331|118850
+Santa Rosa|-36620|-64291|116083
+Villa Mercedes|-33675|-65462|111391
+Villa Mercedes|-33675|-65462|111391
+General Roca|-39027|-67575|108680
+Villa Paula Albarracín de Sarmiento|-31493|-68533|105627
+Cipolletti|-38931|-67991|105482
+Pergamino|-33897|-60575|104086
+Olavarría|-36894|-60323|102907
+Rivadavia|-31530|-68595|101666
+Junín|-34593|-60946|101500
+Rafaela|-31253|-61492|101471
+Villa Gobernador Gálvez|-33025|-60634|92137
+Colina|-33202|-70675|88858
+San Antonio|-33581|-71613|86239
+Peñaflor|-33606|-70879|82959
+Luján de Cuyo|-33039|-68880|82615
+Venado Tuerto|-33746|-61969|81969
+Villa María|-32411|-63244|80006
+Ovalle|-30603|-71203|75864
+Santo Tomé|-31663|-60762|74910
+Linares|-35845|-71598|73602
+Quillota|-32880|-71247|73261
+Villa Aberastain|-31658|-68580|72915
+Melipilla|-33686|-71215|72212
+General Pico|-35659|-63758|67138
+Buin|-33732|-70742|65607
+San Felipe|-32751|-70725|64120
+Villa Carlos Paz|-31418|-64494|62750
+Santa Lucía|-31541|-68498|62729
+Alta Gracia|-31658|-64434|60373
+Los Andes|-32834|-70598|59388
+San Francisco|-31425|-62084|58588
+San Fernando|-34584|-70989|58367
+Punta Alta|-38880|-62074|58315
+Chivilcoy|-34897|-60019|58152
+Talagante|-33664|-70930|56878
+Río Tercero|-32177|-64113|53166
+Viedma|-40808|-62995|52789
+Villa Constitución|-33227|-60330|52204
+Plottier|-38952|-68227|52190
+San Lorenzo|-32745|-60743|50954
+San Martín|-33080|-68471|49491
+Centenario|-38830|-68122|48721
+Machalí|-34182|-70651|48667
+La Calera|-32789|-71204|47072
+Tres Arroyos|-38377|-60276|46867
+La Calera|-31349|-64339|45600
+Esperanza|-31449|-60930|45433
+Granadero Baigorria|-32855|-60707|44220
+Caucete|-31652|-68282|44047
+Las Heras|-32850|-68841|43990
+Zapala|-38901|-70067|40472
+Cutral Có|-38938|-69229|40344
+Salto|-34292|-60254|39425
+Concón|-32922|-71516|39345
+Placilla de Peñuelas|-33115|-71568|39344
+Limache|-33002|-71266|39002
+Chacabuco|-34642|-60471|38418
+Casilda|-33044|-61164|38415
+Funes|-32917|-60811|38274
+Rengo|-34409|-70862|37721
+Lampa|-33286|-70873|37599
+Bell Ville|-32630|-62689|37000
+San Martín de los Andes|-40157|-71353|36913
+9 de Julio|-35444|-60885|36494
+Victoria|-32622|-60158|35767
+Trenque Lauquen|-35973|-62733|33442
+Bragado|-35116|-60490|33222
+Villa Regina|-39099|-67085|33034
+Curacaví|-33402|-71129|32579
+San Carlos|-36425|-71958|32529
+Coronel Suárez|-37459|-61933|32525
+Pérez|-32998|-60771|32430
+Cañada de Gómez|-32823|-61391|31916
+Allen|-38980|-67828|31864
+Villa Dolores|-31945|-65190|31853
+Villa Nueva|-32900|-68788|31820
+Jesús María|-30976|-64096|31602
+Pehuajó|-35810|-61899|31533
+Paine|-33810|-70739|31317
+Villa General San Martín|-31440|-68520|31284
+Rivadavia|-33196|-68466|31038
+Parral|-36141|-71822|30767
+Cruz del Eje|-30722|-64809|30680
+Roldán|-32900|-60907|30680
+Capitán Bermudez|-32817|-60717|30577
+Capitán Bermúdez|-32817|-60717|30564
+Maule Norte|-35453|-71686|30278
+El Monte|-33678|-70978|29998
+General Alvear|-34978|-67696|29909
+San Javier|-35592|-71735|29017
+Tunuyán|-33581|-69015|28859
+Graneros|-34064|-70726|28679
+Lincoln|-34868|-61530|28051
+Cinco Saltos|-38828|-68066|27566
+Villa Allende|-31294|-64298|27514
+Villa Media Agua|-31981|-68427|27188
+Marcos Juárez|-32695|-62104|26452
+Arrecifes|-34068|-60109|26400
+Quintero|-32784|-71528|26247
+San Carlos de Bolívar|-36230|-61114|26242
+San Justo|-30789|-60593|25915
+San José de Jáchal|-30242|-68747|25297
+Morteros|-30711|-62007|24720
+Arroyo Seco|-33155|-60508|24513
+El Bolsón|-41965|-71535|24276
+Rincón de los Sauces|-37390|-68925|24233
+Rincón de Los Sauces|-37390|-68925|24233
+Catriel|-37879|-67792|24202
+Río Segundo|-31650|-63912|23800
+Veinticinco de Mayo|-35432|-60172|23408
+Sunchales|-30945|-61561|23378
+Colón|-33897|-61099|23206
+Santa Cruz|-34640|-71366|22681
+Río Ceballos|-31171|-64316|22432
+Crespo|-32031|-60306|22203
+Arroyito|-31419|-63051|22147
+Malargüe|-35468|-69585|21619
+Deán Funes|-30425|-64353|21518
+Laboulaye|-34129|-63391|21000
+Palmira|-33050|-68561|20889
+San Vicente de Tagua Tagua|-34439|-71077|20827
+Villa Santa Rosa|-31745|-68314|20824
+Illapel|-31633|-71168|20751
+Carmen de Patagones|-40798|-62980|20533
+Firmat|-33458|-61486|20371
+San Clemente|-35538|-71486|20350
+Coronel Pringles|-37985|-61350|20263
+Mina Clavero|-31721|-65004|20254
+Las Varillas|-31874|-62716|20000
+Diamante|-32067|-60643|19930
+Gálvez|-32025|-61220|19838
+Rojas|-34198|-60734|19766
+Cosquín|-31244|-64466|19550
+La Cruz|-32828|-71227|19408
+Colonia Caroya|-31022|-64062|19270
+San Jorge|-31896|-61860|19254
+Rufino|-34262|-62711|19172
+La Ligua|-32450|-71232|19127
+Santa Rosa de Calamuchita|-32064|-64540|19012
+Villa Nueva|-32436|-63248|18818
+Junín de los Andes|-39951|-71071|18716
+Fray Luis Beltrán|-32787|-60730|18696
+Fray Luis Beltran|-32787|-60730|18399
+Carlos Casares|-35623|-61365|18347
+Coquimbito|-32963|-68755|18340
+General Villegas|-35033|-63015|18275
+Los Toldos|-35000|-61038|18074
+Puerto General San Martín|-32712|-60734|17977
+Coronda|-31974|-60916|17959
+Casablanca|-33321|-71410|17948
+Llaillay|-32843|-70953|17934
+Recreo|-31491|-60735|17747
+Toay|-36673|-64380|17629
+Pucón|-39273|-71978|17538
+Carcarañá|-32857|-61152|17269
+Villa de Merlo|-32343|-65014|17043
+Tupungato|-33373|-69148|17041
+Cartagena|-33547|-71603|16875
+Chimbarongo|-34709|-71040|16813
+Batuco|-33230|-70809|16784
+La Falda|-31095|-64483|16335
+San Antonio Oeste|-40730|-64939|16265
+Río Colorado|-38991|-64096|16132
+Salsipuedes|-31136|-64297|15997
+El Quisco|-33400|-71694|15955
+Pigüé|-37603|-62402|15905
+Plaza Huincul|-38930|-69200|15887
+Vicuña|-30034|-70713|15872
+General Fernández Oro|-38956|-67921|15788
+Oncativo|-31913|-63682|15660
+Chos Malal|-37379|-70272|15567
+Unquillo|-31234|-64316|15369
+Villa San Martín|-31517|-68350|15037
+Vicuña Mackenna|-33916|-64390|15021
+San Cristóbal|-30311|-61242|15003
+Villa La Angostura|-40762|-71647|14246
+Las Parejas|-32682|-61521|14186
+Isla de Maipo|-33754|-70904|14176
+Malvinas Argentinas|-31380|-64054|14000
+Las Rosas|-32476|-61576|13953
+Algarrobo|-33369|-71668|13817
+Los Vilos|-31912|-71514|13816
+Villa del Rosario|-31554|-63535|13741
+Salamanca|-31780|-70965|13520
+Laguna Paiva|-31308|-60660|13486
+Ramallo|-33485|-60004|13319
+El Tabo|-33455|-71669|13286
+La Punta|-33184|-66313|13182
+Almafuerte|-32192|-64255|13136
+Chamical|-30359|-66313|12919
+San Francisco de Mostazal|-33980|-70712|12719
+Malagueño|-31462|-64354|12706
+Curacautín|-38437|-71888|12679
+Pueblo Esther|-33079|-60564|12679
+Armstrong|-32786|-61604|12632
+La Carlota|-33418|-63293|12537
+9 de Julio|-31670|-68390|12514
+Pilar|-31681|-63882|12488
+Juana Koslay|-33278|-66244|12467
+Rodeo del Medio|-32993|-68686|12327
+General Acha|-37378|-64604|12184
+Justo Daract|-33859|-65182|12135
+Daireaux|-36603|-61748|12122
+San Carlos Centro|-31727|-61091|12080
+El Trébol|-32197|-61710|12050
+Capilla del Monte|-30857|-64526|12000
+Mendiolaza|-31266|-64303|12000
+Corral de Bustos|-33283|-62186|12000
+Olmué|-32996|-71186|11996
+Villa General Belgrano|-31976|-64559|11696
+América|-35489|-62976|11685
+Oliva|-32042|-63567|11629
+Ciudad de los Valles|-33454|-70848|11512
+Coronel Dorrego|-38719|-61289|11510
+La Islita|-33741|-70863|11431
+Villa Ramallo|-33498|-60065|11280
+La Colonia|-33099|-68481|11245
+General Deheza|-32756|-63789|11061
+Villa Calingasta|-31334|-69421|11034
+Chicureo|-33284|-70653|10975
+Villa del Totoral|-30705|-64068|10928
+Villa Cura Brochero|-31706|-65019|10926
+Cabildo|-32427|-71066|10909
+San Patricio del Chañar|-38631|-68297|10888
+Totoras|-32584|-61167|10876
+Hernando|-32428|-63734|10843
+25 de Mayo|-37771|-67718|10751
+Choele Choel|-39297|-65658|10642
+Saldán|-31316|-64312|10600
+Requínoa|-34285|-70818|10539
+Eduardo Castex|-35916|-64296|10501
+Brinkmann|-30866|-62043|10500
+Ingeniero White|-38780|-62270|10486
+Leones|-32660|-62297|10391
+General Cabrera|-32814|-63875|10351
+Monte Cristo|-31342|-63947|10334
+San Esteban|-32799|-70580|10293
+Villa del Salvador|-31453|-68403|10176
+Monte Vera|-31517|-60676|10037
+Andacollo|-30232|-71085|9989
+Lamarque|-39424|-65699|9949
+General Alvear|-36022|-60014|9812
+El Melón|-32684|-71221|9808
+Villa Huidobro|-34841|-64587|9800
+Frontera|-31437|-62066|9787
+Chepes|-31338|-66592|9781
+Wheelwright|-33792|-61211|9706
+El Principal|-33721|-70551|9667
+Embalse|-32207|-64401|9660
+Carhué|-37179|-62760|9660
+Calle Larga|-32855|-70626|9653
+Viale|-31872|-60013|9641
+Santa María de Punilla|-31278|-64464|9526
+Santa María|-31278|-64464|9526
+Teno|-34867|-71161|9508
+San Roque|-33032|-68585|9500
+Pedro Luro|-39502|-62680|9494
+Villa Cañás|-34004|-61606|9433
+Huinca Renancó|-34841|-64375|9426
+Hijuelas|-32800|-71145|9418
+Santa Rosa|-31420|-60333|9346
+San Benito|-31782|-60438|9324
+Ventanas|-32742|-71488|9314
+Ybarlucea|-32852|-60789|9224
+General Ramírez|-32177|-60202|9222
+San Guillermo|-30358|-61918|9204
+30 de Agosto|-36279|-62545|9186
+Treinta de Agosto|-36279|-62545|9186
+Coihueco|-36629|-71832|9089
+Adolfo Gonzales Chaves|-38032|-60099|9066
+Adolfo Gonzáles Chaves|-38032|-60099|9066
+Coronel Moldes|-33621|-64592|9005
+Lo Miranda|-34190|-70891|9000
+Nogales|-32736|-71200|8889
+Rodeo|-30210|-69132|8845
+Laprida|-37544|-60801|8840
+Vedia|-34498|-61542|8827
+Nancagua|-34653|-71195|8774
+Vistalba|-33027|-68908|8771
+San Genaro|-32372|-61360|8731
+Canals|-33562|-62885|8645
+Henderson|-36302|-61714|8645
+Tamberías|-31458|-69422|8588
+El Sauce|-32863|-68748|8580
+La Paz|-33462|-67552|8576
+Ingeniero Huergo|-39069|-67236|8571
+Ingeniero Luis A. Huergo|-39069|-67236|8571
+Perdriel|-33078|-68885|8531
+Anisacate|-31722|-64404|8528
+Villa San Agustín|-30635|-67468|8526
+Peumo|-34396|-71169|8522
+Colonia Tirolesa|-31237|-64067|8505
+Justiniano Posse|-32883|-62680|8499
+Intendente Alvear|-35234|-63593|8471
+Alvear|-33058|-60620|8349
+Realicó|-35038|-64246|8312
+Alberti|-35032|-60280|8260
+La Consulta|-33736|-69118|8241
+Villa Alegre|-35675|-71745|8159
+Senillosa|-39013|-68427|8130
+Sauce Viejo|-31771|-60837|8123
+Ingeniero Jacobacci|-41329|-69547|8112
+Luis Beltrán|-39311|-65764|8087
+General La Madrid|-37250|-61262|8073
+Tres Lomas|-36459|-62862|8061
+Rinconada|-32839|-70687|8036
+Tapalqué|-36356|-60025|8000
+Villa Tulumaya|-32721|-68596|7870
+Calera de Tango|-33631|-70759|7802
+Monte Hermoso|-38984|-61305|7800
+Cervantes|-39054|-67394|7796
+El Medanito|-31577|-68491|7782
+Huépil|-37240|-71942|7780
+Catemu|-32778|-70963|7772
+Las Cabras|-34292|-71310|7766
+Chamisero|-33322|-70648|7747
+Helvecia|-31102|-60089|7727
+Los Corralitos|-32901|-68697|7723
+Sampacho|-33384|-64723|7716
+Santa María|-32748|-70657|7671
+Freyre|-31165|-62096|7661
+Salliqueló|-36752|-62959|7617
+Alcorta|-33538|-61124|7603
+Adelia María|-33632|-64022|7586
+Agrelo|-33118|-68886|7507
+Quines|-32233|-65805|7459
+Doñihue|-34226|-70965|7449
+Sierra Grande|-41605|-65357|7404
+La Toma|-33053|-65621|7374
+Mayor Buratovich|-39261|-62615|7348
+Monte Maíz|-33204|-62601|7325
+Villa de Soto|-30855|-64985|7303
+Porteña|-31014|-62062|7278
+La Cumbre|-30983|-64494|7235
+Florentino Ameghino|-34845|-62467|7225
+Ameghino|-34845|-62467|7225
+Quinta de Tilcoco|-34355|-70964|7223
+Cruz Alta|-33007|-61813|7200
+Laguna Larga|-31776|-63800|7137
+General Conesa|-40106|-64453|7118
+Longaví|-35966|-71685|7098
+Arias|-33642|-62404|7075
+San José de la Esquina|-33112|-61703|7072
+Maule|-35521|-71692|7039
+Despeñaderos|-31815|-64292|7038
+Alto Jahuel|-33732|-70684|7000
+La Punta|-34010|-70649|6990
+Carlos Pellegrini|-32051|-61783|6987
+Suardi|-30534|-61961|6933
+Colbún|-35696|-71406|6928
+Berrotarán|-32453|-64388|6890
+Chabás|-33246|-61359|6871
+Sierras Bayas|-36937|-60156|6856
+Villa Santa Rosa|-31153|-63399|6788
+General Daniel Cerri|-38719|-62395|6745
+Putaendo|-32626|-70717|6722
+Villa Giardino|-31050|-64497|6702
+Villa Basilio Nievas|-31550|-68731|6683
+Codegua|-34038|-70657|6659
+Ugarteche|-33210|-68890|6603
+General Pinto|-34764|-61892|6557
+Libertador San Martín|-32074|-60462|6545
+Monte Patria|-30694|-70958|6533
+Romeral|-34960|-71125|6480
+Añelo|-38354|-68788|6477
+Tornquist|-38101|-62223|6473
+Arequito|-33145|-61470|6472
+San Jerónimo Norte|-31553|-61078|6466
+Villa Ibáñez|-31460|-68722|6454
+Teodelina|-34190|-61527|6420
+Empalme Villa Constitución|-33261|-60380|6410
+Molinari|-31200|-64481|6365
+Real del Padre|-34840|-67764|6350
+Junín|-33144|-68485|6324
+Loncopué|-38073|-70614|6319
+San Vicente|-31699|-61568|6300
+Monte Buey|-32920|-62456|6285
+Victorica|-36216|-65437|6284
+Tanti|-31355|-64592|6260
+Río Primero|-31334|-63619|6259
+Tilisarao|-32731|-65291|6256
+Puente de Hierro|-32867|-68667|6254
+San José de Maipo|-33640|-70353|6230
+Las Lajas|-38523|-70362|6215
+Gobernador Crespo|-30363|-60400|6200
+Rodeo de la Cruz|-32922|-68743|6188
+Valle Hermoso|-31117|-64483|6187
+El Palqui|-30768|-70943|6175
+Álvarez|-33131|-60802|6175
+Rocas de Santo Domingo|-33641|-71626|6147
+Chépica|-34729|-71274|6146
+Hospital|-33866|-70747|6122
+Balnearia|-31013|-62665|6105
+Elortondo|-33699|-61620|6064
+Devoto|-31402|-62306|6057
+Las Higueras|-33090|-64285|6038
+Correa|-32846|-61252|6020
+Estación Juárez Celman|-31257|-64168|6000
+Ricardone|-32771|-60784|5964
+Aluminé|-39238|-70916|5951
+Laborde|-33155|-62857|5943
+Huerta Grande|-31075|-64490|5925
+Alcira|-32759|-64334|5919
+Combarbalá|-31178|-71002|5915
+Dina Huapi|-41076|-71172|5879
+Maciel|-32457|-60892|5748
+Hualañé|-34977|-71801|5740
+Cerrito|-31580|-60076|5729
+Sastre|-31768|-61829|5717
+Punitaqui|-30834|-71257|5700
+General Levalle|-34007|-63923|5697
+Macachín|-37137|-63667|5686
+Pozo del Molle|-32021|-62919|5680
+Chañar Ladeado|-33326|-62035|5639
+Humberto Primo|-30868|-61348|5635
+Villalonga|-39917|-62619|5630
+Pichidegua|-34358|-71283|5604
+Bigand|-33374|-61185|5599
+Eugenio Bustos|-33779|-69065|5591
+Tongoy|-30257|-71493|5552
+Tiltil|-33085|-70929|5549
+Darregueira|-37689|-63161|5547
+San Gregorio|-34325|-62036|5543
+Rauco|-34925|-71317|5520
+Santa Rosa del Conlara|-32343|-65209|5511
+Franck|-31587|-60938|5505
+Retiro|-36055|-71765|5498
+Coltauco|-34286|-71083|5461
+Bialet Massé|-31314|-64464|5425
+Gultro|-34203|-70756|5423
+Barreal|-31645|-69472|5398
+Guatraché|-37667|-63538|5396
+Barrancas|-32234|-60981|5387
+Acebal|-33242|-60837|5377
+Juan Cousté|-38894|-63141|5372
+Cañada Rosquín|-32054|-61602|5366
+Cañada Rosquin|-32054|-61602|5366
+La Emilia|-33349|-60317|5325
+Bollenar|-33570|-71212|5308
+Peralillo|-34478|-71479|5304
+Alejandro Roca|-33354|-63718|5298
+Puchuncaví|-32726|-71415|5271
+Villa Sarmiento|-31935|-65192|5264
+Colonia Segovia|-32849|-68717|5262
+Médanos|-38829|-62693|5245
+Luque|-31648|-63345|5242
+Pellegrini|-36268|-63165|5215
+Camilo Aldao|-33128|-62094|5197
+Chichinales|-39115|-66943|5192
+Tancacha|-32237|-63980|5184
+Carlos Tejedor|-35392|-62420|5178
+Bowen|-35000|-67510|5166
+Ucacha|-33031|-63506|5166
+Zavalla|-33019|-60879|5166
+Del Campillo|-34379|-64497|5155
+Jovita|-34519|-63944|5127
+Concarán|-32561|-65244|5119
+Las Perdices|-32699|-63705|5084
+Villa del Dique|-32171|-64454|5083
+General Lagos|-33110|-60564|5073
+María Juana|-31676|-61752|5072
+Fighiera|-33194|-60469|5028
+San José del Rincón|-31606|-60567|5000
+Ingeniero Luiggi|-35388|-64466|4980
+San Rafael|-35305|-71516|4960
+Pilar|-31440|-61260|4959
+Noetinger|-32366|-62307|4923
+Huanguelén|-37059|-61933|4898
+Catriló|-36407|-63423|4840
+La Granja|-31008|-64268|4818
+Sierra Chica|-36844|-60229|4812
+Cuadro Nacional|-34617|-68275|4807
+Hughes|-33801|-61336|4794
+Humboldt|-31401|-61082|4783
+Viluco|-33793|-70780|4760
+Chimpay|-39165|-66146|4721
+Nelson|-31267|-60762|4716
+Oliveros|-32574|-60854|4697
+General Enrique Godoy|-39079|-67160|4645
+Lo Herrera|-33669|-70744|4638
+San Pedro|-31936|-65219|4624
+Santa Isabel|-33888|-61696|4622
+Monte Comán|-34595|-67876|4621
+Los Niches|-35063|-71171|4604
+Rosario|-34345|-70837|4593
+Huelquén|-33833|-70642|4589
+Los Barriales|-33098|-68571|4572
+Pérez Millán|-33770|-60094|4570
+Los Lirios|-34228|-70789|4569
+James Craik|-32162|-63468|4560
+Olta|-30631|-66267|4547
+Quilino|-30214|-64499|4534
+Tío Pujio|-32287|-63353|4500
+Las Grutas|-40803|-65081|4487
+Puan|-37548|-62768|4473
+San José de la Dormida|-30356|-63950|4472
+Casbas|-36758|-62504|4450
+Cayastá|-31201|-60160|4450
+Isla Verde|-33240|-62402|4390
+Vista Flores|-33651|-69156|4358
+Oro Verde|-31824|-60516|4333
+General Arenales|-34304|-61306|4321
+Soldini|-33024|-60755|4302
+Cumpeo|-35282|-71259|4295
+Timbúes|-32667|-60796|4294
+Serrano|-34471|-63540|4250
+Los Menucos|-40843|-68086|4244
+Picún Leufú|-39519|-69291|4216
+Fray Luis Beltrán|-33007|-68650|4210
+Estación Colina|-33281|-70756|4209
+San Ignacio|-33600|-70786|4205
+Los Surgentes|-32985|-62022|4200
+Huertos Familiares|-33136|-70799|4186
+Ascensión|-34231|-61103|4179
+El Carrizal de Abajo|-33320|-68755|4177
+Quemú Quemú|-36055|-63566|4176
+Villa de Las Rosas|-31947|-65052|4103
+Villa Las Rosas|-31947|-65052|4103
+San Pedro|-32939|-71276|4093
+María Teresa|-34005|-61908|4074
+Murphy|-33642|-61858|4039
+Villa del Prado|-31619|-64388|4025
+Las Perlas|-38987|-68139|3994
+Rancul|-35068|-64684|3968
+La Chimba|-30640|-71234|3944
+Pomaire|-33650|-71151|3921
+Piedra del Águila|-40049|-70075|3921
+Seguí|-31956|-60127|3885
+Santa Catalina|-33205|-64438|3860
+La Francia|-31406|-62633|3847
+Toledo|-31554|-64007|3843
+Sancti Spíritu|-34008|-62241|3825
+Uspallata|-32591|-69348|3810
+Uspallata|-32591|-69348|3810
+Panquehue|-32771|-70836|3806
+Trenel|-35698|-64133|3796
+Etruria|-32939|-63245|3788
+Sotaquí|-30631|-71121|3768
+Pinto|-36704|-71892|3766
+San Francisco del Monte de Oro|-32600|-66127|3732
+Inriville|-32946|-62231|3722
+Papudo|-32508|-71446|3700
+Pujato|-33018|-61043|3700
+Laguna Verde|-33105|-71668|3686
+Serodino|-32604|-60947|3675
+Andacollo|-37180|-70670|3669
+San Antonio de Arredondo|-31474|-64531|3653
+Arroyo Cabral|-32489|-63402|3650
+Ballesteros|-32545|-62981|3649
+Urdampilleta|-36432|-61420|3643
+Las Catitas|-33294|-68049|3621
+Alicia|-31943|-62465|3600
+Valle Hermoso|-32438|-71211|3582
+Valcheta|-40676|-66166|3564
+Lonquimay|-38454|-71371|3562
+Piamonte|-32144|-61981|3533
+Fuentes|-33173|-61077|3521
+Bombal|-33458|-61318|3510
+Milagro|-31006|-65992|3494
+María Susana|-32267|-61906|3478
+Máximo Paz|-33483|-60956|3441
+Loma Negra|-36981|-60279|3433
+Buta Ranquil|-37052|-69878|3430
+Hilario Ascasubi|-39376|-62648|3427
+Esmeralda|-34332|-70896|3421
+Coinco|-34270|-70952|3407
+La Para|-30893|-62998|3404
+Juan Bautista Alberdi|-34441|-61810|3404
+Mariano Moreno|-38761|-70037|3365
+Contralmirante Cordero|-38758|-68100|3322
+Trapiche|-33116|-66063|3314
+Litueche|-34115|-71730|3312
+Licantén|-34986|-71985|3309
+La Puerta|-30893|-63255|3300
+Alejo Ledesma|-33609|-62625|3299
+Sagrada Familia|-34999|-71382|3298
+Villa San Carlos|-33772|-69040|3262
+Los Berros|-31953|-68654|3252
+Agua de Oro|-31064|-64300|3242
+Morrison|-32593|-62833|3242
+Mainqué|-39064|-67306|3230
+Rivera|-37161|-63242|3217
+Alto de Sierra|-31536|-68419|3207
+Ulapes|-31573|-66238|3205
+Tres Algarrobos|-35196|-62774|3201
+Grünbein|-38752|-62180|3194
+Huilquilemu|-35465|-71573|3192
+Vista Alegre Sur|-38772|-68136|3178
+Hersilia|-30004|-61839|3165
+Villa Atuel|-34832|-67921|3164
+San Basilio|-33499|-64315|3160
+Campo Afuera|-31425|-68545|3153
+Santa Teresa|-33437|-60790|3149
+San Marcos Sud|-32630|-62482|3145
+Villa Eloísa|-32962|-61546|3144
+Villa Trinidad|-30216|-61877|3141
+Sacanta|-31663|-63048|3117
+Centeno|-32296|-61408|3116
+Santa Clara de Buena Vista|-31762|-61316|3104
+Arteaga|-33090|-61792|3089
+Colonia Avellaneda|-31764|-60412|3084
+Los Reartes|-31921|-64577|3049
+Tránsito|-31424|-63194|3032
+Lehmann|-31125|-61452|3031
+Tucapel|-37240|-71942|3029
+Arroyo Leyes|-31559|-60521|3012
+Villa Valeria|-34342|-64921|3002
+Villa Yacanto de Calamuchita|-32106|-64754|3000
+Villa Yacanto|-32106|-64754|3000
+Aranguren|-32244|-60161|3000
+Puerto Gaboto|-32433|-60818|2987
+Elena|-32572|-64393|2985
+Roberts|-35143|-61970|2982
+Pelequén|-34466|-70896|2981
+Montes de Oca|-32566|-61768|2971
+Los Cóndores|-32321|-64281|2964
+Buena Esperanza|-34758|-65254|2933
+La Rinconada|-31689|-68585|2933
+Arribeños|-34208|-61355|2910
+Petorca|-32252|-70931|2903
+General San Martín|-37979|-63603|2899
+San Agustín|-31978|-64376|2870
+Santa Isabel|-36232|-66941|2864
+Yerbas Buenas|-35746|-71582|2849
+Guaminí|-37011|-62422|2845
+Maquinchao|-41249|-68702|2834
+Josefina|-31406|-61992|2818
+Achiras|-33175|-64992|2800
+San José|-31956|-65314|2800
+Las Cruces|-33500|-71624|2781
+San Jerónimo Sud|-32879|-61023|2780
+Las Canteras|-33306|-70695|2770
+Santa Elena|-33216|-70732|2766
+Pascanas|-33125|-63040|2763
+Colonia Barón|-36154|-63855|2756
+Villa Ciudad Parque|-31912|-64529|2747
+Desvío Arijón|-31871|-60890|2743
+Candelaria|-32061|-65825|2729
+Melipeuco|-38853|-71695|2722
+Villa Alhué|-34032|-71099|2706
+Santiago Temple|-31386|-63420|2703
+Villa Manzano|-38681|-68216|2697
+Hinojo|-36866|-60160|2691
+Tinguiririca|-34654|-70972|2686
+La Playosa|-32100|-63032|2684
+San Martín de las Escobas|-31858|-61570|2683
+Winifreda|-36228|-64233|2675
+Villa Prat|-35088|-71609|2671
+Dudignac|-35650|-60709|2670
+Villa Rumipal|-32190|-64479|2663
+Curimón|-32786|-70684|2648
+Olivar Alto|-34209|-70817|2637
+Costa de Araujo|-32759|-68395|2629
+Jacinto Aráuz|-38083|-63429|2617
+Jacinto Arauz|-38083|-63429|2617
+Valdivia de Paine|-33809|-70859|2609
+Ordóñez|-32841|-62866|2609
+La Adela|-38985|-64091|2603
+General Roca|-32731|-61916|2597
+Pelarco|-35384|-71447|2582
+El Rulo|-33677|-70669|2569
+Progreso|-31138|-60990|2568
+Chañaral Alto|-30886|-71015|2566
+Cunaco|-34650|-71281|2560
+Medrano|-33181|-68614|2559
+La Chimbera|-31829|-68247|2545
+Parera|-35147|-64502|2533
+Coya|-34205|-70531|2532
+Laguna Alsina|-36808|-62248|2524
+Llambí Campbell|-31184|-60748|2523
+Peyrano|-33538|-60800|2517
+Santa Rosa|-33255|-68149|2509
+Villa Parque Santa Ana|-31592|-64347|2503
+San Javier|-32026|-65030|2500
+Saturnino María Laspiur|-31704|-62483|2496
+Eduardo O'Brien|-34906|-60760|2488
+Auquinco|-34762|-71196|2485
+Sebastián Elcano|-30160|-63593|2481
+Malloa|-34442|-70944|2473
+Leandro N. Alem|-34519|-61391|2468
+Miguel Riglos|-36856|-63688|2467
+General Rojo|-33473|-60287|2464
+Unión|-35154|-65946|2462
+Los Quirquinchos|-33379|-61712|2462
+Mi Granja|-31350|-64000|2456
+El Molino|-34262|-71014|2444
+Serrezuela|-30639|-65389|2441
+Calchín|-31667|-63200|2435
+Guatimozín|-33464|-62438|2428
+Aldea Valle María|-31990|-60588|2427
+Moisés Ville|-30716|-61470|2425
+Arocena|-32079|-60976|2410
+Santa Clara de Saguier|-31336|-61818|2392
+Chovet|-33599|-61607|2383
+Lolol|-34728|-71644|2382
+Placilla|-34639|-71117|2369
+Palmilla|-34596|-71362|2366
+Bouwer|-31557|-64196|2364
+Pencahue|-35396|-71799|2361
+Monje|-32360|-60943|2336
+Caleufú|-35595|-64559|2322
+La Criolla|-30225|-60362|2318
+Anguil|-36527|-64008|2315
+Rabuco|-32850|-71118|2314
+Felicia|-31244|-61212|2294
+Villa Pehuenia|-38881|-71174|2286
+Los Cerrillos|-31973|-65444|2283
+Pataguas Cerro|-34311|-71384|2273
+La Dormida|-33347|-67917|2270
+Villa Mugueta|-33312|-61056|2270
+La Primavera|-32924|-68670|2268
+Coronel Bogado|-33316|-60603|2267
+Videla|-30944|-60652|2265
+Vara Gruesa|-35830|-71515|2255
+Villa Santa Cruz del Lago|-31370|-64518|2248
+Potrero de Garay|-31791|-64546|2248
+Marchigüe|-34400|-71618|2238
+Melincué|-33661|-61457|2237
+Tortugas|-32746|-61818|2234
+San José|-37507|-61918|2234
+Maitencillo|-32644|-71433|2228
+Pueblo Andino|-32670|-60875|2226
+Berabevú|-33341|-61862|2225
+Las Acequias|-33282|-63979|2201
+Ticino|-32693|-63437|2188
+Salto Grande|-32666|-61088|2181
+Santa Eufemia|-33178|-63282|2179
+Arrufó|-30232|-61728|2179
+Juan José Paso|-35855|-62297|2176
+Colonia Las Rosas|-33604|-69102|2169
+Sierra de la Ventana|-38139|-61793|2165
+Tres Porteñas|-32899|-68389|2160
+Piedritas|-34767|-62986|2160
+La Gonzalina|-34130|-70792|2155
+El Maitén|-33513|-70827|2153
+Curarrehue|-39359|-71587|2148
+Marull|-30994|-62825|2145
+General Baldissera|-33122|-62303|2133
+Casuarinas|-31810|-68328|2130
+Goudge|-34677|-68133|2126
+Rawson|-34605|-60067|2123
+Los Cristales|-36012|-71652|2118
+Villa Don Bosco|-31552|-68342|2107
+San Carlos Sud|-31761|-61101|2102
+Pintué|-33875|-70882|2094
+Villa Tulumba|-30396|-64122|2091
+Villa Ascasubi|-32163|-63893|2081
+Claromecó|-38855|-60067|2081
+San Alberto|-35020|-71217|2080
+El Abra|-34276|-70854|2078
+Conesa|-33596|-60356|2066
+Ataliva|-30996|-61432|2065
+Panimávida|-35762|-71419|2057
+Villa Larca|-32620|-64979|2057
+Fuerte San Javier|-40750|-63267|2053
+Diego de Alvear|-34373|-62128|2051
+Saavedra|-37764|-62354|2050
+Cabildo|-38485|-61894|2046
+Colonia Kennedy Norte|-33861|-70720|2044
+Catapilco|-32567|-71278|2043
+Maggiolo|-33721|-62246|2042
+Sol de Septiembre|-33305|-70855|2040
+Antuco|-37330|-71679|2038
+Alpachiri|-37377|-63773|2032
+Quilleco|-37471|-71980|2027
+Miramar de Ansenuza|-30918|-62679|2023
+Luján|-32365|-65933|2016
+Mattaldi|-34481|-64171|2015
+Ferré|-34123|-61133|2004
+Fundo El Algarrobal II|-33281|-70715|2002
+Villa San Nicolás|-31437|-64454|2000
+Sarmiento|-31059|-61167|2000
+Stroeder|-40186|-62620|1998
+Pavón Arriba|-33312|-60824|1992
+Emilio V. Bunge|-34783|-63196|1986
+Russell|-33005|-68797|1983
+Amenábar|-34133|-62422|1981
+María Pinto|-33516|-71120|1975
+Carreras|-33597|-61311|1972
+Alto El Manzano|-33163|-70789|1963
+Pasteur|-35141|-62244|1962
+Ramona|-31092|-61903|1961
+Neltume|-39851|-71943|1955
+Lomas de Lo Aguirre|-33457|-70822|1955
+Lonquimay|-36466|-63624|1954
+Las Tapias|-31960|-65094|1936
+Salazar|-36307|-62203|1924
+Coronel Belisle|-39187|-65955|1922
+Los Molinos|-33102|-61326|1920
+Villa Los Coihues|-41153|-71414|1919
+Canela Baja|-31398|-71458|1918
+Obispo Trejo|-30781|-63410|1911
+Sa Pereira|-31571|-61377|1906
+El Tío|-31385|-62828|1903
+Chacra de Monte|-39051|-67635|1900
+La Isla|-35030|-71297|1893
+Colonia Aldao|-30981|-61743|1892
+Carmen|-33730|-61762|1886
+Díaz|-32371|-61087|1886
+Bobadilla|-35570|-71699|1885
+San Enrique de Romeral|-34731|-70990|1882
+Pavón|-33243|-60407|1880
+San Alfonso|-33722|-70328|1875
+González Moreno|-35555|-63380|1867
+Carnerillo|-32914|-64023|1867
+Sanford|-33146|-61277|1865
+El Manzano|-33584|-70396|1864
+Icho Cruz|-31482|-64564|1864
+Strobel|-32055|-60613|1864
+Villa Iris|-38172|-63235|1858
+Alfredo Demarchi|-35292|-61406|1853
+Baigorrita|-34748|-60988|1848
+Pabellón|-33751|-71197|1847
+Villa General Arias|-38810|-62100|1845
+Paredones|-34648|-71901|1841
+Placilla|-32448|-71285|1835
+Zenón Pereyra|-31560|-61896|1835
+Santa María|-37559|-61875|1832
+Valle de Anisacate|-31735|-64420|1829
+Villa El Chocón|-39261|-68784|1828
+El Manzano|-31084|-64298|1827
+Mechita|-35072|-60409|1826
+Piñero|-33109|-60797|1816
+Comallo|-41032|-70264|1811
+Patquía|-30048|-66880|1808
+Marcelino Escalada|-30579|-60469|1807
+Colonia Marina|-31249|-62364|1800
+Hernández|-32337|-60022|1790
+Carpintería|-32410|-65010|1788
+Bernasconi|-37902|-63743|1781
+Oriente|-38744|-60609|1778
+El Volcán|-33253|-66175|1775
+Angostura|-34543|-70965|1768
+Bernardo de Irigoyen|-32168|-61157|1768
+Chicauma|-33304|-70742|1764
+Mones Cazón|-36228|-62006|1764
+Carrilobo|-31872|-63116|1763
+Guanaqueros|-30198|-71422|1762
+Loreto|-34265|-71030|1756
+Buchardo|-34724|-63507|1756
+El Brete|-30673|-64872|1749
+Villa Maza|-36800|-63339|1748
+El Arañado|-31743|-62890|1746
+El Llano|-32794|-70627|1745
+Gödeken|-33400|-61844|1743
+Santo Domingo|-31120|-60888|1742
+Santa María de Oro|-33207|-68425|1741
+Villa Parque Siquiman|-31346|-64478|1738
+Reducción|-33203|-63863|1732
+Corralito|-32024|-64192|1727
+El Huecú|-37645|-70581|1723
+La Esperanza|-34303|-71271|1722
+El Tambo|-31786|-71023|1721
+Elisa|-30695|-61049|1721
+Arroyo Dulce|-34098|-60404|1715
+Pullally|-32437|-71316|1708
+Bernardo Larroudé|-35026|-63583|1707
+Las Ovejas|-36989|-70750|1705
+Las Junturas|-31832|-63451|1704
+Potrero de los Funes|-33214|-66223|1698
+Chillepín|-31883|-70730|1696
+Villa Santa Rita de Catuna|-30955|-66221|1695
+Huamalata|-30569|-71164|1683
+Vila|-31190|-61833|1679
+San Fabián de Alico|-36557|-71550|1661
+Pueblo Italiano|-33882|-62841|1654
+Barda del Medio|-38726|-68156|1651
+El Fortín|-31970|-62300|1648
+Clucellas|-31453|-61707|1647
+San Rafael|-32808|-70647|1644
+El Manzano|-34179|-71400|1630
+De la Garma|-37967|-60417|1625
+Villa Urquiza|-31649|-60377|1615
+Quilimarí|-32121|-71503|1612
+Cerrillos de Tamaya|-30580|-71409|1602
+Las Mariposas|-36640|-71990|1599
+Colazo|-31964|-63383|1598
+Cerrillos|-33454|-71028|1590
+Las Peñas|-30564|-64001|1590
+Doblas|-37150|-64012|1586
+Veinticinco de Mayo|-34584|-68545|1585
+Villa Concepción del Tío|-31322|-62814|1585
+Santa Marta de Liray|-33240|-70737|1584
+Viamonte|-33746|-63097|1583
+Telén|-36264|-65511|1582
+Las Obras|-35808|-71657|1578
+Angélica|-31551|-61546|1574
+Las Chacritas|-31594|-68401|1572
+Rastrojos|-34464|-71027|1569
+Pataguas Orilla|-34311|-71342|1568
+Cerrillos|-30070|-71244|1567
+Alta Italia|-35334|-64117|1564
+Chacay|-31821|-70583|1559
+La Cruz|-32303|-64483|1551
+Pirovano|-36510|-61555|1551
+Juan Bernabé Molina|-33494|-60511|1550
+Villa Los Aromos|-31735|-64439|1546
+Copihue|-36090|-71799|1545
+Colonia Kennedy Centro|-33882|-70722|1545
+Cafferata|-33440|-62086|1545
+El Triunfo|-35090|-61518|1543
+Sierra Colorada|-40587|-67756|1542
+Mina Los Bronces|-33146|-70287|1538
+López|-31904|-61277|1535
+Darwin|-39203|-65740|1525
+Landeta|-32013|-62062|1525
+Villa Mercedes|-37404|-71980|1516
+Idiazábal|-32813|-63032|1513
+Altos de Chipión|-30956|-62338|1512
+Villa General Savio|-33435|-60146|1511
+Wenceslao Escalante|-33171|-62769|1504
+Yacanto|-32039|-65038|1500
+Estación General Paz|-31134|-64140|1500
+Acevedo|-33754|-60444|1500
+La Laguna|-32803|-63246|1482
+Costa Sacate|-31647|-63759|1480
+Santa Trinidad|-37489|-61922|1474
+El Cambucho|-33395|-70865|1467
+Rinconada de Parral|-34242|-71073|1466
+Soledad|-30620|-60914|1464
+Las Colonias de Paine|-33825|-70759|1462
+Bouquet|-32424|-61890|1462
+La Maruja|-35674|-64942|1461
+Coronel Baigorria|-32848|-64361|1456
+Villa La Bolsa|-31730|-64429|1456
+Villa San Isidro|-31486|-68325|1454
+Chacarillas|-35480|-71656|1452
+Banderaló|-35014|-63376|1447
+Embajador Martini|-35387|-64283|1447
+La Florida|-33267|-68455|1446
+Lo Castro|-33293|-70786|1445
+San José|-33311|-69159|1445
+Alto Verde|-33154|-68356|1440
+Saladillo|-32946|-70273|1439
+Barrancas|-36821|-69915|1438
+Los Cardos|-32322|-61632|1438
+Codao|-34354|-71217|1431
+La Compañía|-34080|-70682|1429
+Zapallar|-32553|-71459|1414
+Germania|-34577|-62048|1397
+Santa Inés|-34094|-71374|1389
+Francisco Madero|-35850|-62067|1389
+Villa Bastías|-33350|-69137|1386
+Godoy|-33367|-60509|1386
+El Tránsito|-33782|-70659|1382
+Pichidangui|-32140|-71527|1380
+La Pelada|-30866|-60968|1377
+Panguilemo|-35363|-71591|1373
+Huaquén|-35116|-71695|1367
+Polpaico|-33171|-70889|1359
+Queri|-35589|-71430|1353
+Las Compuertas|-33038|-68982|1353
+Nueva Galia|-35115|-65259|1353
+Requegua|-34451|-71003|1351
+Saldungaray|-38205|-61770|1351
+Coronel Charlone|-34674|-63369|1348
+Bella Italia|-31282|-61412|1347
+Dalmacio Vélez Sarsfield|-32611|-63581|1344
+Los Ingleses|-33281|-70681|1342
+Susana|-31356|-61516|1342
+Villa Amelia|-33176|-60664|1342
+Uriburu|-36506|-63860|1341
+San Víctor Álamos|-35885|-71481|1337
+Pasco|-32746|-63342|1336
+Malanzán|-30805|-66604|1335
+San Antonio|-31086|-66733|1335
+Los Hornillos|-31899|-64988|1333
+El Cruceral|-33649|-70612|1332
+Población|-34450|-71548|1331
+Arenaza|-34985|-61774|1328
+Orilla de Maule|-35578|-71652|1326
+El Lucero|-33257|-70880|1324
+Abránquil|-35747|-71545|1323
+La Cesira|-33954|-62977|1318
+San Carlos Minas|-31177|-65102|1311
+Cordón del Plata|-33462|-69142|1305
+Ambrosetti|-30015|-61576|1303
+Colonia Menonita Nueva Esperanza|-37582|-63893|1300
+San Antonio de Litín|-32214|-62631|1300
+Chada|-33901|-70661|1299
+El Recurso|-33691|-70703|1293
+Talquipén|-36610|-71926|1292
+Colonia San Bartolomé|-31528|-62724|1291
+Sarmiento|-30774|-64110|1288
+Puente 83|-38963|-67951|1287
+Estación Villa Alegre|-35694|-71678|1284
+Colonia Belgrano|-31910|-61401|1284
+Villada|-33349|-61447|1283
+Lo Arcaya|-33244|-70686|1279
+Blanco Encalada|-33042|-69049|1277
+Salsacate|-31318|-65090|1275
+General Manuel Jorge Campos|-37461|-63586|1262
+General Manuel Campos|-37461|-63586|1262
+La Higuera|-32714|-70642|1261
+Mayu Sumaj|-31470|-64544|1259
+La Tordilla|-31248|-63062|1257
+Pareditas|-33943|-69079|1254
+Matorrales|-31715|-63511|1247
+Lonquén|-33711|-70855|1246
+Noviciado Alto|-33393|-70874|1245
+Angostura|-33937|-70714|1244
+Chorombo Alto|-33503|-71257|1243
+Chapanay|-32983|-68467|1242
+Los Cocos|-30925|-64503|1242
+Yocsina|-31446|-64365|1242
+Las Varas|-31803|-62616|1241
+Clarke|-32509|-61028|1241
+Olivar Bajo|-34230|-70887|1238
+Chorombo Bajo|-33543|-71222|1237
+Nono|-31797|-65003|1229
+Puente Negro|-34686|-70872|1228
+El Manzano|-34366|-71100|1224
+Las Mercedes|-33785|-70891|1223
+Artificio|-32398|-71095|1223
+Las Coloradas|-39556|-70594|1213
+La Palmera|-35128|-71149|1207
+Tunca Abajo|-34415|-71121|1207
+O’Higgins|-34584|-60702|1206
+Cavanagh|-33478|-62339|1202
+Tacural|-30846|-61592|1200
+Arata|-35639|-64356|1199
+Melo|-34349|-63445|1198
+La Paz|-32217|-65048|1189
+Villa San Ramón|-34160|-70804|1183
+Pichingal|-35117|-71214|1181
+San Antonio de Naltagua|-33734|-71023|1177
+Coronel Granada|-34790|-62201|1176
+Limarí|-30638|-71284|1175
+Lo Águila|-33417|-71138|1171
+El Roto Chileno|-33663|-70836|1170
+Piquillín|-31300|-63759|1170
+Puangue|-33665|-71313|1169
+El Colorado|-33074|-70718|1168
+Vera y Pintado|-30143|-60337|1168
+Los Rulos|-33465|-71081|1165
+Tama|-30509|-66529|1164
+El Roble|-32872|-70959|1161
+Peñuelas|-35657|-71574|1158
+San Eduardo|-33871|-62089|1156
+Cañada de Luque|-30735|-63724|1154
+Polo de Manquehue I|-33274|-70649|1153
+Chincolco|-32230|-70855|1149
+Punta de Cortés|-34181|-70831|1147
+San Gregorio|-36283|-71815|1146
+Las Pataguas|-32883|-71207|1146
+Huinganco|-37158|-70621|1144
+El Socorro|-33663|-60709|1144
+La Estrella|-34205|-71655|1143
+Villas Ciudad de América|-31795|-64515|1143
+Los Cerrillos|-32692|-70931|1142
+Santa Rita|-35395|-71533|1141
+Villa Fontana|-30894|-63117|1141
+Villa Mercedes|-30107|-68701|1139
+Italó|-34790|-63780|1139
+El Tambo|-34477|-70981|1136
+Aldea Brasilera|-31890|-60591|1135
+Los Pinos|-32826|-71031|1131
+Ministro Ramos Mexía|-40507|-67260|1131
+Huanchilla|-33668|-63636|1131
+El Cholar|-37441|-70645|1130
+Villa Ampacama|-31386|-68484|1128
+Aldea María Luisa|-31884|-60410|1128
+Fraga|-33502|-65793|1127
+Classon|-32462|-61291|1127
+Comuna San Roque|-31346|-64455|1126
+Colonia Rosa|-30300|-61984|1125
+Santa Amalia|-34303|-70808|1120
+Pilcaniyeu|-41122|-70722|1118
+Cinco Caminos|-35623|-71498|1113
+San José|-33611|-71223|1112
+Juncal|-33716|-61051|1112
+Carabelas|-34036|-60867|1107
+Colonia Gutiérrez|-31517|-68466|1106
+Las Arrias|-30379|-63596|1104
+Guacarhue|-34354|-71016|1101
+Pomona|-39487|-65611|1100
+Bustinza|-32738|-61291|1098
+Beruti|-35853|-62512|1098
+Agua Buena|-34651|-70849|1097
+Grütly Sur|-31269|-61072|1097
+Pencahue Abajo|-34428|-71166|1096
+El Higueral|-32781|-70569|1095
+Las Cuevas|-32334|-60486|1094
+Campos Salles|-33403|-60238|1093
+Comunidad Mariano Millahual|-39273|-71847|1092
+Coronel Domínguez|-33184|-60722|1091
+Charras|-33023|-64045|1088
+Fortín Olavarría|-35703|-63024|1086
+Rinconada de Alcones|-34354|-71735|1080
+Huechún Bajo|-33711|-71288|1079
+San José del Carmen|-34523|-71375|1079
+Manuel Ocampo|-33765|-60651|1078
+Villa Riccio|-33364|-60294|1075
+Guaico Uno|-34962|-71084|1074
+Lo Figueroa|-35412|-71762|1072
+Huatulame|-30838|-70979|1070
+Bajada del Agrio|-38408|-70033|1068
+Polcura|-37287|-71724|1064
+Sargento Cabral|-33430|-60628|1064
+Chazón|-33078|-63275|1061
+San Carlos Norte|-31673|-61075|1061
+El Rincón|-31445|-68544|1060
+Salto de las Rosas|-34724|-68229|1059
+Los Almendros|-32902|-71212|1054
+La Cuesta|-34663|-71001|1054
+Indio Rico|-38330|-60885|1054
+Mirasol|-33325|-71647|1053
+Bulnes|-33505|-64676|1051
+Pampayasta Sud|-32250|-63650|1051
+Rinconada de Manantiales|-34623|-71037|1048
+La Peña|-32743|-71169|1047
+Presidente Roca|-31212|-61614|1046
+Gobernador Candioti|-31401|-60749|1045
+Coronel Martínez de Hoz|-35330|-61615|1041
+La Violeta|-33733|-60169|1041
+Arizona|-35723|-65322|1040
+Cachagua|-32580|-71453|1040
+El Porvenir|-35483|-71555|1039
+La Caldera|-32880|-70606|1039
+Villa Santa Luisa|-33457|-71096|1036
+Paso Viejo|-30767|-65191|1033
+Arboledas|-36882|-61489|1032
+Las Petacas|-31820|-62109|1031
+Granalla|-32621|-70732|1028
+Tricao Malal|-37043|-70333|1026
+Tricao Malal|-37043|-70333|1026
+Irigoyen|-32158|-61110|1022
+Polonia|-34533|-70940|1021
+Lo Campo|-32803|-70905|1021
+Los Cristales|-34984|-71182|1020
+Tupelí|-31836|-68359|1020
+Las Tapias|-31408|-68398|1018
+Villa Campo Alegre|-33387|-70818|1017
+Los Guerreros|-33240|-70782|1017
+Montecaseros|-33015|-68388|1017
+El Portezuelo|-30837|-66702|1017
+San Agustín|-31682|-60941|1017
+Copetonas|-38723|-60453|1017
+Santa Cecilia|-33262|-70706|1016
+Emilia|-31059|-60745|1015
+Tulahuén|-30965|-70769|1014
+San Gerardo|-35209|-71254|1013
+Lozada|-31650|-64089|1013
+El Vaticano|-34251|-70795|1011
+Labordeboy|-33718|-61314|1011
+Santa Teresa|-33578|-71017|1005
+Villa Quilino|-30209|-64468|1003
+Rangue|-33844|-70951|1002
+Río de los Sauces|-32528|-64586|1001
+Colonia Alvear|-34999|-67653|1000
+Arroyo De Los Patos|-31769|-65001|1000
+Gessler|-31874|-61127|1000
+Molina|-35114|-71280|0
+Lontué|-35055|-71275|0
+Chacras de Coria|-32986|-68882|0
+Lago Epecúen|-37130|-62799|0

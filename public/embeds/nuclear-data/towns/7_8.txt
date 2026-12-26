@@ -1,0 +1,1295 @@
+Bogotá ciudad|4653|-74084|8181047
+Bogota|4653|-74084|8181047
+Guayaquil|-2190|-79887|3500000
+Quito|-220|-78512|2671191
+Cali|3452|-76533|2285099
+Cali|3452|-76533|2285099
+Kennedy|4631|-74149|1088443
+Engativá|4709|-74110|887080
+Soacha|4583|-74212|831259
+Soacha ciudad|4583|-74212|831259
+Ciudad Bolivar|4566|-74162|707569
+Villavicencio|4135|-73620|552010
+Ibagué|4439|-75211|530000
+Usaquén|4713|-74044|501999
+Cuenca|-2897|-79004|495776
+Pereira|4814|-75695|477027
+Manizales|5067|-75507|458442
+Usme|4515|-74097|457302
+San Cristóbal|4558|-74089|404697
+Fontibón|4675|-74133|394648
+Pasto|1214|-77279|392930
+Rafael Uribe Uribe|4565|-74114|374246
+Buenaventura|3888|-77074|365607
+Neiva|2926|-75289|362163
+Palmira|3531|-76299|349294
+Popayán|2442|-76607|318059
+Armenia|4536|-75672|316926
+Quevedo|-1024|-79466|300000
+Santo Domingo de los Tsachilas|-255|-79169|270875
+Puente Aranda|4615|-74115|258287
+Barrios Unidos|4664|-74075|243465
+Machala|-3259|-79959|231260
+Manta|-949|-80719|217553
+Dosquebradas|4834|-75671|217178
+26 de Octubre|-5168|-80686|206994
+Tunja|5532|-73362|200000
+Tunjuelito|4573|-74134|199430
+Tuluá|4086|-76197|199244
+Sullana|-4890|-80687|196103
+Castilla|-5112|-80535|193607
+Pitalito|1845|-76046|188000
+Portoviejo|-1053|-80453|180641
+Loja|-3997|-79202|180617
+Durán|-2169|-79834|178714
+Riobamba|-1673|-78648|170000
+Ipiales|824|-77635|169864
+Florencia|1616|-75614|168346
+Ambato|-1242|-78629|165185
+Jamundí|3262|-76541|159877
+Piura|-5197|-80627|155461
+San Juan Bautista|-4090|-73527|154588
+Teusaquillo|4642|-74086|153025
+Milagro|-2129|-79594|140103
+Chapinero|4657|-74046|139701
+Tambo Grande|-4935|-80342|137673
+Sogamoso|5715|-72928|137000
+Buga|3900|-76302|135520
+Cartago|4747|-75912|135365
+Cabecera Municipal Cartago|4747|-75912|135365
+Yopal|5336|-72394|133220
+Fusagasugá ciudad|4345|-74367|131914
+Fusagasugá|4345|-74367|131914
+Duitama|5828|-73034|126670
+Facatativá|4810|-74354|124779
+Iquitos|-3749|-73244|122472
+Quibdó|5691|-76653|116087
+Tumbes|-3571|-80460|114026
+Jaén|-5709|-78808|112826
+Girardot|4305|-74803|112425
+Santander de Quilichao|3008|-76486|110445
+Santa Fé|4609|-74061|110048
+Antonio Nariño|4589|-74105|109176
+Ibarra|352|-78120|108666
+Paita|-5085|-81114|106312
+Tumaco|1806|-78765|105832
+Zipaquirá|5023|-74004|103544
+Yurimaguas|-5895|-76105|103247
+Pariñas|-4580|-81271|99651
+Los Mártires|4605|-74085|99119
+Chía|4861|-74060|97896
+Casco urbano de Chía|4861|-74060|97896
+La Libertad|-2221|-80909|95942
+Esmeraldas|967|-79652|95216
+Chulucanas|-5097|-80161|93171
+Candelaria|3409|-76347|91825
+Talara|-4580|-81271|91444
+Catacaos|-5265|-80676|88255
+Acacías|3989|-73767|88023
+Babahoyo|-1801|-79534|84164
+Tulcán|812|-77717|82734
+Cajicá|4917|-74026|82244
+Punchana|-3511|-73488|81500
+Funza|4718|-74203|80000
+Madrid|4737|-74265|77627
+La Dorada|5446|-74662|76187
+Belén|-3849|-73262|75980
+Garzón|2196|-75627|72382
+El Espinal|4150|-74885|70494
+Santa Rosa de Cabal|4865|-75621|69025
+Granada|3548|-73705|68876
+Olmos|-5988|-79747|66507
+Chiquinquirá|5623|-73821|66203
+Sevilla|4265|-75934|65000
+Puerto Asís|498|-76495|64867
+La Plata|2389|-75893|61026
+Calarcá|4531|-75641|58426
+Florida|3326|-76237|57374
+Cabecera municipal Florida|3326|-76237|57374
+Latacunga|-934|-78615|57127
+El Cerrito|3683|-76307|56470
+Mocoa|1147|-76648|56398
+Cabecera Municipal Villamaría|5045|-75515|56288
+Villamaría|5045|-75515|56288
+Barbacoas|1674|-78136|55633
+Bagua Grande|-5754|-78442|55619
+Puerto Boyacá|5976|-74588|55286
+Riosucio|5421|-75703|54177
+El Tambo|2451|-76812|53891
+Sechura|-5558|-80822|53427
+San José del Guaviare|2572|-72643|52815
+Nueva Cajamarca|-5941|-77309|52038
+Chinchiná|4983|-75605|51901
+San Vicente del Caguán|2113|-74770|50719
+Chaparral|3725|-75485|50367
+La Unión|-5404|-80744|48917
+Dagua|3658|-76689|48443
+Pradera|3420|-76242|47615
+Imaza|-5160|-78287|45504
+La Arena|-5347|-80711|44267
+Andes|5656|-75878|43269
+Nieva|-4594|-77867|42522
+Cajibío|2623|-76569|42014
+Zarzal|4394|-76071|41925
+Puerto Tejada|3229|-76419|41615
+Puerto Gaitán|4312|-72083|41513
+San Ignacio|-5146|-79004|41116
+Túquerres|1088|-77619|40599
+Tocancipá|4966|-73914|39996
+Caldono|2796|-76484|39946
+Jipijapa|-1348|-80579|39816
+Morales|2756|-76630|38838
+Huarmaca|-5568|-79524|38739
+Bellavista|-4890|-80676|38370
+Bolívar|1837|-76967|38048
+Orito|669|-76875|37745
+Puyo|-1485|-77997|37600
+Silvia|2612|-76378|37337
+Nauta|-4507|-73574|37295
+El Bordo|2112|-76986|37000
+Aguazul|5171|-72551|36915
+Cumbal|909|-77789|36864
+Roldanillo|4409|-76154|36797
+Líbano|4923|-75065|36773
+Montenegro|4566|-75751|36751
+Sonsón|5711|-75310|36321
+Melgar|4204|-74643|36047
+Timbío|2353|-76683|35479
+La Concordia|7|-79396|35474
+Puerto Guzmán|965|-76408|35390
+Villanueva|4615|-72925|35305
+Toribío|2955|-76269|35218
+Cota|4808|-74104|35000
+Ortega|3934|-75221|34607
+Nueva Loja|85|-76883|34106
+Anserma|5230|-75788|34053
+La Unión|4532|-76103|33953
+Azogues|-2738|-78847|33848
+Sibaté|4492|-74259|33491
+Sibaté ciudad|4492|-74259|33491
+La Tebaida|4451|-75789|33451
+Guacarí|3763|-76334|33191
+Comuna Nuevo Horizonte|5071|-75488|33057
+San Agustín|1882|-76273|33028
+Guamo|4030|-74968|32940
+Marcavelica|-4882|-80703|32861
+La Mesa|4632|-74463|32694
+Ayabaca|-4640|-79715|32047
+Suárez|2954|-76695|31904
+La Unión|1599|-77131|31858
+Comuna Ciudadela del Norte|5078|-75496|31846
+Buenos Aires|3017|-76641|31436
+Miranda|3251|-76229|31360
+Campoalegre|2685|-75326|31087
+Fresno|5152|-75037|31069
+Barbosa|5933|-73612|31050
+Quimbaya|4622|-75763|30751
+Istmina|5159|-76686|30742
+Las Lomas|-4658|-80243|30573
+Cartagena del Chairá|1335|-74841|30399
+Puerto López|4085|-72958|30399
+Caloto|3034|-76409|30181
+La Calera|4724|-73969|29868
+Casco Urbano|4724|-73969|29868
+Huancabamba|-5239|-79451|29712
+Samaniego|1339|-77593|29414
+Requena|-5064|-73856|28957
+Pomasqui|-48|-78461|28910
+Inzá|2550|-76064|28879
+Cabecera municipal Caicedonia|4335|-75827|28825
+Caicedonia|4335|-75827|28825
+Supía|5456|-75650|28642
+Bagua|-5639|-78532|28596
+Isnos Huila|1929|-76216|28530
+Puerto Leguízamo|-195|-74781|28468
+Flandes|4286|-74814|28389
+Circasia|4620|-75635|28162
+Querecotillo|-4840|-80649|28026
+La Virginia|4900|-75883|27923
+Guaranda|-1592|-79002|27866
+Guapi|2571|-77883|27616
+Quinchía|5338|-75729|27292
+Paipa|5781|-73118|27274
+La Macarena|2183|-73786|26890
+Villeta|5011|-74470|26873
+Honda|5210|-74736|26873
+Santa Bárbara|5874|-75568|26784
+San Martín|3694|-73695|26707
+Corrales|-3601|-80481|26586
+Santa Elena|-2227|-80858|26586
+Puerto Rico|1909|-75153|26517
+Palermo|2890|-75435|26279
+Ciudad Bolívar|5850|-76021|26118
+Timbiquí|2771|-77664|26100
+Sopó|4908|-73940|25782
+Planadas|3197|-75645|25764
+Corinto|3173|-76260|25286
+Isnos|1930|-76215|25186
+Bahía de Caráquez|-600|-80424|24963
+Zarumilla|-3501|-80275|24910
+Acevedo|1807|-75890|24774
+Belén de Umbría|5201|-75869|24690
+Gigante|2388|-75547|24583
+Totoró|2511|-76401|24558
+La Vega|2001|-76777|24501
+Balas Puerto|-5832|-76560|24434
+Pacho|5130|-74158|24413
+Fredonia|5927|-75672|24408
+Pacaipampa|-4996|-79668|24326
+Rivera|2778|-75257|24312
+Mariquita|5197|-74894|24279
+Cajaruro|-5737|-78430|24194
+Elías Soplín Vargas|-5988|-77278|24161
+La Candelaria|4597|-74072|24088
+Tambogrande|-4935|-80342|24073
+Buesaco|1384|-77157|23908
+El Colegio|4580|-74442|23886
+Villagarzón|1031|-76617|23700
+Purificación|3858|-74931|23536
+Tauramena|5013|-72751|23527
+Yantzaza|-3830|-78761|23370
+Aguadas|5613|-75458|22823
+Coyaima|3799|-75195|22813
+Ginebra|3724|-76269|22741
+Río Santiago|-4015|-77758|22703
+Moniquirá|5876|-73573|22572
+El Charco|2480|-78111|22505
+Algeciras|2525|-75317|22481
+La Coipa|-5393|-78906|22450
+Andalucía|4169|-76167|22436
+Ignacio Escudero|-4846|-80872|22262
+Cogua|5060|-73976|22067
+Tenjo|4871|-74147|21935
+Barranca|-4832|-76555|21927
+Cura Mori|-5320|-80664|21903
+Suaza|1977|-75795|21853
+Timaná|1974|-75932|21799
+Rovira|4239|-75240|21674
+Tabio|4916|-74099|21665
+La Unión|5974|-75361|21475
+Cariamanga|-4326|-79556|21301
+Balboa|2042|-77216|21108
+Tabaconas|-5316|-79283|21081
+San Pedro de los Incas|-3601|-80481|21071
+Neira|5167|-75521|21024
+Sandoná|1286|-77471|20773
+Villa Rica|3177|-76464|20693
+Guaduas|5067|-74595|20593
+Pueblo de Chocontá|5146|-73684|20568
+Chocontá|5146|-73684|20568
+La Hormiga|425|-76904|20488
+Samaná|5413|-74992|20454
+Cáqueza|4406|-73946|20288
+Segunda Jerusalén|-5988|-77278|20257
+Macas|-2305|-78118|20000
+Pensilvania|5383|-75161|19908
+Frías|-4932|-79947|19849
+Guachené|3132|-76392|19671
+Ricaurte|1213|-77995|19631
+Huarango|-5273|-78776|19619
+Salamina|5408|-75488|19467
+Guachucal|957|-77733|19450
+Aguas Verdes|-3482|-80246|19375
+Ataco|3591|-75382|19330
+El Doncello|1682|-75284|19294
+San José de Lourdes|-5103|-78914|19209
+Alluriquín|-322|-78996|19000
+Abejorral|5791|-75427|18956
+La Cruz|1600|-76971|18754
+López de Micay|2848|-77248|18580
+Lérida|4861|-74911|18574
+San Lorenzo|1503|-77215|18473
+Cajamarca|4442|-75427|18471
+Almaguer|1914|-76855|18449
+Coca|-437|-76983|18298
+Samacá|5492|-73485|18298
+Salgar|5963|-75979|18258
+Andoas|-3476|-76432|18200
+Puerto Triunfo|5869|-74641|18055
+El Paujíl|1572|-75327|18036
+Tadó|5263|-76562|18011
+Garagoa|5082|-73364|17932
+Manzanares|5253|-75154|17928
+Vice|-5422|-80774|17890
+Guadalupe|2025|-75756|17890
+Taminango|1570|-77277|17854
+Jambaló|2778|-76324|17841
+Morropón District|-5184|-79972|17764
+La Vega|5000|-74340|17700
+Urarinas|-4584|-74767|17685
+La Guayas|-984|-79572|17579
+Monterrey|4876|-72897|17537
+Pupiales|871|-77642|17491
+Pardo Miguel|-5740|-77504|17475
+Bellavista|-5666|-78679|17452
+Ansermanuevo|4796|-75994|17448
+Tarqui|2114|-75825|17440
+Chillanes|-1943|-79066|17406
+El Rosal|4852|-74262|17254
+San Jacinto de Buena Fe|-897|-79491|17248
+Maní|4818|-72280|17211
+El Cenepa|-4455|-78159|17190
+Villapinzón|5219|-73592|17187
+Colán|-4910|-81060|17051
+Gachancipá|4992|-73872|17026
+Suesca|5103|-73799|17021
+Mistrató|5296|-75883|16950
+San Pedro|3996|-76228|16942
+Cabecera Municipal Marsella|4937|-75739|16940
+Marsella|4937|-75739|16940
+Chirinos|-5304|-78898|16703
+Tena|-992|-77816|16669
+Cumaral|4271|-73488|16634
+La Cumbre|3651|-76570|16316
+Támesis|5665|-75714|16281
+Nuquí|5707|-77271|16223
+La Matanza|-5211|-80088|16182
+Aipe|3222|-75240|16163
+Pueblo Rico|5222|-76030|16156
+Villa de Leyva|5634|-73524|16139
+Puerto Caicedo|684|-76604|16095
+Bolívar|4337|-76185|16021
+Yotoco|3861|-76385|16019
+Nobsa|5771|-72940|15976
+Tocaima|4455|-74634|15735
+Macará|-4380|-79943|15730
+Ventaquemada|5367|-73522|15706
+Subachoque|4928|-74174|15690
+Palestina|5020|-75622|15555
+Córdoba|854|-77518|15516
+Puerto Salgar|5464|-74650|15453
+San Pablo|1668|-77011|15389
+Aquitania|5518|-72883|15377
+Chachagüí|1361|-77283|15354
+Guasca|4866|-73878|15348
+Pácora|5527|-75459|15325
+Santuario|5073|-75962|15000
+Sibundoy|1205|-76916|14940
+Natagaima|3624|-75093|14835
+La Montañita|1482|-75436|14714
+Máncora|-4103|-81048|14667
+Toro|4609|-76082|14612
+Piendamó|2640|-76533|14561
+La Huaca|-4910|-80962|14547
+Jardín|5599|-75819|14518
+Yacopí|5459|-74338|14440
+Saldaña|3929|-75015|14435
+Lancones|-4641|-80549|14399
+El Tablón de Gómez|1427|-77098|14342
+Castilla la Nueva|3828|-73689|14300
+Simijaca Centro|5507|-73852|14289
+Manseriche|-4564|-77417|14284
+El Tambo|1409|-77392|14283
+Fernando Lores|-4003|-73161|14260
+Lagunas|-5227|-75680|14231
+Guamal|3877|-73770|14119
+Restrepo|4260|-73565|14112
+Alcalá|4675|-75782|14062
+Crucita|-871|-80538|14050
+Zorritos|-3681|-80680|14028
+Córdoba|3877|-76927|14000
+Napo|-2489|-73678|13890
+San Lorenzo|-4832|-76555|13828
+Anolaima|4762|-74465|13816
+Pital|2266|-75805|13787
+Consacá|1208|-77466|13784
+Suyo|-4513|-80003|13697
+El Retorno|2331|-72626|13653
+Jericó|5791|-75786|13640
+Saboyá|5697|-73766|13588
+La Brea|-4654|-81306|13559
+San Luis|4134|-75095|13553
+Tangua|1094|-77395|13507
+Santa Bárbara (Iscuandé)|2449|-77980|13427
+Guachetá|5385|-73686|13285
+Marquetalia|5297|-75055|13245
+Viotá|4439|-74523|13234
+Nemocón|5067|-73877|13171
+Simijaca|5502|-73852|13077
+Santa Rosa de Viterbo|5874|-72982|13066
+Puerto Rico|2940|-73205|13061
+Pimampiro|393|-77940|12970
+Cómbita|5634|-73324|12970
+El Carmen de la Frontera|-5148|-79428|12947
+Tibasosa|5746|-73004|12940
+San Antonio|3914|-75479|12896
+Ricaurte|4278|-74772|12881
+La Argentina|2199|-75979|12866
+Venadillo|4719|-74930|12817
+San José del Fragua|1331|-75973|12797
+Viterbo|5062|-75874|12734
+Vijes|3700|-76443|12734
+San José de Telembí|1697|-78245|12667
+Condoto|5092|-76651|12663
+Negritos|-4654|-81306|12600
+Puerto Limón|-387|-79373|12588
+Caparrapí|5346|-74492|12569
+Luz de America|-406|-79302|12529
+Puente Nacional|5877|-73679|12476
+Apía|5107|-75943|12406
+Sapillica|-4779|-79982|12322
+Obando|4575|-75972|12312
+San Carlos de Guaroa|3711|-73245|12296
+El Rosario|1743|-77335|12280
+Patricia Pilar|-573|-79370|12278
+Portovelo|-3715|-79617|12200
+La Victoria|4523|-76036|12174
+Guática|5316|-75801|12158
+Fuente de Oro|3464|-73621|12129
+Filandia|4675|-75658|12066
+Rozo|3615|-76386|12000
+Fómeque|4487|-73894|11986
+Mosquera|2508|-78452|11984
+Mazán|-3498|-73089|11909
+Icononzo|4178|-74533|11887
+San Antonio del Tequendama|4616|-74352|11870
+Tequendama ciudad|4616|-74352|11870
+Los Órganos|-4180|-81129|11835
+Sondorillo|-5339|-79429|11817
+Tello|3067|-75139|11800
+Agua de Dios|4380|-74670|11685
+Oporapa|2024|-75995|11629
+Venecia|5964|-75734|11602
+Cahuapanas|-5248|-77041|11586
+Guaitarilla|1131|-77548|11582
+Pueblo Nuevo de Colán|-4910|-81060|11540
+Rosas|2262|-76739|11475
+Lejanías|3527|-74023|11463
+Filadelfia|5296|-75562|11451
+Sesquilé|5045|-73796|11423
+Bolívar|5990|-73771|11287
+Solano|699|-75254|11214
+Pasca|4308|-74300|11194
+Pasca pueblo|4308|-74300|11194
+Palestina|1723|-76131|11159
+Mesetas|3384|-74044|11159
+Miguel Checa|-4902|-80815|11153
+Belén de los Andaquíes|1416|-75873|11021
+Bagadó|5412|-76416|11011
+San Jacinto del Búa|-148|-79394|11000
+Buenos Aires|-5267|-79968|10976
+Trompeteros|-3806|-75061|10974
+Pastaza|-4652|-76588|10971
+Pueblo de Choachi|4533|-73923|10961
+Choachí|4533|-73923|10961
+San Sebastián|1839|-76770|10948
+Yacuanquer|1116|-77402|10938
+Arbeláez ciudad|4273|-74414|10860
+Arbeláez|4273|-74414|10860
+La Cruz|-3637|-80589|10852
+Santa Rosa|-5433|-78567|10852
+Colasay|-5979|-79069|10847
+Nilo|4307|-74620|10819
+Risaralda|5164|-75767|10815
+Awajún|-5816|-77384|10781
+San Francisco|4975|-74290|10755
+La Sierra|2176|-76763|10749
+Sasaima|4965|-74433|10711
+Tesalia|2486|-75727|10697
+Belalcázar|4995|-75812|10660
+Aranzazu|5271|-75490|10557
+Namballe|-5005|-79088|10492
+Chontalí|-5646|-79088|10481
+Morona|-4326|-77216|10465
+Saladoblanco|1993|-76045|10444
+Puerto Lleras|3270|-73376|10423
+Potosí|807|-77573|10414
+Santa María|2937|-75587|10405
+Betania|5745|-75977|10323
+Paimas|-4627|-79945|10279
+Linares|1352|-77524|10236
+Anzoátegui|4631|-75095|10217
+Victoria|5317|-74912|10157
+Nariño|5609|-75176|10153
+Carmen de Apicalá|4148|-74722|10117
+La Florida|1299|-77404|10104
+San Miguel de El Faique|-5402|-79606|10095
+Lenguazaque|5307|-73714|10080
+Salitral|-5342|-79833|10011
+Valle Hermoso|-87|-79280|10000
+Monterrey|-30|-79495|10000
+Santa Maria del Toachi|-640|-79230|10000
+Cachipay|4731|-74437|9972
+Padilla|3225|-76314|9937
+Bojacá|4732|-74342|9913
+Policarpa|1629|-77459|9897
+Ramiriquí|5401|-73336|9887
+San Jacinto|-3642|-80449|9883
+Caleta Cruz|-3637|-80589|9822
+Lloró|5500|-76543|9786
+Leiva|1936|-77307|9768
+Palocabildo|5122|-75022|9730
+Milán|1290|-75508|9723
+Aramango|-5417|-78438|9709
+San Jacinto|-4846|-80872|9699
+La Celia|5004|-76003|9660
+Guateque|5006|-73473|9603
+Indiana|-3500|-73042|9596
+Pomahuaca|-5932|-79230|9588
+Tena|4655|-74389|9567
+Calamar|1961|-72655|9528
+Nuevo Israel|-245|-79346|9500
+La Belleza|5859|-73966|9500
+Sucre|2038|-76925|9489
+Chipaque|4442|-74045|9467
+Pueblo de Chipaque|4442|-74045|9467
+La Palma|5361|-74391|9467
+Uribe|3241|-74351|9284
+Villahermosa|5031|-75117|9283
+Salento|4637|-75570|9260
+Iquira|2650|-75635|9248
+San Bernardo|1516|-77046|9202
+Nóvita|4955|-76607|9153
+Tibaná|5318|-73397|9051
+Las Delicias|-261|-79406|9000
+El Esfuerzo|-416|-79276|9000
+El Águila|4908|-76042|8909
+Marmato|5475|-75599|8888
+El Dovio|4512|-76238|8886
+Palanda|-4650|-79132|8873
+La Legua|-5235|-80658|8863
+Miraflores|5195|-73144|8847
+Nunchía|5638|-72195|8826
+Ancuya|1262|-77515|8801
+Agrado|2258|-75771|8800
+Toca|5565|-73185|8767
+El Alto|-4268|-81219|8760
+Cunday|4061|-74692|8745
+Alvarado|4567|-74954|8697
+Pueblorrico|5791|-75842|8664
+Cucungará|-5320|-80664|8653
+Muzo|5532|-74103|8597
+Puerres|886|-77502|8581
+Chaguarpamba|-3877|-79645|8512
+Prado|3751|-74930|8498
+San Bernardo|4178|-74422|8487
+Gachetá|4817|-73638|8425
+Puerto Concordia|2624|-72759|8390
+Dolores|3541|-74895|8359
+Baraya|3152|-75053|8338
+Paratebueno|4377|-73213|8328
+Tuta|5690|-73228|8266
+Coello|4288|-74898|8248
+Pampas de Hospital|-3693|-80439|8231
+El Carmen de Atrato|5899|-76142|8193
+Apulo|4521|-74594|8192
+San Juan de Rioseco|4846|-74623|8181
+Sondor|-5315|-79410|8172
+Sotaquirá|5765|-73248|8162
+Yamango|-5181|-79751|8131
+La Pintada|5747|-75605|8114
+Bernal|-5463|-80742|8077
+Canchaque|-5376|-79606|8073
+Tausa|5197|-73885|8067
+Teruel|2742|-75568|8052
+Otanche|5660|-74182|8018
+Medina|4511|-73351|8014
+San Juan del Búa|-19|-79605|8000
+Oyambarillo|-195|-78331|8000
+Soatama|5152|-73525|8000
+El Castillo|3565|-73794|7977
+Aláquez|-865|-78596|7958
+Cumba|-5936|-78664|7956
+Socha|5997|-72691|7938
+Huabal|-5613|-78900|7910
+Ráquira|5538|-73632|7877
+Tigre|-3490|-74781|7857
+Salitral|-4857|-80681|7775
+Maquía|-5750|-74538|7748
+Yaguará|2663|-75516|7730
+Ubalá|4746|-73533|7717
+Falan|5124|-74952|7693
+Argelia|5731|-75143|7689
+San José del Alto|-5465|-79018|7663
+Iles|970|-77520|7662
+Imués|1055|-77496|7657
+Canoas de Punta Sal|-3946|-80940|7633
+Cucunubá|5250|-73766|7626
+Curillo|1033|-75919|7593
+Carmen de Carupa|5348|-73902|7580
+Piamonte|1119|-76327|7565
+Jazán|-5946|-77978|7535
+Génova|4206|-75790|7516
+Plan Piloto|-72|-79392|7500
+Belén|5989|-72913|7481
+Maripí|5550|-74005|7480
+El Peñol|1454|-77440|7446
+La Tola|2400|-78188|7411
+Chalaco|-5041|-79796|7401
+Aldana|882|-77700|7392
+Papayal|-3571|-80235|7381
+Herveo|5080|-75176|7363
+Sapuyes|1038|-77621|7346
+Sallique|-5658|-79316|7345
+Puinahua|-5254|-74343|7318
+Santiago|1147|-77002|7290
+Villavieja|3220|-75219|7288
+Hobo|2581|-75450|7286
+Colombia|3376|-74802|7285
+Contadero|908|-77547|7270
+Versalles|4575|-76200|7263
+San Juan de Bigote|-5319|-79786|7248
+Funes|999|-77449|7222
+Jenesano|5385|-73364|7200
+Las Amazonas|-3423|-72764|7188
+Jamalca|-5894|-78238|7185
+Pauna|5657|-73979|7185
+Granada|4520|-74352|7179
+Paicol|2449|-75775|7174
+Ospina|1059|-77566|7105
+Gualmatán|920|-77566|7057
+Ciudad del Pescador|-5766|-80855|7025
+Mapiripán|2893|-72132|7007
+Cubarral|3794|-73839|6963
+Une|4403|-74025|6945
+Pueblo de Une|4403|-74025|6945
+Santa Clara|-3785|-73340|6897
+Valparaíso|1196|-75706|6887
+Támara|5830|-72164|6873
+Pesca|5558|-73051|6852
+Vergara|5118|-74345|6847
+El Cairo|4762|-76221|6845
+San Pedro de Cartago|1552|-77120|6843
+Quistococha|-3823|-73326|6796
+Bocana del Búa|-22|-79602|6792
+Siachoque|5513|-73245|6729
+Pueblo de Ubaque|4482|-73935|6727
+Ubaque|4482|-73935|6727
+Piedras|4543|-74879|6711
+Montebello|5946|-75525|6680
+Ambalema|4784|-74764|6657
+Vichayal|-4865|-81071|6655
+Viviate|-4923|-80922|6636
+MUNICIPIO DE BELEN NARIÑO|1596|-77016|6636
+El Tallán|-5409|-80681|6599
+Sumapaz|4029|-74248|6531
+Firavitoba|5669|-72993|6523
+El Milagro|-5638|-78558|6504
+Valparaíso|5615|-75625|6498
+La Llanada|1473|-77580|6492
+Nátaga|2546|-75809|6469
+Florida|-5826|-77969|6462
+Susa|5455|-73815|6454
+Albán|4877|-74436|6438
+Balboa|4951|-75959|6423
+Naranjos|-5740|-77504|6406
+Casabianca|5080|-75121|6373
+Guatavita|4934|-73835|6325
+Belén|1596|-77016|6322
+Quipile|4744|-74534|6291
+Guayabetal|4216|-73815|6232
+Solita|877|-75619|6216
+Yambrasbamba|-5736|-77925|6184
+Tarso|5864|-75822|6184
+Mercaderes|1800|-77166|6181
+Jeberos|-5291|-76284|6156
+Tamshiyacu|-4003|-73161|6128
+Machetá|5082|-73607|6124
+Turmequé|5324|-73491|6118
+Parinari|-4636|-74471|6116
+Montero|-4632|-79829|6110
+La Peca|-5612|-78437|6103
+Mallaritos|-4869|-80718|6100
+Nocaima|5070|-74378|6092
+Sutamarchán|5620|-73620|6092
+Torres Causana|-971|-75175|6068
+Cabuyaro|4289|-72790|6062
+Norcasia|5576|-74888|6022
+La Merced|5399|-75548|6003
+Santo Domingo|-5029|-79876|5955
+Soracá|5501|-73333|5954
+Cumbitara|1647|-77578|5948
+La Peña|5198|-74394|5911
+Sutatausa|5247|-73854|5887
+Tasco|5910|-72781|5882
+Arcabuco|5754|-73436|5831
+Junín|4790|-73663|5823
+Naranjillo|-5805|-77396|5814
+Fosca|4339|-73939|5784
+Santa Isabel|4714|-75099|5769
+Emilio San Martín|-5794|-74283|5735
+San Francisco|5965|-75102|5648
+San Francisco|1175|-76879|5645
+Córdoba|4390|-75686|5642
+Cértegui|5372|-76609|5635
+Cristo nos Valga|-5494|-80741|5573
+Providencia|1239|-77597|5572
+Motavita|5576|-73367|5569
+Florián|5802|-73971|5562
+San Juan de la Virgen|-3628|-80433|5556
+Matapalo|-3682|-80199|5551
+Huangalá|-4840|-80601|5546
+Cancas|-3946|-80940|5541
+San Luis de Gaceno|4821|-73168|5499
+Hispania|5800|-75907|5469
+Ulloa|4704|-75738|5465
+Roncesvalles|4011|-75605|5459
+Sáchica|5584|-73543|5452
+Colón|1189|-76973|5407
+Bellavista de la Unión|-5441|-80755|5399
+Argelia|4727|-76121|5397
+Valle de San Juan|4200|-75118|5345
+Santa Rosa|1702|-76573|5339
+Tamarindo|-4878|-80976|5309
+Lagunas|-4790|-79845|5255
+Paccha|-5012|-80224|5231
+Pijao|4334|-75704|5219
+Supatá|5063|-74234|5203
+Florencia|1683|-77073|5202
+El Ángel|621|-77940|5181
+Tota|5561|-72986|5179
+Mallares|-4862|-80770|5140
+Villarrica|3935|-74600|5128
+Nuevo Colón|5355|-73457|5121
+San José del Palmar|4896|-76234|5114
+Playa del Muerto|144|-79562|5097
+Boyacá|5455|-73362|5089
+Quetame|4331|-73863|5072
+Murillo|4875|-75171|5029
+Cristal de Lelia|-377|-79035|5000
+Florencia|5525|-75042|5000
+Tablazo Norte|-5381|-80763|4979
+Macanal|4972|-73320|4976
+Pandi|4192|-74486|4973
+Sojo|-4902|-80815|4956
+San Felipe|-5770|-79314|4906
+Fúquene|5404|-73796|4904
+Quípama|5523|-74181|4889
+Río Seco|-5139|-80614|4865
+San Cayetano|5333|-74024|4846
+San José|5080|-75792|4835
+Santa Elena|3659|-76246|4800
+Caramanta|5549|-75644|4743
+Santa Cruz|-5513|-75859|4741
+Copallin|-5675|-78423|4725
+Quebradanegra|5117|-74479|4724
+Cabrera|3985|-74484|4722
+Gámeza|5802|-72805|4700
+El Peñón|5248|-74289|4681
+Albania|1329|-75879|4675
+Pedro Ruiz Gallo|-5946|-77978|4664
+Zipacón|4761|-74380|4659
+Simbilá|-5246|-80650|4658
+Mongua|5755|-72798|4636
+Ciénega|5410|-73295|4635
+Zetaquira|5282|-73168|4629
+La Cruceta|-4839|-80268|4597
+Letirá|-5439|-80807|4584
+Alpujarra|3391|-74933|4544
+San Isidro|-3615|-80513|4512
+Lalaquiz|-5216|-79680|4445
+Guayabal de Síquima|4878|-74468|4444
+Gachalá|4692|-73521|4436
+Las Pirias|-5627|-78853|4428
+Jíbito|-4904|-80746|4423
+Buenavista|5512|-73943|4409
+Nariño|1291|-77358|4364
+Vianí|4874|-74562|4339
+Tibacuy|4348|-74453|4335
+Nuevo Chato Grande|-5371|-80614|4327
+Paz de Río|5985|-72749|4285
+Altamira|2064|-75787|4275
+Útica|5188|-74481|4246
+Monguí|5722|-72849|4234
+Sutatenza|5023|-73451|4233
+Guavatá|5954|-73700|4230
+Chatito|-5381|-80696|4218
+Venecia|4089|-74479|4218
+Elías|2014|-75939|4211
+Paime|5371|-74153|4186
+Chaguaní|4950|-74595|4182
+Topaipí|5335|-74303|4139
+Albania|5759|-73915|4129
+Putumayo|-2450|-72668|4080
+Los Delfines|-3847|-73339|4074
+Yuracyacu|-5931|-77226|4071
+Becará|-5457|-80810|4067
+Dos Altos|-5376|-80735|4029
+Gámbita|5946|-73345|4021
+Puerto Pizarro|-3503|-80391|4000
+La Rita|-5009|-80302|3973
+Las Malvinas|-5362|-80719|3921
+San Juan de Arama|3371|-73872|3898
+Jenaro Herrera|-4906|-73669|3890
+El Dorado|3739|-73835|3888
+Casagrande|-5316|-80753|3857
+Tenza|5077|-73420|3851
+Santa Clotilde|-2489|-73678|3845
+Floresta|5860|-72919|3833
+Suárez|4048|-74833|3813
+Sozoranga|-4327|-79790|3761
+Manta|5009|-73539|3737
+Cucaita|5543|-73455|3725
+Cerinza|5956|-72948|3713
+Morelia|1487|-75725|3698
+Sabanalarga|4856|-73039|3625
+Coper|5475|-74046|3619
+Tópaga|5769|-72832|3617
+Nimaima|5125|-74385|3589
+Santa María|4861|-73262|3559
+Santa Catalina de Mossa|-5103|-79885|3553
+Rinconada Llicuar|-5464|-80765|3530
+Labranzagrande|5563|-72578|3526
+Pedregal Grande|-5306|-80685|3488
+Dos Pueblos|-5464|-80765|3475
+Amaluza|-4581|-79427|3438
+San Fernando|-5903|-77271|3435
+Pueblo Libre|-5876|-77122|3420
+Pueblo de Gutiérrez|4255|-74003|3410
+Gutiérrez|4255|-74003|3410
+Guayatá|4965|-73491|3400
+Santa Sofía|-4884|-80838|3388
+Saquena|-4726|-73534|3374
+San Antonio del Estrecho|-2450|-72668|3373
+Monte Castillo|-5279|-80713|3365
+Jesús María|5877|-73783|3342
+Pulí|4681|-74714|3327
+Yapatera|-5062|-80139|3291
+Páez|5102|-73052|3283
+Tinjacá|5580|-73647|3266
+San Vicente de Piedra Rodada|-4831|-80585|3245
+Choros|-5900|-78694|3213
+Chinavita|5169|-73369|3209
+Santa Sofía|5714|-73603|3179
+Sipí|4653|-76644|3174
+Tibirita|5052|-73505|3158
+Caldas|5555|-73865|3143
+Campohermoso|5032|-73104|3121
+Gama|4763|-73610|3120
+Yantalo|-5975|-77020|3116
+Parachique|-5764|-80864|3110
+Buenavista|4360|-75739|3095
+Villa de Leiva|5637|-73525|3059
+Alto Nanay|-3889|-73697|3026
+Sora|5567|-73450|3019
+San Miguel de Sema|5519|-73723|3009
+Batanes|-5143|-80105|3004
+Argelia|2257|-77249|3000
+Tablazo Sur|-5395|-80759|2991
+La Chorrera|-1442|-72789|2967
+La Tortuga|-5280|-81123|2948
+Uña de Gato|-3539|-80232|2925
+Somondoco|4986|-73433|2910
+Barranca de Upía|4568|-72965|2858
+Guataquí|4518|-74790|2848
+Viracachá|5435|-73296|2837
+Oicatá|5594|-73308|2821
+Gachantivá|5752|-73548|2789
+Chivatá|5557|-73283|2788
+Yapato|-5373|-80778|2787
+Yaquerana|-5148|-72876|2763
+San Felipe de Vichayal|-4865|-81071|2753
+La Golondrina|-4850|-80784|2753
+San Miguel|-4849|-80892|2732
+Quilanga|-4297|-79401|2721
+Bajo Naranjillo|-5816|-77384|2721
+San Vicente de Tres Cruces|-1619|-79017|2700
+La Capilla|5096|-73445|2689
+Casitas|-3942|-80651|2679
+Guamote|-1934|-78711|2648
+Jililí|-4585|-79797|2638
+San Cristo|-5494|-80741|2614
+Marulanda|5284|-75261|2607
+Chiriaco|-5160|-78287|2597
+Teniente Manuel Clavero|-373|-74676|2597
+Ventarrones|-4844|-80838|2582
+Paya|5625|-72423|2550
+Amotape|-4882|-81015|2546
+Capelo|-5405|-74158|2524
+San Pablo|-5291|-80618|2523
+Gonzanamá|-4230|-79437|2521
+Sol Sol|-5034|-80189|2513
+Guacacallo|1950|-76027|2500
+Chámeza|5214|-72871|2500
+Laynas|-5234|-80057|2493
+Chivor|4889|-73369|2479
+Bituima|4872|-74539|2467
+Pachavita|5139|-73396|2467
+Somate Bajo|-4744|-80533|2457
+Resguardo Indígena Ambaló|2555|-76405|2457
+La Quinta|-4850|-80726|2441
+Sinchao|-5409|-80681|2417
+Rondón|5358|-73208|2407
+Pajarito|5293|-72703|2390
+Villa Trompeteros|-3806|-75061|2380
+Loma Negra|-5326|-80785|2378
+Bigote|-5319|-79786|2366
+San Clemente|-5433|-80738|2364
+Vichayal|-5310|-80718|2359
+Locuto|-4948|-80349|2352
+Nariño|4398|-74828|2333
+Palominos|-4929|-80249|2309
+Jerusalén|4562|-74694|2281
+Almirante Grau|-5378|-80613|2262
+Santa María de Nieva|-4594|-77867|2256
+Yutupis|-4058|-77759|2239
+Miramar|-4875|-81103|2233
+Santa Cruz|-4797|-80620|2233
+Pozo de los Ramos|-5345|-80660|2218
+Briceño|5691|-73923|2198
+Monterón|-4878|-80801|2166
+El Encanto|-1744|-73209|2100
+Chapairá|-5122|-80604|2099
+Km. 50|-5170|-80186|2095
+La Peñita|-4943|-80526|2094
+Ramón Castilla|-5243|-79453|2087
+Acapulco|-3738|-80768|2055
+Malacasí|-5343|-79857|2054
+Padre Cocha|-3699|-73278|2049
+Pance|3346|-76589|2035
+El Lucero|-4401|-79468|2025
+Chalacala Baja|-4790|-80572|2018
+La Islilla|-5209|-81193|2011
+Siekoya Remolino|-294|-76284|2006
+Yangana|-4365|-79177|2000
+Sidcay|-2818|-78965|2000
+Togüí|5938|-73513|2000
+Corrales|5830|-72844|2000
+Betéitiva|5911|-72809|1963
+La Obrilla|-4985|-80576|1952
+Iza|5612|-72979|1947
+San Lorenzo|-1064|-80907|1937
+Berbeo|5226|-73127|1932
+Narihualá|-5294|-80687|1923
+Vicús|-5168|-80142|1912
+Almeida|4971|-73379|1910
+San Martin Cp3 Hualtaco I|-4841|-80342|1874
+Serrán|-5433|-79777|1871
+Valle de la Conquista|-5875|-77185|1869
+Colaisaca|-4318|-79693|1854
+Cuítiva|5580|-72966|1798
+Beltrán|4799|-74741|1789
+San Juan de La Virgen|-3628|-80433|1784
+El Calvario|4352|-73715|1776
+Monte Redondo|-5407|-80713|1775
+Llagos|-2364|-78987|1775
+Santa Ana|-4952|-80453|1771
+Pisba|5720|-72486|1763
+Puerto Santander|-622|-72382|1758
+Villagómez|5273|-74195|1758
+Daniel Gutiérrez Arango|4335|-75830|1735
+Bellavista|-5441|-80755|1729
+El Tabanco|-5455|-80606|1725
+San Eduardo|5224|-73077|1701
+Yacila|-5132|-81171|1671
+Sanguillín|-4459|-79516|1668
+Sacobsa|-4579|-81192|1651
+Imacita|-5058|-78336|1641
+Puerto Galilea|-4015|-77758|1638
+Recetor|5230|-72760|1634
+Lobitos|-4453|-81278|1561
+Carrasquillo|-5223|-80026|1558
+Tununguá|5730|-73933|1540
+Ejidos de Huan|-5130|-80641|1520
+Sícchez|-4570|-79764|1519
+Flor de Punga|-5405|-74158|1515
+Terela|-5079|-80594|1514
+Shipasbamba|-5910|-77981|1503
+Corregimiento El Mango|2332|-77234|1500
+Jumbilla|-5906|-77798|1492
+La Pareja|-5310|-79737|1476
+La Angostura|-4945|-80379|1470
+La Greda Nueva|-4981|-80338|1448
+Sinchi Roca|-4883|-80434|1426
+Bayóvar|-5821|-81038|1418
+El Cucho|-4869|-80659|1417
+La Campiña|-5298|-80683|1404
+Cerro Blanco|-3654|-80427|1375
+San Jose de Saramuro|-4714|-74929|1348
+San Miguel de Seren|-4924|-80473|1338
+Utuana|-4362|-79709|1337
+Pedregal Chico|-4929|-80533|1331
+Río Viejo Norte|-5319|-80728|1329
+28 de Mayo (Yacuambi)|-3635|-78926|1325
+San Juanito|4459|-73677|1307
+San Jose|-2820|-78979|1300
+Chipillico|-4718|-80130|1273
+Pinguilí Santo Domingo|-1386|-78621|1273
+Monte Grande|-5365|-80695|1271
+Cabuyal|-3716|-80436|1261
+Yatchil Soria|-1106|-78531|1250
+San Francisco|-4997|-80218|1241
+Arenal|-4883|-81026|1234
+Kusu Kubaim|-4431|-78251|1231
+Santa Cruz|-5377|-80726|1228
+Curtincápac|-3731|-79549|1227
+Santo Tomás|-3805|-73341|1225
+El Parco|-5625|-78476|1221
+El Papayo|-5044|-80608|1205
+La Palma|-3564|-80216|1203
+Shobol Llinllin|-1600|-78799|1200
+Bibin|-2806|-78978|1200
+Santa Elena|-5325|-80778|1192
+Jesús del Valle|-4897|-80465|1187
+Yahuanduz|-5355|-79666|1187
+Nuevo Tallán|-5433|-80609|1183
+San Juan|-5864|-77344|1164
+El Papayo|-4993|-80318|1150
+La Greda|-4977|-80326|1147
+La Victoria|5524|-74235|1118
+Busbanzá|5831|-72884|1118
+La Victoria|-3512|-80387|1115
+Nuevo Pedregal|-5314|-80680|1109
+Vega de la Yuca|-5330|-80607|1104
+Paredones|-5269|-80704|1101
+Pedregal Alto|-4887|-80396|1093
+Alto de la Cruz|-5333|-80746|1086
+La Quebrada Parales|-4964|-80569|1086
+La Piedra|-5259|-80704|1083
+Chinimbimi|-2679|-78214|1079
+Los Olivos|-3565|-80223|1047
+Ocoto Alto|-4941|-80390|1040
+Casa Blanqueada|-3738|-80454|1035
+Arahuante|-5310|-75727|1031
+Nuevo Sinchao Chico|-5418|-80609|1024
+Caleta Grau|-3665|-80631|1018
+San Rafael|-4987|-80590|1003
+Gañansol|-2976|-78789|1000
+Quebrada Nueva|4372|-75950|1000
+Toquillal|-1176|-79435|1000
+Miraloma|-1784|-78693|1000
+Octavio Cordero Palacios (Santa Rosa)|-2788|-78962|1000
+Celica|-4103|-79956|0
+Alamor|-4018|-80020|0
+Pindal|-4115|-80108|0
+Marcabelí|-3784|-79911|0
+Balsas|-3761|-79824|0
+La Victoria|-3785|-80064|0
+Huaquillas|-3480|-80239|0
+Puerto Bolívar|-3268|-79999|0
+Tenguel|-2995|-79789|0
+El Guabo|-3241|-79830|0
+Buenavista|-3363|-79845|0
+Pasaje|-3328|-79808|0
+Santa Rosa|-3450|-79960|0
+El Cambio|-3288|-79901|0
+Arenillas|-3558|-80070|0
+Camilo Ponce Enríquez|-3062|-79746|0
+Shumiral|-2979|-79687|0
+Santa Isabel|-3274|-79315|0
+Girón|-3161|-79146|0
+Saraguro|-3622|-79238|0
+Zaruma|-3693|-79610|0
+Piñas|-3681|-79683|0
+Catacocha|-4050|-79650|0
+Vilcabamba|-4261|-79223|0
+Malacatos|-4219|-79259|0
+Catamayo|-3987|-79357|0
+Zumba|-4863|-79131|0
+Zapotillo|-4388|-80244|0
+Zamora|-4067|-78957|0
+El Pangui|-3625|-78587|0
+Gualaquiza|-3401|-78581|0
+Sígsig|-3053|-78794|0
+San Juan Bosco|-3118|-78530|0
+Limón Indanza|-2966|-78431|0
+Pizarro|4954|-77367|0
+Andagoya|5097|-76695|0
+Barcelona|4427|-75719|0
+Docordó|4258|-77365|0
+Santa Genoveva de Docordó|4260|-77365|0
+CORREGIMIENTO DE LA MELVA|4249|-75887|0
+Bugalagrande|4212|-76157|0
+Calima El Darién|3932|-76484|0
+Yumbo|3583|-76495|0
+Pichindé|3438|-76615|0
+Pichinde|3438|-76615|0
+Timba|3115|-76627|0
+Belalcázar|2645|-75971|0
+El Plateado|2465|-77240|0
+Coconuco|2342|-76496|0
+Cabecera Corregimental El Diviso|2309|-77258|0
+Paispamba|2254|-76615|0
+Bocas de Satinga|2348|-78327|0
+Salahonda (Francisco Pizarro)|2040|-78658|0
+Bruselas|1777|-76174|0
+Magüí Payán|1767|-78184|0
+San Luis Robles|1684|-78687|0
+El Remolino|1675|-77331|0
+Génova|1643|-77019|0
+Santa Rosa|1625|-77066|0
+San Marcos|1742|-75965|0
+Berruecos|1503|-77136|0
+San José|1474|-77081|0
+Sotomayor (Los Andes)|1493|-77521|0
+Llorente|1392|-78522|0
+Guachavés|1223|-77677|0
+San Lorenzo|1288|-78837|0
+Carlosama|864|-77727|0
+La Castellana|931|-76704|0
+San Pedro de Huaca|634|-77725|0
+Julio Andrade|661|-77718|0
+Viche|658|-79541|0
+Muisne|610|-80019|0
+Tonsupa|891|-79811|0
+Atacames|869|-79849|0
+Súa|864|-79875|0
+Tachina|961|-79629|0
+La Unión|136|-79402|0
+Las Golondrinas|323|-79212|0
+Quinindé|329|-79473|0
+Mira|549|-78041|0
+Bolívar|502|-77905|0
+La Dorada|344|-76911|0
+Atuntaqui|332|-78218|0
+San Roque|302|-78234|0
+Cotacachi|298|-78265|0
+Otavalo|230|-78262|0
+Puerto El Carmen de Putumayo|117|-75865|0
+El Dorado de Cascales|78|-77211|0
+Tarapoa|-127|-76342|0
+Carapungo|-98|-78453|0
+Calderón|-103|-78424|0
+El Quinche|-111|-78297|0
+Lumbaquí|48|-77329|0
+Cayambe|41|-78143|0
+Tabacundo|48|-78222|0
+Pedernales|70|-80055|0
+El Carmen|-273|-79462|0
+Jama|-203|-80263|0
+Flavio Alfaro|-405|-79905|0
+Amaguaña|-377|-78506|0
+El Chaco|-339|-77810|0
+Conocoto|-292|-78478|0
+Yaruquí|-163|-78318|0
+Cumbaya|-201|-78429|0
+Tumbaco|-212|-78404|0
+PRQUE CENTRAL SHUSHUFINDI|-186|-76645|0
+San Jorge|-304|-76527|0
+Joya de los Sachas|-300|-76857|0
+San Sebastián del Coca|-338|-77005|0
+Pañacocha Ciudad Del Milenio|-451|-76070|0
+Puerto Francisco de Orellana|-472|-76984|0
+Baeza|-463|-77890|0
+Machachi|-512|-78566|0
+Archidona|-909|-77807|0
+Saquisilí|-839|-78666|0
+Loreto|-689|-77310|0
+Sigchos|-704|-78889|0
+Chone|-699|-80094|0
+Tosagua|-785|-80234|0
+Calceta|-848|-80164|0
+Salinas|-820|-80520|0
+Charapotó|-837|-80488|0
+Cañitas|-854|-80469|0
+San Vicente|-590|-80408|0
+Cabo de Hacha|-1383|-80458|0
+Balzar|-1364|-79904|0
+Las Naves|-1287|-79317|0
+Quinsaloma|-1207|-79314|0
+Mocache|-1187|-79505|0
+Santa Ana|-1208|-80372|0
+Montecristi|-1050|-80661|0
+Jaramijó|-945|-80638|0
+Rocafuerte|-924|-80450|0
+San Mateo|-960|-80811|0
+Junín|-926|-80206|0
+Valencia|-953|-79352|0
+El Empalme|-1043|-79639|0
+Pichincha|-1050|-79819|0
+San Carlos|-1116|-79436|0
+Arosemena Tola|-1168|-77855|0
+Talag|-1065|-77907|0
+Pujilí|-956|-78696|0
+Píllaro|-1173|-78542|0
+Izamba|-1227|-78587|0
+Quisapincha|-1234|-78684|0
+Santa Clara|-1264|-77887|0
+Patate|-1312|-78507|0
+Pelileo|-1330|-78546|0
+Cevallos|-1355|-78616|0
+Quero|-1380|-78609|0
+Baños|-1398|-78423|0
+Licán|-1652|-78706|0
+Guano|-1608|-78645|0
+Shell|-1500|-78062|0
+Mera|-1461|-78113|0
+Manuel de Echeandía|-1432|-79280|0
+Ventanas|-1442|-79461|0
+Colimes|-1546|-80011|0
+Machalilla|-1477|-80767|0
+Puerto López|-1559|-80811|0
+Palestina|-1629|-79981|0
+Paján|-1557|-80428|0
+Vinces|-1558|-79751|0
+Ricaurte|-1571|-79466|0
+Catarama|-1569|-79475|0
+Puebloviejo|-1551|-79533|0
+Caluma|-1633|-79260|0
+San José de Chimbo|-1683|-79026|0
+La Unión|-1709|-79394|0
+San Miguel|-1708|-79042|0
+Juan Montalvo|-1785|-79289|0
+Baba|-1783|-79679|0
+Santa Lucía|-1716|-79985|0
+Nobol|-1916|-80012|0
+Isidro Ayora|-1880|-80146|0
+Lomas de Sargentillo|-1881|-80081|0
+Pedro Carbo|-1817|-80235|0
+Salitre|-1829|-79819|0
+Alfredo Baquerizo Moreno|-1891|-79555|0
+Pablo VI|-1927|-78027|0
+Chambo|-1732|-78595|0
+Cajabamba|-1702|-78773|0
+Palora|-1698|-77968|0
+Huamboya|-1946|-77990|0
+Taisha|-2381|-77509|0
+Proaño|-2266|-78131|0
+San Pedro de Alausí|-2205|-78845|0
+Cumandá|-2205|-79136|0
+Bucay|-2200|-79138|0
+Coronel Marcelino Maridueña|-2213|-79441|0
+Virgen de Fátima|-2250|-79642|0
+Chunchi|-2290|-78920|0
+El Triunfo|-2332|-79403|0
+La Troncal|-2425|-79342|0
+José Luis Tamayo|-2236|-80931|0
+Roberto Astudillo|-2183|-79518|0
+Naranjito|-2169|-79463|0
+San Jacinto de Yaguachi|-2096|-79695|0
+La Aurora|-2054|-79881|0
+Simón Bolívar|-2002|-79486|0
+Tres Postes|-1987|-79605|0
+Mata de Cacao|-1992|-79355|0
+San José del Tambo|-1956|-79235|0
+Balao|-2911|-79817|0
+Deleg|-2773|-78919|0
+Biblián|-2710|-78891|0
+Posorja|-2712|-80244|0
+El Tambo|-2510|-78927|0
+Cañar|-2559|-78938|0
+Playas|-2636|-80391|0
+Naranjal|-2674|-79617|0
+Logroño|-2626|-78200|0
+Sucua|-2456|-78173|0
+Santiago de Méndez|-2716|-78323|0
+Paute|-2780|-78761|0
+Metsankin|-2823|-78353|0
+Gualaceo|-2890|-78779|0
+Chordeleg|-2922|-78776|0
+Tres Esquinas|2313|-75506|0
+Silvania|2299|-75507|0
+San Antonio de Pescado|2071|-75684|0
+Guayabal|5030|-74884|0
+San Andres|3048|-75016|0
+Caserio Paraiso Viejo|2612|-75209|0
+Paraiso Nuevo|2607|-75215|0
+La Unión Peneya|1280|-75204|0
+Remolino del Caguán|589|-74405|0
+Anapoima|4549|-74536|0
+Silvania|4405|-74387|0
+Mosquera|4700|-74239|0
+La Punta|4796|-74207|0
+San Rafael del Caraparaná|-1687|-73239|0
+Vista Hermosa|3125|-73753|0
+Pachavita|5141|-73398|0
+Cuadrante 13-11|3711|-73242|0
+Puerto Lopez|4089|-72961|0
+Barranca de Upía|4568|-72969|0
+Paimadó|5484|-76740|0
+Ubaté|5309|-73814|0
+Zulia|5615|-74045|0
+Urbanización La Esperanza|5460|-74648|0
+el porvenir|5994|-73979|0
+San Pablo de Borbur|5652|-74070|0
+Casco Urbano|5875|-72981|0

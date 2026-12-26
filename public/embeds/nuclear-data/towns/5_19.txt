@@ -1,0 +1,97 @@
+Toamasina|-18155|49410|325857
+Saint-Denis|-20880|55448|154765
+Port Louis|-20162|57503|147688
+Saint-Benoît|-21033|55713|126877
+Vacoas-Phoenix|-20293|57498|107678
+Saint-Paul|-21001|55277|105240
+Beau Bassin-Rose Hill|-20234|57469|96000
+Saint-Pierre|-21341|55478|84077
+Le Tampon|-21277|55516|81943
+Quatre Bornes|-20264|57480|81773
+Curepipe|-20315|57521|81600
+Saint-André|-20961|55649|57150
+Moramanga|-18947|48230|57084
+Saint-Louis|-21284|55414|53935
+Manakara|-22145|48011|44237
+Saint-Joseph|-21379|55619|38807
+Mahanoro|-19900|48809|37800
+La Possession|-20927|55336|35245
+Saint-Leu|-21168|55288|34893
+Sainte-Marie|-20897|55552|34344
+Le Port|-20935|55292|33336
+Brickaville|-18821|49069|27865
+Mananjary|-21239|48346|25222
+Sainte-Suzanne|-20904|55606|24293
+Triolet|-20057|57552|23386
+Bel Air Rivière Sèche VCA|-20256|57757|17600
+Bel Air Rivière Sèche|-20256|57757|17600
+Saint Pierre|-20225|57538|16000
+Central Flacq|-20195|57723|16000
+Vatomandry|-19334|48979|15836
+Mahebourg|-20411|57706|15500
+Bambous|-20257|57418|15300
+L'Étang-Salé|-21266|55367|13836
+Bras-Panon|-20999|55685|13344
+Petite-Île|-21354|55565|12617
+Chemin Grenier|-20492|57471|12200
+Tombeau Bay|-20119|57499|12011
+Rose Belle|-20403|57602|12000
+Grand Baie|-20013|57585|11900
+Les Avirons|-21242|55336|11434
+Grand Baie VCA, East|-20013|57585|11239
+Grand Baie VCA, West|-20018|57564|11239
+New Grove|-20412|57619|11000
+Rivière du Rempart|-20108|57693|10800
+Surinam|-20512|57510|10500
+Petit Raffray VCA|-20019|57626|9973
+Pamplemousses|-20111|57574|9300
+Pointe aux Piments|-20064|57520|9000
+Richelieu VCA, West|-20191|57459|8880
+Poste de Flacq|-20166|57736|8450
+Plaine des Papayes|-20063|57581|7600
+Salazie|-21024|55544|7243
+Entre-Deux|-21249|55470|7105
+Dagotiere|-20244|57565|7100
+Quartier Militaire|-20246|57597|7000
+Les Trois Bassins|-21104|55298|6899
+La Plaine des Palmistes|-21136|55640|6821
+Sainte-Rose|-21128|55792|6343
+Antsampanana|-18982|48943|6000
+Quatre Cocos|-20209|57771|5900
+Morcellement Saint-André|-20078|57564|5750
+Trou d'Eau Douce|-20240|57785|5700
+Roches Noires|-20111|57718|5700
+Cilaos|-21136|55473|5390
+Albion|-20208|57414|5200
+Fond du Sac|-20046|57586|5200
+Saint-Philippe|-21360|55768|5074
+Petite Rivière|-20195|57446|4818
+Tyack|-20480|57558|4600
+The Vale VCA|-20031|57595|4495
+Camp Ithier|-20218|57750|4300
+Gros Cailloux|-20211|57437|4086
+Plaines des Roches|-20118|57698|4000
+Olivia|-20300|57732|3600
+Providence|-20249|57613|3300
+Quatre Sœurs|-20300|57774|3300
+Mare Tabac|-20443|57595|2700
+Fanandrana|-18253|49268|2328
+Rivière du Poste|-20427|57573|2200
+Grand Sable|-20325|57770|2200
+Grand River South-East|-20291|57785|2100
+Mare La Chaux|-20202|57756|1900
+Ambodibonara|-18310|49238|1725
+Mapou|-20079|57609|1600
+Valetta|-20256|57566|1500
+L’Assurance|-20253|57555|1500
+Bambous Virieux|-20344|57764|1500
+Britannia|-20453|57564|1280
+Marolambo|-20049|48130|0
+Anosibe an'ala|-19438|48206|0
+Antanambao Manampontsy|-19485|48574|0
+Nosy Varika|-20583|48532|0
+La Rivière|-21264|55439|0
+Saint-Gilles-les-Bains|-21055|55225|0
+Moka|-20222|57503|0
+Souillac|-20519|57523|0
+Goodlands|-20038|57653|0

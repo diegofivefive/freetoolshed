@@ -1,0 +1,5565 @@
+Madrid|40417|-3704|3477497
+Casablanca|33595|-7620|3215935
+Fez|34035|-5016|1167842
+Marrakesh|31626|-7989|1002697
+Tangier|35769|-5804|947952
+Salé|34045|-6814|890403
+Oran|35704|-650|852576
+Valencia|39470|-376|841558
+Seville|37389|-5995|688714
+Zaragoza|41652|-881|666453
+Lisbon|38708|-9137|658236
+Málaga|36721|-4422|597173
+Meknes|33898|-5532|520428
+Rabat|34022|-6841|509916
+Kenitra|34265|-6570|507736
+Agadir|30421|-9584|504768
+Oujda|34678|-1929|494252
+Murcia|37992|-1131|477631
+Tétouan تطوان|35570|-5376|380787
+Alicante|38344|-488|351893
+Córdoba|37885|-4776|324159
+Safi|32299|-9240|323888
+Temara|33917|-6924|313510
+Dar Bouazza|33522|-7816|302970
+Valladolid|41652|-4729|301798
+Campo de Gibraltar|36131|-5447|272804
+Elx / Elche|38265|-699|245575
+El Jadida|33243|-8499|237464
+Granada|37173|-3600|235294
+Cartagena|37616|-988|220400
+Jerez|36682|-6138|215025
+Móstoles|40324|-3865|214293
+Sidi Bel Abbès|35191|-634|212935
+La Axarquía|36782|-4099|206226
+Almeria|36841|-2463|204772
+Alcalá de Henares|40482|-3364|202549
+Bouskoura|33456|-7651|200359
+Leganés|40328|-3765|195946
+Khouribga|32886|-6909|195931
+Getafe|40307|-3733|195628
+Mohammedia|33696|-7389|194358
+Beni Mellal|32334|-6353|192676
+Fuenlabrada|40282|-3792|189814
+Vila Nova de Gaia|41129|-8606|186502
+Castelló de la Plana|39986|-38|183709
+Alcorcón|40349|-3828|176806
+Albacete|38995|-1856|175068
+Aït Melloul|30339|-9504|171847
+Amadora|38759|-9237|171454
+Berrechid|33268|-7581|168687
+Bechar|31616|-2218|165627
+Nador|35174|-2929|161726
+Marbella|36509|-4886|160478
+Bir el-Djir|35720|-568|152151
+Badajoz|38878|-6970|150870
+Taza|34230|-4010|148456
+Salamanca|40965|-5664|145583
+Torrejón de Ardoz|40459|-3479|144211
+Huelva|37258|-6948|143774
+Dos Hermanas|37284|-5923|142463
+Settat|33002|-7620|142250
+Chancelaria|39555|-8555|141904
+Tlemcen|34882|-1317|140158
+Parla|40237|-3772|138012
+Braga|41551|-8428|136885
+Khemisset|33830|-6073|131542
+Inezgane|30356|-9546|130333
+Algeciras|36131|-5447|126500
+Larache العرائش|35195|-6154|125008
+Alcobendas|40540|-3636|123222
+Khenifra|32936|-5670|117510
+Sidi Yahya Zaer|33826|-6904|116649
+Maghnia|34850|-1730|114634
+Aït Amira|30177|-9489|113236
+Jaén|37773|-3788|112119
+Cádiz|36530|-6293|110123
+Roquetas de Mar|36763|-2612|110054
+Berkane ⴱⴻⵔⴽⴰⵏ بركان|34927|-2329|109237
+Ksar el Kebir ⵍⵇⵚⵔ ⵍⴽⴱⵉⵔ القصر الكبير|34999|-5900|107380
+Sidi Chahmi|35658|-522|104498
+Moulay Abdallah|33194|-8590|103993
+Taourirt|34413|-2894|103398
+Rivas-Vaciamadrid|40354|-3531|103243
+Fkih Ben Salah|32505|-6686|102019
+Torrevieja|37978|-683|100470
+Dcheira El Jihadia|30375|-9528|100336
+Las Rozas de Madrid|40493|-3876|99579
+Lorca|37671|-1699|98613
+San Sebastián de los Reyes|40547|-3626|97330
+Es Senia|35650|-624|96928
+Deroua|33372|-7536|96619
+Cáceres|39475|-6372|96598
+Oued Zem|32863|-6571|95267
+El Kelaa des Sraghna|32054|-7407|95224
+Mijas|36596|-4638|94320
+San Fernando|36465|-6198|93490
+Sidi Slimane|34260|-5927|92989
+Guadalajara|40633|-3165|92798
+Errachidia|31929|-4434|92374
+Torrent|39437|-466|91353
+Chiclana de la Frontera|36419|-6146|90997
+Guercif|34226|-3352|90880
+El Ejido|36774|-2812|90617
+El Puerto de Santa María|36600|-6225|90242
+Pozuelo de Alarcón|40435|-3815|89474
+Ouled-Teima|30393|-9213|89387
+Ben Guerir|32239|-7958|88626
+Ouislane|33911|-5487|87910
+Vélez-Málaga|36782|-4099|87798
+Toledo|39856|-4024|87074
+Melilla|35292|-2941|87067
+Tiflet|33894|-6317|86709
+Valdemoro|40189|-3671|86078
+Fuengirola|36539|-4623|84857
+Talavera de la Reina|39960|-4831|84413
+Orihuela|38086|-945|84279
+Ceuta|35888|-5304|83567
+Lqliaa|30299|-9462|83235
+Gandia|38968|-180|82909
+Coslada|40424|-3555|80365
+Taroudant|30471|-8878|80149
+Sefrou|33825|-4833|79887
+Agualva-Cacém|38770|-9301|79805
+Estepona|36427|-5147|79593
+Benalmádena|36595|-4572|78787
+Molina de Segura|38057|-1210|78210
+Essaouira|31512|-9762|77966
+Alcalá de Guadaíra|37340|-5841|77718
+Fnideq|35839|-5361|77436
+Benidorm|38541|-129|77211
+Ciudad Real|38985|-3929|76087
+Paterna|39504|-442|75805
+Sidi Kacem|34226|-5711|75672
+Queluz|38757|-9255|75169
+Had Soualem|33422|-7853|74762
+Majadahonda|40473|-3872|73662
+Sagunto|39679|-279|73416
+Ain Temouchent|35305|-1146|72940
+Sidi Bibi|30237|-9527|72929
+Torremolinos|36624|-4500|71270
+Tassoultante|31552|-7981|71172
+Ouarzazate|30920|-6911|71067
+Arzew|35856|-314|70951
+Drarga|30382|-9476|70793
+Sig|35531|-191|70499
+Sanlúcar de Barrameda|36776|-6353|69952
+Souk el Arbaa du Gharb ⵙⵓⵇ ⵍⴰⵔⴱⵄⴰ ⵏ ⵍⵖⴰⵔⴱ سوق الأربعاء الغرب|34688|-6000|69265
+Algueirão-Mem Martins|38800|-9340|68654
+Collado Villalba|40643|-3992|67956
+Youssoufia|32246|-8532|67628
+Saâda|31630|-8109|67086
+Mecheria|33543|-275|66465
+Boadilla del Monte|40405|-3876|66319
+La Línea de la Concepción|36168|-5348|65420
+Lahraouyine|33543|-7530|64821
+Martil|35617|-5274|64355
+Cascais e Estoril|38697|-9420|64201
+Aranjuez|40032|-3604|63838
+Midelt|32680|-4740|62648
+Alcoi / Alcoy|38698|-475|61613
+Aïn Harrouda عين حرودة|33635|-7451|60804
+Sant Vicent del Raspeig|38396|-525|60428
+Mérida|38917|-6344|60319
+Motril|36745|-3521|60160
+Arganda del Rey|40301|-3438|60105
+Suq as-Sabt Awlad an-Nama|32295|-6701|60076
+Aveiro|40640|-8654|60058
+Zamora|41506|-5745|59857
+Skhirat|33847|-7038|59775
+Hassi Bounif|35691|-498|59671
+Ouazzane|34798|-5582|59606
+Odivelas|38790|-9179|59604
+Ávila|40656|-4700|59480
+São Domingos de Rana|38702|-9342|59248
+Colmenar Viejo|40659|-3766|58654
+Oeiras e São Julião da Barra, Paço de Arcos e Caxias|38693|-9312|58099
+Benslimane|33623|-7127|57101
+Al Hoceïma|35245|-3931|56716
+Pinto|40241|-3701|56592
+Bni Ansar بني انصار|35260|-2934|56582
+Ouad Essafa|30261|-9369|56547
+Arroyo de la Miel-Benalmádena Costa|36595|-4529|56442
+M'Diq|35683|-5323|56227
+Sidi Bennour|32651|-8424|55815
+Linares|38093|-3636|55689
+Elda|38479|-796|55554
+Leiria|39744|-8807|55074
+Tres Cantos|40601|-3704|54506
+Aïn Chkef عين الشقف|33963|-5028|54477
+Azrou|33436|-5222|54350
+Cuenca|40066|-2131|53761
+Vila-real|39937|-100|53634
+Chellalate|33637|-7419|53503
+Sidi Taïbi ⵙⵉⴷⵉ ⵟⵢⵢⴱⵉ سيدي طيبي|34192|-6684|53449
+Setúbal (São Sebastião)|38527|-8857|52634
+Utrera|37182|-5782|52489
+Rincón de la Victoria|36716|-4279|52355
+Ain Sefra|32757|-578|52320
+Segovia|40948|-4117|52189
+Harbil حربيل|31755|-8109|51881
+Rio Tinto|41181|-8558|51086
+Corroios|38642|-9152|50812
+Biougra|30216|-9369|50626
+Aïn El Aouda ⵄⵉⵏ ⵄⵡⴷⴰ عين العودة|33803|-6794|49816
+Rio de Mouro|38772|-9326|49493
+Amora|38630|-9116|49352
+Portimão|37138|-8537|49237
+Mansourah|34873|-1330|49150
+Charneca de Caparica e Sobreda|38629|-9197|48744
+Almada, Cova da Piedade, Pragal e Cacilhas|38683|-9158|48615
+Alzira|39151|-435|48604
+Bni Yakhlef|33685|-7339|48338
+Azilal|31959|-6571|48138
+Mairena del Aljarafe|37344|-6061|48032
+Algés, Linda-a-Velha e Cruz Quebrada-Dafundo|38703|-9229|48030
+Massamá e Monte Abraão|38758|-9273|47811
+Chetouane|34921|-1291|47600
+Guimarães|41442|-8296|47588
+Gondomar (São Cosme), Valbom e Jovim|41140|-8533|47427
+Kasba Tadla|32603|-6270|47343
+Mislata|39475|-418|47003
+Remchi|35062|-1432|46999
+Boujad|32770|-6395|46893
+Ameur عامر|34092|-6664|46590
+Carcavelos e Parede|38690|-9335|46532
+Lumiar|38771|-9164|46338
+Faro|37016|-7935|46310
+Paranhos|41174|-8606|45890
+Puertollano|38685|-4111|45699
+Alhaurín de la Torre|36663|-4563|45324
+Had Boumoussa|32240|-6945|44672
+Ourém|39657|-8580|44576
+Santa Iria de Azoia, São João da Talha e Bobadela|38846|-9086|44461
+Alcabideche|38734|-9409|44177
+Ben Mansour ⴱⴰⵏ ⵎⴰⵏⵚⵓⵔ ابن منصور|34516|-6427|43822
+Alcantarilla|37968|-1215|43791
+Jerada|34311|-2160|43506
+Lucena|37409|-4486|43410
+Mina de Água|38769|-9229|42965
+Chefchaouen|35169|-5268|42786
+M'Rirt|33164|-5565|42730
+Sidi Mohamed Lahmar|34729|-6248|42637
+Puerto Real|36529|-6190|42472
+Bani Saf|35303|-1382|42284
+Azemmour|33288|-8343|42098
+Tinghir|31521|-5531|42044
+Al Aïoun ⵍⵄⵢⵓⵏ العيون|34578|-2503|41832
+Burjassot|39509|-411|41743
+Montijo e Afonsoeiro|38706|-8975|41411
+Agualva e Mira-Sintra|38774|-9295|41327
+Alto do Seixalinho, Santo André e Verderena|38655|-9061|41302
+Torre Pacheco|37743|-954|41158
+Santo António dos Olivais|40208|-8392|41156
+Soria|41763|-2464|40941
+Póvoa de Santa Iria e Forte da Casa|38862|-9071|40872
+Temsia|30364|-9417|40780
+La Rinconada|37487|-5981|40747
+Bradia|32451|-6536|40685
+Zoumi زومي|34798|-5349|40661
+Aouamra ⵍⵄⵡⴰⵎⵔⴰ العوامرة|35067|-6089|40605
+Cidade da Maia|41233|-8622|40535
+Évora (São Mamede, Sé, São Pedro e Santo Antão)|38571|-7909|40455
+Oulad Azzouz|33475|-7754|40372
+Plasencia|40030|-6090|40224
+Tarmigt|30896|-6907|40184
+Maia|41233|-8622|40134
+Zagora|30328|-5837|40067
+Sebdou|34640|-1322|39800
+Écija|37541|-5080|39797
+Cacém e São Marcos|38764|-9308|39693
+Santa Pola|38192|-556|39622
+Laranjeiro e Feijó|38657|-9154|39587
+Taounate|34538|-4636|39114
+Aït Ourir ⴰⵢⵜ ⵓⵔⵉⵔ آيت ورير|31564|-7662|39108
+Ermesinde|41217|-8552|39095
+San Fernando de Henares|40425|-3535|39033
+Ramalde|41172|-8642|38849
+Los Palacios y Villafranca|37158|-5924|38778
+Mafamude|41115|-8605|38544
+Arroyomolinos|40273|-3916|38185
+Sidi Ali Ben Hamdouche|33286|-8326|38160
+Sahel Oulad H'riz|33398|-7910|38156
+Chtouka|33313|-8165|38021
+Don Benito|38954|-5862|38009
+Sidi Yahya El Gharb|34308|-6304|37979
+Borriana|39888|-85|37803
+Setúbal|38524|-8893|37762
+Águilas|37410|-1580|37761
+Fânzeres e São Pedro da Cova|41167|-8531|37756
+Taouima ⵜⵉⵏ•ⴳⵎⴻⵔⵜ تاويمة|35130|-2932|37737
+Bouarg بوعرك|35130|-2932|37737
+Águas Livres|38746|-9220|37612
+la Vila Joiosa|38510|-230|37578
+Porto|41150|-8610|37434
+Ourika|31378|-7805|37316
+Qudayyil|35782|-424|37315
+Barreiro|38664|-9077|37271
+Bouznika|33781|-7161|37238
+Tomelloso|39159|-3021|37185
+Ain El Turk|35740|-754|37010
+Aourir|30498|-9671|36948
+Ontinyent|38821|-610|36847
+Galapagar|40577|-4004|36805
+Al Aaroui ⵍⵄⴰⵔⵡⵉ العروي|35010|-3012|36566
+Teruel|40344|-1108|36521
+Alverca do Ribatejo e Sobralinho|38894|-9040|36470
+Yecla|38614|-1116|36398
+San Javier|37806|-835|36385
+Nouaceur|33368|-7568|36326
+Antequera|37018|-4560|36326
+Carnaxide e Queijas|38726|-9246|36087
+Oulad Hcine|33068|-8511|36014
+Zaïo ⵣⴰⵢⵢⵓ زايو|34942|-2734|35806
+Haouzia|33306|-8355|35735
+Azuqueca de Henares|40568|-3263|35733
+Andújar|38039|-4051|35677
+Mazarrón|37598|-1315|35642
+Aguelmous|33158|-5847|35626
+Marvila|38746|-9106|35482
+Cieza|38239|-1419|35452
+Benfica|38738|-9195|35367
+Vila Nova de Famalicão|41406|-8519|35299
+El Hajeb|33690|-5372|35282
+Pontinha e Famões|38767|-9200|35114
+Elhaddada|32962|-7249|35000
+San Roque|36210|-5387|34873
+Villena|38636|-866|34729
+Leiria, Pousos, Barreira e Cortes|39744|-8807|34647
+Aldaia|39465|-461|34644
+Almendralejo|38685|-6407|34544
+Ramada e Caneças|38805|-9188|34534
+Covilhã|40280|-7504|34481
+Castelo Branco|39827|-7492|34471
+Sidi Rahal Chataï ⵙⵉⴷⵉ ⵕⵃⵃⴰⵍ سيدي رحال الشاطئ|33472|-7957|34431
+Mnasra|34360|-6551|34429
+San Pedro Alcántara|36487|-4991|34195
+Totana|37770|-1503|34162
+São Domingos de Benfica|38747|-9177|34081
+Petrer|38485|-770|34035
+Zeghanghane ⴰⵣⵖⴰⵏⵖⴰⵏ أزغنغان|35155|-3005|34025
+Hammam Bou Hadjar|35379|-971|33939
+Aranda de Duero|41672|-3685|33904
+Imzouren إمزورن|35146|-3850|33852
+Ghazaouet|35094|-1863|33774
+Loudaya الوداية|31634|-8248|33767
+Ronda|36742|-5167|33708
+Oulad Zmam|32369|-6688|33652
+Demnate|31732|-7003|33635
+Úbeda|38011|-3372|33605
+Laghnadra|32616|-8651|33553
+Camarate, Unhos e Apelação|38803|-9131|33517
+Hennaya|34951|-1367|33356
+Navalcarnero|40288|-4014|33352
+Oulad Rahmoune|33250|-8335|33332
+Alvalade|38747|-9140|33313
+Arroios|38732|-9137|33307
+Illescas|40125|-3849|33167
+Ben Ahmed|33065|-7246|33105
+Soualem Trifiya|33454|-7868|33079
+Braga (São Vítor)|41557|-8405|32877
+Tit Mellil|33551|-7484|32782
+Níjar|36963|-2206|32772
+Manises|39493|-462|32747
+Sidi Smail|32827|-8514|32671
+Gibraltar|36141|-5354|32577
+Nedroma|35011|-1748|32498
+Marinha Grande|39750|-8930|32330
+Al Majjatia Oulad Taleb|33484|-7512|32286
+la Vall d'Uixó|39824|-232|32220
+Olivais|38768|-9117|32184
+Xirivella|39466|-431|32178
+Dar Laaslouji|34410|-6027|32127
+Laqsir|33893|-5204|32028
+Alcázar de San Juan|39390|-3210|31907
+Bahhara Oulad Ayad|34771|-6305|31860
+el Campello|38427|-398|31567
+Montijo|38706|-8975|31541
+Mechra Bel Ksiri ⵎⵛⵕⵄ ⴱⵍⵍⵇⵚⵉⵕⵉ مشرع بلقصيري|34573|-5957|31497
+Houara Oulad Raho|34145|-3227|31462
+Aïn El Bia|35813|-287|31386
+Mograne|34412|-6428|31292
+Coria del Río|37289|-6054|31292
+Arcos de la Frontera|36753|-5812|31281
+Dar Oulad Zidouh|32309|-6903|31170
+Asilah|35462|-6038|31147
+Matosinhos|41181|-8682|30984
+Xàtiva|38988|-520|30925
+Hellín|38511|-1700|30911
+Seseña|40104|-3692|30889
+Crevillent|38249|-811|30880
+Aghouatim اغواطيم|31375|-7935|30776
+Valdepeñas|38759|-3385|30698
+Catarroja|39403|-403|30612
+Alverca do Ribatejo|38894|-9040|30586
+Carmona|37472|-5641|30408
+Alaquàs|39457|-461|30352
+Caldas da Rainha|39407|-9135|30343
+Laattaouia|31836|-7313|30315
+Loures|38831|-9168|30258
+Bir Jdid|33374|-7998|30247
+Oulad H'Cine|34393|-5763|30215
+Sidi Slimane Echcharraa|34910|-2346|30202
+Sidi Al Kamel|34559|-6169|30199
+Santa Marinha|41130|-8620|30146
+Baixa da Banheira e Vale da Amoreira|38657|-9044|30094
+Villaviciosa de Odón|40357|-3900|30068
+Cidade de Santarém|39228|-8703|30021
+Santarém|39236|-8687|30017
+Figueira da Foz|40149|-8856|30012
+Puente Genil|37387|-4772|29977
+Sintra|38798|-9388|29907
+Lepe|37255|-7202|29869
+San Pedro del Pinatar|37834|-790|29726
+Sfisef|35236|-243|29696
+Campanhã|41160|-8577|29674
+Rota|36623|-6360|29620
+Sueca|39203|-311|29544
+Sidi Abdallah Ghiat|31518|-7849|29498
+Lalla Mimouna ⵍⴰⵍⵍⴰ ⵎⵉⵎⵓⵏⴰ لالة ميمونة|34849|-6069|29479
+Fritissa|33619|-3547|29460
+Póvoa de Santa Iria|38862|-9071|29348
+Vila do Conde|41354|-8744|29332
+Arfoud|31432|-4234|29279
+Cártama|36710|-4632|29264
+Krifate|32475|-6731|29214
+Camas|37402|-6033|29191
+Vícar|36832|-2643|29104
+Almassora|39944|-63|29094
+Zemrane Charqia|31701|-7356|29087
+Aldoar, Foz do Douro e Nevogilde|41161|-8676|29087
+Tameslouht|31495|-8098|28978
+Saniat Berguig|32714|-8620|28854
+Bouarfa|32533|-1963|28846
+Inchaden|30099|-9554|28806
+Bab Taza باب تازة|35062|-5197|28713
+Mutxamel|38414|-444|28689
+Jorf El Melha|34489|-5509|28681
+Albufeira e Olhos de Água|37088|-8253|28645
+Mehdya|34256|-6672|28636
+Bétera|39592|-462|28605
+Sabra|34826|-1530|28555
+Ameur Seflia|34275|-6334|28540
+Santo António dos Cavaleiros e Frielas|38813|-9161|28523
+Penha de França|38726|-9127|28485
+Er-Rich|32257|-4498|28462
+Oulad Nacer|32257|-6784|28438
+Póvoa de Varzim|41379|-8760|28420
+Santo Tirso|41344|-8477|28333
+Aïn Taoujdate ⵄⵉⵏ ⵜⴰⵡⵊⵟⴰⵜ عين تاوجدات|33940|-5208|28288
+Algemesí|39191|-436|28248
+Paiporta|39428|-418|28237
+Al Ouidane|31577|-7811|28194
+Souihla|31631|-8165|28164
+Dar Bel Amri|34189|-5971|28156
+Quinta do Conde|38566|-9041|28092
+Canidelo|41127|-8651|28059
+Almuñécar|36733|-3690|28011
+Lordelo do Ouro e Massarelos|41152|-8642|27913
+Oulad Ghanem|32874|-8859|27894
+Shishawa|31546|-8760|27869
+Santa Maria, São Pedro e Matacães|39093|-9261|27781
+la Pobla de Vallbona|39591|-553|27777
+Lebrija|36919|-6076|27767
+Senhora da Hora|41185|-8651|27747
+Tahla|34051|-4422|27729
+Belfaa|30048|-9564|27699
+Paracuellos de Jarama|40505|-3532|27649
+Alhaurín el Grande|36642|-4687|27610
+Ayir ايير|32704|-9066|27608
+Ouled Yaïch|32436|-6330|27476
+Jumilla|38474|-1329|27434
+Morón de la Frontera|37122|-5456|27200
+Encosta do Sol|38768|-9215|27115
+Kceibya|34347|-6050|27059
+Gondomar|41140|-8533|27047
+Pinhal Novo|38631|-8913|26991
+Quart de Poblet|39483|-444|26939
+Bni Chiker ⴱⵏⵉ ⵛⵉⴽⵔ جماعة بني شيكر|35277|-3014|26884
+Oliva|38920|-121|26820
+Sant Joan d'Alacant|38401|-436|26772
+Tamorot تمروت|34938|-4779|26748
+Águas Santas|41208|-8573|26635
+Novelda|38384|-767|26612
+Moulay Bousselham ⵎⵓⵍⴰⵢ ⴱⵓⵙⵍⵀⴰⵎ مولاي بو سلهام|34879|-6291|26608
+Mers El Kheir|33862|-6931|26544
+Coín|36660|-4757|26474
+Guarda|40538|-7266|26446
+M'Haya|33977|-5250|26395
+Ouled Mimoun|34905|-1028|26389
+Caparica e Trafaria|38664|-9198|26350
+Alboraia / Alboraya|39501|-350|26324
+Onda|39965|-263|26297
+Sabaa Aïyoun ⵙⴱⵄ ⵄⵢⵓⵏ سبع عيون|33903|-5377|26277
+Ciempozuelos|40158|-3621|26254
+Bouhouda|34592|-4549|26236
+Caravaca de la Cruz|38105|-1861|26236
+Marrazes e Barosa|39763|-8806|26228
+Aït Faska أيت فاسكا|31506|-7716|26210
+Laghdira|33287|-8008|26183
+Venteira|38759|-9237|26176
+Ahrara|32440|-9136|26103
+Beni Malek ⴱⵏⵉ ⵎⴰⵍⴽ بني مالك|34758|-6057|26098
+Mettouh|32881|-8173|26074
+Sidi Abed|33049|-8689|25926
+Valongo|41191|-8498|25883
+Bab Berred ⴱⴰⴱ ⴱⵔⵔⴷ باب برد|34999|-4890|25872
+Abdelghaya Souahel ⵄⴱⴷⵍⵖⴰⵢⴰ ⵙⵡⴰⵃⵍ عبد الغاية سواحل|34752|-4657|25817
+Viseu|40657|-7914|25804
+Villanueva de la Serena|38974|-5800|25751
+Mzoudia|31580|-8491|25674
+Oulad Sbaïta أولاد سبيطة|32632|-8846|25650
+Llíria|39625|-595|25613
+Missour|33047|-3993|25584
+Adra|36749|-3020|25579
+Tomares|37376|-6046|25577
+Sidi Aïssa Ben Ali سيدي عيسى بن علي|32344|-6656|25563
+Misserghin|35618|-734|25443
+Villarrobledo|39268|-2604|25418
+Aïn Aïcha|34462|-4690|25417
+Zaouiat Cheikh|32644|-5917|25388
+Oulad Aïssa أولاد عيسى|32952|-8698|25367
+Torrelodones|40576|-3929|25324
+Ouahat Sidi Brahim|31712|-8004|25320
+Armilla|37143|-3628|25259
+Bouknadel|34124|-6733|25255
+Almonte|37261|-6518|25236
+Ghmate|31421|-7802|25220
+El Ghiate|32036|-9164|25162
+Viana do Castelo (Santa Maria Maior e Monserrate) e Meadela|41694|-8828|25158
+Aïn Attig|33890|-6968|25078
+Sefsaf|34558|-6008|25075
+Younane إيونّان|35030|-4813|25021
+Mejorada del Campo|40397|-3490|24976
+Sacavém|38795|-9105|24822
+Nouirate انويرات|34568|-5893|24805
+Ouaoula|31864|-6756|24790
+Altea|38603|-47|24731
+Sacavém e Prior Velho|38795|-9105|24681
+Ibi|38623|-573|24662
+Cullera|39165|-254|24621
+Riba-roja de Túria|39546|-570|24609
+Almansa|38868|-1098|24603
+Ouled Tayeb|33960|-4996|24594
+Telagh|34780|-572|24594
+Los Barrios|36185|-5493|24588
+Martos|37722|-3970|24441
+Quarteira|37071|-8102|24421
+Pilar de la Horadada|37868|-793|24359
+Mairena del Alcor|37373|-5749|24354
+Echemmaïa الشماعية|32077|-8628|24303
+Oulad Berhil|30636|-8478|24288
+Aïn Defali عين الدفالي|34599|-5549|24241
+Alhama de Murcia|37852|-1425|24227
+Bni Selmane بني سلمان|35114|-4969|24217
+Conil de la Frontera|36277|-6088|24133
+Sti Fadma|31226|-7675|24129
+Skoura Ahl El Oust|31060|-6558|24055
+Moguer|37275|-6837|24014
+Oulad Ayad|32201|-6799|23818
+Villanueva de la Cañada|40447|-4003|23784
+Las Gabias|37137|-3669|23763
+Khnichet|34438|-5684|23707
+Aït M'Hamed آيت امحمد|31879|-6474|23696
+São Gonçalo de Lagos|37103|-8673|23653
+Santa Clara|38782|-9161|23650
+Gueznaïa ⴳⵣⵏⴰⵢⴰ كزناية|35703|-5887|23601
+Sebaa Rouadi|34038|-5137|23519
+Oulad Hassoune|31648|-7841|23475
+San Juan de Aznalfarache|37360|-6033|23455
+Bni Frassen|34382|-4376|23429
+Avenidas Novas|38736|-9150|23261
+Bouhmame|32619|-8475|23234
+Zouada زوادة|35047|-6058|23223
+Oulad Settout اولاد ستوت|34923|-2767|23218
+Bragança|41807|-6759|23186
+El Kerma|35619|-580|23163
+Picassent|39364|-461|23157
+Lamkansa|34301|-5441|23155
+M'Zouda|31291|-8586|23148
+São Mamede de Infesta|41191|-8611|23122
+Bormujos|37372|-6071|23086
+Ghiata Al Gharbia|34195|-4200|23038
+Laguna de Duero|41583|-4721|22999
+Bonfim|41153|-8598|22981
+Tighedouine|31428|-7525|22971
+Bni Ayat|32216|-6583|22900
+Boutlelis|35573|-900|22898
+Almoradí|38110|-792|22874
+Ighoud|31859|-8881|22870
+Dir El Ksiba|32526|-6153|22855
+Las Torres de Cotillas|38031|-1242|22814
+Arroyo de la Encomienda|41621|-4781|22778
+Aljaraque|37266|-7025|22772
+Lgharbia|32572|-8857|22729
+Alnif|31116|-5167|22724
+Ferkla El Oulia|31504|-5051|22722
+Sid L'Mokhtar|31580|-9012|22714
+Sé, Santa Maria e Meixedo|41807|-6759|22693
+Barbate|36192|-5919|22686
+Oliveira do Douro|41124|-8583|22616
+Souk Tlet el Gharb ⵙⵓⵇ ⵜⵍⴰⵜ ⵍⵖⴰⵔⴱ سوق ثلاثاء الغرب|34601|-6174|22554
+Nagga|31998|-9036|22542
+Médiouna|33456|-7519|22442
+Parque das Nações|38775|-9097|22382
+Maracena|37208|-3633|22372
+Chaves|41740|-7472|22363
+Beja|38015|-7865|22362
+Arouca|40929|-8244|22360
+Aspe|38346|-769|22354
+Alfafar|39420|-389|22266
+Montcada|39545|-394|22252
+Souahlia|35041|-1888|22245
+Ayamonte|37216|-7406|22238
+Rissani|31285|-4267|22209
+Montilla|37581|-4641|22192
+Campo de Ourique|38715|-9168|22146
+São João da Madeira|40902|-8490|22144
+Taddart|34216|-3583|22138
+Torre del Mar|36741|-4095|22073
+Nerja|36747|-3879|22062
+Ighil N'Oumgoun|31411|-6231|22010
+Carcaixent|39121|-447|21893
+El Koudia El Beida|30371|-9138|21875
+Zahana|35518|-410|21850
+Barreiro e Lavradio|38664|-9077|21817
+Torrox|36758|-3952|21795
+El Amria|35525|-1015|21790
+Loualidia|32731|-9034|21742
+Priego de Córdoba|37438|-4198|21731
+Tidili Mesfioua|31462|-7608|21706
+Puçol|39617|-303|21685
+Cartaya|37283|-7155|21639
+Isla Cristina|37204|-7324|21617
+Guigou|33385|-4833|21607
+Tamegroute|30262|-5680|21603
+Alcalá la Real|37462|-3922|21577
+Selouane ⵙⵍⵡⴰⵏ سلوان|35073|-2942|21570
+Malagueira e Horta das Figueiras|38554|-7909|21555
+Sfafaa|34333|-5956|21475
+Galdamane|34133|-3949|21433
+Afourar|32210|-6536|21382
+Bougado (São Martinho e Santiago)|41336|-8559|21375
+La Unión|37617|-878|21318
+Albufeira|37088|-8253|21302
+Vialonga|38874|-9079|21262
+Asni|31250|-7980|21244
+Glória e Vera Cruz|40640|-8654|21236
+Algete|40596|-3497|21194
+Areeiro|38742|-9132|21167
+Imi N'Oulaoune|31312|-6509|21061
+Requena|39488|-1100|21050
+Saka صاكة|34619|-3415|21048
+l'Alfàs del Pi|38580|-103|21046
+Sidi Lahcene|35165|-694|20999
+Azeitão (São Lourenço e São Simão)|38519|-9014|20955
+Atarfe|37223|-3687|20952
+San Martín de la Vega|40211|-3577|20936
+Vila Nova de Famalicão e Calendário|41406|-8519|20935
+Moscavide e Portela|38784|-9111|20926
+Loja|37166|-4150|20923
+Baixa da Banheira|38657|-9044|20905
+Bni Rzine بني رزين|35011|-4727|20904
+Lamharza Essahel|33405|-8127|20903
+Imintanoute|31174|-8852|20837
+Beni Mansour بني منصور|35159|-4913|20811
+Mzamza Janoubia|32979|-7548|20802
+Huércal-Overa|37390|-1945|20801
+Archena|38118|-1303|20795
+Falagueira-Venda Nova|38759|-9218|20792
+Mafra|38937|-9328|20783
+Laranjeiro|38657|-9154|20780
+Fernão Ferro|38565|-9091|20754
+Sidi Hajjaj|32890|-7250|20732
+Oliveira de Azeméis, Santiago de Riba-Ul, Ul, Macinhata da Seixa e Madail|40839|-8478|20667
+Sidi Chiker|31763|-8693|20658
+Baza|37489|-2771|20657
+Santo Tirso, Couto (Santa Cristina e São Miguel) e Burgães|41344|-8477|20595
+Paredes|41208|-8333|20591
+Mechouar Fes Jdid|34056|-4994|20560
+Humanes de Madrid|40251|-3827|20549
+Palma del Río|37695|-5280|20535
+Boughriba|34935|-2431|20513
+Aït Yadine ⴰⵢⵜ ⵢⴰⴷⵉⵏ آيت يادين|33970|-6018|20502
+Silla|39363|-411|20484
+El Gara|33277|-7233|20467
+Lamrabih|34508|-5436|20461
+Aïn Cheggag عين الشكاك|33887|-5037|20456
+Sidi Jaber|32372|-6456|20432
+La Zubia|37121|-3585|20398
+Sidi Hajjaj Oued Hassar|33539|-7419|20349
+Ben Badis|34953|-917|20346
+Sidi Moussa El Majdoub|33606|-7386|20330
+Estrela|38711|-9160|20308
+Jdour|32107|-8781|20239
+Medina del Campo|41309|-4915|20238
+Ben Freha|35694|-419|20235
+Castelo|38488|-9114|20218
+Vera|37248|-1868|20193
+Oulad Frej|32954|-8220|20176
+Los Alcázares|37739|-852|20163
+Calatayud|41353|-1642|20152
+Entroncamento|39465|-8468|20141
+Chipiona|36736|-6435|20078
+El Ksiba|32569|-6034|20001
+Cabra|37472|-4434|19986
+Sidi Aïssa Ben Slimane سيدي عيسى بن سليمان|31905|-7215|19977
+Torre-Pacheco|37743|-954|19970
+l'Eliana|39566|-530|19952
+Taghzirt|32438|-6207|19936
+Aït Tamlil آيت تامليل|31483|-6945|19930
+Zerkten|31440|-7403|19926
+Shoul|33894|-6607|19915
+Shoul السهول|34027|-6650|19915
+Dkhissa|33937|-5467|19908
+Callosa de Segura|38125|-878|19895
+El Mansouria|33740|-7292|19853
+M'Saada|34382|-5850|19853
+Santa Maria da Feira, Travanca, Sanfins e Espargo|40925|-8543|19792
+Oulad M Barek|32282|-6451|19774
+Albolote|37231|-3657|19770
+Jnane Bouih|32030|-8797|19706
+Boumaïz بومعيز|34292|-5935|19684
+Jabria|32532|-8323|19676
+Ahfir|34955|-2101|19630
+Ras El Aïn راس العين|32024|-8490|19614
+Arahal|37262|-5545|19558
+Aït Boubidmane ⴰⵢⵜ ⴱⵓⴱⵓⴷⵎⴰⵏ آيت بوبيدمان|33817|-5275|19501
+Oulad Slama|34336|-6460|19488
+El Viso del Alcor|37389|-5722|19473
+Marchena|37327|-5416|19416
+Ameur Seflia|34375|-6185|19369
+Lagos|37103|-8673|19347
+la Nucia|38613|-126|19329
+Sidi Boubker el Haj ⵙⵉⴷⵉ ⴱⵓⴱⴽⵔ ⵍⵃⴰⵊⵊ سيدي بوبكر الحاج|34915|-6073|19327
+El Borouj|32505|-7193|19235
+Arab Sebbah Ziz|31464|-4217|19192
+Sidi Redouane سيدي رضوان|34684|-5448|19169
+Sidi Slimane Moul Al Kifane|33860|-5461|19151
+Utebo|41714|-994|19135
+Aït Ishaq|32763|-5726|19133
+Imouzzer Kandar|33733|-5010|19125
+Fuente Álamo de Murcia|37723|-1173|19088
+Toulal|33893|-5609|19077
+Aït Sidi Daoud آيت سيدي داود|31634|-7686|18976
+San Lorenzo de El Escorial|40593|-4147|18942
+Bni Zoli بني زولي|30489|-5855|18941
+Guadix|37299|-3137|18877
+Malloussa ملوسة|35737|-5633|18854
+Lamjaara لمرابيح|34615|-5289|18820
+Sidi M'Hamed Ben Lahcen|34234|-4653|18820
+Lagfifat|30332|-9258|18811
+Póvoa de Santo Adrião e Olival Basto|38800|-9163|18806
+Palmela|38570|-8901|18791
+Oulmes|33426|-6004|18786
+Huércal de Almería|36884|-2440|18763
+Karia Ba Mohamed|34364|-5215|18762
+Pedroso|41064|-8557|18714
+Villalbilla|40432|-3299|18661
+Beni Mester|34870|-1421|18651
+Custóias|41207|-8646|18650
+Ras El Ma|34501|-817|18644
+Tarifa|36013|-5605|18627
+Jbabra|34431|-4964|18592
+Castêlo da Maia|41262|-8615|18588
+Tamri|30697|-9825|18577
+Bouhanifia|35315|-49|18576
+El Gantour الڭنطور|32212|-8494|18544
+Sebt Gzoula|32108|-9084|18543
+Guardamar del Segura|38090|-654|18541
+Nossa Senhora do Pópulo, Coto e São Gregório|39389|-9115|18540
+Bab Marzouka|34211|-4146|18520
+Leça da Palmeira|41194|-8696|18502
+Akermane أركمان|35103|-2739|18490
+Chouafaa ⵛⵡⴰⴼⵄⴰ الشوافعة|34946|-6198|18436
+Villanueva del Pardillo|40495|-3960|18415
+Foum El Anceur|32372|-6261|18412
+Oued Tlelat|35552|-452|18397
+Vila Franca de Xira|38954|-8990|18336
+Lamrasla|32038|-8923|18335
+Baena|37617|-4324|18335
+Al Malih|35390|-1096|18287
+Bni Bouayach بوعياش بني|35102|-3841|18271
+Puerto Lumbreras|37564|-1808|18240
+Ikniouen|31171|-5674|18235
+Sidi Abdelli|35065|-1134|18222
+Covilhã e Canhoso|40280|-7504|18220
+Lora del Río|37657|-5528|18215
+Boumia|32725|-5102|18212
+Oulad Si Bouhya|32707|-8314|18198
+Santa Maria da Feira|40925|-8543|18194
+Bouarouss|34366|-4810|18147
+Chiva|39473|-718|18122
+Laghnimyine|33194|-7868|18081
+Ghouazi|34477|-5301|18081
+Sidi Allal Tazi ⵙⵉⴷⵉ ⵄⵍⵍⴰⵍ ⴰⵜⴰⵣⵉ سيدي علال التازي|34522|-6324|18055
+Manilva|36377|-5249|18044
+Carnide|38766|-9188|18029
+Aguadulce|36812|-2571|18029
+Vilar de Andorinho|41102|-8577|18006
+Mula|38042|-1491|17986
+Ahmar Laglalcha|30453|-8982|17950
+Tavernes de la Valldigna|39072|-268|17933
+Loulé (São Clemente)|37137|-7998|17930
+Ovar|40859|-8625|17855
+Laaounate|32745|-8194|17850
+Bni Hilal|32800|-8377|17843
+Al Haouafate|34474|-5924|17842
+Torres Vedras|39093|-9261|17837
+Bacelo e Senhora da Saúde|38593|-7918|17782
+Bethioua|35806|-268|17758
+Oulad Zbaïr أولاد ازباير|34289|-4320|17747
+Daimiel|39072|-3614|17741
+Moita|38652|-8994|17728
+Samora Correia|38935|-8869|17704
+Manzanares|38996|-3372|17699
+Margaride (Santa Eulália), Várzea, Lagares, Varziela e Moure|41365|-8199|17695
+Laatatra|32631|-8415|17593
+Eiras e São Paulo de Frades|40248|-8415|17574
+Aït Majden|31851|-6966|17572
+Leça do Balio|41213|-8629|17571
+Massamagrell|39570|-330|17564
+Guadarrama|40672|-4089|17545
+Khemis Sahel خميس الساحل|35255|-6080|17496
+Rojales|38087|-723|17488
+Aït Sebaa Lajrouf آيت السبع لجروف|33786|-5030|17466
+Dar Chaffaï دار الشافعي|32548|-7500|17454
+Albal|39396|-415|17432
+Aoulouz ⴰⵡⵍⵓⵣ اولوز|30673|-8181|17409
+Aït Sedrate Sahl El Gharbia آيت سدرات السهل الغربية|31188|-6203|17392
+Osuna|37237|-5103|17390
+Trofa|41336|-8559|17389
+Melaab|31547|-4851|17360
+Youb|34922|-208|17355
+Ketama كتامة|34888|-4624|17351
+Vila Real|41298|-7746|17343
+Galaz غالاز|34540|-4803|17333
+El Escorial|40584|-4128|17322
+Aïn Johra-Sidi Boukhalkhal عين جوهرة-سيدي بوخلخال|33900|-6371|17307
+Navalmoral de la Mata|39892|-5541|17297
+Quelfes|37058|-7821|17259
+Bousfer|35701|-810|17243
+Tarancón|40009|-3010|17207
+Bailén|38097|-3777|17128
+Oulad Ziyane|33450|-7349|17095
+Issaguen ⵉⵙⴰⴳⵏ اساكن|34917|-4570|17095
+Castilleja de la Cuesta|37387|-6054|17068
+Sidi Yacoub|31674|-7081|17054
+Souk Lakhmis Dades|31309|-6029|17045
+Bni Smih بني سميح|35138|-4707|16987
+Oulad Salmane|32152|-9270|16979
+Mers El Kebir|35728|-709|16970
+Kalaat M'Gouna|31238|-6129|16956
+Tomar (São João Baptista) e Santa Maria dos Olivais|39605|-8409|16932
+Pozoblanco|38378|-4849|16918
+Churriana de la Vega|37148|-3646|16911
+Sidi Boumoussa|30397|-9243|16894
+Pombal|39916|-8628|16884
+La Algaba|37462|-6014|16862
+Ermilate|34444|-6046|16861
+Alfragide|38734|-9216|16840
+Carlet|39225|-520|16833
+Ratba|34778|-4932|16825
+Sidi Lamine|32915|-5964|16808
+Abrantes|39463|-8198|16802
+Mtalssa أمطالسة|34870|-3499|16787
+Ouaouzgane ووزڭان|35019|-4518|16772
+Benetússer|39423|-397|16759
+Ribate El Kheir|33815|-4407|16739
+Almada|38683|-9158|16718
+Sidi El Makhfi سيدي المخفي|33396|-5333|16709
+Zafra|38425|-6419|16708
+Ílhavo (São Salvador)|40600|-8667|16677
+Agouraï أكوراي|33644|-5590|16651
+Sidi Ettiji|32169|-8864|16649
+Saadla|32325|-9097|16633
+Ubrique|36678|-5443|16624
+Tabouda|34734|-5136|16618
+Zirara|34242|-5743|16606
+Espartinas|37381|-6126|16574
+Bni Bouzra بني بوزرة|35326|-4948|16568
+Belém|38698|-9209|16549
+Fornaka|35752|-17|16543
+Tamallalt|31817|-7510|16539
+Ternata ترناتة|30398|-5861|16512
+Alcañiz|41051|-130|16447
+Goulmima|31693|-4953|16419
+Santomera|38061|-1049|16394
+Las Cabezas de San Juan|36981|-5941|16393
+Outat El Haj|33337|-3696|16388
+Lakhoualqa|32048|-8355|16375
+Rissana Sud ⵕⵉⵚⴰⵏⴰ ⵏ ⴰⵏⵥⵓⵍ ريصانة الجنوبية|35172|-5977|16366
+Ksar Bjir قصر بجير|34976|-5878|16308
+Aïn Bni Mathar|34013|-2023|16289
+Mogress|32893|-8421|16277
+Punta Umbría|37183|-6966|16274
+Naâma|33265|-311|16251
+Timezgana تمزكانة|34580|-4729|16172
+Talsint|32536|-3439|16166
+Kalaat Booqorra قلعة بوقرة|34750|-5198|16163
+El Kebab|32741|-5521|16157
+Bni Tadjite|32290|-3467|16149
+Alhos Vedros|38656|-9025|16148
+Lmechrek|32693|-8453|16141
+Douirane|31215|-8776|16138
+Zegzel ⵣⴳⵣⵍ زكزل|34841|-2356|16137
+Azla أزلا|35552|-5243|16128
+Abrantes (São Vicente e São João) e Alferrarede|39505|-8191|16124
+Masmouda مصمودة|34786|-5708|16106
+Felgueiras|41365|-8199|16094
+Aït Yaazem ⴰⵢⵜ ⵉⵄⵣⵎ آيت يعزم|33733|-5579|16091
+Ait Seghrouchen|34012|-4554|16085
+Bouchabel|34380|-5016|16084
+Anjra أنجرة|35664|-5511|16081
+La Cala del Moral|36718|-4309|16070
+Bni Quolla بني قلة|34738|-5544|16049
+Boulanouare|32857|-6879|16041
+Ocaña|39959|-3501|16039
+Boujniba|32898|-6777|16030
+Khatazakane|32217|-9138|16014
+Bouguedra|32254|-8983|16014
+Aïn El Berd|35367|-512|16013
+Sidi Ahmed Ou Amar|30420|-9165|15982
+Meco|40554|-3328|15979
+Loulja|34290|-4950|15956
+Haddada|34223|-6511|15898
+Miguelturra|38965|-3890|15890
+Sidi Allal El Bahraoui|34011|-6532|15866
+Tamazouzte|31446|-7767|15846
+Alpedrete|40660|-4025|15831
+Mançoura المنصورة|34836|-4966|15820
+La Roda|39207|-2158|15792
+Ras El Oued|34390|-4507|15778
+Aïn Mediouna عين مديونة|34498|-4549|15770
+Lavra|41259|-8717|15764
+Aïn Tizgha عين تيزغة|33666|-7071|15692
+Penafiel|41206|-8286|15677
+Aquermoud|31764|-9535|15662
+Sidi Boulkhalf ⵙⵉⴷⵉ ⴱⵓⵅⴰⵍⴼ سيدي بوخالف|31727|-6834|15625
+Gabia Grande|37137|-3669|15610
+Loulé|37140|-8023|15574
+Baeza|37995|-3471|15567
+Beniferri|39495|-406|15566
+Skhour Rhamna|32482|-7915|15565
+Gafanha da Nazaré|40638|-8714|15553
+Santa Fe|37190|-3718|15526
+Tinzouline|30505|-6101|15505
+Zghira ازغيرة|34638|-5219|15503
+Fafe|41451|-8171|15456
+Agafay|31487|-8197|15452
+Al Khalfia|32516|-6539|15451
+Cuevas del Almanzora|37296|-1881|15435
+Tavira (Santa Maria e Santiago)|37126|-7650|15434
+Ezzhiliga|33295|-6539|15430
+Anzou ⴰⵏⵣⵓ انزو|31675|-7267|15429
+Oulhaça El Gheraba|35233|-1505|15419
+Aït Oumdis آيت أومديس|31496|-7053|15408
+Tendrara|33049|-2000|15390
+Lamaachate ⵍⵎⵄⴰⵛⴰⵜ لمعاشات|31985|-9327|15389
+Assahrij|31803|-7146|15385
+Cuarte de Huerva|41594|-939|15380
+Harhoura|33914|-6970|15361
+Aït Sedrate Sahl Charkia آيت سدرات السهل الشرقية|31248|-6090|15349
+Toudgha Essoufla تودغى السفلى|31465|-5449|15347
+Moul El Bergui|32529|-9002|15342
+São Martinho do Bispo e Ribeira de Frades|40207|-8470|15321
+Tidli|31100|-7609|15285
+Aïn Jemaa ⵄⵉⵏ ⵊⵎⵄⴰ عين الجمعة|34026|-5794|15265
+Bni Oukil|32577|-6840|15260
+Elvas|38881|-7164|15254
+Tazart|31660|-7409|15243
+Ogíjares|37120|-3607|15242
+La Solana|38942|-3237|15214
+Tighassaline|32783|-5653|15204
+Montijo|38910|-6615|15195
+Koudiat Bni Dghough|32449|-8494|15181
+tazzarine|30783|-5563|15169
+Arcozelo|41055|-8640|15145
+Ain El Arbaa|35406|-881|15140
+Oulad Bourahmoune|32295|-6667|15113
+Porto Salvo|38717|-9302|15100
+Braga (Maximinos, Sé e Cividade)|41547|-8435|15092
+Mellila|33389|-7147|15081
+Oliveira de Azeméis|40839|-8478|15071
+Oulad Salah|33412|-7663|15031
+Sabbah|33803|-7037|15029
+Midar ميضار|34940|-3534|15021
+Nogueira, Fraião e Lamaçães|41526|-8413|15017
+Esbiaat|32206|-8579|14986
+Sidi Ali Belkassem|34088|-2968|14984
+Alginet|39265|-472|14981
+Sidi Moussa Lhamri|30473|-9158|14976
+Souk el Kolla ⵙⵓⵇ ⵍⵇⵯⵍⵍⴰ سوق القلة|35072|-5570|14965
+Tabant|31659|-6420|14963
+Sid Zouine|31668|-8346|14954
+Santa Marta de Tormes|40949|-5631|14949
+Oued Jdida|33924|-5369|14935
+Gourrama|32341|-4074|14927
+Aghbal|34940|-2127|14908
+Kasbat Ben Mchich|33353|-7481|14905
+Nzalat Laadam|32100|-7951|14838
+Ighrem N'Ougdal|31228|-7424|14804
+Campolide|38732|-9168|14794
+Braga (São José de São Lázaro e São João do Souto)|41544|-8419|14793
+Feijó|38653|-9167|14779
+Bni Darkoul بني دركول|35057|-5066|14779
+Taoughilt|34437|-5506|14764
+Ras El Aïn Chaouia ⵕⴰⵙ ⵍⵄⵉⵏ رأس العين الشاوية|32982|-7393|14747
+Driouch ⴷⵔⵉⵡⵛ الدريوش|34977|-3391|14741
+Boulaouane|32864|-8060|14740
+Moralzarzal|40679|-3972|14725
+Oulad Dlim|31953|-8208|14716
+La Carolina|38274|-3615|14692
+Khlalfa|34673|-4628|14681
+Taghzoute N'Aït Atta تغزوت نآيت عطى|31455|-5423|14669
+Tamedit تمضيت|34683|-4196|14669
+Ifrane|33528|-5107|14659
+Cehegín|38093|-1799|14650
+Sanlúcar la Mayor|37386|-6202|14633
+Carregado e Cadafais|39023|-8977|14623
+Ouled Youssef|32481|-6377|14596
+Oulad Dahou|30364|-9321|14587
+Ziaïda ⵣⵢⴰⵢⴷⴰ زيايدة|33492|-7104|14581
+Ouaouizert|32159|-6356|14570
+Lamrija|33991|-3279|14563
+Aït Imour أيت ايمور|31550|-8307|14544
+Alovera|40595|-3249|14533
+La Carlota|37675|-4933|14520
+Madagh ⵎⴰⴷⴰⵖ مداغ|35009|-2336|14486
+Laajajra|34206|-5125|14476
+Velilla de San Antonio|40367|-3487|14467
+Barcarena|38732|-9278|14451
+Campillo del Moro|36809|-2585|14442
+Alfena|41238|-8528|14439
+Sijilmasa|31263|-4232|14433
+Guettaya|32564|-6281|14425
+Tagleft|32238|-6120|14423
+Valbom|41136|-8561|14407
+Valdemorillo|40502|-4069|14395
+Baguim do Monte (Rio Tinto)|41187|-8538|14387
+Nules|39853|-155|14382
+Ourtzagh أورتزاغ|34535|-4968|14381
+Bollullos Par del Condado|37338|-6538|14377
+Amizmiz|31217|-8233|14364
+Sidi Azzouz|34548|-5769|14356
+Kridid|32499|-8574|14351
+Oulad Saïd l'Oued أولاد سعيد الواد|32544|-6368|14351
+Moulay Bouchta|34490|-5113|14347
+Ihaddaden حدادن|35163|-2966|14345
+Zemrane|31673|-7436|14338
+Labkhati|32434|-8649|14324
+Sé e São Lourenço|39291|-7433|14318
+Aït Oullal Bitit بطيط|33810|-5125|14316
+Ajuda|38705|-9200|14313
+Torrijos|39981|-4284|14313
+Chorfa M'Daghra|31886|-4366|14312
+Ras Aïn Rhamna رأس العين الرحامنة|31753|-7619|14284
+Sidi Yahia Beni Zeroual سيدي يحيى بني زروال|34703|-4991|14284
+Quinta do Anjo|38567|-8942|14263
+Aït Iaaza ⴰⵢⵜ ⵉⵄⵣⴰ آيت ايعزة|30506|-8791|14259
+Ben Taïeb ابن الطيب|35045|-3455|14257
+Pilas|37301|-6303|14251
+Guillena|37546|-6057|14251
+Tafrant|34625|-5124|14246
+Sidi Hammadi|32257|-6568|14227
+Chaabet El Leham|35337|-1102|14219
+Olhão|37027|-7841|14207
+Ouisselsate|30521|-6906|14196
+Ahl Angad أهل أنكاد|34692|-1820|14196
+Lkheng|31968|-4475|14177
+Bouya Omar|31793|-7220|14154
+Portalegre|39291|-7433|14138
+Baguim do Monte|41187|-8538|14102
+El Beddouza|32542|-9278|14084
+Bzou|32094|-7051|14072
+Bni Tsiriss|32757|-8172|14067
+Telouet|31290|-7241|14060
+Sidi Abdelkrim|33187|-7233|14037
+Laâtamna ⵍⵄⵜⴰⵎⵏⴰ لعثامنة|35009|-2260|13996
+Braga (São Vicente)|41564|-8418|13976
+Costa de Caparica|38645|-9234|13972
+São Vicente|38718|-9125|13956
+San Agustín del Guadalix|40679|-3616|13947
+El Casar|40704|-3430|13924
+Temsamane ⵜⴻⵎⵙⴰⵎⴰⵏ تمسمان|35118|-3641|13920
+Canelas|41081|-8601|13919
+Torredelcampo|37770|-3897|13894
+Coimbra (Sé Nova, Santa Cruz, Almedina e São Bartolomeu)|40211|-8429|13882
+Vilar do Paraíso|41098|-8612|13878
+Lahdar|32448|-8797|13870
+Oulad Sghir|32854|-7539|13866
+Alcântara|38704|-9182|13852
+Bensekrane|35072|-1227|13845
+Tavira|37126|-7650|13843
+Sidi El Aidi|33123|-7624|13839
+Aïn Karma-Oued Rommane عين كرمة-واد الرمان|34009|-5617|13828
+Tomiño|41991|-8743|13814
+Canals|38962|-583|13805
+Moulay Aïssa Ben Driss مولاي عيسى بن إدريس|32110|-6710|13797
+Laagagcha|32547|-8725|13748
+H'Ssyia حصيا|30848|-5268|13741
+Tamsaout تمساوت|34826|-4753|13711
+Real, Dume e Semelhe|41560|-8438|13686
+Gines|37388|-6079|13660
+Oued Malha واد ملحة|34923|-5045|13639
+Álora|36824|-4706|13639
+Abadla|31027|-2710|13636
+Perafita|41224|-8697|13607
+Sidi Ben Adda|35304|-1182|13598
+Ouled Abdoun Basin|32905|-6925|13574
+São Félix da Marinha|41031|-8629|13560
+Godella|39518|-410|13556
+Aït Harz Allah أيت حرز الله|33763|-5335|13555
+Esgueira|40649|-8628|13518
+M'Qam Tolba|33938|-6255|13503
+Kenadsa|31555|-2433|13492
+Albatera|38179|-870|13476
+Sidi Abderrazak|33963|-6162|13464
+Er-rteb|31602|-4210|13461
+Yuncos|40087|-3874|13435
+Gibraleón|37375|-6969|13432
+Kissane كيسان|34600|-5092|13390
+Targuist ⵜⴰⵔⴳⵉⵙⵜ تارجيست|34940|-4320|13390
+Beja (Santiago Maior e São João Baptista)|38014|-7904|13367
+Benimàmet|39500|-419|13357
+Casal de Cambra|38801|-9231|13348
+Tounfit|32472|-5244|13297
+Palos de la Frontera|37228|-6895|13289
+Zemamra|32622|-8703|13279
+Majjat|31358|-8510|13258
+Aïn Youcef|35047|-1374|13234
+Alcochete|38756|-8961|13229
+Abarán|38206|-1397|13225
+Torredonjimeno|37761|-3951|13217
+Peniche|39357|-9379|13212
+Fátima|39626|-8666|13212
+El Ganzra|34042|-5927|13209
+Beni Boussaid|34648|-1753|13182
+Zaida|32819|-4960|13181
+Ceutí|38078|-1274|13152
+Amieur|35035|-1239|13150
+Asjen أسجن|34849|-5617|13139
+Aguilar de la Frontera|37515|-4657|13119
+Vejer de la Frontera|36252|-5967|13117
+Sines|37957|-8869|13109
+Monòver / Monóvar|38439|-840|13098
+Moreira|41247|-8647|13094
+Bouchaouene|32678|-3095|13057
+Souk Tolba سوق الطلبة|35081|-5840|13049
+Bni Yagrine|32713|-7540|13031
+Bhalil|33852|-4870|12997
+Ksar Sghir القصر الصغير|35801|-5626|12997
+Berja|36843|-2946|12997
+Bni Garfett بني ڭرفط|35257|-5832|12994
+Bni Ahmed Gharbia بني أحمد الغربية|34816|-5110|12978
+Boufakrane|33757|-5486|12941
+Brenes|37549|-5872|12931
+Bni Khloug|32643|-7381|12930
+Guers Tiaallaline غرس تعلالين|32241|-4365|12927
+Hassi Ben Okba|35726|-467|12906
+M'Nabha|31867|-8183|12893
+Campo de Criptana|39405|-3125|12883
+Albox|37388|-2146|12872
+Bni Ahmed Charqia بني أحمد الشرقية|34849|-5076|12866
+Nossa Senhora de Fátima|39466|-8481|12849
+El Hammam|33187|-5622|12830
+Arcozelo|41545|-8610|12828
+M'tioua متيوة|35206|-4667|12812
+Ounnana أونانة|34693|-5331|12801
+Tanougha|32475|-6150|12783
+Aghbala|32481|-5643|12781
+Oulad Ben Hammadi|34200|-5830|12778
+Tizgane تزكان|35414|-5069|12773
+Ait Sidi Daoud|34302|-5140|12771
+Tidili Fetouaka|31729|-7194|12759
+Valverde del Camino|37574|-6754|12739
+Mersat El Hadjadj|35795|-165|12729
+Oulad Gnaou|32328|-6502|12720
+Laamamra|31898|-8992|12717
+Salobreña|36746|-3587|12711
+Benaguasil|39594|-589|12707
+Bouadel بوعادل|34540|-4508|12684
+Aït Youssef ou Ali آيت يوسف أو علي|35174|-3866|12673
+Fuensalida|40053|-4209|12662
+Amarante|41270|-8080|12660
+Alhandra, São João dos Montes e Calhandriz|38929|-9008|12645
+União do Grande Fundão|40141|-7502|12641
+El Menzel|33837|-4548|12641
+Aït Abbas ⴰⵢⵜ ⵄⴱⴱⴰⵙ آيت عباس|31698|-6546|12633
+Souaken السواكن|35121|-5954|12632
+Teroual تروال|34675|-5272|12621
+Majmaa Tolba|33796|-6066|12609
+Oulad Ouchih أولاد أوشيح|35041|-5936|12608
+l'Alcúdia|39195|-504|12574
+Rio Maior|39337|-8936|12517
+Sidi El Abed|34333|-5076|12505
+Ain Tolba|35254|-1256|12485
+Rissana Nord ريصانة الشمالية|35220|-5946|12484
+Pulpí|37408|-1748|12462
+Ounagha|31533|-9549|12461
+Estepa|37292|-4878|12437
+Vegas del Genil|37172|-3667|12433
+Sebt Loudaya|34225|-5295|12423
+Almeirim|39209|-8629|12370
+Sidi Youssef Ben Ahmed|33786|-4815|12362
+Ericeira|38963|-9417|12359
+Sidi Laaroussi|31845|-9159|12357
+Alcalá del Río|37518|-5982|12353
+Oulad Fares|32790|-7211|12341
+Ferkla Es-Soufla فركلة السفلى|31605|-4950|12335
+Ouled Aïssa أولاد عيسى|30558|-8614|12331
+Jaïdate الجعيدات|31704|-7684|12330
+Boumalne Dades|31373|-5987|12328
+El Guerdane|30377|-9021|12313
+N'Khila|32957|-7073|12306
+Cartaxo e Vale da Pinta|39172|-8826|12302
+Jorf|31495|-4405|12302
+Rommani|33529|-6604|12297
+Aïn Kansra عين قنصرة|34150|-4831|12291
+Guisser|32770|-7505|12289
+Villafranca de los Barros|38561|-6339|12285
+Aïn Bou Ali آيت بو علي|34161|-5030|12282
+Huétor Vega|37145|-3569|12276
+Had Al Gharbia حد الغربية|35515|-5930|12274
+Villamartín|36859|-5643|12264
+Oulad Amrane|32394|-8516|12252
+Chouihia|34872|-2618|12245
+Benifaió|39285|-426|12238
+Socuéllamos|39283|-2790|12236
+Oulad Zarrad|32078|-7612|12233
+Foum Oudi|32278|-6428|12233
+Laghoualem|33350|-6698|12219
+Beato|38732|-9107|12185
+Oulad Hamdane|33105|-8249|12130
+Bolaños de Calatrava|38906|-3663|12121
+Issen|30431|-9258|12119
+Mechouar Kasbah|31597|-7987|12116
+Estación de Cártama|36736|-4613|12115
+Beni Ouarsous|35083|-1558|12110
+Tahannaout|31367|-7945|12102
+Mayate|32272|-7525|12101
+Bni Hassane|32036|-6948|12077
+Lamego (Almacave e Sé)|41099|-7811|12073
+Gheris El Ouloui|31699|-4977|12043
+Stehat اسطيحة|35346|-4957|12034
+Alenquer (Santo Estêvão e Triana)|39057|-9008|12027
+Hel Merbaa|32469|-6588|12025
+Brachoua|33696|-6633|12025
+Oulad Yahia Lagraïre أولاد يحيى الكراير|30581|-6151|12019
+Aznaguen|30421|-7433|12017
+El Faïd ⵍⴼⵉⴹ الفيض|30612|-8209|12011
+Coria|39983|-6537|12004
+Bullas|38050|-1671|11999
+Aït Bou Oulli آيت بوأولى|31603|-6604|11992
+Béjar|40387|-5765|11990
+Tansifte تانسيفت|30642|-6673|11987
+Aïn Béida عين بيضاء|34988|-5528|11978
+Oulad Daoud|34406|-4694|11978
+Toualet|32777|-7667|11976
+Fdalate|33568|-7305|11966
+Stidia|35833|-4|11965
+Sidi Dahmane|30497|-8822|11955
+Dar Si Aïssa دار القيد سي عيسى|32414|-9019|11946
+Aït Oumghar|32670|-4955|11946
+Almerimar|36708|-2807|11936
+Ahl Oued Za|34385|-2804|11931
+Matmata|34098|-4551|11928
+Esmoriz|40960|-8623|11924
+Tamda Noumercid|31923|-6643|11922
+Tizi N'Isly|32467|-5772|11918
+Santo Onofre e Serra do Bouro|39412|-9157|11903
+Castalla|38596|-670|11900
+Picanya|39435|-436|11899
+La Puebla del Río|37270|-6063|11897
+Medina Sidonia|36458|-5927|11870
+Ain Fekan|35225|-5|11862
+Santa Clara e Castelo Viegas|40183|-8439|11859
+Hassi Mefsoukh|35801|-377|11856
+Sidi Ameur el Hadi سيدي اعمر الحاضي|34799|-5840|11814
+My Brahim|31286|-7965|11813
+Iguerferouane|31418|-7686|11812
+Mniaa|32867|-7260|11789
+Olivenza|38685|-7100|11775
+Louadaïne لعوادين|34202|-4936|11767
+Tifni|31628|-6945|11760
+Vila Real de Santo António|37195|-7416|11754
+Agoudi N'Lkhaïr أڭودي نلخير|32038|-6449|11752
+Ciudad Rodrigo|40597|-6534|11733
+Marchouch|33558|-6693|11724
+Bou Henni|35562|-89|11715
+Peligros|37231|-3628|11705
+Hassi El Ghella|35455|-1055|11700
+Tamezmoute|30645|-6150|11697
+Zaouia Sidi Tahar|30480|-9080|11677
+Sidi Ali Benyoub|34947|-720|11654
+Utiel|39568|-1205|11639
+Labrikiyne|32294|-8074|11619
+Moulay Idriss Zerhoun|34055|-5526|11615
+Santo António da Charneca|38625|-9032|11598
+Oulad Freiha|32611|-7625|11581
+Boufatis|35679|-412|11579
+Pedrouços|41188|-8587|11568
+Amarante (São Gonçalo), Madalena, Cepelos e Gatão|41270|-8080|11565
+Fortuna|38180|-1126|11563
+Vilamarxant|39568|-623|11552
+Beniel|38047|-1001|11548
+Derdara الدردارة|35110|-5287|11547
+Cabanillas del Campo|40636|-3234|11538
+Zaouiat Sidi Kacem زاوية سيدي قاسم|35527|-5227|11537
+Taïnaste تاينست|34557|-4136|11530
+Mnoud امنود|35059|-3827|11524
+Maaziz|33668|-6321|11502
+Dzouz|31893|-7322|11501
+Bouabout|31266|-9178|11494
+Taounza|32094|-6603|11488
+Cocentaina|38744|-440|11486
+Es-Sfalat|31240|-4274|11483
+Mancha Real|37786|-3613|11479
+Zaouiat Lakouacem|32935|-8280|11472
+Trougout تروكوت|35179|-3772|11458
+Ahlaf|33288|-7205|11451
+Sidi Moussa Ben Ali|33559|-7382|11445
+Bni Chegdale|32444|-6955|11444
+Hammam Boughrara|34894|-1638|11444
+Bollullos de la Mitación|37340|-6138|11443
+Ahdil|31561|-8894|11438
+Aïn Legdah عين لكداح|34168|-4502|11422
+Laqraqra|32403|-7161|11419
+Sonseca|39680|-3978|11419
+Santa Maria Maior|41740|-7472|11410
+Mirandela|41490|-7177|11404
+Hiadna|32175|-7656|11387
+Fennassa Bab El Hit|34611|-4417|11381
+Machraa El Aïn ⵎⴰⵛⵔⴰⵄ ⵍⵄⵉⵏ مشرع العين|30428|-8898|11378
+Jbiel|31978|-7389|11376
+Lamhara|30570|-8488|11374
+Boudenib|31952|-3608|11373
+Tilmi|31819|-5772|11372
+Oulad Nouel|34498|-5659|11371
+El Menzeh|33855|-6853|11370
+Bir Taleb|34332|-5665|11370
+Bni Salah بني صالح|34996|-5044|11365
+Imindounit|31067|-8532|11363
+Águeda|40578|-8444|11346
+Gulpilhares|41075|-8635|11341
+Lamsabih|32272|-8733|11339
+Ouaklim واكليم|31446|-5548|11338
+Bargas|39939|-4020|11325
+Quintanar de la Orden|39594|-3040|11321
+Beni Snous|34662|-1540|11318
+Fraïta فرايطة|31932|-7261|11298
+Almancil|37087|-8030|11293
+Bellouladi|35136|-623|11293
+Amarnas|35136|-623|11293
+El Gouraani|32359|-8759|11291
+Al Oued الوادي|35264|-5230|11288
+Jódar|37841|-3355|11279
+Tafraoui|35483|-527|11263
+Brunete|40405|-3998|11261
+Jamaat Shaïm ⵊⵎⵄⵜ ⵏ ⵙⵃⴰⵢⵎ جمعة سحيم|32350|-8841|11251
+São Brás de Alportel|37153|-7888|11248
+Touama|31534|-7487|11243
+Jbilate الجبيلات|31945|-7967|11234
+Sidi Abdallah Al Khayat|34002|-5370|11227
+Aït Ouallal أيت ولال|30859|-5891|11224
+Igli|30552|-8550|11197
+Tissa ⵜⵉⵙⵙⴰ تيسة|34287|-4666|11195
+Jouala|31888|-7441|11168
+Bouzeroual|30495|-6038|11166
+Boujediane ⴱⵓⵊⴷⵢⴰⵏ بو جديان|35111|-5777|11166
+Zaouiat Saïss زاوية سايس|32794|-8652|11160
+San Antonio de Benagéber|39562|-500|11154
+Oggaz|35562|-259|11140
+Lamhadi|30365|-9045|11135
+Iaazzanène إعزانن|35254|-3115|11131
+Al Hamra الحمراء|35319|-5356|11118
+Alberic|39116|-520|11109
+Kariat ben Aouda ⵇⵕⵢⵜ ⴱⵏ ⵄⵡⴷⴰ قرية بن عودة|34771|-5953|11087
+Caldas de Vizela (São Miguel e São João)|41377|-8308|11073
+Marco|41184|-8149|11069
+Santo António|38721|-9149|11062
+Albergaria-a-Velha e Valmaior|40691|-8479|11060
+Aïn Fezza|34878|-1235|11053
+Aïn Sbit عين سبيت|33557|-6524|11051
+Meliana|39528|-349|11046
+Sidi M'Hamed Akhdim|32799|-8756|11038
+Tigrigra تيكريكرة|33418|-5258|11031
+São João de Ver|40954|-8553|11029
+Choara|31796|-7301|11023
+Santo André|38644|-9055|11020
+Farkhana ⴼⴰⵕⵅⴰⵏⴰ فرخانة|35286|-2981|10994
+El Biod|33764|-131|10975
+Takate|31649|-9506|10968
+Timahdite|33238|-5061|10945
+Bni Drar|34860|-1992|10934
+Bni Ftah|34498|-4039|10919
+Jaafra|32376|-7727|10896
+Oulad Abbou|33114|-7934|10894
+Bani Abbas|30132|-2169|10885
+El Ançor|35685|-870|10882
+Fikīk|32115|-1230|10872
+Tarazona|41907|-1722|10872
+Sedaví|39425|-383|10862
+La Palma del Condado|37384|-6552|10858
+Lahsasna|33189|-7684|10854
+Pego|38842|-118|10852
+Azghar|34186|-5896|10850
+Alcàsser|39368|-445|10843
+Avintes|41105|-8551|10838
+La Puebla de Cazalla|37222|-5312|10837
+Garrucha|37185|-1820|10823
+Venda do Pinheiro e Santo Estêvão das Galés|38923|-9232|10816
+Had Oued Ifrane|33292|-5491|10805
+Bni Lent|34327|-4204|10801
+Griñón|40214|-3858|10785
+Cantillana|37609|-5824|10768
+Huétor Tájar|37197|-4047|10760
+Daganzo de Arriba|40545|-3458|10758
+Zaouia Annahlia|31263|-8655|10757
+Imi Mqourn|30167|-9237|10748
+Beni Ounif|32050|-1249|10732
+Bouchfaa|34102|-4294|10724
+Beja (Salvador e Santa Maria da Feira)|38015|-7865|10712
+Tanant|31862|-6942|10706
+Cucujães|40870|-8498|10705
+Atouabet|31901|-9323|10704
+Bni Oukil Oulad M'Hand ⴱⵏⵉ ⵡⴽⵉⵍ ⴰⵢⵜ ⵎⵃⵏⴷ بني وكيل اولاد امحند|35001|-3042|10697
+Tizguite|33565|-5144|10693
+Taouloukoult|31219|-9083|10682
+Agdz|30694|-6449|10681
+Cartaxo|39162|-8786|10680
+Valadares|41095|-8633|10678
+Dar el Kebdani ⴷⴰⵕ ⴽⴱⴷⴰⵏⵉ دار الكبداني|35121|-3334|10674
+Silves|37189|-8440|10663
+Zaouiat Ahansal ⵣⴰⵡⵉⵜ ⴰⵃⵏⵚⴰⵍ زاوية أحنصال|31833|-6107|10657
+l'Alcora|40075|-214|10646
+Vendas Novas|38677|-8455|10640
+Lounasda|32137|-7358|10639
+Massanassa|39411|-400|10634
+Vizela|41377|-8308|10633
+Hattane|32840|-6803|10618
+Torrejón de la Calzada|40201|-3799|10618
+Ksabi Moulouya|32832|-4402|10614
+Itzer|32879|-5054|10613
+Abadou|31580|-7313|10602
+Aïn Zohra عين الزهرة|34657|-3533|10601
+El Álamo|40231|-3991|10590
+Aït Hani|31775|-5458|10587
+Tamanar|31003|-9678|10584
+Metrane|32613|-8226|10580
+Grijó|41030|-8578|10578
+Amtar امتار|35242|-4794|10574
+Gelves|37340|-6026|10558
+Ain Ben Khelil|33288|-762|10554
+Madalena|41106|-8643|10553
+Moqrisset مقريصات|34924|-5349|10545
+Tilougguite|32031|-6209|10544
+Tamaguert|31552|-7587|10540
+Sidi Bousber سيدي بوصبر|34565|-5359|10528
+Oued Sebbah|35375|-810|10527
+Errouha|30387|-5792|10523
+Laamria|32801|-8233|10520
+Boukhanafis|35065|-723|10520
+Ras Laksar|33982|-3749|10515
+Alhendín|37108|-3646|10507
+Ílhavo|40600|-8667|10505
+Sebt Saïss سبت سايس|32777|-8643|10488
+Sidi Abdallah|32580|-7817|10481
+Zaïtoune ⵣⵉⵜⵓⵏ زيتون|35521|-5341|10481
+Caudete|38706|-987|10481
+Hacine|35457|-2|10473
+Imlil|31755|-7012|10435
+Espinho|41008|-8639|10434
+Aoufous|31688|-4178|10424
+Alguazas|38052|-1244|10419
+Sidi Mohammed Ben Rahal|32778|-7773|10410
+El Espinar|40717|-4246|10410
+Oued Amlil|34192|-4268|10405
+Caspe|41237|-39|10405
+Tafersit ⵜⴰⴼⵔⵙⵉⵜ تفرسيت|35007|-3540|10403
+Brikcha أبريكشة|34965|-5566|10399
+Nazaré|39603|-9070|10396
+Ouargui|31816|-7216|10384
+Calasparra|38231|-1700|10384
+Pizarra|36767|-4708|10383
+Beni Faghloum بني فغلوم|34895|-5155|10378
+Chbanate|34294|-5766|10371
+Sidi Brahim|35261|-567|10371
+Chahda|32304|-8895|10370
+Sidi Lyamani سيدي اليماني|35367|-5973|10365
+Anta|41006|-8623|10363
+Sax|38535|-819|10360
+Marco de Canaveses|41184|-8149|10336
+Bni Oulid|34590|-4451|10324
+Villacarrillo|38116|-3084|10323
+Aghbalou N'Kerdous|31758|-5322|10313
+Santo André|38062|-8786|10310
+M'Zem Sanhaja|32007|-7131|10310
+Jaqma|33292|-7440|10306
+Grândola e Santa Margarida da Serra|38177|-8567|10303
+El Parador de las Hortichuelas|36805|-2598|10302
+Aïn Tallout|34930|-954|10286
+Kassita ⴽⴰⵚⵉⵟⴰ كسيطة|34891|-3729|10284
+Mengíbar|37968|-3809|10278
+Aldeia de Paio Pires|38627|-9082|10277
+Sidi Aïssa سيدي عيسى|32415|-8898|10266
+Aït Igas ⴰⵢⵜ ⵉⴳⴰⵙ آيت إيڭاس|30542|-8720|10256
+Peñarroya-Pueblonuevo|38303|-5271|10252
+Sgamna|32734|-7203|10245
+Selfat|34224|-5475|10239
+Ksar al Majaz ⵇⵚⴰⵔ ⵍⵎⵊⴰⵣ قصر المجاز|35766|-5518|10237
+Ajdir ⴰⵊⴷⵉⵔ أجدير|34742|-3974|10214
+Verín|41941|-7441|10214
+Tissaf|33398|-3584|10191
+Oulad M'Hamed|33094|-7052|10187
+Alcaudete|37588|-4081|10182
+Toundoute|31266|-6590|10177
+Mora|39683|-3773|10174
+Lousã|40111|-8246|10163
+Bab El Assa|34966|-2032|10147
+Lagoa e Carvoeiro|37136|-8454|10145
+Zaaroura زعرورة|35241|-5736|10137
+La Gangosa|36805|-2620|10114
+Aïn Maatouf عين معطوف|34435|-4557|10104
+Sidi Ghanem|32801|-8008|10099
+Montserrat|39358|-603|10095
+Aradas|40610|-8648|10088
+Aït Zineb ⴰⵢⵜ ⵣⵉⵏⴱ آيت زينب|30989|-7135|10078
+Madridejos|39470|-3532|10072
+Laatamna|31912|-7335|10063
+Retamar|36849|-2306|10062
+Taghbalte تغبالت|30627|-5357|10054
+Santa Maria Maior|38712|-9133|10052
+Tavarede|40166|-8843|10051
+Tenira|35020|-530|10049
+Tiddas|33567|-6266|10047
+Bouanane|32039|-3049|10035
+Zaggota|34167|-5530|10032
+San Juan del Puerto|37314|-6841|10006
+Victoria|33418|-7673|10000
+Sidi Borja|30458|-8834|10000
+تاغزوت ⵜⴰⵖⵣⵓⵜ|34899|-951|10000
+A Guarda|41901|-8874|9994
+Bni Ykhlef|32952|-6821|9992
+Sidi Boutmim سيدي بوتميم|34944|-4293|9988
+Finestrat|38568|-212|9980
+Ferreiros e Gondizalves|41535|-8440|9978
+El Molar|40735|-3583|9970
+Sidi Hamadouche|35299|-549|9968
+Vila de Cucujães|40870|-8498|9963
+Rafelbunyol|39588|-333|9956
+Doukkala دكالة|34895|-5155|9951
+Gzenaya Al Janoubia|34624|-3864|9937
+Lakhnafif|30417|-9039|9936
+Tlauh|31809|-7563|9932
+Fuente Palmera|37705|-5100|9932
+Íllora|37288|-3880|9925
+M'Tal|32491|-8378|9913
+Buñol|39419|-791|9912
+Sidi Rahhal|31647|-7472|9906
+San Fulgencio|38112|-719|9906
+Korimate|31457|-9312|9897
+Foum Jamaa|31962|-6984|9873
+Boudinar بودينار|35154|-3632|9863
+Mangualde, Mesquitela e Cunha Alta|40604|-7766|9858
+Outabouabane|34261|-4414|9856
+Dayat Aoua ضاية عوا|33654|-5008|9854
+Torrequebrada|36587|-4548|9845
+Sidi Boutayeb|33026|-4032|9823
+Sevilla la Nueva|40348|-4028|9823
+Chaïbate شعيبات|32995|-8321|9821
+Rute|37325|-4370|9816
+Oulad Azzouz|32840|-6695|9815
+Segorbe|39852|-490|9814
+Pinos Puente|37252|-3749|9812
+Consuegra|39461|-3607|9806
+Fuente Álamo|37723|-1173|9803
+Hjar Ennhal حجر النحل|35611|-5919|9792
+Tavernes Blanques|39506|-363|9789
+Tiztoutine تيزضوضين|34973|-3156|9788
+Sidi Ishaq|31869|-9450|9773
+Moulay Ahmed Cherif مولاي أحمد الشريف|34941|-4462|9765
+Benahavís|36522|-5044|9765
+Colmenarejo|40561|-4017|9755
+Cherrat|33776|-7085|9754
+Tamda|32441|-8371|9750
+Rfala|32163|-6778|9749
+Volubilis|34040|-5563|9735
+Aghbalou Aqorar|33934|-4738|9715
+Sidi Ali Boussidi|35102|-833|9715
+Creixomil|41443|-8312|9708
+Bouchane|32288|-8316|9705
+Sidi Moussa|32273|-7199|9704
+Aklim|34887|-2519|9695
+Sidi Ahmed El Khadir|32516|-7347|9687
+São Julião da Figueira da Foz|40149|-8856|9686
+Siroua|30758|-7292|9678
+Padul|37022|-3627|9676
+Manzanares el Real|40727|-3865|9670
+Ain Leuh|33292|-5338|9669
+Misericórdia|38711|-9151|9660
+Bni Boufrah بني بوفراح|35100|-4310|9653
+Fernán-Núñez|37670|-4725|9650
+Catral|38160|-801|9649
+Malveira e São Miguel de Alcainça|38932|-9257|9648
+Oulad Sidi Ali Ben Youssef|32948|-8092|9640
+Aït Ouribel ايت اوربيل|33784|-6128|9640
+Ighzrane|33808|-4381|9626
+Oulad Imloul|32036|-7745|9614
+Tamzoura|35411|-658|9599
+Bni Gmil Maksouline بني جميل مكسولين|34999|-4460|9593
+Bou Azmou بوازمو|32103|-5526|9583
+Villarrubia de los Ojos|39218|-3607|9583
+Tsaft تسافت|34891|-3729|9578
+Sidi Ahmed Cherif سيدي أحمد الشريف|34566|-5273|9576
+Oulad Ayyad|34084|-4608|9566
+Oum Rabia|33056|-5415|9555
+Aghbalou|32679|-5296|9547
+Bouguargouh|33115|-7330|9539
+Olivares|37417|-6156|9534
+Villacañas|39621|-3339|9531
+Peso da Régua|41164|-7788|9530
+Tatoufet ⵜⴰⵟⵓⴼⵜ تطفت|35034|-5771|9527
+Mzoura|32833|-7869|9525
+Bni Gmil بني جميل|35084|-4386|9513
+Souani|34922|-1916|9513
+Messassa|34280|-4534|9501
+Guifões|41200|-8665|9495
+Sidi Boushab|30075|-9280|9488
+La Cistérniga|41612|-4685|9483
+Umbrete|37369|-6157|9482
+Lamharra|32070|-7686|9477
+Sidi El Mekki|33212|-7717|9476
+Barkine|33766|-3844|9469
+Tocina|37610|-5735|9460
+Soto del Real|40753|-3787|9459
+El Aamria|32207|-7263|9454
+Cuéllar|41400|-4315|9451
+el Puig de Santa Maria|39589|-306|9450
+Oulad Yahya Louta|33536|-7197|9430
+la Pobla de Farnals|39578|-326|9428
+Palomares del Río|37319|-6063|9426
+Sidi El Hattab|32265|-7288|9421
+Fezouata|30178|-5540|9416
+Miajadas|39150|-5909|9393
+Gmassa|31418|-8412|9388
+Benavente|38983|-8810|9386
+M'Hajer أمهاجر|35117|-3492|9386
+Lavradio|38667|-9054|9375
+Oulad Mimoun|34208|-5052|9372
+Monforte del Cid|38379|-729|9372
+Estômbar e Parchal|37146|-8485|9366
+Muro de Alcoy|38781|-436|9361
+Tizi Tchen تيزي تشن|34935|-4473|9357
+Machraa Ben Abbou|32647|-7801|9355
+Amskroud|30531|-9331|9351
+Silveira|39111|-9363|9333
+Sidi Ghanem|31200|-8796|9326
+Sidi Haj M'Hamed|34742|-5012|9326
+Kandar Sidi Khiar|33778|-4959|9323
+Hoyo de Manzanares|40623|-3907|9323
+Loeches|40383|-3409|9321
+Zaouiat Sidi Ben Hamdoun|33045|-7929|9315
+Oued lakhdar|31848|-7088|9303
+San Martín de Valdeiglesias|40362|-4399|9302
+Arruda dos Vinhos|38983|-9078|9300
+Mouha ou Hammou Zayani|32958|-5686|9286
+Oulad Said|32968|-7813|9271
+Mostefa Ben Brahim|35191|-358|9268
+Sidi Lahsen|34102|-2621|9259
+Ouled Kihal|35369|-1235|9256
+Santa María del Águila|36781|-2774|9253
+Zrarda|33974|-4378|9249
+Sebt Ait Rahou|33215|-6261|9245
+Almagro|38888|-3712|9238
+Oulad Chrif|34270|-4160|9237
+Tanaqoub تانقوب|35104|-5459|9236
+Colmenar de Oreja|40107|-3387|9231
+São Martinho do Campo|41177|-8463|9197
+Kasbat Troch|32938|-6578|9194
+Campo|41177|-8463|9193
+Oued Jemaa|34260|-4783|9190
+Olías del Rey|39945|-3987|9184
+Sidi Bou Othmane|31902|-7941|9181
+Mallalienne ملأليين|35626|-5342|9177
+Senada زنادة|35080|-4215|9176
+Vale da Amoreira|38645|-9039|9159
+Maceira|39685|-8894|9143
+Bir Tam Tam|33982|-4642|9141
+Moualine el Oued|33452|-7288|9129
+Chtaïba الشطيبة|32192|-7297|9122
+Atouguia da Baleia|39337|-9326|9118
+Lordelo|41235|-8415|9107
+Mocta Douz|35606|-46|9105
+Coronado (São Romão e São Mamede)|41282|-8568|9105
+Jerez de los Caballeros|38320|-6771|9104
+Bni Saïd بني سعيد|35423|-5122|9103
+Iguidi|30746|-7926|9100
+Cheste|39494|-684|9099
+Azurém|41457|-8295|9090
+Sidi Ouassay|30057|-9685|9087
+Bni Ahmed Imoukzan بني أحمد اموكزان|34783|-4460|9086
+Lehri|32858|-5625|9085
+Gdana|32961|-7922|9084
+Majjate|33818|-5513|9074
+Almussafes|39292|-414|9066
+Ribeirão|41357|-8559|9062
+Assunção, Ajuda, Salvador e Santo Ildefonso|38881|-7164|9060
+Bni Bouchibet بني بوشبت|34712|-4520|9032
+Montoro|38022|-4383|9012
+Rio de Loba|40664|-7878|9009
+Sidi Abdelmoumen|31271|-8934|9007
+Semguet|32552|-6187|8990
+Had Dra|31580|-9539|8989
+Foum Zguid|30086|-6875|8986
+Casares|36443|-5273|8984
+Fernán Núñez|37670|-4725|8972
+Sidi Bouzid Arragragui|31498|-8783|8971
+Rima|32767|-7396|8949
+Tilmouni|35175|-548|8949
+Tinejdad|31510|-5034|8942
+Afra|30711|-6235|8939
+Tudela de Duero|41584|-4580|8933
+Bni Sidel Jbel بني سيدال الجبل|35185|-3048|8930
+l'Olleria|38914|-554|8928
+Peso da Régua e Godim|41164|-7788|8906
+Imilchil|32156|-5634|8870
+Bni Mathar|33975|-2016|8870
+Imsouane|30842|-9820|8866
+M'Semrir|31696|-5819|8866
+Skoura Lhadra|32466|-7723|8865
+Aït Ikkou ايت يكو|33669|-6138|8865
+Tondela|40516|-8081|8854
+Ouaoumana|32711|-5807|8849
+Agadir Melloul|30232|-7794|8848
+Dar Oum Soltane|33900|-5641|8840
+Amerzgane|31045|-7211|8820
+Batalha|39658|-8824|8819
+Aït Hkim - Aït Yzid أيت حكيم - أيت يزيد|31486|-7204|8812
+Poceirão e Marateca|38633|-8742|8811
+Bni Snous|34349|-5193|8811
+Tordesillas|41501|-5001|8801
+Freyja|30487|-8788|8792
+Hassi Berkane حاسي بركان|34839|-2877|8788
+Fellaoucene|35035|-1599|8781
+Saïdia ⵙⵄⵉⴷⵢⵢⴰ السعيدية|35082|-2225|8780
+El Cuervo de Sevilla|36853|-6039|8779
+El Marbouh|32084|-7409|8774
+Tiqqi|30745|-9328|8773
+Igoudar Mnabha|30616|-8448|8767
+El Boalo-Cerceda-Mataelpino|40717|-3920|8766
+Iqaddar|33666|-5402|8759
+Bouhlou|34134|-4407|8748
+Condeixa-a-Velha e Condeixa-a-Nova|40114|-8499|8743
+Imrabten إيمرابتن|35073|-3961|8715
+Zuera|41866|-789|8714
+Taghramt تغرامت|35788|-5468|8706
+Sidi Mokhfi|34604|-4789|8705
+El Bouihi|34414|-1686|8705
+Sidi Dahbi|33058|-7182|8703
+São Teotónio|37511|-8707|8701
+Souk Kdim سوق اقديم|35617|-5501|8699
+Oulad M'Rah|32913|-7264|8697
+Marchamalo|40669|-3201|8691
+La Mojonera|36752|-2684|8690
+Monachil|37132|-3540|8676
+Aver-o-Mar|41404|-8770|8675
+Santiponce|37436|-6040|8666
+Trujillo|39461|-5882|8660
+Herencia|39368|-3355|8658
+Nàquera / Náquera|39658|-426|8654
+Aït Taleb آيت الطالب|32439|-8184|8649
+Oulad Boughadi|33073|-6712|8648
+Sidi Aayad|32304|-4540|8629
+Montenegro|37030|-7963|8614
+Santo Antão e São Julião do Tojal|38854|-9143|8607
+Oulad Khallouf|31794|-7071|8605
+Buarcos|40165|-8875|8602
+Lakhzazra|33031|-7042|8582
+Campohermoso|36938|-2132|8576
+Lambarkiyine|33207|-7492|8559
+el Pinós / Pinoso|38402|-1042|8556
+Campillos|37047|-4862|8553
+El Gor|34638|-1153|8539
+Boumerieme|32682|-3787|8521
+M'Garto|33176|-7156|8514
+Lagfaf|32923|-6719|8510
+Laanoussar|33684|-4870|8501
+Bni Karrich ⴱⵏⵉ ⵇⵕⵕⵉⵛ بن قريش|35509|-5425|8499
+Rebordosa|41220|-8411|8496
+Oudka|34675|-4907|8494
+Moulay Bouazza|33225|-6198|8490
+Arbaa Toubkal|30992|-7817|8489
+Aït Mimoune آيت ميمون|33781|-5782|8486
+Talambote تلمبوط|35251|-5182|8481
+Benedita|39426|-8980|8480
+Al Bahraoyine البحراويين|35792|-5720|8465
+Skoura M'Daz|33519|-4544|8462
+Carboneras|36997|-1895|8456
+Belarbi|35152|-457|8455
+Mezguita مزكيطة|30686|-6371|8451
+Aracena|37895|-6562|8451
+Ghassate|31171|-6810|8448
+Lalla Aaziza|31082|-8701|8448
+Boured بورد|34734|-4095|8434
+Cascais|38697|-9420|8421
+Alloughoum|30277|-6829|8418
+Iksane إكسان|35133|-3032|8417
+Morata de Tajuña|40229|-3437|8394
+Imoulass|30744|-8764|8388
+Oued Laou ⵡⴰⴷ ⵍⴰⵡ وادي لو|35450|-5093|8383
+Nogueira e Silva Escura|41234|-8584|8381
+Mrizigue|32847|-7098|8376
+Idelsane|31002|-6651|8374
+Riyah|33154|-7385|8373
+Djebala|34975|-1794|8369
+Enjil|33229|-4634|8364
+Montemor-o-Novo|38648|-8212|8356
+M'Sila|34426|-4176|8356
+N'Zalat Bni Amar|34124|-5432|8350
+Abraveses|40677|-7921|8350
+Toro|41522|-5394|8349
+Moncofa|39808|-145|8345
+Camarma de Esteruelas|40550|-3379|8342
+Ben Maachou|33146|-8119|8338
+Dolores|38139|-769|8335
+Villanueva de Córdoba|38323|-4628|8322
+Sidi Ouaaziz|30710|-8340|8320
+Mezraoua مزراوة|34540|-4729|8317
+Redován|38115|-907|8310
+Callosa d'en Sarrià|38651|-123|8301
+Ait Bourzouine|33633|-5517|8289
+Cenes de la Vega|37160|-3539|8289
+Aïn Lehjer عين لحجر|34547|-2480|8272
+Aït Taguella آيت تڭلا|31927|-6750|8268
+Canet d'en Berenguer|39680|-221|8266
+Azambuja|39069|-8868|8258
+Aït Ouassif آيت واسيف|31234|-6150|8246
+Zagmouzen|30569|-7856|8221
+Albergaria-a-Velha|40691|-8479|8220
+Maghraoua|33932|-4046|8204
+Aït Oum El Bekht آيت أم البخث|32666|-5893|8198
+Rociana del Condado|37308|-6598|8197
+Trigueros|37383|-6834|8195
+Antas e Abade de Vermoim|41400|-8506|8195
+Bni Arouss بني عروس|35306|-5629|8193
+Argoncilhe|41018|-8548|8184
+Melg El Ouidane|34558|-3026|8176
+Assaki|30560|-8026|8175
+La Puebla de Montalbán|39864|-4359|8172
+São Bartolomeu de Messines|37256|-8287|8159
+Oulad El Garne|32129|-7347|8150
+Onil|38630|-674|8145
+Sidi Boulaalam|31678|-9271|8142
+Ahl Ramel|30281|-9156|8132
+Afalla Issen|30991|-8977|8129
+Aïn Dorbane-Lahlaf عين الضربان-لحلاف|33094|-7235|8120
+Fifi فيفي|34947|-5242|8104
+Kaf El Ghar|34507|-4263|8104
+Los Santos de Maimona|38449|-6382|8101
+Archidona|37095|-4391|8098
+Torres Novas|39480|-8540|8088
+Mazguitam ⴻⵣⴳⵓⵉⵜⴰⵎ مزكيتام|34500|-3642|8087
+Sidi Ali Bourakba سدي علي بورقبة|34817|-3729|8083
+Terga|35418|-1178|8083
+Oulad Chbana|33049|-7382|8081
+Fundão|40141|-7502|8065
+Imi N'Tlit|31215|-9546|8057
+Alpendorada, Várzea e Torrão|41087|-8248|8056
+Oulad Boubker اولاد بوبكر|34854|-3391|8054
+Valencina de la Concepción|37418|-6074|8051
+La Almunia de Doña Godina|41478|-1373|8044
+Moura (Santo Agostinho e São João Batista) e Santo Amador|38141|-7450|8039
+Sahtryine السحتريين|35559|-5470|8036
+Villarejo de Salvanés|40168|-3274|8035
+Almodóvar del Río|37811|-5019|8029
+Aglif|31112|-9379|8028
+Smimou|31210|-9704|8026
+Santa Joana|40633|-8619|8026
+São Pedro, Lapas e Ribeira Branca|39488|-8542|8021
+El Bsabsa البسابسا|34345|-4683|8019
+Laaouama العوامة|35725|-5798|8013
+Lourosa|40984|-8550|8005
+Darque|41683|-8796|8003
+Tobarra|38594|-1689|8002
+Mrhassiyine|34014|-5462|8001
+Arazane|30507|-8609|7999
+Tafraouten|30705|-8883|7999
+Foios|39538|-356|7987
+Maatarka|33261|-2703|7986
+Gerena|37529|-6156|7968
+Cúllar Vega|37154|-3670|7964
+Bizdad|31275|-9375|7959
+Castanheira do Ribatejo e Cachoeiras|38993|-8972|7955
+Aves|41361|-8408|7948
+Joane|41440|-8417|7946
+Lorquí|38082|-1254|7932
+Aït Aadel أيت عادل|31646|-7281|7925
+Ida Ou Aazza|31153|-9733|7923
+Zrizer|34588|-4620|7922
+Moulay Abdelkader|34642|-5768|7896
+Santiago do Cacém, Santa Cruz e São Bartolomeu da Serra|38018|-8694|7892
+Estremoz (Santa Maria e Santo André)|38843|-7587|7890
+Villaverde del Río|37592|-5876|7884
+Ida Ougoummad|30712|-8236|7880
+Arévalo|41063|-4720|7875
+Sidi Aïssa Regragui سيدي عيسى الركراكي|31706|-9315|7873
+Ouneine|30868|-8186|7866
+Talat N'Yaaqoub|30990|-8185|7866
+Malagón|39169|-3851|7865
+Oiã|40546|-8541|7864
+Tabia|32032|-6797|7849
+Had Kourt|34615|-5736|7843
+Aïn Bida عين البيضاء|34017|-4916|7843
+Olvera|36935|-5260|7838
+Almàssera|39512|-356|7835
+Oliveira, São Paio e São Sebastião|41442|-8296|7832
+Torres de la Alameda|40402|-3361|7829
+Timezgadiouine|30886|-9045|7825
+Sidi Ahmed Benaïssa سيدي احمد بنعيسى|34711|-5815|7810
+Rocafort|39530|-411|7810
+Ras Ain Amirouche|35592|-212|7785
+Carbajosa de la Sagrada|40933|-5651|7785
+Cercedilla|40741|-4056|7782
+Aït Blal آيت بلال|31691|-6716|7770
+Villanueva del Arzobispo|38169|-3008|7767
+Collado Mediano|40694|-4025|7749
+Colares|38799|-9447|7746
+Villa del Prado|40276|-4306|7743
+El Orjane|33396|-3729|7740
+Villamayor|40998|-5696|7740
+Cantanhede|40346|-8594|7738
+Sidi M'Hamed Chelh|34502|-5773|7737
+Ouirgane|31176|-8079|7727
+Nekkour نكور|35059|-3827|7721
+Cox|38141|-887|7714
+Jouamaa جماعة الجوامعة|35657|-5691|7711
+Turís|39390|-710|7709
+Pedro Muñoz|39406|-2947|7707
+Ferreiros|41535|-8440|7707
+Merine|34780|-451|7705
+Bab Tiouka|34245|-5663|7697
+Ouzioua|30730|-8035|7692
+Villa de Otura|37094|-3635|7691
+Ermila|33192|-3851|7690
+Sfassif|33896|-5807|7685
+Aït Kamra أيت قمرة|35143|-3988|7685
+Aguelmam Azegza|32948|-5409|7684
+Zinat زينة|35471|-5402|7669
+Xixona|38539|-508|7667
+Real|41560|-8438|7666
+Oulad Hassoune Hamri|32335|-7949|7662
+Bni Bounsar بني بونصر|34845|-4423|7660
+Tisrasse|30726|-8088|7656
+Cobeña|40568|-3505|7655
+Milharado|38947|-9199|7645
+Quintanar del Rey|39343|-1929|7642
+Mojácar|37140|-1851|7642
+Ouled Cebbah|33269|-7268|7606
+Targante|31088|-9661|7605
+Azuaga|38259|-5677|7594
+Castro del Río|37691|-4483|7590
+M'Ramer|31660|-9164|7587
+Ras El Ma رأس الماء|35137|-2423|7580
+Oulad Fennane|32986|-6577|7575
+Eddir|30552|-9273|7565
+Freamunde|41289|-8340|7557
+Cristelos, Boim e Ordem|41275|-8290|7555
+Teghalimet|34887|-550|7549
+Aït Hammou أيت حمو|32220|-8197|7548
+San Isidro de Nijar|36909|-2174|7546
+Bigastro|38063|-900|7545
+Beduído|40780|-8553|7544
+Bouabout Amdlane|31193|-9238|7541
+Ijarmaouas ⵉⵊⴰⵔⵎⴰⵡⴰⵙ إجرمواس|35070|-3674|7540
+Parceiros e Azoia|39730|-8836|7535
+Lamtar|35071|-799|7530
+Ain El Kerma|35643|-977|7530
+Ifarni ⵉⴼⴰⵔⵏⵉ إفرني|34995|-3661|7527
+Azails|34688|-1466|7527
+Eddachra|32196|-7154|7522
+Ouled Ghziel|33953|-2613|7522
+Alagón|41771|-1119|7520
+Sidi Ben Yebka|35829|-393|7516
+Moratalla|38188|-1891|7515
+Oulad Moumna|31436|-9082|7513
+Sidi Safi|35280|-1314|7512
+Alaimia|35674|-221|7512
+Assif El Mal|31233|-8441|7511
+Bornos|36816|-5743|7506
+Burguillos|37586|-5968|7505
+Tessala|35243|-773|7499
+Casarrubios del Monte|40185|-4038|7498
+Nuevo Baztán|40366|-3243|7494
+Kasdir|33709|-1359|7492
+Estarreja|40752|-8570|7492
+Paços de Ferreira|41276|-8377|7491
+Khouzama|30804|-7539|7488
+Jahjouh|33716|-5673|7485
+Beni Oual بني وال|34726|-5657|7485
+Soure|40060|-8626|7466
+Taouyalte|30807|-7789|7465
+Askaouen|30739|-7777|7458
+Adassil|31111|-8495|7454
+La Rambla|37606|-4740|7444
+Braksa|32949|-6407|7435
+Smià|34031|-4390|7435
+Aït Hadi ايت هادي|31394|-8772|7431
+Brarha|34458|-4347|7429
+Hassi Zahana|35026|-889|7426
+Fuente el Saz de Jarama|40634|-3513|7426
+Talayuela|39986|-5610|7425
+Albuñol|36791|-3204|7423
+Sidi Hsaïne سيدي احساين|30469|-7775|7418
+Benacazón|37354|-6196|7403
+Oulad Cherki|32227|-7446|7399
+Lahouaza|32914|-7702|7394
+Moulay Abdelkrim|34484|-5242|7392
+San Luis de Sabinillas|36367|-5228|7392
+Boutferda|32357|-5835|7391
+Oulad Boussaken|32570|-8122|7390
+M'Zizel امزيزل|32223|-4679|7388
+Sidi El Ghandour|33854|-6060|7377
+Vila Verde e Barbudo|41649|-8436|7377
+Had Bouhssoussen|33148|-6078|7368
+Sidi Allal Lamsadder|33873|-6150|7366
+San Miguel de Salinas|37977|-789|7364
+Tassift تاسيفت|35404|-5120|7363
+Aïn Fetah|34966|-1638|7352
+Banyeres de Mariola|38716|-658|7336
+Ayacha عياشة|35388|-5896|7335
+Miraflores de la Sierra|40814|-3767|7335
+Lalla Takarkoust|31359|-8131|7311
+Gteter|34352|-3065|7303
+Mozelos|41000|-8558|7297
+Tafetachte|31582|-9256|7293
+São João Baptista|39452|-8475|7292
+Laghdir لغدير|35029|-5405|7284
+Tazenakht|30577|-7205|7281
+Benalup-Casas Viejas|36345|-5814|7281
+Ponte de Sor|39252|-8009|7280
+Posadas|37802|-5107|7279
+Ferreiras|37127|-8243|7267
+Oued El Makhazine|34881|-5832|7266
+Lomar e Arcos|41530|-8428|7266
+Nossa Senhora da Piedade|39657|-8580|7250
+Dúrcal|36988|-3566|7250
+Fuentes de Andalucía|37465|-5344|7250
+Huéscar|37809|-2540|7244
+Alcobaça e Vestiaria|39552|-8976|7243
+Lagnadiz|33162|-6837|7227
+Cubas de la Sagra|40191|-3838|7217
+N'Kob|30869|-5863|7209
+Afella N'Dra|30759|-6455|7203
+Argés|39806|-4057|7200
+Andorra|40975|-444|7192
+Meskoura|32625|-7219|7180
+Sidi Khaled|35112|-718|7167
+Assoul|31950|-5203|7165
+Sidi Medjahed|34775|-1637|7164
+Jovim|41112|-8518|7146
+Rbaa El Fouki|34384|-4283|7144
+Oulad Yaacoub|32024|-7281|7143
+Rouadi الرواضي|35140|-4135|7131
+Torreperogil|38035|-3288|7123
+Ourdana وردانة|35071|-3422|7120
+Miranda do Corvo|40094|-8334|7104
+Boulemane|33366|-4730|7104
+Fiães|40995|-8525|7097
+Algarrobo|36773|-4040|7096
+Timlilt|31033|-9139|7078
+Bujalance|37895|-4381|7072
+Assebbab|33971|-3504|7069
+Tekna|34354|-5562|7068
+Moura|38141|-7450|7064
+Sidi Yahya Ou Saad|32680|-5577|7051
+El Fehoul|35116|-1295|7045
+Foz do Sousa e Covelo|41099|-8500|7040
+Es-Sifa|31318|-4253|7035
+Montellano|36995|-5571|7035
+Ichamraren|31096|-9170|7023
+Kerrouchen|32800|-5322|7021
+Atiamim|32071|-8559|7020
+Oulad Aamer|32070|-7214|7015
+Guadalix de la Sierra|40782|-3701|7010
+Trebujena|36869|-6177|7009
+Villanueva del Ariscal|37397|-6144|7002
+Taïfa طايفة|34414|-4043|6992
+Oued Naanaa|33022|-7332|6991
+Castelló|39080|-512|6982
+Alpiarça|39260|-8585|6976
+Mzefroune امزفرون|34842|-5684|6973
+Gandra|41196|-8436|6967
+Campo Real|40338|-3381|6965
+Bni Ounjel Tafraout|34666|-4350|6962
+Mira|40428|-8737|6958
+Bghaghza اابغغزة|35434|-5646|6955
+Bni Harchen بني حرشن|35502|-5696|6953
+Oulad Mtaa|31268|-8257|6937
+Beni khellad|35174|-1558|6933
+Sidi Bettache|33567|-6894|6927
+Campo Maior|39013|-7069|6925
+Zaouiat Ben Hmida|31755|-9372|6922
+Yeles|40120|-3804|6921
+Museros|39560|-337|6916
+Assaïs أسايس|30913|-9244|6915
+Cazorla|37913|-3004|6913
+Aghlal|35201|-1069|6899
+Bombarral e Vale Covo|39267|-9158|6887
+Las Cabañuelas|36803|-2635|6887
+Mezaourou|35001|-1903|6870
+Mezaourou|34818|-623|6870
+Gheris Es-Soufli|31640|-4805|6867
+Azgour|31149|-8304|6865
+Chougrane|32899|-6383|6864
+Puerto Serrano|36921|-5542|6860
+Villa del Río|37981|-4292|6847
+Almenara|39752|-225|6846
+Assaïsse اسايس|30574|-7613|6838
+Blanca|38179|-1374|6836
+Jaraíz de la Vera|40060|-5755|6835
+São Pedro de Castelões|40832|-8392|6833
+Jimena de la Frontera|36433|-5453|6830
+Cacia|40684|-8597|6830
+Lagdadra|31537|-9409|6825
+Oulad Bouali Loued|32148|-7212|6822
+Aït Saïd أيت سعيد|31446|-9438|6819
+Aït Izdeg أيت ازدك|32705|-4783|6819
+Outerbat اوتربات|32142|-5354|6819
+Tauste|41920|-1254|6812
+Gâmbia-Pontes-Alto da Guerra|38546|-8820|6810
+Loulé (São Sebastião)|37140|-8023|6809
+Taouz|30907|-3997|6792
+Barrio de la Vega|37134|-3562|6790
+Villares de la Reina|41009|-5649|6784
+Reguengos de Monsaraz|38424|-7535|6773
+Torrellano|38293|-588|6773
+Paradas|37290|-5497|6766
+Argamasilla de Alba|39129|-3090|6763
+Gualtar|41566|-8388|6761
+Repeses e São Salvador|40638|-7925|6752
+Mejji|31550|-9346|6750
+Toughmart|30393|-8356|6746
+Bni Khaled|34861|-2033|6745
+Celeirós, Aveleda e Vimieiro|41509|-8453|6743
+Aïn Lahcen عين لحسن|35547|-5555|6742
+Pinheiro da Bemposta, Travanca e Palmaz|40785|-8482|6736
+Becerril de la Sierra|40716|-3989|6731
+San Clemente|39403|-2428|6730
+Pataias e Martingança|39671|-8993|6729
+Taliouine|30531|-7922|6727
+Sobrado|41212|-8465|6727
+Bni Guil بني كيل|32448|-1852|6726
+La Muela|41580|-1116|6725
+Tassousfi|30488|-7873|6724
+Znada|32073|-7369|6712
+Isly|34688|-1996|6710
+Ain Nahala|35027|-932|6704
+Ijoukak|30993|-8153|6700
+Barri del Crist|39476|-460|6700
+Sidi Djillali|34445|-1566|6697
+Zarkat زرقت|34911|-4310|6691
+Ponte|41471|-8338|6688
+Igli|30453|-2291|6682
+Oulad Amer|32449|-7214|6673
+Khemis Sidi Yahya|33799|-6265|6673
+Aricha|34224|-1258|6673
+Traïba اترايبة|34415|-3974|6672
+Mangualde|40604|-7766|6672
+Saddina صدينة|35620|-5453|6670
+Almensilla|37310|-6113|6670
+Vélez-Rubio|37648|-2075|6670
+Oulad Mkoudou|33814|-4517|6667
+Las Norias de Daza|36757|-2751|6665
+La Puebla de Alfindén|41632|-751|6664
+Guareña|38859|-6103|6661
+Villanueva de la Torre|40583|-3299|6656
+Bni Ammart بني عمارت|34812|-4158|6654
+Dar Gueddari|34421|-6094|6643
+Tizi Ouzli ⵟⵉⵣⵉ ⵓⵙⵔⵉ تيزي وسلي|34762|-3795|6639
+Estremoz|38843|-7587|6635
+Tafingoult|30764|-8389|6635
+Sidi Abdeljalil|31833|-9333|6618
+Sidi Ali Labrahla|32209|-8022|6618
+Méntrida|40238|-4195|6618
+Grândola|38177|-8567|6616
+Oulad Sbih|32066|-7511|6616
+Timoulilt|32207|-6465|6616
+Pedrezuela|40745|-3603|6604
+Bni Zrantel|32739|-6242|6597
+Silvares, Pias, Nogueira e Alvarenga|41287|-8280|6594
+Assela|33000|-75|6592
+María de Huerva|41538|-997|6592
+Imilmaïss ⵉⵎⵉⵍⵎⴰⵢⵙ إميلمايس|30873|-8832|6584
+Herrera|37365|-4850|6584
+Allyene عليين|35781|-5401|6583
+El Gouzate الڭوزات|34502|-4157|6575
+O Rosal|41937|-8837|6573
+Campo-Mijas|36557|-4640|6566
+Moraleja|40068|-6660|6566
+Íscar|41363|-4534|6554
+Fuente del Maestre|38527|-6448|6553
+Sidi Ali El Korati|31803|-9407|6546
+el Castellar - l'Oliveral|39430|-363|6541
+Eurovillas-Las Villas|40354|-3261|6540
+Hinojosa del Duque|38500|-5148|6533
+Las Pedroñeras|39450|-2673|6530
+Beni Bechir بني بشير|34778|-4316|6527
+Aïn Timguenaï عين تيمكناي|33855|-4489|6519
+Oulad Bouali Nouaja|32593|-7084|6507
+Ben Smim|33503|-5187|6506
+Ras Ijerri|33790|-5710|6502
+Olula del Río|37356|-2297|6499
+Villamuriel de Cerrato|41952|-4515|6496
+Imgrade|31138|-9609|6486
+Motilla del Palancar|39563|-1911|6485
+Arenas de San Pedro|40211|-5087|6480
+Válega|40835|-8579|6477
+Mestegmer|34483|-2699|6469
+Nfifa|31259|-8888|6463
+Sidi El Jazouli|31297|-9563|6462
+El Viso de San Juan|40144|-3920|6459
+Azzaba|33824|-4696|6444
+Torrejón del Rey|40645|-3337|6438
+Ida Ou Gaïlal إدا وڭيلال|30637|-8632|6436
+Ouled Zidane|33348|-7350|6434
+Tancherfi|34376|-2642|6433
+Marmolejo|38045|-4171|6428
+Saïdate السعيدات|31344|-8705|6427
+Viator|36889|-2425|6422
+Bni Bouifrou بني بويفرور|35154|-2985|6418
+Houderrane|33712|-6266|6414
+Oliveira do Bairro|40514|-8493|6391
+Ras Tabouda|34005|-4714|6388
+Zaratán|41659|-4783|6384
+Venta de Baños|41921|-4493|6379
+Areias, Sequeiró, Lama e Palmeira|41362|-8476|6369
+Ghafsaï ⵖⴰⴼⵙⴰⵢ غفساي|34628|-4911|6361
+Perosinho|41060|-8586|6359
+Gójar|37104|-3606|6356
+Fazendas de Almeirim|39177|-8583|6354
+Bouhlou|34774|-1573|6347
+Ezzaouite|31339|-9437|6341
+Dar Yaghmouracene|35100|-1800|6331
+Taghit|30917|-2029|6317
+Alvor|37129|-8593|6315
+Vila Nova do Campo|41360|-8366|6315
+Arrifana|40912|-8495|6311
+Aït Naamane آيت نعمان|33722|-5344|6307
+Bounrar|30267|-8792|6304
+Caldelas|41487|-8344|6304
+Bahiret el Bibane|34618|-4854|6303
+Aldeamayor de San Martín|41512|-4640|6301
+Albaida|38839|-518|6295
+Bni Sidel Louta بني سيدال لوطا|35107|-3066|6283
+Abanilla|38206|-1039|6283
+São João|40873|-8592|6276
+Aït Haddou Youssef ⴰⵢⵜ ⵃⴷⵓ ⵢⵓⵙⵙⴼ آيت حدو يوسف|30938|-8723|6263
+Bni Marghnine ⴰⵢⵜ•ⵎⴰⵔⵖⵏⵉⵏ بني مرغنين|35182|-3565|6263
+Marinhais|39047|-8703|6260
+Foqra Oulad Aameur|33146|-7496|6256
+Oulad Msabbel|32301|-7205|6254
+Aljubarrota|39566|-8931|6243
+Tadighoust|31821|-4964|6243
+Bni Smir|32858|-6658|6241
+Arcos e Mogofores|40448|-8442|6240
+Maadna|32940|-6495|6227
+Tazouta|33670|-4634|6227
+Bustos, Troviscal e Mamarrosa|40497|-8597|6221
+Marsa Ben M'Hidi|35082|-2204|6212
+Badredine El Mokrani|35010|-850|6200
+Sidi Ahmed Essayeh|31179|-9817|6198
+Bonares|37321|-6683|6193
+Marinhas|41559|-8782|6193
+Eixo e Eirol|40629|-8566|6190
+M'Ssici مصيسي|31221|-4831|6174
+Peñaranda de Bracamonte|40902|-5201|6164
+Mouarid|31399|-9169|6161
+Amghras|31210|-8183|6160
+Anadia|40443|-8436|6148
+Tisqi|32105|-6768|6147
+Sidi Boubker|31832|-7736|6145
+Sidi Abdelkhaleq|33071|-7999|6141
+Macedo de Cavaleiros|41536|-6956|6138
+Tarazona de la Mancha|39263|-1911|6136
+Calamonte|38889|-6386|6134
+Xeraco|39033|-215|6134
+Bir Mezoui|32902|-6681|6131
+Seixal|38642|-9107|6128
+Los Villares|37688|-3818|6120
+Palazuelos de Eresma|40930|-4058|6114
+Silvalde|40993|-8635|6108
+Aznalcóllar|37519|-6272|6106
+Ida Ou Moumen|30596|-9006|6105
+Lomar|41530|-8428|6091
+Mikkes|34134|-5332|6089
+Kechoula|31559|-9248|6083
+Vila Cova da Lixa e Borba de Godim|41334|-8155|6082
+Tazemmourt|30408|-8828|6073
+Ponte de Lima|41768|-8583|6072
+Mota del Cuervo|39501|-2871|6071
+Loulad|32992|-7129|6057
+Foz do Sousa|41099|-8500|6054
+Canedo|41018|-8452|6044
+Hassi Dahou|35071|-545|6043
+Sertã|39805|-8096|6039
+Ugena|40157|-3877|6032
+Meknassa Acharqia|34310|-3963|6020
+Guadassuar|39186|-478|6018
+Alcobaça|39552|-8976|6017
+Ouled Boudjemaa|35472|-1193|6013
+Lagoa|37136|-8454|6010
+Si Hsaïen Ben Abderrahmane سي احساين بن عبد الرحمان|33102|-8193|6010
+Oulad Amghar أولاد أمغار|35251|-3658|6010
+Aït Baha ⴰⵉⵜ ⴱⴰⵀⴰ آيت باها|30070|-9155|6007
+Borriol|40042|-71|6006
+Armação de Pêra|37104|-8363|6004
+Vila Nova da Telha|41247|-8673|6004
+Porto de Mós - São João Baptista e São Pedro|39602|-8819|6001
+Ida Ou Guelloul|30952|-9699|5999
+Naour|32484|-5913|5999
+Bourrous|31758|-7852|5986
+Bni Abdellah بني عبدالله|35053|-4070|5983
+Amzaourou أمزاورو|35088|-3631|5977
+Tazroute تازروت|35263|-5545|5974
+Nogueiró e Tenões|41551|-8386|5947
+Oued L'Bour|31196|-8889|5944
+Sandim|41037|-8513|5938
+Porcuna|37871|-4184|5935
+Selho (São Jorge)|41427|-8354|5926
+Nogueira|41526|-8413|5924
+Yepes|39904|-3624|5916
+Dar Jamaa|31253|-8373|5911
+Ahl Tifnoute|30965|-7827|5910
+Tinzart|30624|-8413|5902
+Librilla|37886|-1355|5894
+Polop|38623|-128|5894
+Ranhados|40642|-7899|5891
+Oued Sefioun|35067|-357|5886
+Bouzemmour|31006|-9404|5874
+Sidi Ouriache|35188|-1507|5871
+El Braya|35629|-519|5860
+Benigànim|38944|-444|5858
+Amersid|32721|-4440|5857
+Irohalen|31083|-8956|5854
+Argamasilla de Calatrava|38727|-4079|5853
+Oulad Aïssa أولاد عيسى|32946|-6434|5845
+Esquivias|40104|-3767|5844
+Alfacar|37238|-3566|5840
+Oliveira do Hospital e São Paio de Gramaços|40360|-7862|5835
+Benejúzar|38077|-839|5829
+Chauchina|37201|-3772|5827
+Chinchón|40141|-3423|5826
+Aït Ouadrim ⴰⵢⵜ ⵡⴰⴷⵔⵉⵎ آيت ودريم|30040|-9233|5817
+Talgjount|30731|-8546|5816
+Olival|41065|-8527|5812
+Puebla de la Calzada|38894|-6626|5809
+Membrilla|38972|-3346|5800
+Los Yébenes|39582|-3870|5787
+Santa Cruz do Bispo|41216|-8676|5767
+Órgiva|36901|-3424|5763
+Tabia|35019|-736|5761
+Isla Mayor|37132|-6165|5760
+Los Montesinos|38027|-743|5759
+Recardães e Espinhel|40569|-8462|5759
+Ait El Farsi|31351|-5303|5754
+Ouizeght|32866|-4092|5743
+Constantina|37878|-5622|5740
+Nogueira da Regedoura|41009|-8586|5740
+Fermentões|41457|-8316|5739
+Prado del Rey|36788|-5557|5738
+Terny Beni Hediel|34796|-1358|5737
+Avanca|40806|-8573|5732
+Numancia de la Sagra|40079|-3857|5729
+Palmeira|41590|-8428|5700
+Betxí|39929|-197|5697
+Ighil|30984|-8287|5695
+Msirda Fouaga|35019|-2066|5693
+Rahhala|31336|-9117|5691
+Benachiba Chelia|34963|-564|5688
+Sidi M'Hamed Dalil|31349|-8701|5684
+Vila Nova de Milfontes|37725|-8782|5681
+Las Navas del Marqués|40604|-4328|5680
+Moulay Slissen|34822|-764|5672
+Pulianas|37223|-3608|5672
+Khmis Ksiba|32518|-8255|5665
+Llerena|38238|-6015|5663
+Taouzint|32097|-7289|5651
+Mechraa Hammadi مشرا حمادي|34734|-2799|5646
+Moraleja de Enmedio|40262|-3861|5646
+Almodóvar del Campo|38708|-4176|5629
+Póvoa de Lanhoso (Nossa Senhora do Amparo)|41576|-8270|5623
+Sidi Hrazem سيدي حرازم|34035|-4863|5622
+Yebes|40533|-3110|5621
+Jemaat Moul Blad|33588|-6426|5619
+Salteras|37419|-6111|5619
+Tafedna|31096|-9821|5617
+Aït Maït آيت مايت|35089|-3381|5613
+Makman Ben Ammar|33719|-727|5613
+Moulay Bouzarqtoune|31646|-9676|5608
+Oulad Aarrad|31833|-7416|5606
+Serpa (Salvador e Santa Maria)|37944|-7597|5601
+Bni Hadifa بني حذيفة|35022|-4139|5594
+Guenfouda|34485|-2046|5591
+Santiago do Cacém|38018|-8694|5585
+Mollina|37126|-4658|5582
+Alpendurada|41087|-8248|5580
+Oliveira do Hospital|40360|-7862|5572
+Montehermoso|40088|-6350|5571
+Eixo|40629|-8566|5571
+Árvore|41335|-8720|5569
+Simancas|41590|-4827|5552
+Villanueva del Trabuco|37028|-4338|5550
+Alhama de Granada|37003|-3989|5547
+Paterna de Rivera|36523|-5865|5546
+Monte Real e Carvide|39851|-8865|5542
+Almazán|41487|-2534|5534
+Khemisset Chaouia|32846|-7756|5527
+Charqaoua|34185|-5391|5526
+Urgezes|41426|-8296|5518
+Arcos|40448|-8442|5511
+Cájar|37134|-3571|5510
+Aïn Tazitounte ⵄⵉⵏ ⵜⴰⵣⵉⵜⵓⵏⵜ عين تزيتونت|31127|-8925|5509
+l'Alcúdia de Crespins|38971|-589|5509
+Oulad Ali Toualaa أولاد علي الطوالع|33430|-7176|5504
+Errafiaya|32149|-7276|5502
+São Pedro do Sul, Várzea e Baiões|40761|-8066|5497
+Arroyo de la Luz|39484|-6585|5495
+Sidi Mansour|32496|-8099|5488
+Huelma|37647|-3455|5484
+Talavera la Real|38877|-6772|5483
+Lobão|40986|-8487|5483
+Guijuelo|40558|-5670|5483
+Sidi H'Mad Ou M'Barek|30863|-9672|5482
+Toudgha El Oulia|31546|-5583|5476
+Nogueira|41234|-8584|5473
+Macael|37331|-2302|5470
+Imgdal|31110|-8134|5467
+Pioz|40464|-3176|5458
+Cigales|41758|-4699|5456
+Zaouiat Sidi Hamza|32443|-4726|5454
+Porto Alto|38922|-8882|5453
+Castuera|38725|-5546|5453
+Añover de Tajo|39988|-3766|5453
+Zouaïat sidi Abdelkader زاوية سيدي عبد القادر|34917|-4129|5452
+Carranque|40170|-3900|5451
+Laattaouia Ech-Chaybia|31859|-7313|5444
+Ouazguita|31292|-8074|5440
+Aït Boudaoud أيت بوداود|30610|-5426|5439
+Alameda|37208|-4658|5434
+Branca|40754|-8486|5427
+Tidsi Nissendalene|30234|-9079|5424
+Algodonales|36880|-5405|5422
+Bin El Ouidane|32108|-6448|5421
+Tiout|32775|-414|5413
+M'Fassis|32814|-6791|5411
+Honaïne|35178|-1653|5408
+Vieira de Leiria|39870|-8934|5406
+Imouzzer Ida Ou Tanane|30675|-9479|5402
+Costa|41438|-8276|5396
+Sidi Badhaj|31302|-8207|5394
+Santa Eulália|41355|-8299|5390
+M'Khalif|31884|-9261|5387
+Marhoum|34446|-195|5383
+Seia|40420|-7703|5383
+Atalaia e Alto Estanqueiro-Jardia|38707|-8925|5379
+Caia, São Pedro e Alcáçova|38927|-7104|5378
+Aguerd|31425|-9636|5378
+Sado|38518|-8827|5358
+Sahel Chamali الساحل الشمالي|35365|-6039|5358
+Vila Chã, Codal e Vila Cova de Perrinho|40855|-8397|5350
+Alcácer do Sal|38373|-8512|5347
+Sidi M'Hamed Ou Marzouq|31764|-9012|5341
+Oued Naam وادي النعام|32084|-3785|5340
+Corral de Almaguer|39761|-3168|5340
+Aït Ouallal آيت ولال|33857|-5686|5330
+Nambroca|39798|-3944|5327
+Arjona|37936|-4054|5327
+Bni Leit بني ليت|35295|-5397|5324
+Híjar|37150|-3677|5318
+Gafanha da Encarnação|40617|-8734|5318
+Lahsinate|31533|-9474|5315
+Ajdir أجدير|35193|-3915|5314
+Aceuchal|38648|-6487|5312
+Vale de Cambra|40850|-8394|5312
+Yuncler|40044|-3901|5311
+Ayora|39060|-1057|5309
+Oulad Ali Mansour أولاد علي منصور|35394|-5254|5306
+Belyounech ⴱⵍⵢⵓⵏⴰⵛ بليونش|35906|-5392|5296
+Recas|40053|-3990|5296
+Melres e Medas|41068|-8401|5295
+Peal de Becerro|37912|-3124|5290
+Castro Verde e Casével|37698|-8082|5289
+Casariche|37296|-4759|5288
+São Bernardo|40616|-8623|5274
+Aït Sedrate Jbel El Soufla آيت سدرات الجبل السفلى|31489|-5954|5273
+Montefrío|37321|-4011|5273
+Tizgzaouine|30457|-8087|5272
+Redondo|38647|-7547|5271
+El Burgo de Osma-Ciudad de Osma|41587|-3067|5263
+Oued Lakhdar|34875|-1134|5262
+Taghazout|30545|-9709|5260
+Tafetchna|30673|-5953|5258
+Merelim (São Paio), Panoias e Parada de Tibães|41586|-8461|5258
+l'Altet|38273|-539|5249
+La Guardia de Jaén|37743|-3694|5245
+Nueva Carteya|37586|-4468|5244
+Sobreda|38650|-9190|5242
+Alcalá de los Gazules|36462|-5724|5242
+Vale (São Cosme), Telhado e Portela|41450|-8475|5242
+San Vicente de Alcántara|39363|-7137|5235
+Agost|38437|-640|5224
+Gualchos|36722|-3359|5219
+Tortosendo|40240|-7523|5217
+São Pedro da Cadeira|39070|-9372|5217
+Tondela e Nandufe|40516|-8081|5215
+Oulad Ali Youssef|33462|-3970|5212
+Chettouane Belaila|34952|-836|5210
+Valdetorres de Jarama|40696|-3515|5209
+Talilit تليليت|35152|-3548|5208
+Iznalloz|37393|-3528|5206
+Real Sitio de San Ildefonso|40898|-4005|5206
+Boukhrisse|32867|-6112|5204
+Oued Heimer|34454|-1899|5199
+Borja|41835|-1533|5192
+Castilblanco de los Arroyos|37675|-5989|5191
+Timizguida Ouftas|30991|-9799|5189
+Arbaa Taourirt أربعاء تاوريرت|34932|-3836|5187
+Mocejón|39938|-3917|5183
+Ida Ou Kazzou|30911|-9602|5182
+Aghbar|30904|-8405|5182
+Tizi n'Test|30844|-8390|5182
+Thar ès Souk طهر السوق|34652|-4279|5182
+Moral de Calatrava|38829|-3579|5176
+Akarma|31874|-7646|5171
+Dhaya|34675|-621|5163
+Peñafiel|41597|-4122|5163
+Doui Thabet|34893|-75|5158
+Izemmouren ازمورن|35186|-3994|5153
+Azzinate الزينات|35655|-5736|5153
+El Mers|33445|-4448|5152
+Oulad Aamer Tizmarine|32291|-8438|5150
+Valencia de Alcántara|39413|-7242|5140
+Taghzout تغزوت|34767|-4525|5132
+Bigoudine|30719|-9210|5131
+Aït Ali Ou Lahcen آيت علي ولحسن|34039|-6492|5128
+Arouca e Burgo|40929|-8244|5124
+La Campana|37567|-5429|5120
+Bni Bataou|32828|-6289|5113
+Ontígola|40003|-3573|5109
+Tassegdelt|30088|-9090|5107
+Alba de Tormes|40827|-5514|5100
+Sollana|39278|-382|5099
+Pedrera|37225|-4894|5098
+Fezouane|34916|-2204|5089
+Nerva|37695|-6550|5086
+Bab Boudir|34070|-4120|5082
+Sidi Boumehdi|32697|-7322|5081
+Villanueva del Río y Minas|37655|-5711|5079
+Torrelaguna|40828|-3538|5076
+Ain Ghoraba|34714|-1389|5068
+Sotillo de la Adrada|40292|-4583|5046
+Moulay Driss Aghbal|33790|-6499|5043
+La Cala|36508|-4682|5039
+Azrar|30193|-8017|5038
+Chozas de Canales|40099|-4044|5036
+Bellreguard|38946|-162|5034
+Sidi Daho De Zairs|35117|-910|5033
+Aït Sedrate Jbel el Oulia آيت سدرات الجبل العليا|31598|-5869|5031
+São Roque|40877|-8472|5025
+Oulad Massaoud|32188|-7181|5011
+Rissani|31262|-3959|5010
+Ajalvir|40534|-3481|5007
+Corrales|37276|-6991|5001
+Candeleda|40156|-5241|4999
+Assafarge e Antanhol|40159|-8432|4993
+Aquouass Briech أقواس برييش|35541|-5997|4993
+Riachos|39441|-8512|4991
+Beas de Segura|38253|-2891|4991
+Amejjaou أمجاو|35174|-3260|4988
+Arazede|40282|-8652|4978
+Amellagou|31986|-5008|4975
+Ventosa|39067|-9311|4966
+El Hanchane|31524|-9435|4965
+Debdou|33986|-3040|4960
+La Puebla de Almoradiel|39598|-3119|4948
+Valmojado|40204|-4091|4947
+Lixa|41321|-8146|4944
+Aznalcázar|37304|-6251|4931
+Alburquerque|39219|-7000|4930
+Chaparral|36511|-4653|4923
+Tleta Azlef ازلأف|34906|-3677|4919
+Encarnação|39031|-9368|4918
+Villafranca de los Caballeros|39426|-3360|4915
+Benahadux|36925|-2460|4909
+Enguera|38980|-689|4906
+Oliva de la Frontera|38277|-6918|4903
+Aït Siberne آيت سيبرن|33885|-5927|4900
+Villafranca de Córdoba|37962|-4546|4900
+Tizguine|31245|-8319|4899
+Quesada|37843|-3067|4899
+Sigüenza|41068|-2641|4898
+La Herradura|36735|-3738|4896
+Torrejón de Velasco|40187|-3777|4895
+Benamejí|37267|-4540|4887
+Anemzi|32324|-5266|4885
+Vilallonga|38885|-207|4880
+la Torre|39435|-391|4878
+Robledo de Chavela|40501|-4238|4874
+Aït Youl آيت يول|31420|-6008|4870
+Los Molinos|40715|-4073|4869
+Alcalá del Valle|36904|-5172|4867
+Formentera del Segura|38085|-746|4865
+Oukaïmeden ⵓⴽⴰⵢⵎⴷⴰⵏ أوكايمدن|31205|-7861|4861
+Aït Malek أيت مالك|33939|-6460|4856
+Alcanena e Vila Moreira|39459|-8670|4854
+Almadén|38774|-4833|4851
+Villanueva de Gállego|41768|-822|4843
+Amouguer اموكر|32273|-4936|4840
+Camarena|40093|-4121|4840
+Calera y Chozas|39881|-4979|4839
+Bni Idder بني يدر|35410|-5516|4823
+Rafal|38104|-850|4823
+Rio Meão|40958|-8583|4814
+Ojén|36565|-4857|4812
+Bucelas|38902|-9119|4804
+Argana|30780|-9124|4804
+Campo|40709|-7923|4802
+Lustosa|41332|-8309|4792
+Zerouala|35242|-522|4790
+Boliqueime|37134|-8158|4789
+La Navata|40595|-3986|4779
+Paços de Brandão|40974|-8592|4775
+Brito|41455|-8366|4775
+Tigouga|30847|-8617|4773
+Santovenia de Pisuerga|41694|-4690|4773
+La Lastrilla|40969|-4104|4770
+Hounet|35118|-149|4765
+Milheirós|41219|-8587|4762
+Chakran شكران|34953|-3999|4761
+Guia|37127|-8300|4758
+Termas de São Vicente|41119|-8303|4758
+Aït Makhlouf ⴰⵢⵜ ⵎⵅⵍⵓⴼ آيت مخلوف|30602|-8910|4752
+Azaghar N'Irs|30304|-8247|4748
+Santa Maria de Lamas|40979|-8572|4748
+Fuente Vaqueros|37219|-3783|4744
+Tataoute|30247|-8709|4743
+Tamaloukte|30607|-8839|4739
+Vilela|41243|-8380|4739
+Miguel Esteban|39526|-3076|4738
+Ferreiros, Prozelo e Besteiros|41627|-8368|4728
+Baltar|41193|-8389|4724
+Aoubellil|35136|-993|4722
+Villanueva de los Infantes|38734|-3014|4722
+Sidi Ghaneme|31287|-9447|4718
+Fregenal de la Sierra|38166|-6653|4712
+Beni Semiel|34818|-1027|4704
+Campanario|38863|-5618|4700
+Aïn Blal عين بلال|32523|-7615|4699
+Areosa|41727|-8843|4698
+São Miguel de Souto|40889|-8551|4696
+Épila|41598|-1280|4696
+Igreja Nova e Cheleiros|38918|-9321|4695
+Yunquera de Henares|40755|-3166|4694
+São João de Lourosa|40612|-7905|4693
+Santaella|37561|-4843|4681
+Serranillos del Valle|40204|-3885|4681
+Refojos de Basto|41514|-7988|4680
+Villamanrique de la Condesa|37247|-6306|4678
+Oliveirinha|40606|-8595|4675
+Fuentes de Ebro|41511|-629|4674
+Madrigueras|39237|-1800|4670
+Aveiras de Cima|39139|-8900|4669
+La Pobla Llarga|39085|-477|4665
+Al Machouar – Stinia|33891|-5562|4664
+Malpartida de Plasencia|39981|-6044|4664
+Cadrete|41556|-961|4664
+Valpaços e Sanfins|41607|-7311|4661
+Barcelos|41531|-8619|4660
+Chinchilla de Montearagón|38920|-1726|4659
+Nossa Senhora das Misericórdias|39631|-8570|4655
+El Coronil|37080|-5633|4652
+Moreira de Cónegos|41381|-8336|4652
+Assads|30210|-8881|4650
+Los Rosales|37592|-5733|4644
+Sidi Yahya Ou Youssef|32409|-5382|4637
+Cazalla de la Sierra|37932|-5760|4637
+Valongo do Vouga|40628|-8444|4637
+Nelas|40530|-7855|4636
+Nossa Senhora da Conceição e São Bartolomeu|38777|-7417|4635
+Sebaa Chioukh|35156|-1361|4634
+Valdeolmos-Alalpardo|40630|-3474|4633
+Bleida|30366|-6462|4629
+Calamocha|40920|-1299|4628
+Sidi Kaouki|31388|-9730|4625
+Vila Praia de Âncora|41814|-8862|4624
+Talamanca de Jarama|40745|-3513|4621
+La Luisiana|37528|-5248|4620
+Cedillo del Condado|40115|-3926|4618
+Alcains|39915|-7461|4616
+Cortegana|37909|-6820|4616
+Casas-Ibáñez|39287|-1471|4614
+Medina de Rioseco|41884|-5043|4613
+Moulay Yacoub|34087|-5179|4612
+Aïn Kaïcher عين قيشر|32730|-6586|4609
+Pechina|36917|-2440|4608
+El Tiemblo|40413|-4499|4608
+Aielo de Malferit|38880|-591|4606
+Vagos|40554|-8681|4606
+Fraião|41537|-8399|4605
+Pinseque|41738|-1101|4597
+les Alqueries / Alquerías del Niño Perdido|39896|-114|4595
+Fuente de Cantos|38246|-6307|4584
+Amor|39803|-8860|4583
+Sfissifa|32727|-860|4576
+Santa Catarina da Serra e Chainça|39675|-8687|4572
+Rio Real|36515|-4847|4568
+Cobisa|39804|-4025|4562
+Rdadna Oulad Malek الرداندة أولاد مالك|33354|-7242|4561
+Aït Yahya ⴰⵢⵜ ⵉⵃⵢⴰ أيت يحيى|32274|-5075|4560
+Vila Meã|41251|-8179|4557
+Castro Daire|40901|-7931|4557
+Mtarnagha|33858|-4594|4554
+Vila Viçosa|38777|-7417|4551
+Aljustrel|37877|-8165|4545
+Pozo Alcón|37703|-2935|4545
+Iniesta|39445|-1749|4535
+Balerma|36731|-2887|4533
+Tadrart|30771|-9461|4530
+Sidi Bouhria|34739|-2362|4525
+Mealhada|40378|-8452|4522
+Salvaterra de Magos|39025|-8793|4522
+Casar de Cáceres|39561|-6417|4514
+Carvalhosa|41300|-8363|4514
+Proença a Nova e Peral|39750|-7925|4498
+Ronfe|41439|-8385|4497
+Tienet|35052|-1839|4493
+Aïn Sfa عين الصفا|34752|-2143|4490
+Albuixech|39544|-325|4487
+Sidi Yacoub|35136|-784|4485
+Rouached|32863|-6354|4484
+Cabeza del Buey|38721|-5221|4484
+Turre|37152|-1895|4482
+Trofa, Segadães e Lamas do Vouga|40612|-8477|4482
+Vila de Prado|41599|-8465|4482
+Recarei|41154|-8412|4479
+Fezna|31526|-4457|4477
+Aït Bouyahya El Hajjama آيت بويحيى الحجامة|33881|-6271|4471
+Aït Belkacem أيت بلقاسم|33828|-6376|4466
+Doña Mencía|37555|-4357|4462
+Guadalcacín|36714|-6088|4457
+Santisteban del Puerto|38248|-3206|4450
+Boecillo|41541|-4699|4445
+Turquel|39464|-8978|4440
+Tornada e Salir do Porto|39448|-9129|4434
+Azueira e Sobral da Abelheira|39006|-9279|4434
+Louta الوطا|35111|-3889|4428
+Quintana de la Serena|38740|-5673|4427
+Beas|37425|-6792|4422
+Imider|31370|-5789|4420
+San José del Valle|36606|-5800|4417
+Sidi Chaib|34593|-547|4411
+Casal do Marco|38609|-9093|4409
+Moixent / Mogente|38875|-750|4408
+Santa Comba Dão e Couto de Mosteiro|40396|-8130|4407
+Erg Ferradj|31036|-2790|4406
+Aknoul ⴰⴽⵏⵓⵍ أكنول|34656|-3865|4403
+Montalbán de Córdoba|37581|-4750|4402
+Los Gallos-Cerromolino|36399|-6173|4400
+ʿArab Ṣabbāḥ Iḡrīs|31417|-4326|4397
+Borox|40070|-3741|4397
+Santo Isidoro|38994|-9397|4396
+Al Amir Abd Al Qadir|35222|-1405|4396
+Macieira de Cambra|40857|-8377|4391
+En-nzala النزالة|32495|-4486|4390
+Bouzedjar|35580|-1149|4387
+Requeixo, Nossa Senhora de Fátima e Nariz|40571|-8574|4383
+Santa Bárbara de Nexe|37104|-7964|4379
+Mestferki|34477|-2244|4378
+Foros de Salvaterra|38999|-8740|4375
+Magán|39962|-3931|4375
+Hornachuelos|37834|-5249|4374
+Monchique|37318|-8556|4373
+La Granja|40898|-4005|4365
+Albalat dels Sorells|39544|-346|4364
+Navas de San Juan|38184|-3314|4363
+Puebla de Vícar|36801|-2648|4362
+El Messaid|35543|-1121|4362
+Pontével|39149|-8838|4361
+Casarrubuelos|40171|-3831|4357
+Luz|37087|-8728|4355
+Anougal|31164|-8257|4353
+Adar|30122|-8382|4344
+Alameda de la Sagra|40013|-3797|4344
+El Gaada|35427|-313|4336
+Caranguejeira|39744|-8708|4331
+Meskala|31393|-9413|4330
+Oulad Riah|34961|-1498|4329
+Talmest|31815|-9340|4328
+Tlite|30242|-7051|4326
+Tazaghine تازاغين|35183|-3507|4323
+Oumazza|33881|-6786|4322
+El Carpio|37939|-4499|4321
+Fuente Obejuna|38267|-5420|4319
+Piedrabuena|39034|-4175|4319
+Mexilhoeira Grande|37159|-8614|4315
+Villaluenga de la Sagra|40027|-3912|4313
+Takoucht|31188|-9450|4312
+Godelleta|39422|-687|4310
+Castro Verde|37698|-8082|4306
+Dar Chaoui دار شاوي|35533|-5718|4303
+Oued Sebaa|34585|-707|4301
+Devesa|41145|-8389|4300
+Niebla|37361|-6679|4298
+Navalvillar de Pela|39092|-5468|4298
+Ahl Sidi Lahcen|33789|-4680|4287
+Rislane ⵔⵉⵙⵍⴰⵏ رسلان|34758|-2431|4265
+Frazão|41262|-8409|4264
+Almogía|36826|-4541|4263
+Aït Ammar آيت عمار|33062|-6664|4260
+Villatorres|37941|-3729|4257
+Aguçadoura|41429|-8777|4257
+Bir Ennasr|33340|-6916|4256
+Monesterio|38088|-6273|4248
+Ferreira|41266|-8345|4245
+Santa Cruz de la Zarza|39981|-3189|4243
+Valverde de Leganés|38671|-6981|4235
+Pardilhó|40796|-8624|4232
+Lamnizla|30612|-9079|4224
+Las Ventas de Retamosa|40155|-4114|4221
+Cascante|41999|-1679|4221
+Cabrerizos|40979|-5609|4220
+Rghioua ارغيوة|34568|-4584|4218
+Castillo Bajo-Conejito|36734|-3963|4218
+Imouzzer Marmoucha|33470|-4295|4213
+Mzilate|31716|-9149|4209
+Caleta de Vélez|36749|-4068|4205
+Louriçal|40003|-8739|4203
+Santa Marta|38614|-6628|4199
+Apúlia|41482|-8765|4198
+El Saucejo|37070|-5097|4195
+Santa Cruz del Retamar|40119|-4241|4193
+Vilches|38211|-3513|4193
+Oued Berkeche|35220|-985|4192
+Ponte da Barca, Vila Nova de Muía e Paço Vedro de Magalhães|41808|-8416|4192
+Bocairent|38767|-611|4190
+Souselas e Botão|40289|-8423|4189
+Casabermeja|36894|-4429|4186
+Dalías|36821|-2870|4184
+Arboleas|37351|-2074|4182
+La Roda de Andalucía|37200|-4777|4168
+Zona de los Príncipes|37223|-6889|4166
+Mesão Frio|41453|-8265|4159
+Abrigada e Cabanas de Torres|39145|-9021|4158
+Villanueva del Río Segura|38136|-1324|4146
+Aït Aïssi Ihahane ⴰⵢⵜ ⵄⵉⵙⴰ ⵉⵃⴰⵃⴰⵏ أيت عيسى اححان|30915|-9428|4143
+Jun|37222|-3594|4142
+Évora de Alcobaça|39515|-8973|4141
+Hinojos|37292|-6379|4131
+Aqesri|30617|-9498|4128
+Sobreira|41146|-8389|4124
+Sariñena|41793|-156|4119
+Bonrepòs i Mirambell|39517|-366|4118
+Poiares (Santo André)|40211|-8259|4113
+Agoudim|32382|-5179|4113
+Chiloeches|40573|-3163|4113
+Alhadas|40190|-8784|4111
+Irherm|30089|-8461|4108
+São Miguel do Rio Torto e Rossio ao Sul do Tejo|39426|-8209|4107
+Kouzemt|31070|-9268|4103
+Pampilhosa do Botão|40335|-8419|4098
+Adamuz|38027|-4525|4098
+Sidi Moussa Lamhaya|34533|-2074|4094
+Pozuelo de Calatrava|38912|-3837|4091
+Pegões|38684|-8612|4090
+Santiago|38444|-9100|4084
+Villanueva de Algaidas|37183|-4450|4075
+Villamalea|39362|-1599|4072
+Este (São Pedro e São Mamede)|41563|-8370|4067
+Santa Marta de los Barros|38614|-6628|4063
+Pliego|37988|-1506|4062
+Santa Eufémia e Boa Vista|39762|-8748|4058
+San Bartolomé de la Torre|37446|-7107|4058
+Tidzi|31305|-9718|4057
+la Font d'en Carròs|38917|-170|4053
+Arriate|36799|-5141|4047
+Hassasna|35274|-989|4039
+Sayyidī Aḥmad Awhāmid|31340|-9708|4034
+Arcos de Valdevez|41847|-8418|4029
+Alosno|37550|-7116|4024
+Malpartida de Cáceres|39446|-6505|4024
+Tabernas|37050|-2391|4024
+Guir كير|32293|-3990|4022
+Dar El Hamra|33696|-4372|4018
+Alhama de Almería|36957|-2567|4016
+Quijorna|40429|-4057|4014
+Chilches|36727|-4223|4013
+Aït Ben Yacoub آيت بن يعقوب|32990|-4888|4012
+Valpaços|41607|-7311|4012
+Los Corrales|37099|-4983|4011
+Gilet|39679|-325|4007
+Oliveira de Frades, Souto de Lafões e Sejães|40732|-8174|4006
+Talmakante|30851|-8934|4004
+Artola|36495|-4748|4003
+Arroyo de San Serván|38855|-6455|4000
+Taveiro, Ameal e Arzila|40203|-8503|3997
+Oulad M'Rabet|31590|-9193|3996
+Renedo de Esgueva|41654|-4628|3995
+Cortijo de Maza-El Olivar|36653|-4502|3994
+Noblejas|39980|-3440|3994
+Mindelo|41314|-8723|3988
+Escalona|40167|-4404|3986
+Delães|41385|-8417|3981
+Enxara do Bispo, Gradil e Vila Franca do Rosário|38991|-9240|3979
+Lordelo|41373|-8379|3979
+Alcanede|39415|-8821|3971
+Horcajo de Santiago|39842|-2997|3968
+Cúllar|37584|-2577|3967
+Cernache|40138|-8469|3962
+La Barrosa|36374|-6183|3960
+Polán|39789|-4167|3948
+Santiago de Riba-Ul|40852|-8492|3944
+Telões|41310|-8101|3941
+Oulad Daoud Zkhanine اولاد داوود زخانين|34963|-2505|3940
+Touarga|34007|-6829|3932
+Belicena|37173|-3689|3932
+Cabezón de Pisuerga|41734|-4646|3931
+Arca e Ponte de Lima|41768|-8583|3928
+Barroselas|41647|-8701|3927
+Tahelouante|31201|-9305|3919
+Caniles|37436|-2722|3919
+Altura|39851|-513|3912
+Vila Chã|40855|-8397|3912
+Santa Marta de Portuzelo|41709|-8770|3901
+Hervás|40274|-5859|3900
+Fradelos|41368|-8599|3895
+Montemayor|37648|-4698|3894
+Aguada de Cima|40517|-8416|3894
+Láchar|37195|-3834|3892
+Pechão|37058|-7872|3890
+Zenata|34989|-1463|3890
+Gavião|41425|-8508|3890
+Santa Amalia|39011|-6010|3885
+Lousado|41350|-8532|3884
+Teixoso e Sarzedo|40313|-7458|3876
+Vila Nova de Cacela|37175|-7533|3874
+Santa Cruz de Mudela|38642|-3467|3869
+Laaouinate|34346|-2146|3867
+Villar del Arzobispo|39734|-827|3863
+Lantejuela|37354|-5223|3862
+Burguillos de Toledo|39798|-3992|3861
+Pampilhosa|40335|-8419|3859
+Sour El Aaz|31832|-7028|3850
+Monte Córdova|41316|-8432|3850
+Vila Cova da Lixa|41334|-8155|3850
+Aït Ouikhalfen أيت ويخلفن|33729|-5728|3849
+La Barca de la Florida|36648|-5935|3845
+Merelim (São Pedro) e Frossos|41581|-8456|3845
+Guilhufe e Urrô|41195|-8314|3845
+Pedrola|41787|-1214|3843
+Cijuela|37200|-3811|3838
+Paço de Sousa|41166|-8346|3838
+Tamchachate|33515|-5651|3836
+Sangalhos|40492|-8473|3836
+Sidi Ahmed Ou Abdallah|30330|-8609|3833
+Tabaroucht|32134|-6299|3830
+Arganil|40217|-8054|3827
+Sátão|40743|-7734|3825
+Santa Maria, São Pedro e Sobral da Lagoa|39362|-9157|3820
+Villargordo|37941|-3729|3817
+Mortágua, Vale de Remígio, Cortegaça e Almaça|40397|-8229|3817
+Aït Mzal ⴰⵉⵜ ⵎⵣⴰⵍ آيت مزال|30055|-9111|3814
+El Borj|33015|-5631|3812
+Vila Chã|38634|-9042|3810
+Candoso (Santiago) e Mascotelos|41427|-8322|3808
+São Salvador|40653|-7935|3807
+Castillo de Locubín|37528|-3942|3806
+Calanda|40940|-231|3803
+Meinedo|41252|-8251|3800
+Campelos e Outeiro da Cabeça|39197|-9236|3796
+Montroi|39341|-614|3790
+Jbel Lahbib جبل لحبيب|35480|-5801|3780
+Ólvega|41780|-1985|3769
+Santo Quintino|39007|-9145|3767
+la Llosa de Ranes|39019|-534|3767
+Faura|39726|-261|3765
+Alfara del Patriarca|39544|-386|3762
+Serra|39685|-428|3760
+Seroa|41264|-8435|3757
+Busot|38485|-417|3756
+Negrelos (São Mamede)|41349|-8403|3755
+Espera|36872|-5806|3753
+Algorfa|38086|-796|3749
+Meixomil|41284|-8392|3749
+Sabiote|38069|-3307|3747
+Cortegaça|40942|-8630|3747
+Colmeias e Memória|39800|-8710|3746
+Serghina|33340|-4490|3746
+Viatodos, Grimancelos, Minhotães e Monte de Fralães|41452|-8559|3744
+Trafaria|38672|-9233|3742
+Cómpeta|36833|-3975|3728
+Sant Joan de Moró|40061|-137|3727
+Chamusca e Pinheiro Grande|39356|-8480|3714
+Lanjarón|36918|-3480|3713
+São João Baptista|39050|-7021|3712
+Sidi Bouzineb سيدي بوزينب|34828|-4101|3711
+Tocha|40313|-8754|3709
+Minas de Riotinto|37693|-6596|3701
+Cadaval e Pêro Moniz|39243|-9103|3697
+Benijófar|38079|-738|3696
+Melres|41068|-8401|3691
+Ribaforada|41998|-1513|3691
+Teba|36983|-4920|3686
+Campelo e Ovil|41162|-8036|3686
+Nossa Senhora da Expectação|39013|-7069|3684
+Beiriz|41395|-8738|3683
+Tábua|40360|-8028|3682
+Calzada de Calatrava|38704|-3777|3677
+Biar|38631|-765|3677
+Algarrobo-Costa|36747|-4054|3676
+Salreu|40736|-8561|3673
+Alfeizerão|39500|-9104|3670
+Iznájar|37257|-4308|3669
+Los Molares|37156|-5719|3669
+Ain Kebira|35030|-1675|3665
+Trouxemil e Torre de Vilela|40275|-8453|3664
+Orgens|40664|-7938|3663
+Moriles|37435|-4610|3662
+São Paio de Oleiros|40991|-8594|3661
+Gilena|37252|-4915|3655
+Duas Igrejas|41231|-8377|3649
+Colmenar|36905|-4337|3645
+Vila Nova da Barquinha|39473|-8432|3644
+Cuevas de San Marcos|37268|-4414|3644
+Palhais e Coina|38626|-9050|3642
+Santa Olalla|40024|-4428|3639
+Loureiro|40804|-8530|3638
+Cerceda|40698|-3933|3638
+El Burgo de Osma|41587|-3067|3637
+Tachrafat|32833|-6473|3636
+Castillo de la Duquesa|36358|-5239|3636
+Figueiró (Santiago e Santa Cristina)|41302|-8162|3634
+Ramalhal|39146|-9232|3631
+Bouqachmir|33511|-5930|3631
+Peñaflor|37708|-5346|3627
+Olmedo|41287|-4687|3626
+Pantoja|40045|-3835|3621
+Navahermosa|39633|-4469|3615
+Cantalejo|41258|-3927|3615
+Novés|40047|-4274|3612
+Cantoria|37352|-2193|3611
+Daimús|38969|-153|3607
+Elche de la Sierra|38448|-2049|3606
+Folgosa|41267|-8540|3605
+Macieira da Lixa e Caramos|41350|-8149|3605
+Mogadouro, Valverde, Vale de Porco e Vilar de Rei|41342|-6712|3603
+Cariñena|41338|-1226|3601
+Esposende|41532|-8779|3595
+Milheirós de Poiares|40922|-8470|3594
+Golegã|39402|-8487|3591
+Turcifal|39042|-9266|3591
+Vilarinho|41360|-8335|3591
+Vinalesa|39538|-371|3590
+El Varadero|36724|-3522|3588
+Lavos|40094|-8829|3587
+Adaúfe|41585|-8395|3587
+Penamaior|41288|-8413|3586
+Vila Nogueira de Azeitão|38519|-9014|3578
+Guadalmar-San Julián|36668|-4466|3573
+Borba|38806|-7454|3571
+Anergui|32067|-5936|3570
+São Pedro da Afurada|41143|-8642|3568
+Villaconejos|40104|-3485|3565
+Arcozelo|41769|-8599|3562
+Tíjola|37345|-2439|3560
+Recardães|40569|-8462|3554
+Moghrar|32515|-576|3551
+Polvoreira|41409|-8305|3545
+Bem Viver|41109|-8222|3542
+Mateus|41301|-7712|3539
+Porzuna|39147|-4154|3535
+Aldea del Fresno|40325|-4204|3534
+Arnoso (Santa Maria e Santa Eulália) e Sezures|41471|-8495|3528
+Ansião|39911|-8436|3525
+Arjonilla|37974|-4107|3525
+Artola|36518|-5005|3521
+La Villa de Don Fadrique|39618|-3218|3515
+Moclín|37340|-3786|3509
+Antas|37245|-1918|3505
+Murtosa|40737|-8638|3504
+Montemor-o-Velho e Gatões|40173|-8685|3501
+Pereira|40187|-8585|3501
+Albalat de la Ribera|39201|-387|3500
+Tiffert N'Aït Hamza تيفرت نآيت حمزة|32318|-5965|3499
+M'Cid|35139|-246|3499
+Paderne|37176|-8204|3498
+Lopera|37946|-4214|3498
+Ain Orma|33894|-5748|3495
+San Mateo de Gállego|41832|-766|3495
+São Martinho|40669|-7945|3489
+Sobral de Monte Agraço|39018|-9152|3486
+Miragaia e Marteleira|39237|-9266|3482
+Mira de Aire|39542|-8715|3482
+Cañada Rosal|37598|-5210|3480
+Ain Kihal|35197|-1201|3477
+El Alquián|36854|-2354|3477
+Sanguedo|41008|-8519|3475
+Campo (São Martinho)|41360|-8366|3470
+Villanueva del Rosario|36999|-4366|3469
+Cidade Sol|38633|-9033|3468
+Valdepeñas de Jaén|37590|-3815|3467
+Carregosa|40883|-8415|3466
+Barcarrota|38516|-6849|3464
+Vila Boa de Quires e Maureles|41203|-8205|3461
+Figueiró dos Vinhos e Bairradas|39902|-8275|3460
+Frigiliana|36791|-3895|3459
+Aljezur|37315|-8804|3455
+Sidi Boulenouar|34505|-2166|3452
+Freixo de Cima e de Baixo|41312|-8135|3451
+Chafé|41650|-8781|3447
+Mojados|41431|-4664|3444
+Fornos|40916|-8533|3436
+Nespereira e Casais|41256|-8295|3436
+Pedrajas de San Esteban|41342|-4581|3434
+Lucena del Puerto|37304|-6728|3432
+Britelo, Gémeos e Ourilhe|41388|-8000|3432
+Navas del Rey|40386|-4251|3424
+Meknassa Al Gharbia|34281|-4075|3422
+Madalena e Beselga|39577|-8440|3421
+Pepino|40033|-4802|3421
+Sierra de Yeguas|37124|-4869|3419
+Serzedelo|41402|-8368|3419
+Ambroz|37164|-3664|3414
+Periana|36929|-4191|3410
+Lamas e Cercal|39213|-9072|3409
+Mazagón|37137|-6828|3407
+Huévar del Aljarafe|37356|-6278|3406
+Vila Chã|41297|-8725|3404
+Uceda|40843|-3464|3404
+Taraguilla|36206|-5424|3395
+Ferreira do Alentejo|38059|-8114|3394
+Vila Boa de Quires|41203|-8205|3394
+Rus|38048|-3462|3393
+Paterna del Campo|37419|-6403|3389
+Herrera del Duque|39168|-5050|3389
+Borba (Matriz)|38806|-7454|3387
+Cadalso de los Vidrios|40301|-4441|3387
+Alcanena|39459|-8670|3386
+São Mamede|39623|-8717|3385
+Humilladero|37113|-4703|3385
+Maceda|40931|-8618|3384
+Benalúa|37351|-3164|3382
+Hornachos|38556|-6068|3382
+Santa Cruz/Trindade e Sanjurge|41773|-7510|3381
+São Miguel, Santa Eufémia e Rabaçal|40029|-8390|3377
+São Salvador e Santa Maria|37598|-8642|3374
+Zalamea de la Serena|38650|-5659|3366
+Cernache do Bonjardim, Nesperal e Palhais|39817|-8186|3364
+Ribeira do Neiva|41694|-8491|3360
+Mrija|34022|-2383|3359
+Munera|39042|-2480|3358
+Resinera-Voladilla|36455|-5065|3348
+La Zarza|38818|-6218|3346
+Touguinha e Touguinhó|41373|-8716|3346
+São Torcato|41481|-8259|3346
+Samouco|38720|-9003|3345
+Navacerrada|40729|-4015|3338
+Semide e Rio Vide|40160|-8336|3337
+Cebreros|40455|-4465|3337
+Simat de la Valldigna|39043|-311|3336
+Canas de Senhorim|40503|-7901|3334
+Molina de Aragón|40844|-1889|3331
+Carriço|39985|-8801|3330
+Aït Mazigh آيت مزيغ|32075|-6352|3330
+Pinheiro da Bemposta|40785|-8482|3324
+Soalhães|41160|-8098|3322
+Tifarouine تيفروين|35082|-3879|3318
+Arada|40916|-8601|3318
+Jamilena|37747|-3912|3317
+Terradillos|40839|-5541|3317
+Escapães|40922|-8517|3316
+Canaviais|38610|-7900|3314
+Valdilecha|40293|-3300|3313
+Villalba del Alcor|37397|-6475|3310
+Roriz|41352|-8383|3308
+Aït Ouqabli آيت اوقبلي|32352|-6010|3298
+Velilla-Taramay|36745|-3665|3297
+Viana do Castelo|41694|-8828|3297
+El Rubio|37354|-4990|3296
+Villanueva de la Concepción|36932|-4530|3294
+Arões (São Romão)|41456|-8218|3293
+Pinhel|40775|-7065|3293
+Cebolla|39947|-4573|3290
+Celeirós|41509|-8453|3289
+Pedreira, Rande e Sernande|41332|-8222|3289
+Sapataria|38969|-9196|3288
+Torrados e Sousa|41355|-8240|3288
+Corbera|39158|-354|3287
+Oliveira (Santa Maria)|41405|-8404|3279
+Santa Comba Dão|40396|-8130|3279
+Castro Marim|37218|-7446|3278
+Alcolea del Río|37615|-5668|3266
+Sidi Boumediene|35353|-893|3264
+Villanueva del Fresno|38375|-7166|3259
+Perales de Tajuña|40233|-3351|3257
+Amalou|30192|-8748|3256
+Tamengos, Aguim e Óis do Bairro|40418|-8466|3252
+Dume|41568|-8436|3251
+Talarrubias|39037|-5234|3250
+Praia de Mira|40456|-8803|3247
+Ceira|40172|-8391|3244
+Pedralba|39605|-726|3244
+Sarilhos Grandes|38679|-8968|3243
+Alcorisa|40892|-382|3242
+Carrión de Calatrava|39018|-3817|3236
+Lordelo|41319|-7766|3227
+Freixianda, Ribeira do Fárrio e Formigais|39760|-8459|3226
+Carregal do Sal|40433|-8003|3225
+Maxial e Monte Redondo|39138|-9178|3222
+Albaida del Aljarafe|37425|-6165|3221
+Moraleda de Zafayona|37170|-3965|3220
+Lousa|38890|-9206|3216
+El Atef|33801|-3042|3215
+Ferreiros|41627|-8368|3212
+Macinhata do Vouga|40655|-8454|3210
+Silvares|41287|-8280|3207
+la Vall d'Alba|40176|-35|3203
+Piles|38941|-133|3202
+Juncal|39603|-8902|3197
+Monte Gordo|37182|-7452|3197
+Bairro|41372|-8426|3197
+Requião|41415|-8484|3197
+Casasimarro|39395|-2039|3196
+Riba de Ave|41394|-8387|3195
+Mação, Penhascoso e Aboboreira|39555|-7996|3193
+Pelayos de la Presa|40361|-4333|3192
+Trancoso (São Pedro e Santa Maria) e Souto Maior|40778|-7349|3192
+Altabix|38292|-685|3189
+Marinha das Ondas|40031|-8822|3188
+Benamocarra|36791|-4162|3186
+Xilxes / Chilches|39782|-188|3186
+Belmonte|40358|-7351|3183
+Mouçós e Lamares|41314|-7696|3182
+Los Llanos|36734|-3977|3181
+Torrenueva Costa|36702|-3486|3181
+Idmine|30610|-9349|3179
+Espejo|37679|-4554|3178
+Navalagamella|40469|-4123|3170
+Boidobra|40254|-7492|3167
+Cortes|41924|-1421|3164
+Talzemt|33600|-4190|3160
+Aït Hassan ⴰⵢⵜ ⵃⴰⵙⴰⵏ آيت حسان|33488|-4034|3158
+El Foqra|32732|-6942|3154
+San Cristóbal de Segovia|40953|-4079|3154
+Ribera del Fresno|38552|-6239|3153
+Alvarelhos|41311|-8612|3151
+Gouveia|40494|-7592|3151
+Castellanos de Moriscos|41018|-5590|3148
+Gádor|36953|-2492|3147
+Arraiolos|38723|-7985|3146
+Castellar|38252|-3131|3146
+Miramar|38951|-142|3144
+Lorvão|40260|-8317|3143
+Casinos|39700|-707|3143
+Lemenhe, Mouquim e Jesufrei|41446|-8531|3142
+Real|41249|-8176|3142
+Sanfins de Ferreira|41327|-8372|3139
+Touissit|34479|-1769|3137
+Alcoentre|39208|-8957|3133
+Rebordões|41352|-8430|3130
+Paramos|40976|-8639|3127
+بوجبهة البرج|35352|-324|3126
+Boudjebaa El Bordj|35352|-324|3126
+Xaló|38741|-12|3122
+Ágreda|41855|-1921|3121
+Vila Pouca de Aguiar|41501|-7644|3118
+Vallada|38896|-689|3116
+São Martinho do Porto|39514|-9134|3113
+Horche|40566|-3064|3110
+Los Gallardos|37168|-1939|3109
+Fão|41512|-8773|3103
+Boim|41262|-8282|3102
+Vélez de Benaudalla|36832|-3516|3101
+Vila Nova de Foz Côa|41082|-7142|3101
+Golmayo|41766|-2523|3098
+Ricla|41506|-1405|3095
+Mogadouro|41342|-6712|3093
+Cuba|38165|-7893|3092
+Puebla de Guzmán|37613|-7249|3092
+Mechraa Houari Boumediene|30932|-2738|3091
+Cete|41178|-8365|3091
+Djeniene Bourezg|32373|-804|3090
+Belalcázar|38575|-5167|3090
+Torralba de Calatrava|39017|-3750|3086
+Bellavista|37276|-7001|3084
+Mibladen|32766|-4630|3084
+Cinfães|41072|-8089|3080
+Cela|39540|-9036|3078
+Resende|41106|-7964|3076
+Badolatosa|37306|-4672|3074
+Casal Comba|40367|-8468|3073
+Cesar|40912|-8433|3073
+Utrillas|40813|-844|3073
+Soza|40544|-8659|3069
+la Vilavella|39859|-183|3068
+Benajarafe|36718|-4195|3067
+Cortijos de Marín|36758|-2650|3066
+Mallén|41905|-1421|3059
+Tarouca|41016|-7775|3055
+Cortes de la Frontera|36617|-5343|3054
+Lage|41626|-8467|3054
+Arbaoua|34907|-5929|3050
+Villaviciosa de Córdoba|38076|-5015|3049
+Gálvez|39701|-4274|3049
+Vila Boa do Bispo|41133|-8210|3049
+Fuensanta de Martos|37646|-3911|3047
+Odiáxere|37149|-8656|3046
+Geraz do Lima (Santa Maria, Santa Leocádia e Moreira) e Deão|41707|-8681|3046
+Fuente de Piedra|37135|-4730|3044
+Morales del Vino|41446|-5732|3042
+Catadau|39275|-571|3041
+Balanegra|36749|-2911|3040
+Cristelos|41275|-8290|3040
+Febres|40401|-8630|3036
+Monda|36630|-4832|3034
+Vale (São Cosme)|41450|-8475|3032
+Zurgena|37342|-2039|3030
+Fermentelos|40569|-8526|3028
+Navarrés|39102|-695|3026
+Oulad Fares El Halla|32506|-7126|3021
+Nine|41466|-8544|3019
+Mondéjar|40323|-3110|3011
+Matalascañas|36999|-6548|3009
+Fuente el Fresno|39228|-3774|3009
+Poblete|38935|-3981|3005
+Sidi Abdellah Ou Saïd سيدي عبد الله أو سعيد|30753|-8683|3003
+Alvarinhos|38897|-9375|3000
+Ouled Saïd L'Oued|32544|-6368|3000
+Acharikka|32576|-6242|3000
+Labruge|41278|-8715|3000
+Espírito Santo, Nossa Senhora da Graça e São Simão|39515|-7649|2997
+Aroche|37944|-6954|2997
+Castellar de la Frontera|36287|-5420|2996
+Sidi Hcine|33054|-5998|2986
+Lominchar|40090|-3967|2985
+Villanueva de los Castillejos|37499|-7272|2982
+Zalamea la Real|37679|-6661|2977
+Villablanca|37303|-7342|2976
+San Esteban de Gormaz|41574|-3204|2976
+São Cristóvão de Mondim de Basto|41410|-7953|2971
+Villanueva de la Reina|38005|-3915|2968
+Castell de Ferro|36722|-3359|2967
+Villatobas|39902|-3324|2963
+Calatorao|41522|-1346|2960
+Almodôvar|37512|-8060|2957
+Aït Daoud ⴰⵢⵜ ⴷⴰⵡⴷ أيت داوود|31080|-9351|2957
+Aït Bazza آيت بازا|33410|-4301|2955
+Cercal|37801|-8673|2954
+Vermoim|41420|-8449|2949
+Aziar|30773|-9558|2948
+Coruche|38958|-8528|2942
+La Puebla de los Infantes|37781|-5389|2941
+Tielmes|40247|-3314|2940
+Burguillos del Cerro|38380|-6591|2939
+La Cabrera|40865|-3613|2936
+Tindine|30110|-8652|2932
+Afsou أفسو|34832|-3177|2932
+Güéjar Sierra|37160|-3439|2932
+Velada|39979|-4978|2930
+Villamanta|40299|-4109|2929
+Tiout|30389|-8693|2920
+Ibn Yacoub|30039|-7939|2919
+Tamel (São Veríssimo)|41550|-8592|2915
+Aldeia Galega da Merceana e Aldeia Gavinha|39083|-9112|2911
+Torreira|40760|-8707|2909
+Minde|39513|-8688|2908
+Villanueva de Alcardete|39672|-3015|2907
+Begíjar|37985|-3534|2906
+Villanubla|41699|-4842|2902
+Fajões|40917|-8423|2896
+El Hassaiba|34700|-762|2895
+Jarandilla de la Vera|40128|-5659|2895
+Fuente Grande|37244|-3560|2894
+Vilarinho|40126|-8211|2893
+Borbela e Lamas de Olo|41328|-7751|2890
+Los Santos de la Humosa|40501|-3257|2890
+Aïn Adden|35329|-260|2886
+Brihuega|40759|-2870|2884
+Chamusca|39356|-8480|2883
+Cerros del Águila|36532|-4661|2879
+Tanourdi|32772|-5127|2872
+Bustarviejo|40859|-3710|2867
+Belmez|38272|-5208|2866
+Yunquera|36735|-4921|2865
+La Adrada|40301|-4636|2861
+Várzea|41353|-8192|2859
+Almalaguês|40136|-8392|2853
+Pataias|39671|-8993|2852
+Gerindote|39966|-4304|2851
+Gafanha da Boa Hora|40542|-8755|2850
+Vila Caiz|41237|-8145|2849
+Carvoeira|38943|-9397|2848
+Galegos (Santa Maria)|41559|-8577|2848
+Castilleja de Guzmán|37408|-6057|2846
+Villamayor de Gállego|41686|-774|2845
+Santa Margarita|36205|-5337|2844
+Guilhufe|41195|-8314|2844
+Moimenta da Beira|40985|-7619|2843
+Antuzede e Vil de Matos|40253|-8477|2842
+Bodiosa|40717|-7991|2840
+Chentouf|35304|-1029|2839
+Souselo|41070|-8231|2839
+Landim|41382|-8463|2838
+Tramagal|39453|-8247|2837
+Riogordo|36915|-4293|2832
+Pegalajar|37740|-3645|2832
+Milagres|39791|-8796|2829
+Mancelos|41276|-8159|2829
+Coz, Alpedriz e Montes|39602|-8956|2826
+el Genovés|38988|-470|2826
+Valado dos Frades|39586|-9022|2825
+Adaghas|30885|-9297|2825
+Penacova|40270|-8281|2824
+Casarabonela|36785|-4843|2823
+Sosa|40544|-8659|2817
+Galápagos|40697|-3338|2816
+Ourique|37651|-8224|2805
+Luque|37559|-4279|2804
+Losar de la Vera|40122|-5607|2804
+Aguinane ⴰⴳⵉⵍⴰⵍ اكينان|30109|-7448|2801
+Beni Bahdel|34694|-1519|2801
+Oliveira do Conde|40439|-7966|2798
+Nisa|39515|-7649|2797
+Pedro Abad|37966|-4455|2797
+Benfica do Ribatejo|39144|-8686|2795
+Nogueira do Cravo|40888|-8453|2795
+São Silvestre|40230|-8526|2794
+Lever|41064|-8471|2794
+El Burgo de Ebro|41572|-742|2790
+Llombai|39282|-573|2787
+Correlhã|41747|-8612|2787
+Nava de la Asunción|41156|-4488|2787
+Amorim|41408|-8749|2784
+Sobrado|41041|-8272|2784
+Ibros|38021|-3501|2780
+Lagares e Figueira|41127|-8370|2780
+San Martín del Tesorillo|36341|-5320|2778
+Castellar Nuevo de la Frontera|36287|-5420|2778
+Zahínos|38331|-6955|2777
+Illueca|41538|-1628|2776
+Quiaios|40215|-8850|2775
+el Fondó de les Neus / Hondón de las Nieves|38308|-852|2775
+Almagreira|39993|-8661|2774
+Perre|41723|-8779|2772
+Paião|40068|-8805|2769
+Puente Mayorga|36181|-5386|2768
+Amares e Figueiredo|41631|-8351|2767
+la Romana|38367|-897|2766
+Favara|39127|-292|2766
+Cañete de las Torres|37867|-4318|2763
+Pago del Humo|36400|-6110|2762
+Ferrel|39364|-9316|2759
+Lobón|38847|-6625|2758
+Torrejoncillo|39897|-6466|2757
+Souk Tlata|35027|-1997|2756
+Covões e Camarneira|40429|-8612|2754
+Arcos de Valdevez (Salvador), Vila Fonche e Parada|41847|-8418|2754
+São João de Loure e Frossos|40634|-8546|2753
+El Morche|36741|-3995|2749
+Calañas|37655|-6879|2746
+Valdelacalzada|38890|-6701|2746
+Achete, Azoia de Baixo e Póvoa de Santarém|39330|-8691|2745
+Molvízar|36787|-3608|2742
+Romariz|40943|-8459|2739
+Teixoso|40313|-7458|2736
+Tafoughalt ⵜⴰⴼⵓⵖⴰⵍⵜ تافوغالت|34806|-2411|2735
+Güevéjar|37257|-3598|2732
+Trofa|40612|-8477|2732
+Sebal e Belide|40120|-8534|2731
+Jbarna الاحد الجبارنة|34494|-3912|2730
+Fregim|41270|-8117|2730
+Glória do Ribatejo|39042|-8641|2725
+el Real de Gandia|38948|-192|2723
+Trancoso|40778|-7349|2721
+Castelo do Neiva|41624|-8800|2719
+Massalfassar|39558|-326|2718
+Cobeja|40024|-3858|2717
+Granja de Rocamora|38151|-890|2717
+São Martinho de Árvore e Lamarosa|40226|-8573|2716
+Caldas de São Jorge|40966|-8504|2716
+Sever do Vouga|40734|-8370|2715
+Alcaucín|36903|-4114|2713
+Pozo Cañada|38803|-1735|2710
+Oulad Gouaouch|32732|-6364|2709
+Guarromán|38184|-3686|2706
+Chapinería|40379|-4210|2700
+Las Pajanosas|37577|-6105|2695
+Aïn Reggada|34933|-2229|2694
+Airão (Santa Maria)|41453|-8415|2694
+Cella|40454|-1286|2694
+Santa Catarina|39447|-9016|2692
+Villarta de San Juan|39238|-3424|2685
+Hilala|30063|-9015|2684
+Abação e Gémeos|41410|-8272|2683
+São Pedro de Tomar|39566|-8359|2681
+Villasequilla|39876|-3731|2677
+Redjem Demouche|34427|-810|2676
+Zújar|37541|-2842|2676
+Almoines|38944|-182|2676
+Canelas e Fermelã|40716|-8557|2673
+Vila Chã de Sá|40612|-7950|2673
+Los Cortijillos|36187|-5438|2672
+Vila Verde|40140|-8793|2670
+Bir El Hammam|34419|-500|2668
+Palhaça|40526|-8600|2667
+Aldeatejada|40925|-5691|2666
+Bagunte, Ferreiró, Outeiro Maior e Parada|41367|-8660|2662
+Vidigueira|38210|-7801|2660
+Guaro|36656|-4834|2658
+Adoufe e Vilarinho de Samardã|41340|-7737|2658
+Castanheira de Pera e Coentral|40005|-8209|2657
+Guefaït كفايت|34243|-2406|2656
+Santiago da Guarda|39947|-8481|2652
+Cambil|37677|-3565|2652
+Orgaz|39649|-3875|2652
+La Gineta|39115|-1996|2652
+Bustos|40497|-8597|2652
+Al Manzla المنزلة|35589|-5820|2650
+Gallur|41869|-1318|2648
+Fontanar|40726|-3176|2647
+Ablitas|41973|-1640|2647
+Alvorninha|39383|-9036|2646
+El Bonillo|38949|-2539|2646
+Forjães|41605|-8743|2646
+Cadima|40326|-8642|2644
+Puebla de Sancho Pérez|38396|-6399|2640
+Fanhões|38882|-9153|2639
+Sidi Boubker|34477|-1734|2638
+Carrión de los Céspedes|37368|-6329|2638
+Setenil de las Bodegas|36862|-5179|2637
+Torrenueva|38640|-3365|2637
+Venturada|40798|-3621|2633
+Martín de la Jara|37108|-4964|2629
+Anna|39020|-646|2627
+Oulad Ftata|33189|-6658|2625
+Santiago-Pontones|38113|-2552|2624
+Tazarine|33879|-4186|2623
+Crestuma|41065|-8501|2621
+Carapinheira|40206|-8648|2613
+Lebkhata لبخاتة|34178|-2393|2612
+Torre de Moncorvo|41174|-7053|2612
+Arrabal|39700|-8728|2610
+Ribeira de Pena (Salvador) e Santo Aleixo de Além-Tâmega|41522|-7795|2609
+Chorfa|35431|-246|2608
+Sabugal e Aldeia de Santo António|40352|-7090|2604
+Dueñas|41877|-4546|2604
+Brogueira, Parceiros de Igreja e Alcorochel|39444|-8573|2602
+Assentiz|39588|-8515|2600
+Deifontes|37326|-3595|2600
+Pindelo|40872|-8443|2595
+Nespereira|41406|-8324|2594
+São Pedro|40129|-8859|2588
+Alcolea|37932|-4670|2588
+Arranhó|38953|-9135|2584
+Galegos|41160|-8311|2584
+Alijó|41277|-7475|2584
+Salir de Matos|39433|-9096|2583
+Ega|40096|-8543|2583
+Orellana la Vieja|39005|-5534|2582
+Oropesa|39917|-5175|2582
+Gondar|41420|-8371|2581
+Salar|37152|-4067|2580
+Villarrubia de Santiago|39985|-3367|2580
+Atães e Rendufe|41459|-8251|2580
+Monreal del Campo|40790|-1353|2580
+Marinaleda|37373|-4954|2578
+Polinyà de Xúquer|39196|-370|2578
+Ugíjar|36963|-3053|2575
+São Francisco|38731|-8973|2571
+Bedmar y Garcíez|37822|-3412|2567
+Almorox|40234|-4391|2565
+Vilar de Pinheiro|41268|-8666|2562
+Britelo|41391|-7992|2561
+Fresno de Torote|40592|-3412|2558
+San Rafael|40715|-4191|2558
+Tizi N'Ghachou|32775|-5222|2557
+Manuel|39051|-491|2554
+Idães|41329|-8266|2554
+El Boalo|40717|-3920|2554
+Solana de los Barros|38726|-6538|2551
+Pedreiras|39590|-8863|2548
+Guadalcanal|38093|-5818|2548
+Ponte do Rol|39099|-9316|2547
+Guadiaro|36300|-5302|2547
+Roliça|39314|-9184|2545
+Sorbas|37098|-2124|2544
+Pias|38021|-7475|2542
+Baños de la Encina|38171|-3774|2542
+Aït Saadelli آيت سعدلي|32676|-5333|2540
+Al Barkanyene البركانيين|35064|-2603|2540
+Beniarbeig|38822|-2|2540
+Casas Bajas|37168|-3693|2536
+Rio de Moinhos|41107|-8265|2536
+Lillo|39723|-3305|2535
+Olocau|39701|-531|2533
+Viana do Alentejo|38335|-8004|2529
+Casais e Alviobeira|39652|-8383|2528
+Terroso|41415|-8728|2528
+São Pedro do Sul|40761|-8066|2528
+Fragosela|40627|-7847|2528
+Ancede|41105|-8061|2527
+Lamaçães|41545|-8396|2525
+Real|39334|-608|2524
+Jiloca|40790|-1353|2524
+Ardales|36878|-4847|2520
+Tafissour|34693|-201|2515
+El Guettana|35408|-52|2512
+Faíl e Vila Chã de Sá|40612|-7950|2512
+Al Kharroub ااخروب|35397|-5728|2510
+Estación de San Roque|36215|-5432|2510
+Silva Escura|41251|-8582|2507
+Mértola|37642|-7661|2504
+Veiros|40751|-8613|2503
+Morella|40619|-100|2502
+El Viso|38483|-4955|2498
+Bunheiro|40774|-8645|2497
+Sobrosa|41250|-8355|2497
+Menasalbas|39641|-4284|2495
+Vilarinho do Bairro|40420|-8522|2491
+Macieira da Maia|41343|-8666|2491
+Raimonda|41318|-8332|2491
+Vila Boa|41555|-8621|2483
+Aires|38571|-8883|2482
+Tolox|36687|-4905|2482
+Yeste|38367|-2319|2482
+Espinhel|40568|-8491|2482
+Balazar|41403|-8625|2482
+Pina de Ebro|41489|-526|2482
+Calvaria de Cima|39642|-8865|2477
+Figueiró|41308|-8345|2477
+Aïn Tindamine|34689|-721|2476
+Makedra|35441|-430|2475
+Massarrojos|39539|-403|2473
+Rates|41428|-8674|2472
+Pruna|36972|-5221|2471
+Carabaña|40257|-3238|2470
+Vila Chã de Ourique|39177|-8765|2469
+Chella|39042|-659|2469
+Santa Marinha do Zêzere|41142|-7950|2469
+Alcuéscar|39180|-6228|2462
+Alvarães|41643|-8743|2462
+Almis Marmoucha|33323|-4181|2461
+Carbonero el Mayor|41122|-4265|2461
+Villanueva de la Jara|39440|-1954|2460
+Loma Cabrera|36857|-2382|2459
+Salir|37240|-8045|2458
+Santiago|41302|-8162|2458
+Valle de Abdalajís|36931|-4683|2457
+Lagares|41127|-8370|2457
+Areias|41362|-8476|2454
+Chorente, Góios, Courel, Pedra Furada e Gueral|41459|-8609|2454
+Alalpardo|40630|-3474|2454
+Ançã|40272|-8519|2453
+Urda|39410|-3717|2451
+Merelim (São Paio)|41586|-8461|2451
+Nevogilde|41260|-8319|2451
+Torno|41294|-8211|2451
+Romeira e Várzea|39275|-8733|2450
+Benissanó|39613|-575|2449
+Vila Cova e Feitos|41547|-8711|2449
+Guardizela|41387|-8370|2447
+Currelos|40422|-8002|2447
+Sande e São Lourenço do Douro|41104|-8182|2445
+Guadiana|38929|-6691|2444
+El Zabal Bajo|36185|-5342|2443
+la Pobla del Duc|38905|-420|2441
+Purchil|37172|-3667|2440
+Agullent|38823|-548|2440
+Asseiceira|39525|-8402|2439
+El Rodeo|36671|-4742|2438
+Vermoil|39848|-8659|2436
+Freiria|39025|-9320|2436
+Pinheiro|41119|-8303|2431
+Amoreira da Gândara, Paredes do Bairro e Ancas|40454|-8508|2429
+Fuente-Álamo|38693|-1431|2426
+Lijó|41568|-8614|2425
+Caíde de Rei|41267|-8222|2423
+Alfajarín|41614|-704|2420
+Oliveira (São Mateus)|41390|-8408|2418
+Madalena e Samaiões|41735|-7461|2416
+Monterrei|41947|-7449|2415
+Minglanilla|39535|-1595|2413
+Xeresa|39010|-217|2413
+Ul|40824|-8494|2413
+Portel|38309|-7705|2411
+Bouyablane|33690|-4104|2410
+Mundão|40695|-7866|2410
+Huesa|37764|-3077|2409
+Palmeira de Faro|41546|-8744|2403
+Orba|38780|-64|2402
+Barbudo|41648|-8451|2400
+Mêda, Outeiro de Gatos e Fonte Longa|40966|-7264|2399
+Vilar e Mosteiró|41280|-8661|2398
+Purullena|37315|-3189|2396
+Rafelguaraf|39052|-455|2396
+Portillo|41479|-4589|2396
+Carvalhal|39290|-9130|2395
+Arcas|39989|-2115|2392
+Fines|37360|-2263|2390
+Portillo de Toledo|40063|-4227|2389
+Idanha-a-Nova e Alcafozes|39926|-7244|2388
+Torreblascopedro|37998|-3635|2385
+Dílar|37074|-3601|2382
+Jédula|36725|-5931|2379
+Ajofrín|39711|-3981|2379
+Vista de los Ángeles-Rumina|37131|-1834|2376
+Aïn Thrid|35284|-675|2373
+Caminha (Matriz) e Vilarelho|41876|-8839|2373
+Vila Frescainha (São Pedro)|41528|-8643|2372
+Vila Frescainha (São Martinho)|41533|-8637|2372
+Vieira do Minho|41635|-8143|2372
+Troviscal|40500|-8563|2371
+Figueira de Lorvão|40287|-8333|2370
+Torrados|41355|-8240|2370
+Cortijo del Aire|37249|-3649|2369
+Fuentidueña de Tajo|40119|-3160|2368
+Balazote|38885|-2153|2368
+San Isidro|38171|-839|2367
+Azurara|41346|-8734|2367
+Benifairó de les Valls|39728|-269|2365
+Gaeiras|39374|-9129|2363
+Caraquiz|40791|-3489|2363
+Dos Torres|38444|-4896|2361
+Fuente Álamo|38693|-1431|2361
+Madroñera|39425|-5757|2358
+Boa Aldeia, Farminhão e Torredeita|40644|-8015|2357
+Cabeça Santa|41134|-8283|2354
+Carreira e Bente|41382|-8433|2353
+Vila Flor e Nabo|41307|-7152|2353
+Villamayor de Santiago|39729|-2927|2347
+Várzea, Aliviada e Folhada|41204|-8113|2346
+Mire de Tibães|41556|-8479|2344
+Taoudmout|34587|-110|2343
+Yátova|39385|-809|2343
+Água Longa|41260|-8497|2342
+Vitigudino|41009|-6435|2342
+Algarinejo|37325|-4158|2341
+Borba de Godim|41322|-8142|2341
+Castelló de Rugat|38875|-382|2340
+Tisfane|30165|-8547|2338
+Sehala Thaoura|35201|-832|2338
+La Alquería-El Paraíso|36481|-5043|2337
+Benimodo|39214|-527|2336
+Longueira/Almograve|37653|-8793|2335
+Ancede e Ribadouro|41105|-8061|2335
+Villar del Olmo|40336|-3236|2333
+Chucena|37364|-6393|2331
+El Provencio|39376|-2573|2329
+Escacena del Campo|37409|-6390|2325
+La Victoria|37681|-4853|2323
+Espiel|38189|-5019|2323
+Urbanització Pòrtic Platja|38065|-653|2323
+Carcabuey|37444|-4274|2322
+Alpera|38960|-1231|2320
+Lagares|41367|-8223|2320
+El Barco de Ávila|40358|-5523|2317
+São Vicente de Pereira Jusã|40867|-8537|2316
+Cabanas|38555|-8973|2315
+Ferreira do Zêzere|39693|-8291|2314
+Buñuel|41980|-1445|2314
+Raiva|41036|-8344|2312
+La Garrovilla|38922|-6476|2311
+Abragão|41158|-8225|2311
+Almedinilla|37441|-4096|2310
+Llutxent|38943|-357|2307
+Vandoma|41204|-8397|2306
+Roa|41697|-3928|2305
+Maiorca|40166|-8755|2298
+Zafarraya|36974|-4142|2297
+El Palmar de Troya|37061|-5803|2297
+Brufe|41413|-8541|2295
+Gaio-Rosário e Sarilhos Pequenos|38675|-9006|2292
+Airães|41318|-8196|2292
+Benagalbón|36737|-4245|2291
+el Perelló|39277|-277|2288
+São Lourenço do Bairro|40437|-8497|2288
+Estela|41450|-8753|2287
+Cerva e Limões|41473|-7848|2285
+Viana de Cega|41529|-4752|2283
+El Casar de Escalona|40046|-4525|2281
+Cerva|41473|-7848|2280
+Doñinos de Salamanca|40959|-5746|2280
+Luso|40384|-8376|2279
+Los Hueros|40445|-3355|2279
+Santa Maria de Sardoura|41049|-8302|2275
+El Vellón|40768|-3583|2273
+São João da Pesqueira e Várzea de Trevões|41148|-7404|2273
+Couço|38988|-8287|2271
+Selho (São Lourenço) e Gominhães|41469|-8284|2271
+Dosbarrios|39883|-3482|2268
+Vizela (Santo Adrião)|41366|-8283|2265
+Lecrín|36948|-3551|2259
+Pedrógão Grande|39917|-8146|2257
+Anha|41664|-8794|2257
+Duas Igrejas|41186|-8269|2255
+Las Mesas|39388|-2765|2253
+El Cerro de Andévalo|37733|-6938|2252
+la Foia|38213|-684|2252
+Abação (São Tomé)|41410|-8272|2252
+Porches|37126|-8399|2250
+Subportela, Deocriste e Portela Susã|41694|-8727|2250
+Silvares|41444|-8336|2250
+Torremejía|38790|-6376|2247
+El Bosque|36757|-5507|2244
+Medellín|38964|-5958|2244
+Travanca|40910|-8571|2242
+Sande (São Martinho)|41496|-8363|2240
+Bidoeira de Cima|39844|-8749|2236
+Abiul|39873|-8539|2236
+Ossa de Montiel|38963|-2745|2236
+Paialvo|39563|-8467|2234
+Cantar-Galo|40296|-7505|2233
+Alquerubim|40621|-8509|2233
+Sabugal|40352|-7090|2231
+Borralha|40559|-8438|2230
+Urbanización Las Camaretas de Golmayo|41776|-2503|2226
+Benamaurel|37608|-2697|2225
+Molelos|40532|-8102|2225
+Cazalegas|40010|-4677|2221
+Bel-Air|36467|-5044|2220
+Bedmar|37822|-3412|2219
+La Puerta de Segura|38350|-2737|2219
+Esmeriz|41379|-8516|2218
+Pousa|41549|-8520|2218
+Mora|38944|-8165|2217
+Encinas Reales|37275|-4489|2216
+Pinedo|39422|-338|2214
+Louro|41437|-8540|2213
+Odemira|37598|-8642|2209
+Manzanilla|37389|-6432|2208
+Ouled Sidi Abdelhakem أولاد سيدي عبد الحاكم|33973|-1769|2207
+Moita|40443|-8417|2206
+Arroyo del Ojanco|38322|-2893|2205
+Piedralaves|40318|-4699|2204
+La Guardia|39787|-3476|2204
+Travassô e Óis da Ribeira|40600|-8513|2204
+Negreiros e Chavão|41429|-8618|2204
+Freixo de Cima|41312|-8135|2203
+El Higuerón|37870|-4859|2202
+Vila Nova de Anha|41664|-8794|2202
+Carvoeira e Carmões|39082|-9163|2200
+Azib|31377|-6835|2200
+Oria|37484|-2292|2199
+Puebla de Don Fadrique|37958|-2435|2198
+San Román de los Montes|40067|-4732|2196
+Quatretonda|38946|-402|2193
+Alomartes|37264|-3913|2190
+Higuera la Real|38143|-6690|2190
+Puente de Génave|38355|-2803|2190
+Guilhabreu|41295|-8638|2190
+Sobral|40441|-8233|2189
+Jabugo|37917|-6729|2186
+Calvão|40477|-8695|2186
+El Hoyo de Pinares|40502|-4422|2185
+Vinhais|41834|-7008|2185
+Loriguilla|39491|-572|2184
+Cabañas de la Sagra|40006|-3948|2181
+Eiriz|41305|-8382|2181
+Jacarilla|38061|-868|2180
+Pousada de Saramagos|41428|-8436|2179
+Antas|41599|-8767|2178
+Mêda|40966|-7264|2178
+Pego|39463|-8149|2175
+Sidi Amar|32951|-5834|2175
+Berlanga|38281|-5830|2175
+Regueira de Pontes|39800|-8832|2174
+San Juan de los Terreros|37361|-1664|2174
+Quinchães|41442|-8139|2171
+Várzea da Ovelha|41204|-8113|2169
+Nogueira do Cravo|40337|-7879|2168
+Carapeços|41582|-8638|2168
+Argivai|41376|-8732|2163
+Folhadela|41281|-7740|2163
+Candoso (Santiago)|41427|-8322|2163
+Campos del Río|38041|-1353|2161
+Ribamar|39201|-9332|2160
+Valverde del Fresno|40224|-6878|2160
+Ponte da Barca|41808|-8416|2158
+Sardoal|39533|-8160|2156
+Tunes|37165|-8258|2155
+Azoia de Cima e Tremês|39359|-8761|2154
+Monterrubio de la Serena|38589|-5445|2153
+Cepães e Fareja|41437|-8203|2153
+Serón|37344|-2508|2149
+Aveleda|41521|-8467|2149
+Cenicientos|40263|-4467|2147
+Oualqadi|30247|-8480|2146
+La Pueblanueva|39912|-4677|2146
+Figueiras e Covas|41277|-8326|2146
+Negrelos (São Mamede)|41346|-8353|2145
+Fuensaldaña|41707|-4764|2144
+Cernadelo e Lousada (São Miguel e Santa Margarida)|41304|-8244|2140
+Navaluenga|40410|-4708|2140
+Selho (São Cristóvão)|41423|-8347|2138
+Caxarias|39713|-8536|2136
+La Coronada|38920|-5670|2136
+Valle del Zalabí|37262|-3100|2131
+Riaza|41279|-3477|2131
+Alozaina|36728|-4858|2130
+Medas|41062|-8434|2129
+Aveleda|41278|-8248|2127
+Cogollos de la Vega|37276|-3572|2126
+Soutelo|41612|-8442|2124
+Almayate|36732|-4130|2120
+Santa Eulália|40927|-8278|2120
+Fuentes de León|38068|-6540|2119
+Beniparrell|39382|-412|2119
+Los Navalmorales|39724|-4641|2118
+Ferreira-a-Nova|40236|-8738|2117
+Vilafranca|40427|-258|2116
+Escariz|40940|-8403|2114
+Villarrasa|37388|-6605|2113
+Freixo de Espada à Cinta e Mazouco|41091|-6808|2113
+Villanueva de la Vera|40129|-5463|2108
+Aguadulce|37253|-4991|2107
+Palomares|37247|-1797|2105
+Méchouar de Casablanca ⵍⵎⵉⵛⵡⴰⵔ ⵏ ⵜⴳⵎⵉ ⵜⵓⵎⵍⵉⵍⵜ مشور الدار البيضاء|33580|-7606|2101
+Obejo|38133|-4800|2101
+Irivo|41177|-8327|2100
+Benferri|38141|-963|2098
+Várzea do Douro|41074|-8267|2098
+Cabezuela del Valle|40193|-5806|2092
+Barcouço|40304|-8473|2090
+Viso del Marqués|38522|-3563|2088
+Atouguia|39647|-8627|2087
+Nespereira|41256|-8295|2085
+El Barraco|40475|-4641|2084
+Castelões|41411|-8428|2083
+Cabreiros e Passos (São Julião)|41539|-8488|2082
+Oleiros-Amieira|39919|-7914|2081
+Sierra de Fuentes|39437|-6274|2080
+Palmaz|40798|-8461|2079
+La Rábita|36748|-3171|2074
+Pombeiro de Ribavizela|41385|-8218|2073
+Ermidas-Sado|38008|-8413|2071
+Fragoso|41610|-8696|2070
+Villar del Rey|39132|-6848|2069
+Valderrubio|37234|-3824|2069
+Celorico (São Pedro e Santa Maria) e Vila Boa do Mondego|40636|-7393|2067
+Mataelpino|40736|-3946|2067
+Vila Nova de São Bento|37927|-7410|2064
+Vila de Punhe|41657|-8735|2064
+Miranda do Douro|41497|-6274|2064
+Lodares|41239|-8292|2063
+Siles|38388|-2583|2062
+El Pedroso|37841|-5765|2061
+Ventanicas-El Cantal|37113|-1843|2061
+Alandroal (Nossa Senhora da Conceição), São Brás dos Matos (Mina do Bugalho) e Juromenha (Nossa Senhora do Loreto)|38702|-7404|2055
+Colmenar del Arroyo|40418|-4197|2053
+Martim|41534|-8517|2051
+Montealegre del Castillo|38787|-1326|2049
+Este (São Pedro)|41563|-8370|2048
+Bairros|41034|-8252|2047
+Tentúgal|40223|-8583|2046
+Santo André de Vagos|40511|-8677|2046
+Ínsua|40679|-7709|2046
+Castelo de Vide|39415|-7455|2045
+Santa Olalla del Cala|37907|-6229|2045
+Santo Tomé|38027|-3100|2045
+Souto (Santa Maria), Souto (São Salvador) e Gondomar|41509|-8289|2044
+La Murada|38171|-964|2043
+Viñuela|36862|-4141|2042
+Carreira e Refojos de Riba de Ave|41303|-8470|2042
+Valmaior|40699|-8462|2040
+Navaconcejo|40177|-5830|2039
+Mosteirô|40897|-8529|2038
+Vale (São Martinho)|41426|-8482|2038
+Palhais|38626|-9050|2036
+Carchuna|36703|-3442|2035
+Torres do Mondego|40195|-8380|2034
+Santa Bárbara|39213|-9320|2031
+Amareleja|38207|-7226|2031
+la Font de la Figuera|38805|-880|2029
+Vila Cova|41547|-8711|2026
+Buitrago del Lozoya|40995|-3635|2026
+Golães|41466|-8197|2025
+Tembleque|39697|-3502|2024
+Briteiros (Santo Estêvão) e Donim|41514|-8313|2024
+La Curva|36758|-2979|2022
+Roriz|41584|-8593|2022
+Carreira e Fonte Coberta|41487|-8546|2022
+Vale de Santarém|39192|-8728|2021
+Olaia e Paço|39552|-8492|2021
+Rosalejo|36720|-5165|2021
+Silgueiros|40570|-7955|2021
+Abou Lakhal|32157|-1513|2017
+Belinho|41588|-8783|2017
+Alter do Chão|39200|-7659|2016
+San Agustín|36713|-2695|2014
+Beire|41245|-8324|2014
+Pelariga|39965|-8621|2012
+Travanca|41276|-8193|2012
+Peso|40195|-7563|2011
+La Albuera|38717|-6823|2011
+Paredes de Coura e Resende|41911|-8560|2011
+Abade de Neiva|41557|-8641|2011
+Praias do Sado|38517|-8832|2010
+Alvelos|41504|-8621|2010
+El Campillo|37693|-6629|2009
+São João de Loure|40634|-8546|2009
+Arnoso (Santa Maria)|41471|-8495|2008
+Palmones|36175|-5436|2006
+Manique do Intendente, Vila Nova de São Pedro e Maçussa|39221|-8895|2003
+Crato e Mártires, Flor da Rosa e Vale do Peso|39285|-7645|2002
+Ventosa|39125|-9089|2000
+شليحاوية|32227|-8250|2000
+Bienvenida|38299|-6210|2000
+Touguinha|41373|-8716|2000
+Arreigada|41250|-8393|1999
+Pedome|41415|-8389|1998
+Milhazes, Vilar de Figos e Faria|41493|-8666|1993
+Burgo|40921|-8258|1993
+Artana|39891|-258|1992
+Fiñana|37171|-2840|1991
+Montejícar|37572|-3505|1989
+Santo Estêvão|38864|-8746|1988
+Algoz|37164|-8302|1987
+Grazalema|36758|-5366|1987
+Aïn Kada|35137|-855|1985
+Valdeganga|39136|-1677|1985
+La Codosera|39208|-7173|1978
+Atalaia|38707|-8925|1978
+Batres|40209|-3922|1978
+Refóios do Lima|41793|-8543|1978
+Marines|39676|-561|1977
+Boavista dos Pinheiros|37581|-8665|1975
+Ferragudo|37124|-8520|1973
+Tafraout Sidi Ali|30674|-4689|1973
+Cabanelas|41587|-8497|1973
+Huétor de Santillán|37218|-3517|1971
+Lahmar|31933|-2259|1969
+Villanueva Mesía|37215|-4013|1965
+Aldeanueva de la Vera|40129|-5700|1965
+Murça|41408|-7454|1964
+Nadadouro|39420|-9189|1963
+Villarubia|37847|-4914|1963
+Villaseca de la Sagra|39962|-3883|1962
+Vilafamés|40113|-53|1961
+Almáchar|36809|-4216|1958
+Campamento|36176|-5375|1957
+Beniarjó|38932|-187|1956
+Madalena|41269|-8071|1956
+San Leonardo de Yagüe|41829|-3068|1955
+Oldrões|41151|-8296|1954
+Pueblonuevo del Guadiana|38924|-6756|1953
+Avelãs de Cima|40490|-8401|1953
+Belmonte de Tajo|40134|-3340|1952
+Figueira de Castelo Rodrigo|40898|-6963|1952
+Arco de Baúlhe e Vila Nune|41480|-7961|1951
+Macieira da Lixa|41350|-8149|1951
+Costa Esuri|37262|-7410|1950
+Vélez-Blanco|37691|-2096|1950
+Vil de Souto|40664|-7975|1950
+El Carpio de Tajo|39887|-4454|1948
+Albalate del Arzobispo|41122|-512|1948
+Garrovillas de Alconétar|39713|-6549|1947
+La Torre de Esteban Hambrán|40169|-4216|1946
+Jabalquinto|38020|-3728|1943
+Antime e Silvares (São Clemente)|41438|-8160|1942
+Torrão|38295|-8222|1937
+Laundos|41439|-8720|1937
+Zarzalejo|40548|-4182|1937
+Alfândega da Fé|41342|-6961|1937
+Castril|37797|-2781|1935
+Várzea|41514|-8580|1934
+Brasfemes|40271|-8400|1933
+Bornes de Aguiar|41543|-7603|1933
+Avelar|39924|-8358|1931
+Montargil|39078|-8173|1931
+Alcáçovas|38394|-8154|1931
+La Malahá|37101|-3723|1929
+Penha Longa|41108|-8160|1929
+Penhalonga|41108|-8160|1929
+Nava del Rey|41330|-5081|1928
+Aït El Man آيت المان|33516|-4347|1927
+Monturque|37473|-4581|1927
+Nossa Senhora de Fátima|40571|-8574|1924
+Merelim (São Pedro)|41581|-8456|1920
+Achete|39330|-8691|1918
+Ossela|40828|-8434|1918
+Atães|41459|-8251|1918
+Vouzela e Paços de Vilharigues|40723|-8110|1918
+Junqueira|41379|-8681|1917
+Santo Varão|40184|-8604|1916
+Barqueiros|41483|-8718|1916
+Granja de Torrehermosa|38310|-5595|1913
+Reguengo do Fetal|39640|-8763|1907
+Macieira de Rates|41438|-8633|1907
+Peñón-Zapata-Molina|36685|-4536|1906
+Vale|40980|-8443|1903
+Daroca|41113|-1417|1900
+Vilar de Nantes|41709|-7451|1898
+Refontoura|41336|-8196|1897
+Bajouca|39899|-8787|1895
+Massalavés|39142|-523|1895
+Palma de Gandía|38925|-221|1895
+Fresnedillas de la Oliva|40486|-4172|1895
+Sagres|37008|-8942|1894
+Ontur|38615|-1498|1892
+Valdeavero|40631|-3333|1892
+Los Navalucillos|39667|-4642|1890
+Quinto|41425|-498|1889
+Vila Nova de Paiva, Alhais e Fráguas|40852|-7729|1887
+Quismondo|40106|-4324|1886
+Almargen|37002|-5022|1885
+São Luís|37716|-8664|1883
+Nihit|30313|-8515|1883
+Los Ángeles|36423|-5435|1883
+Daya Nueva|38114|-761|1882
+Sanfins|40926|-8525|1882
+Sande|41104|-8182|1882
+Santiago Maior|38551|-7461|1881
+Gondifelos|41421|-8601|1881
+Seiça|39675|-8524|1879
+Ruivães|41399|-8440|1877
+Mogege|41422|-8412|1876
+Vila Nova de Cerveira|41940|-8744|1876
+Angeja|40679|-8556|1875
+Góis|40155|-8110|1874
+Almoinha|38466|-9112|1874
+Santa Catarina da Fonte do Bispo|37154|-7789|1873
+La Antilla|37208|-7212|1872
+Barrax|39046|-2200|1872
+Valencia del Ventoso|38266|-6474|1871
+La Capellanía|36582|-4589|1870
+Redinha|40005|-8585|1869
+Fornelos e Queijada|41727|-8540|1869
+Barcelinhos|41521|-8623|1869
+Torija|40743|-3032|1867
+La Perla-Torremuelle|36580|-4570|1866
+Turiz|41636|-8456|1866
+Feitosa|41754|-8590|1865
+Rio Mau|41399|-8685|1862
+Tagilde|41377|-8279|1861
+Rio de Moinhos|38772|-7503|1860
+Navalcán|40069|-5093|1859
+Humanes|40828|-3154|1859
+Budens|37087|-8830|1857
+Logrosán|39337|-5492|1856
+Macieira de Sarnes|40905|-8465|1856
+Cervães|41596|-8523|1856
+São Martinho da Gândara|40847|-8526|1854
+Caramos|41340|-8170|1854
+Portunhos e Outil|40296|-8544|1850
+Huerta de Valdecarábanos|39863|-3611|1850
+São Martinho de Sardoura|41053|-8285|1850
+Maiorga|39579|-8980|1846
+Ribeira|41763|-8555|1846
+Tharsis|37600|-7120|1844
+Ariz|41109|-8222|1843
+San Antonio|39520|-1153|1842
+Galegos (São Martinho)|41561|-8568|1842
+Cuevas del Campo|37609|-2932|1841
+Viatodos|41452|-8559|1840
+Muro|41301|-8594|1840
+Guadahortuna|37557|-3401|1838
+Fonte Boa e Rio Tinto|41497|-8738|1838
+Varziela|41349|-8216|1837
+Barrô|40537|-8471|1836
+Assunção|39122|-7285|1834
+Bom Sucesso|40267|-8781|1832
+Villanueva de la Fuente|38693|-2694|1832
+Higuera de Vargas|38446|-6975|1831
+Tibi|38533|-575|1831
+Bajo Martín|41122|-512|1828
+São João do Campo|40237|-8512|1825
+Lago|41613|-8417|1824
+Escudeiros e Penso (Santo Estêvão e São Vicente)|41478|-8428|1823
+Ferreira de Aves|40810|-7664|1823
+La Iruela|37920|-2994|1822
+Salinas|38520|-913|1822
+Riola|39197|-335|1819
+Zarza de Granadilla|40237|-6047|1816
+São Pedro Fins|41245|-8553|1816
+Gião|40995|-8472|1815
+Huete|40144|-2691|1813
+Santo Isidoro e Livração|41220|-8149|1812
+Infias|41396|-8314|1812
+Alvaiázere|39825|-8382|1810
+Aït Ichou آيت إيشو|33554|-6051|1809
+Sequeade e Bastuço (São João e Santo Estêvão)|41503|-8544|1808
+Puebla de Obando|39177|-6626|1807
+Olhalvo|39098|-9065|1806
+Frossos|41566|-8451|1806
+Quartell|39737|-264|1805
+Travanca|40814|-8483|1804
+Rans|41171|-8297|1804
+Alvalade|37938|-8393|1803
+Alange|38785|-6247|1803
+Moraleja del Vino|41463|-5656|1803
+Casa de Postas|36292|-6080|1801
+Guadamur|39811|-4149|1800
+Càrcer|39070|-568|1799
+Fuentealbilla|39267|-1549|1798
+Calahonda|36701|-3418|1796
+Novelas|41224|-8292|1794
+Parada de Todeia|41169|-8377|1793
+El Ventorrillo|37160|-3694|1792
+Croca|41220|-8239|1792
+Vilar Formoso|40608|-6833|1791
+Ponte de Vagos|40474|-8670|1790
+Sousela|41302|-8310|1790
+Este (São Mamede)|41572|-8358|1789
+Tamassint ⵜⴰⵎⴰⵙⵉⵏⵜ تاماسينت|35073|-3961|1788
+Villaralbo|41492|-5682|1787
+Zambujal de Cima|38450|-9127|1786
+Canillas de Aceituno|36873|-4082|1786
+Fortios|39327|-7500|1785
+Pinofranqueado|40302|-6333|1785
+Aguiar da Beira e Coruche|40817|-7543|1785
+Telhado|41453|-8453|1784
+Ateca|41331|-1793|1784
+Sousel|38952|-7676|1783
+Selho (São Lourenço)|41469|-8284|1782
+Entrerríos|36556|-4724|1781
+Vila Nova de Cerveira e Lovelhe|41940|-8744|1780
+Ador|38919|-224|1778
+Lobios|41905|-8085|1777
+Fuseta|37055|-7746|1776
+Belmonte|39559|-2704|1776
+Serracines|40622|-3400|1776
+Montalegre e Padroso|41823|-7792|1772
+Alvega e Concavada|39465|-8042|1771
+Almoharín|39175|-6043|1769
+Ceclavín|39822|-6773|1769
+Cortes de Baza|37654|-2770|1768
+Jérica|39912|-572|1768
+Siruela|38978|-5050|1765
+Alfarb|39277|-561|1765
+Modivas|41294|-8693|1764
+Villanueva de Perales|40346|-4102|1762
+Almonaster la Real|37872|-6787|1761
+Segura de León|38120|-6529|1761
+Cristelo|41229|-8364|1761
+Faralhão|38522|-8815|1760
+El Burgo|36790|-4948|1758
+Cepelos|41255|-8082|1758
+Pedrógão|39523|-8589|1757
+Trijueque|40777|-2996|1756
+Híjar|41175|-452|1756
+Vila Velha de Ródão|39655|-7672|1755
+Mora de Rubielos|40252|-753|1755
+Sernancelhe e Sarzeda|40900|-7495|1755
+Vimeiro|39475|-9017|1753
+Sanguinheira|40324|-8711|1753
+Santo António|40528|-8688|1753
+Chelva|39749|-998|1751
+Campos e Vila Meã|41975|-8701|1751
+Ouca|40518|-8646|1750
+Friande|41370|-8178|1750
+Pozo de Guadalajara|40495|-3181|1749
+Chillón|38797|-4867|1748
+Aïn Fras|35205|-155|1747
+Alte|37236|-8175|1746
+Caria|40295|-7364|1744
+Alcaudete de la Jara|39788|-4870|1743
+Avidos|41379|-8485|1742
+Gove|41135|-8052|1742
+Vila do Carvalho|40308|-7492|1741
+la Baia|38220|-644|1741
+Sequeira|41527|-8472|1741
+Carregueira|39419|-8416|1740
+Areias de Vilar e Encourados|41540|-8557|1740
+Infantas|41423|-8242|1740
+Sande (Vila Nova)|41469|-8354|1739
+Camuñas|39428|-3455|1738
+Alberche|39911|-4930|1737
+Carreço|41749|-8862|1737
+Alcobertas|39419|-8907|1735
+Atalaia|39480|-8452|1734
+Grañén|41941|-369|1733
+Ribeira de Nisa e Carreiras|39327|-7425|1731
+Painho e Figueiros|39282|-9037|1730
+Constantim e Vale de Nogueiras|41283|-7698|1730
+Vidago (União das freguesias de Vidago, Arcossó, Selhariz e Vilarinho das Paranheiras)|41642|-7572|1728
+Cifuentes|40785|-2622|1728
+Aliseda|39422|-6692|1727
+Ereira e Lapa|39179|-8864|1726
+Coimbrão|39897|-8883|1726
+Pulianillas|37218|-3605|1726
+El Toboso|39513|-2995|1726
+Viver|39921|-598|1726
+Arronches|39122|-7285|1725
+Noalejo|37529|-3654|1725
+Parada de Cunhos|41285|-7762|1724
+Navalafuente|40823|-3675|1722
+São João de Areias|40387|-8069|1721
+Guadalupe|39452|-5327|1720
+Polopos|36795|-3297|1719
+Brozas|39611|-6778|1718
+Rosal de la Frontera|37968|-7220|1717
+Estivella|39713|-349|1717
+Pindo|40671|-7763|1716
+Pessegueiro do Vouga|40709|-8368|1715
+Villahermosa|38751|-2872|1714
+Esporões|41510|-8418|1713
+Campillo de Arenas|37555|-3635|1712
+Orcera|38318|-2661|1712
+Seixezelo|41034|-8553|1712
+Veade, Gagos e Molares|41415|-7978|1712
+Sepins e Bolho|40386|-8500|1711
+Serpins|40157|-8208|1711
+Castellar de Santiago|38539|-3276|1711
+Lancha del Genil|37163|-3556|1710
+Canena|38048|-3482|1710
+Coca|41218|-4523|1710
+Adrej|33623|-4442|1709
+Cumbres Mayores|38062|-6647|1708
+Recezinhos (São Martinho)|41227|-8219|1708
+Madrigalejo|39139|-5627|1707
+Segura de la Sierra|38299|-2652|1707
+Carrazeda de Ansiães|41244|-7305|1707
+Manhente|41549|-8574|1705
+Istán|36582|-4950|1704
+Beneixama|38701|-764|1704
+Meãs do Campo|40213|-8632|1703
+Urra|39225|-7400|1701
+Darro|37349|-3293|1701
+Perelhal|41530|-8693|1700
+Granja do Ulmeiro|40161|-8633|1699
+São Cipriano e Vil do Souto|40657|-7973|1699
+Usagre|38355|-6165|1698
+Rascafría|40904|-3880|1698
+Pussos São Pedro|39804|-8346|1697
+Tafajight|33569|-4296|1697
+Fronteira|39056|-7649|1696
+Sande (São Clemente)|41486|-8369|1695
+Nespereira|41001|-8177|1695
+El Rompido|37223|-7124|1694
+Fuenlabrada de los Montes|39133|-4935|1694
+Lagameças|38614|-8761|1692
+Gafanha do Carmo|40588|-8742|1691
+Mões|40864|-7885|1691
+Vila Franca|41685|-8742|1688
+El Gastor|36855|-5324|1687
+Briteiros São Salvador e Briteiros Santa Leocádia|41521|-8323|1687
+Arrabal de Portillo|41474|-4592|1687
+Arquillos|38181|-3427|1685
+Los Ángeles de San Rafael|40778|-4215|1685
+Chão de Couce|39892|-8370|1684
+Taíde|41558|-8230|1683
+Bustelo|41230|-8268|1682
+Oímbra|41886|-7472|1681
+Vacariça|40372|-8410|1678
+Hontanares de Eresma|40983|-4203|1678
+Arcos de Valdevez (São Paio) e Giela|41843|-8414|1677
+Malpica de Tajo|39897|-4550|1676
+Isseksi|32231|-6276|1674
+Villamantilla|40343|-4130|1674
+Moita dos Ferreiros|39248|-9224|1671
+Laujar de Andarax|36994|-2890|1670
+Arco de Baúlhe|41480|-7961|1669
+Valdivia|39032|-5709|1668
+Moreira do Rei|41479|-8113|1667
+Meia Via|39474|-8500|1666
+Famalicão|39537|-9083|1664
+Panoias|41573|-8464|1663
+Vila Garcia, Aboim e Chapa|41312|-8080|1663
+Oliva de Mérida|38790|-6124|1662
+San Pablo de los Montes|39540|-4330|1662
+Carreira|41382|-8433|1662
+Guidões|41323|-8621|1659
+Gião|41310|-8677|1659
+Cristelo|41479|-8697|1657
+Moreira do Rei e Várzea Cova|41479|-8113|1656
+Piedrahíta|40464|-5328|1655
+Socovos|38334|-1984|1654
+Cruz|41444|-8494|1654
+Santa Cruz do Douro e São Tomé de Covelas|41117|-8006|1654
+Sacedón|40481|-2733|1650
+Meirinhas|39847|-8698|1649
+Salvaleón|38509|-6786|1647
+Covelo|41102|-8466|1647
+Vale da Pedra|39116|-8818|1646
+Pulgar|39694|-4153|1646
+Loranca de Tajuña|40448|-3116|1646
+Valdestillas|41477|-4771|1645
+Aït Ouaarda آيت واوردا|32131|-6528|1644
+Torreorgaz|39382|-6250|1644
+Montaverner|38888|-493|1643
+Sisante|39408|-2203|1643
+São Gens|41447|-8135|1643
+Carrazedo de Montenegro e Curros|41564|-7427|1643
+Cabra del Santo Cristo|37704|-3287|1642
+Lordosa|40744|-7906|1642
+Sobreira Formosa e Alvito da Beira|39772|-7851|1641
+Pinos Genil|37164|-3502|1639
+Alanís|38037|-5713|1639
+São Cristóvão de Nogueira|41074|-8129|1639
+Vilar|41289|-8674|1638
+Fornelos|41727|-8540|1638
+Fajozes|41324|-8698|1637
+Sayalonga|36798|-4013|1635
+Chirivel|37596|-2268|1635
+Malhou, Louriceira e Espinheiro|39427|-8685|1633
+A dos Francos|39322|-9053|1632
+Rioja|36945|-2463|1632
+Mascotelos|41422|-8316|1631
+São Brás e São Lourenço|38865|-7209|1629
+Fonte Arcada e Oliveira|41580|-8246|1629
+Avis|39056|-7890|1627
+Sequeiró|41371|-8454|1627
+Vale de Anta|41741|-7503|1625
+Funchalinho|38652|-9218|1624
+Carnide|39887|-8728|1622
+Espirdo|40997|-4073|1622
+Vilardevós|41907|-7313|1622
+Carrazedo de Montenegro|41564|-7427|1620
+São Pedro de Alva e São Paio de Mondego|40302|-8166|1618
+Cuevas del Becerro|36876|-5044|1618
+Negreiros|41429|-8618|1618
+Meca|39088|-9035|1617
+Amiais de Baixo|39443|-8732|1616
+Gaucín|36519|-5318|1616
+Puente del Río|36758|-2989|1615
+Mesão Frio (Santo André)|41160|-7888|1615
+Toufelaazt|30067|-8826|1614
+Lamoso|41322|-8353|1613
+Cebolais de Cima e Retaxo|39748|-7568|1611
+Torre de la Reina|37513|-6026|1609
+Santiago de Piães|41070|-8155|1607
+Canas de Santa Maria|40553|-8036|1607
+Couto de Cima|40674|-8012|1607
+Agudo|38982|-4870|1604
+Almoster|39241|-8793|1603
+Santa Margarida da Coutada|39446|-8309|1602
+Carrús|38295|-734|1602
+Tamengos|40418|-8466|1602
+La Sierrezuela|36589|-4577|1596
+Santa María de la Alameda|40596|-4258|1596
+Montánchez|39224|-6150|1595
+Almaraz|39814|-5678|1595
+Fuentesaúco|41231|-5496|1595
+Alconchel|38517|-7071|1594
+Modelos|41254|-8385|1594
+Lufrei|41276|-8054|1594
+Santa Luzia|37102|-7662|1593
+Benifairó de la Valldigna|39053|-303|1593
+Cambres|41128|-7800|1593
+Silva Escura|40758|-8391|1592
+el Perellonet|39308|-297|1589
+Travassô|40600|-8513|1589
+Albalat dels Tarongers|39703|-337|1588
+La Envía|36837|-2620|1586
+Gatão|41292|-8069|1586
+Ledaña|39356|-1716|1584
+Sande (São Lourenço) e Balazar|41506|-8360|1584
+Guadalcázar|37758|-4944|1583
+Povolide|40659|-7799|1583
+Montizón|38342|-3104|1582
+Aguiar de Sousa|41127|-8448|1582
+Madalena|41735|-7461|1582
+Cañamero|39380|-5389|1579
+Benirredrà|38962|-193|1579
+Canelas|41078|-8317|1579
+Cañete la Real|36952|-5025|1577
+Arrimal e Mendiga|39497|-8849|1575
+Barxeta|39023|-417|1575
+Alborache|39392|-771|1575
+Midões|40385|-7951|1574
+El Rocío|37134|-6481|1569
+Aldea del Rey|38738|-3839|1569
+Purchena|37348|-2361|1568
+Monte|40753|-8642|1568
+Lamelas e Guimarei|41288|-8474|1567
+Canha|38768|-8626|1566
+Vimeiro|39177|-9317|1565
+Vilar|39186|-9112|1565
+Carnota|39042|-9064|1565
+Villar de Olalla|40015|-2196|1565
+Sendim|41383|-8181|1564
+Pedreira|41328|-8214|1564
+Côja e Barril de Alva|40269|-7988|1563
+Benamargosa|36835|-4194|1562
+Frailes|37487|-3837|1562
+Lahiguera|37971|-3991|1562
+Covaleda|41935|-2883|1562
+Espargo|40926|-8581|1559
+Villacastín|40781|-4413|1559
+El Sexmo|36746|-4594|1556
+Rio Covo (Santa Eugénia)|41530|-8593|1556
+Tabuadelo|41401|-8291|1555
+Ferro|40234|-7445|1554
+Aïn Chaïr|32205|-2519|1554
+Muel|41466|-1086|1554
+Areias e Pias|39733|-8345|1553
+Pico de Regalados, Gondiães e Mós|41687|-8430|1553
+Vilaça e Fradelos|41518|-8479|1552
+Ardegão, Freixo e Mato|41654|-8586|1551
+Arões (Santa Cristina)|41443|-8215|1551
+Cerdal|41979|-8623|1550
+Alqueidão da Serra|39616|-8783|1549
+l'Alqueria de la Comtessa|38937|-154|1549
+Cilleros|40114|-6791|1548
+Salvatierra de los Barros|38491|-6685|1548
+Vila Nova de Monsarros|40408|-8397|1545
+Navió e Vitorino dos Piães|41682|-8623|1544
+Medelo|41463|-8155|1544
+Escalonilla|39925|-4349|1543
+Mourão|38382|-7342|1542
+Benejí|36832|-2952|1542
+Pozohondo|38721|-1912|1541
+Estorãos|41475|-8145|1540
+Roge|40853|-8357|1540
+Boticas e Granja|41688|-7665|1540
+Fajarda|38966|-8598|1539
+Cavalões|41420|-8568|1539
+Luzim e Vila Cova|41175|-8241|1539
+Regadas|41395|-8151|1538
+Vitorino dos Piães|41682|-8623|1537
+Lajeosa do Dão|40533|-7992|1537
+Gondar|41249|-8027|1536
+Orusco de Tajuña|40284|-3208|1535
+Tabuaço|41117|-7566|1535
+Madrigal de la Vera|40147|-5367|1534
+Paredes de Viadores e Manhuncelos|41135|-8125|1534
+Faitanar|39439|-403|1532
+Boelhe|41134|-8244|1532
+Las Valeras|39768|-2158|1531
+Soneja|39816|-430|1531
+Cualedro|41989|-7594|1530
+La Redondela|37222|-7271|1529
+La Alberca de Záncara|39514|-2492|1529
+Tourais e Lajes|40471|-7751|1529
+Arcos de Jalón|41216|-2275|1529
+Jadraque|40926|-2923|1528
+Nuevo Portil|37216|-7067|1527
+Cantimpalos|41075|-4158|1527
+Nossa Senhora das Neves|38021|-7810|1525
+Parchal|37138|-8518|1523
+Cádiar|36946|-3180|1521
+Honrubia|39614|-2281|1521
+Afife|41779|-8861|1519
+Constance|41214|-8166|1519
+Brea de Aragón|41523|-1601|1519
+Carvalhal|38310|-8747|1518
+Lanheses|41738|-8674|1517
+Vila Marim|41304|-7781|1517
+El Real de la Jara|37949|-6151|1515
+Raiguero de Bonanza|38089|-977|1514
+Barx|39015|-302|1514
+Seide|41397|-8464|1514
+Arnoia|41374|-8015|1512
+Vila Maior|41008|-8487|1511
+Cabreiros|41539|-8488|1511
+Torres de Berrellén|41757|-1065|1511
+Armamar|41108|-7692|1510
+Bélmez de la Moraleda|37724|-3382|1509
+Campo e Tamel (São Pedro Fins)|41590|-8610|1509
+Valpedre|41135|-8308|1508
+Rocas do Vouga|40760|-8344|1508
+São Bartolomeu dos Galegos e Moledo|39275|-9279|1506
+Alcaracejos|38389|-4967|1506
+Esparragalejo|38944|-6436|1506
+El Castillo de las Guardas|37694|-6314|1505
+Lumbrales|40936|-6720|1505
+El Romeral|36724|-3369|1503
+Vizela (São Paio)|41388|-8263|1503
+Las Navas de la Concepción|37933|-5465|1502
+Gavião e Atalaia|39465|-7937|1501
+Miravalle Los Montecillos|36650|-4751|1501
+Coutos de Viseu|40674|-8012|1500
+Gilmonde|41508|-8664|1497
+Torrecaballeros|40995|-4022|1497
+Belchite|41306|-755|1497
+Villafranco del Guadiana|38885|-6862|1496
+Maçãs de Dona Maria|39875|-8334|1495
+Santo Isidoro|41213|-8144|1495
+Ribafria e Pereiro de Palhacana|39062|-9095|1494
+Ribeira de Fráguas|40741|-8446|1494
+Peñas de San Pedro|38727|-2002|1493
+Moledo e Cristelo|41847|-8857|1491
+Rossas|40894|-8318|1491
+Bagunte|41367|-8660|1489
+Paredes de Coura|41911|-8560|1488
+Añora|38412|-4898|1487
+Reguengo Grande|39287|-9216|1486
+Oulad Bourima|34354|-3749|1486
+Costacabana|36838|-2381|1486
+Agrela|41260|-8473|1486
+Ledesma|41090|-5999|1486
+Alqueidão|40097|-8773|1485
+Vilarinho das Cambas|41385|-8555|1485
+Mouriscas|39503|-8094|1481
+Macastre|39382|-785|1481
+Ovoa e Vimieiro|40381|-8131|1480
+Bencatel|38746|-7452|1480
+La Alfoquia|37354|-2040|1480
+Navais|41429|-8757|1479
+Mahora|39213|-1724|1478
+Casanueva|37256|-3789|1477
+Antime|41438|-8160|1476
+Quintanar de la Sierra|41982|-3041|1476
+Lozoyuela-Navas-Sieteiglesias|40926|-3618|1475
+Santos Evos|40662|-7822|1474
+Figueiró dos Vinhos|39902|-8275|1473
+Bias do Sul|37051|-7772|1472
+Belvís de la Jara|39759|-4950|1471
+Alcàntera de Xúquer|39069|-562|1471
+Vila Nova de Tazem|40503|-7703|1469
+Rossas|41585|-8097|1468
+Cabeçudos|41363|-8511|1466
+Guijo de Galisteo|40093|-6410|1465
+Estremera|40185|-3106|1465
+São José da Lamarosa|39066|-8465|1464
+Covelas|41301|-8535|1463
+Alfamén|41438|-1243|1463
+Serradilla|39829|-6140|1462
+Tabia|30035|-8877|1460
+Bemposta|39352|-8145|1460
+Melides|38147|-8729|1459
+Fonte Arcada|41147|-8362|1459
+Pedorido|41043|-8385|1458
+Cabanas de Viriato|40476|-7973|1457
+A dos Negros|39350|-9111|1456
+Lubrín|37216|-2067|1456
+El Ronquillo|37726|-6177|1454
+La Roca de la Sierra|39108|-6689|1454
+Carrascal de Barregas|40979|-5762|1454
+Algar|36657|-5656|1453
+Vade|41712|-8408|1453
+Santa Cruz do Douro|41117|-8006|1453
+la Marina|38146|-645|1452
+Praia do Ribatejo|39468|-8357|1451
+Valera de Abajo|39768|-2158|1451
+Carreira|41487|-8546|1451
+Golpilheira|39686|-8819|1447
+Aboadela, Sanche e Várzea|41278|-7991|1447
+Alvito (São Pedro e São Martinho) e Couto|41600|-8591|1446
+Villalba de los Barros|38613|-6509|1445
+Peraleda de la Mata|39853|-5460|1445
+Penamacor|40169|-7171|1444
+Travassós|41493|-8196|1444
+Marismillas|36997|-6000|1442
+Gondizalves|41542|-8456|1441
+Barrancos|38132|-6978|1440
+Pedroche|38428|-4763|1439
+Piornal|40118|-5849|1439
+Segurilla|40023|-4866|1439
+Barco|41498|-8325|1439
+Tórtola de Henares|40707|-3124|1439
+Canelas|40716|-8557|1438
+Leitões, Oleiros e Figueiredo|41478|-8395|1437
+Dehesa Golf|37285|-7008|1434
+Freixo de Baixo|41298|-8111|1434
+Campia|40675|-8217|1434
+Nogueira, Meixedo e Vilar de Murteda|41746|-8733|1433
+Fornos de Algodres|40622|-7537|1433
+Estômbar|37146|-8485|1432
+Aveiras de Baixo|39111|-8869|1431
+Crato|39285|-7645|1430
+Palenciana|37249|-4583|1430
+Benaoján|36719|-5253|1429
+Labsara|34706|-2227|1428
+O Seixo|41991|-8743|1428
+Reguenga|41276|-8457|1427
+Villalpando|41865|-5411|1427
+El Alcaide|37859|-4820|1426
+Alaejos|41307|-5216|1426
+Pelabravo|40937|-5579|1426
+Mujães|41659|-8712|1422
+Quintinha|38471|-9105|1421
+Casas de Juan Núñez|39102|-1558|1421
+Llucena|40138|-280|1418
+Rafelcofer|38933|-166|1418
+Nariz|40548|-8587|1418
+Padim da Graça|41565|-8486|1418
+Ucha|41576|-8518|1418
+Vila Verde e Santão|41306|-8186|1417
+Cerro Muriano|38004|-4768|1416
+Castelões|40536|-8139|1415
+Azinhaga|39350|-8528|1414
+Alegrete|39240|-7322|1414
+Seixas|41896|-8819|1414
+Carvalhais e Candal|40788|-8113|1413
+Anchuelo|40465|-3269|1413
+Sande, Vilarinho, Barros e Gomide|41704|-8395|1412
+Bárrio|39562|-9019|1411
+Santar e Moreira|40571|-7896|1411
+Minaya|39270|-2321|1410
+San Pablo de Buceite|36467|-5413|1409
+Villanueva del Duque|38393|-5000|1409
+Trujillanos|38953|-6257|1409
+Mamarrosa|40482|-8578|1406
+Arentim e Cunha|41487|-8511|1406
+Penude|41079|-7850|1406
+Alcalalí|38750|-41|1405
+Trillo|40701|-2593|1405
+Guetim|41018|-8604|1403
+Encinarejo de Córdoba|37833|-4927|1402
+Urqueira|39728|-8594|1401
+Foz do Arelho|39433|-9217|1401
+Vila Cã|39862|-8564|1401
+Casais|41267|-8312|1401
+Oulad Taleb Charki|32810|-8625|1400
+Ait Hassan|33475|-4015|1400
+Albudeite|38028|-1385|1400
+Titulcia|40138|-3571|1398
+Mejorada|40010|-4883|1395
+Daimés|38198|-693|1395
+Samil|41776|-6758|1395
+Barreiros e Cepões|40750|-7803|1394
+Santa Maria da Devesa|39415|-7455|1393
+Lama|41363|-8464|1393
+Villanueva de Tapia|37184|-4334|1392
+Fornelo|41333|-8644|1392
+Torrox Park|36738|-3949|1391
+Campos e Louredo|41541|-8284|1391
+Matagorda|36724|-2842|1390
+Casatejada|39886|-5682|1390
+Macinhata da Seixa|40819|-8468|1390
+Facha|41714|-8617|1390
+Almoguera|40297|-2984|1389
+Cardeña|38270|-4323|1389
+La Mata|38027|-655|1387
+Touguinhó|41386|-8707|1386
+Malta|41302|-8662|1385
+Louredo|41238|-8342|1384
+Santa Cruz da Trapa e São Cristóvão de Lafões|40772|-8142|1384
+Alandroal|38702|-7404|1382
+Basto (São Clemente)|41459|-8033|1382
+Figueiras|41277|-8326|1382
+Lagares|40399|-7863|1382
+Vila do Bispo e Raposeira|37083|-8910|1380
+Tenões|41558|-8386|1380
+Muíños|41958|-7973|1380
+Pera|37121|-8341|1379
+Durrães e Tregosa|41632|-8696|1379
+Moure|41639|-8477|1378
+Conde|41390|-8333|1378
+Gamil e Midões|41518|-8589|1377
+Casas de Don Pedro|39105|-5329|1376
+La Guijarrosa|37637|-4865|1375
+El Puente|36816|-4696|1375
+Avessadas e Rosém|41159|-8179|1374
+O Riós|41975|-7282|1374
+Charneca da Cotovia|38483|-9099|1373
+Relleu|38587|-311|1373
+Aguada de Baixo|40510|-8452|1373
+Andrães|41267|-7688|1373
+Galaroza|37926|-6709|1371
+Casavieja|40281|-4768|1371
+Carvalhal Redondo e Aguieira|40539|-7902|1371
+Santa Cristina|41298|-8177|1370
+Seixo da Beira|40459|-7845|1369
+Campos|41975|-8701|1367
+Sendim|41390|-6427|1366
+Areias de Vilar|41540|-8557|1365
+Lobrigos (São Miguel)|41206|-7778|1365
+Morreira e Trandeiras|41494|-8408|1364
+Castelões|41231|-8185|1364
+Recezinhos (São Mamede)|41239|-8213|1364
+Paul|40201|-7638|1363
+Pinar de los Guisos|36388|-6155|1363
+Vilamar e Corticeiro de Cima|40418|-8661|1363
+Olho Marinho|39327|-9233|1362
+Alcolea de Calatrava|38986|-4115|1362
+Cambra e Carvalhal de Vermilhas|40686|-8161|1362
+São João de Negrilhos|37948|-8204|1360
+Sermonde|41047|-8582|1360
+Serzedo|41049|-8611|1360
+El Chaparral|37257|-3656|1357
+Fuerte del Rey|37875|-3884|1356
+Tous|39140|-588|1355
+Zahara|36841|-5391|1354
+Quinta da Amizade|38542|-8857|1353
+Fornelos|41468|-8177|1352
+Santana|38461|-9103|1351
+La Fuente|37390|-1746|1351
+Anreade e São Romão de Arego|41100|-8002|1348
+Alheira e Igreja Nova|41612|-8564|1347
+Abrunheira, Verride e Vila Nova da Barca|40133|-8707|1346
+Comares|36849|-4248|1345
+Alcanhões|39296|-8658|1344
+Seixo de Gatões|40239|-8685|1344
+Burujón|39901|-4298|1344
+Santa Margarida|41305|-8258|1344
+São Miguel|41304|-8244|1344
+Cuevas Bajas|37236|-4488|1343
+Mazarefes|41678|-8767|1343
+Bernuy de Porreros|40996|-4117|1343
+Serra d'El-Rei|39333|-9270|1342
+Ahigal|40189|-6188|1342
+Gata|40238|-6597|1341
+Riópar|38499|-2418|1341
+Rio Mau|41052|-8364|1340
+Longos|41520|-8364|1339
+El Portil|37214|-7048|1337
+Torres|37785|-3508|1337
+la Pobla Tornesa|40103|-1|1336
+Tabuado|41184|-8123|1336
+Vimieiro|38830|-7840|1335
+Cavernães|40709|-7828|1335
+Llanos de Vícar|36751|-2671|1333
+São Martinho de Mouros|41103|-7898|1333
+Fermelã|40701|-8553|1332
+Siete Aguas|39472|-916|1330
+Almadén de la Plata|37874|-6080|1329
+Telões|41456|-7688|1328
+Algueña|38338|-1003|1327
+Vila Fria|41663|-8762|1327
+Alcántara|39721|-6887|1326
+Campillo de Llerena|38501|-5832|1326
+Fonte Boa|41497|-8738|1326
+Villar de Rena|39077|-5812|1325
+Louredo|40980|-8460|1325
+Monterrubio de Armuña|41028|-5642|1325
+Hondón de los Frailes|38274|-928|1323
+Gandra|41522|-8762|1323
+São Pedro de Agostém|41689|-7497|1323
+Moledo|41847|-8857|1322
+Oleiros|39919|-7914|1321
+Palmeira|41363|-8494|1321
+Moure|41353|-8175|1321
+Pastriz|41618|-784|1321
+Bolbaite|39061|-674|1320
+Campo de Besteiros|40555|-8134|1318
+Samaiões|41701|-7466|1318
+Arenas|36816|-4044|1317
+Perozelo|41149|-8265|1317
+Rícmar|36500|-4797|1316
+Alcantarilha|37130|-8348|1312
+Pozuelo del Rey|40366|-3320|1312
+Valdeaveruelo|40636|-3317|1312
+Traspinedo|41576|-4475|1311
+Oulad M'Hammed|33635|-3109|1310
+Abenójar|38879|-4356|1310
+Figueruelas|41766|-1175|1310
+Chilluévar|38002|-3031|1309
+Campillo de Altobuey|39611|-1796|1309
+Cardielos|41713|-8739|1309
+Corval|38450|-7482|1308
+Lagartera|39907|-5201|1308
+Fornos de Maceira Dão|40609|-7819|1308
+Santo Domingo-Caudilla|40011|-4327|1306
+Pampilhosa da Serra|40046|-7951|1304
+Branca|38838|-8575|1302
+Fuente de Pedro Naharro|39923|-3012|1302
+Navas de Oro|41196|-4439|1302
+São Miguel de Poiares|40219|-8225|1301
+Rosalejo|39993|-5457|1301
+La Parra|38521|-6623|1298
+La Fuente de San Esteban|40801|-6257|1298
+Moita|39704|-8945|1296
+Monforte|39053|-7439|1296
+Avelãs de Caminho|40478|-8452|1295
+Vilar do Torno e Alentém|41282|-8217|1295
+Lezuza|38949|-2354|1293
+Mouraz e Vila Nova da Rainha|40477|-8069|1293
+Val de Santo Domingo|40011|-4327|1292
+Briteiros (Santo Estêvão)|41514|-8313|1292
+Castilléjar|37717|-2643|1291
+Cárcheles|37636|-3641|1291
+Duas Igrejas|41694|-8491|1291
+Ròtova|38933|-258|1290
+S. Tiago dos Velhos|38939|-9103|1289
+Caminha|41876|-8839|1289
+Paredes de Viadores|41135|-8125|1289
+Murtede|40362|-8502|1288
+Figueiró do Campo|40148|-8579|1288
+Colomera|37369|-3712|1288
+Pias|41270|-8263|1288
+Higuera de la Sierra|37837|-6448|1287
+Lomba|41062|-8411|1286
+Macieira|41289|-8244|1286
+Talavera La Nueva|39935|-4892|1285
+Madrigal de las Altas Torres|41090|-4999|1285
+Barrio San Antonio|37163|-4135|1282
+Atzeneta del Maestrat|40217|-171|1282
+Alcaraz|38665|-2491|1281
+Remelhe|41494|-8606|1280
+Tavares (Chãs, Várzea e Travanca)|40624|-7610|1280
+Aldão|41464|-8274|1278
+Fornos|41055|-8258|1277
+Tuéjar|39765|-1041|1275
+Ras Asfour|34552|-1851|1274
+Benidoleig|38792|-32|1274
+Fonte Arcada|41580|-8246|1273
+Burgohondo|40414|-4786|1273
+Majadas|39942|-5747|1272
+Mazarambroz|39694|-4021|1272
+Lemenhe|41446|-8531|1272
+Calde|40781|-7914|1271
+Lobrigos (São João Baptista)|41199|-7776|1270
+Chave|40907|-8352|1270
+Alfarelos|40150|-8653|1269
+Tamel (Santa Leocádia) e Vilar do Monte|41576|-8650|1269
+Cabo de Gata|36781|-2242|1268
+Estoi|37095|-7895|1267
+El Secadero|36336|-5313|1267
+Abla|37142|-2779|1267
+Tadim|41507|-8490|1267
+Prazins (Santa Eufémia)|41488|-8317|1267
+Sobreposta|41554|-8336|1267
+Mouquim|41438|-8520|1266
+Portela|41108|-8295|1266
+São Facundo e Vale das Mós|39375|-8104|1265
+Paranhos|40477|-7782|1265
+Chimeneas|37131|-3824|1264
+Foz de Arouce e Casal de Ermio|40159|-8278|1263
+Salto|41640|-7946|1263
+Parreira e Chouto|39216|-8394|1262
+Tabanera del Monte|40939|-4066|1262
+Villanueva de Duero|41518|-4867|1262
+Fermedo|40954|-8416|1261
+Algámitas|37016|-5149|1260
+Sarrión|40141|-817|1260
+Encinasola|38137|-6872|1259
+Cuerva|39664|-4210|1259
+Paredes|41126|-8287|1258
+Cabeza la Vaca|38086|-6421|1257
+Dehesa de Campoamor|37901|-758|1257
+Oliveira do Douro|41081|-8049|1257
+Vila Verde de Ficalho|37947|-7300|1256
+Vila Chã|41572|-8748|1256
+Priscos|41498|-8478|1256
+Silvares (São Martinho)|41408|-8155|1256
+Sanfins do Douro|41292|-7518|1256
+Navas del Madroño|39623|-6651|1254
+Seixo|40460|-8722|1253
+Nogueira|41285|-8264|1253
+Manteigas (Santa Maria)|40422|-7539|1253
+Vairão|41331|-8664|1251
+Anobra|40149|-8527|1250
+Oued Taourira|34620|-337|1249
+Parada de Tibães|41562|-8464|1249
+Vermelha|39270|-9106|1248
+Avessadas|41159|-8179|1247
+Pernes|39385|-8660|1246
+Vimioso|41585|-6529|1245
+Gérgal|37119|-2540|1244
+São Pedro da Torre|41991|-8666|1243
+Calvarrasa de Abajo|40947|-5553|1242
+Pereira|41494|-8631|1241
+Villoria|40995|-5374|1241
+Sendim e Atenor|41390|-6427|1240
+Montalvo|39485|-8300|1239
+Palomeque|40120|-3964|1237
+Guisande|40973|-8479|1237
+Cambeses|41484|-8534|1236
+São Salvador da Aramenha|39375|-7389|1235
+Abrucena|37133|-2797|1235
+Mirandilla|39001|-6290|1235
+Montemolín|38154|-6212|1234
+Torgueda|41274|-7813|1234
+Candoso (São Martinho)|41426|-8335|1234
+Favões|41117|-8234|1234
+Torre de Miguel Sesmero|38618|-6797|1233
+Carvalhal|41510|-8635|1233
+Vimieiro|41506|-8461|1233
+Covas e Vila Nova de Oliveirinha|40350|-7929|1232
+Crespos e Pousada|41605|-8362|1231
+Moclinejo|36772|-4255|1229
+Guardão|40572|-8167|1229
+Carvalhais|41515|-7164|1229
+Nigüelas|36978|-3539|1228
+Campotéjar|37481|-3617|1227
+Zorita|39284|-5699|1227
+Llaurí|39147|-330|1227
+Queirã|40690|-8053|1227
+Villagonzalo|38864|-6197|1226
+Campeã|41292|-7878|1226
+São Miguel de Vila Boa|40688|-7763|1226
+Santiago de Cassurrães|40579|-7704|1226
+Mas de las Matas|40833|-242|1226
+San Enrique de Guadiaro|36306|-5292|1225
+Baltanás|41937|-4247|1225
+Jimena|37841|-3476|1224
+Aveleda|41263|-8690|1224
+Arcozelo das Maias|40735|-8278|1223
+Requeixo|40593|-8532|1222
+Pencelo|41471|-8299|1220
+Jugueiros|41401|-8210|1220
+Osma|41582|-3083|1220
+Arrifana|40228|-8276|1219
+Coripe|36972|-5440|1219
+La Canyada|38675|-810|1219
+Santiago de Cassurrães e Póvoa de Cervães|40579|-7704|1218
+Olalhas|39636|-8295|1217
+São Pedro de France|40711|-7790|1217
+Landete|39908|-1369|1216
+Vinha da Rainha|40063|-8728|1215
+Cotovia|38472|-9102|1214
+El Romeral|36691|-4568|1213
+Olhos de Água|37092|-8191|1212
+Freixo|41654|-8586|1209
+El Torno|36620|-5970|1208
+Agrela e Serafão|41529|-8203|1208
+El Puntal|37037|-3636|1207
+Almendral|38614|-6822|1205
+Venda do Alcaide|38607|-8890|1205
+Torreguadiaro|36300|-5271|1204
+Ricote|38154|-1367|1203
+María|37711|-2164|1202
+Serzedo|41404|-8233|1202
+Torrecera|36609|-5944|1201
+Ordem|41284|-8304|1201
+Douar Ait Boutaib|32550|-6369|1200
+Ait Rouadi|32639|-6109|1200
+Jerte|40223|-5751|1199
+Vale de Prazeres e Mata da Rainha|40111|-7431|1197
+Alvito|38256|-7992|1196
+Ota|39111|-8991|1195
+Atzeneta d'Albaida|38833|-497|1195
+Ribesalbes|40022|-278|1194
+São Salvador do Campo|41359|-8351|1194
+Real|41015|-8270|1194
+Moncarapacho|37084|-7788|1192
+Facinas|36144|-5700|1192
+Valdeolmos|40639|-3453|1191
+La Pedraja de Portillo|41471|-4647|1191
+Escatrón|41287|-325|1191
+Huéneja|37177|-2949|1190
+Cortiçóis|39138|-8679|1189
+Oleiros|41610|-8489|1189
+Treixedo e Nagozela|40432|-8096|1189
+Nuñomoral|40409|-6245|1189
+São Martinho da Cortiça|40271|-8151|1188
+Muge|39104|-8713|1188
+Beringel|38057|-7984|1188
+Mamouros, Alva e Ribolhos|40837|-7946|1188
+Aigües|38500|-363|1187
+Âncora|41796|-8851|1186
+Figueira dos Cavaleiros|38094|-8205|1185
+La Haba|38920|-5801|1184
+La Zarza-Perrunal|37715|-6856|1183
+Mar|41574|-8790|1182
+Regilde|41365|-8266|1182
+Salvada e Quintos|37936|-7774|1181
+Pigeiros|40948|-8485|1181
+Silveiros|41472|-8576|1181
+Camporrobles|39647|-1401|1179
+Fonte de Angeão|40450|-8672|1179
+Subportela|41694|-8727|1179
+Paço dos Negros|39153|-8529|1178
+Alcudia de Guadix|37262|-3100|1178
+Rotglà i Corberà|39004|-565|1177
+Villalgordo del Júcar|39297|-2063|1177
+Sinarcas|39733|-1230|1177
+Alfarrasí|38904|-497|1176
+San Cristóbal de la Cuesta|41029|-5619|1176
+Cheles|38513|-7282|1175
+Corte de Peleas|38725|-6671|1175
+Riolobos|39921|-6304|1174
+Benicull de Xúquer|39185|-382|1174
+Manteigas (São Pedro)|40401|-7541|1174
+Santa Bárbara de Casa|37796|-7189|1173
+Guilhadeses e Santar|41831|-8425|1172
+Aguim|40416|-8449|1171
+Seide (São Miguel)|41397|-8464|1171
+São João da Ribeira e Ribeira de São João|39282|-8851|1170
+Arões|40800|-8298|1169
+Gavião|39465|-7937|1168
+Cenizate|39304|-1661|1167
+Venta del Moro|39484|-1357|1166
+Rogil|37369|-8801|1165
+Retorta|41352|-8717|1165
+Imi N'Tayart|30329|-8393|1164
+Montiel|38698|-2865|1164
+Lama|41569|-8537|1164
+Mioma|40750|-7723|1164
+Santiago|40424|-7728|1164
+Medina de las Torres|38341|-6412|1163
+Corral de Calatrava|38857|-4081|1162
+Urrô|41189|-8336|1161
+Espadanedo|41084|-8202|1161
+Montalbán|40833|-799|1161
+Pedro Martínez|37501|-3230|1160
+Agilde|41362|-8113|1159
+La Estación|40990|-4206|1159
+San Pedro|38827|-2186|1158
+Cepelos|40843|-8344|1158
+Paymogo|37741|-7344|1157
+Alcalá del Júcar|39193|-1429|1156
+Torremocha de Jarama|40835|-3496|1155
+Albendín|37670|-4238|1152
+El Puente del Arzobispo|39802|-5171|1152
+Albalate de Zorita|40309|-2843|1152
+Fondón|36980|-2860|1151
+Barcience|39983|-4236|1150
+Puebla de Don Rodrigo|39082|-4617|1150
+Figueiredo|41500|-8442|1150
+Zarzalejo (estación)|40539|-4162|1150
+La Joyosa|41745|-1073|1150
+Monte do Trigo|38396|-7715|1149
+El Campillo|37543|-5218|1149
+Souto|40357|-6959|1145
+Almeida|40726|-6907|1145
+Vermil|41449|-8390|1144
+Reboreda e Nogueira|41960|-8725|1144
+Atei|41459|-7925|1144
+Santiago de Besteiros|40583|-8129|1144
+Canjáyar|37010|-2741|1143
+Carvalhal Benfeito|39444|-9046|1142
+Higueruela|38964|-1444|1142
+Potries|38915|-195|1142
+Lanaja|41773|-326|1141
+Cuencas Mineras|40833|-799|1140
+Águas Belas|39712|-8303|1139
+Nerpio|38148|-2301|1139
+Carpesa|39517|-378|1138
+Antella|39079|-593|1137
+Pinheiro|41415|-8284|1135
+Rueda|41413|-4960|1135
+Penalva|38600|-9016|1133
+Galera|37743|-2551|1133
+Cavez|41507|-7912|1133
+Campo e Campinho|38365|-7470|1132
+Leomil|40984|-7655|1131
+Petrés|39684|-310|1130
+Fermoselle|41317|-6395|1130
+Sabrosa|41266|-7576|1130
+Lagos da Beira e Lajeosa|40375|-7827|1127
+Trescasas|40963|-4036|1127
+Ourentã|40361|-8551|1126
+Montesa|38948|-649|1126
+Moldes|40915|-8226|1126
+Talhadas|40666|-8327|1126
+Valdebótoa|38967|-6924|1125
+Cabeça Gorda|37925|-7793|1125
+Vilarelho|41865|-8831|1125
+Caldelas, Sequeiros e Paranhos|41669|-8376|1125
+Asseiceira|39295|-8933|1124
+Travanca de Lagos|40385|-7882|1124
+Novais|41390|-8429|1124
+Carchelejo|37636|-3641|1123
+Valverde de Júcar|39720|-2221|1122
+Aledo|37795|-1573|1122
+Valdelaguna|40161|-3368|1120
+Serrada|41457|-4863|1120
+Villamiel de Toledo|39984|-4126|1119
+Algímia d'Alfara|39754|-363|1119
+Guilhadeses|41831|-8425|1119
+Valdemanco|40872|-3663|1119
+Sobradiel|41739|-1037|1118
+El Pedernoso|39486|-2746|1117
+Beniarrés|38820|-379|1116
+Outeiro|41513|-8020|1116
+Borba de Montanha|41385|-8092|1116
+Las Ventas con Peña Aguilera|39611|-4229|1115
+Senyera|39064|-510|1115
+Escudeiros|41478|-8428|1115
+Pinheiro|40728|-8205|1115
+Sarilhos Pequenos|38681|-8983|1114
+San Lorenzo de la Parrilla|39850|-2360|1114
+São Marcos da Serra|37361|-8377|1113
+Orce|37721|-2479|1113
+Cofrentes|39230|-1062|1113
+Gemeses|41524|-8726|1113
+Creixomil e Mariz|41539|-8679|1112
+Gândaras|40128|-8264|1111
+Arnoso (Santa Eulália)|41471|-8522|1111
+Alcoutim e Pereiro|37470|-7473|1110
+Carreira|41303|-8470|1110
+Ruilhe|41494|-8499|1110
+Alcañices|41700|-6347|1110
+Zarza la Mayor|39875|-6862|1109
+Penedono e Granja|40990|-7394|1109
+Cala|37972|-6317|1108
+La Peza|37276|-3285|1107
+Pozo del Camino|37224|-7316|1106
+Vila Fria e Vizela (São Jorge)|41387|-8242|1106
+Lobres|36772|-3565|1105
+Valdetorres|38915|-6068|1105
+Carvoeiro|41651|-8664|1104
+Loureira|41633|-8424|1104
+Figueiredo|41633|-8336|1104
+Urbanización Félix|36794|-2697|1103
+Monteluz|37241|-3642|1103
+Morata de Jalón|41473|-1475|1102
+Magallón|41833|-1461|1102
+Pocariça|40366|-8585|1101
+Alcaria|40200|-7519|1101
+Canedo de Basto e Corgo|41443|-7958|1101
+Valverde del Majano|40957|-4235|1101
+Chkhachkha|32754|-8313|1100
+Caminomorisco|40326|-6291|1100
+Mansores|40931|-8365|1100
+Ayllón|41420|-3376|1100
+el Rebolledo|38343|-611|1099
+Unhão e Lordelo|41319|-8235|1099
+Moinhos da Gândara|40229|-8771|1098
+Sande (São Lourenço)|41506|-8360|1097
+Carrizosa|38842|-2992|1096
+Aldeadávila de la Ribera|41219|-6620|1096
+Nívar|37258|-3578|1095
+Sousa|41348|-8248|1095
+Comporta|38380|-8786|1094
+Los Guájares|36841|-3584|1094
+Valle de Santa Ana|38365|-6789|1094
+Cañarejo|37635|-1665|1092
+Torre e Vila Mou|41717|-8720|1092
+Entrimo|41932|-8116|1092
+Porto Covo|37852|-8792|1091
+Puebla de Alcocer|38986|-5255|1090
+Fontão|41748|-8659|1090
+Arcicóllar|40054|-4116|1089
+Ariza|41310|-2056|1089
+Naïma|34605|-2218|1088
+Nevada|37008|-3014|1088
+Puente Nuevo|37784|-3748|1088
+Quer|40607|-3278|1088
+Leciñena|41799|-611|1087
+Vila Nova da Baronia|38289|-8038|1086
+Urbanización La Joya|37227|-3621|1086
+Tropeço|40939|-8314|1086
+Casas de Fernando Alonso|39349|-2323|1085
+Sobretâmega|41199|-8165|1084
+Tebosa|41482|-8484|1082
+Calvos|41404|-8245|1082
+Monteagudo|41962|-1694|1082
+Além da Ribeira e Pedreira|39669|-8407|1080
+São Manços e São Vicente do Pigeiro|38458|-7750|1080
+Carvoeiro|37097|-8471|1080
+El Robledo|39218|-4281|1080
+Quintiães e Aguiar|41616|-8651|1080
+Rendufe|41628|-8408|1080
+Valdefuentes|39274|-6126|1079
+Ribafeita|40744|-7993|1079
+Carcaboso|40049|-6214|1078
+Villabrágima|41823|-5115|1078
+Noez|39741|-4184|1075
+La Estación|37400|-1754|1075
+Vilar da Veiga|41702|-8168|1074
+Banho e Carvalhosa|41238|-8164|1074
+Gandarela|41396|-8352|1074
+Fuente Carreteros|37670|-5156|1073
+Valle de la Serena|38700|-5799|1073
+Alheira|41612|-8564|1072
+Guisande e Oliveira (São Pedro)|41482|-8446|1072
+Moimenta da Serra e Vinhó|40474|-7631|1071
+Mazagón|37146|-6856|1070
+Puerto Lope|37336|-3832|1070
+Aldeaseca de Armuña|41020|-5671|1069
+Cerralba|36747|-4722|1068
+Sástago|41323|-346|1068
+Carregueiros|39624|-8441|1067
+Samuel|40095|-8705|1067
+Astromil|41198|-8420|1067
+São Tomé do Castelo e Justes|41354|-7674|1066
+Gandra|41781|-8498|1065
+Vila Seca|41499|-8685|1065
+Canelas e Espiunca|40973|-8201|1065
+Magaz de Pisuerga|41983|-4428|1065
+Torrealquería|36689|-4599|1063
+Penacova|41371|-8250|1062
+Romãs, Decermilo e Vila Longa|40743|-7650|1062
+Zahara de los Atunes|36136|-5846|1061
+Alburitel|39647|-8522|1060
+Outeiro|41762|-8789|1060
+Pedralva|41560|-8321|1060
+Arroios|41290|-7706|1059
+Santana|40216|-8743|1058
+Llanera de Ranes|38993|-572|1058
+Coreses|41548|-5621|1058
+Cano|38964|-7763|1057
+Amoreira da Gândara|40480|-8539|1057
+Espinho|41548|-8362|1057
+Fervença|41358|-8088|1057
+Alvarenga|40966|-8160|1057
+Lozoyuela|40926|-3618|1057
+Freiriz|41641|-8509|1056
+Odeceixe|37433|-8770|1055
+Píñar|37442|-3440|1055
+Montillana|37500|-3672|1055
+San Carlos del Valle|38844|-3242|1055
+Villaralto|38455|-4985|1054
+Feria|38512|-6564|1054
+Ladoeiro|39834|-7261|1053
+Vila Boim|38862|-7276|1053
+Los Desamparados|38063|-982|1053
+Pinheiro|41368|-8153|1053
+Penedo Gordo|37986|-7917|1052
+Liceia|40248|-8720|1051
+Alvorge|39980|-8456|1051
+Zalea|36768|-4746|1050
+Liétor|38542|-1956|1050
+Vila Verde dos Francos|39157|-9118|1049
+Degracias e Pombalinho|40008|-8521|1049
+Unhais da Serra|40260|-7624|1049
+Villamanrique|38546|-2998|1049
+Parcent|38745|-65|1049
+Moledo|40829|-7871|1049
+Quero|39510|-3247|1048
+São Romão de Neiva|41626|-8773|1048
+Santiago do Escoural|38542|-8168|1047
+São Martinho das Amoreiras|37651|-8404|1047
+Benassal|40380|-142|1047
+Navalmanzano|41216|-4256|1047
+Campos|41541|-8284|1046
+Sanchonuño|41323|-4305|1046
+Quintanilla de Onésimo|41626|-4363|1046
+Póvoa da Isenta|39215|-8744|1045
+Aroumd|31126|-7917|1045
+Palme|41588|-8716|1045
+Santar|40571|-7896|1042
+Sierra Engarcerán|40270|-19|1041
+Tarouquela|41070|-8188|1041
+Vidais|39368|-9049|1040
+Chãs de Tavares|40624|-7610|1040
+Póvoa de Atalaia e Atalaia do Campo|40062|-7434|1039
+Alvite e Passos|41498|-8007|1039
+Hormigos|40098|-4444|1038
+Santiago de la Espada|38113|-2552|1038
+el Saler|39383|-333|1038
+Bermillo de Sayago|41365|-6112|1038
+Casével e Vaqueiros|39388|-8613|1037
+La Golondrina|37851|-4865|1037
+Ainzón|41816|-1520|1037
+Alfarnate|36994|-4260|1036
+Ítrabo|36799|-3639|1036
+Benalúa de las Villas|37432|-3682|1036
+Torrecillas de la Tiesa|39570|-5742|1036
+Duruelo de la Sierra|41954|-2932|1036
+Barajas de Melo|40123|-2917|1035
+La Alberca|40489|-6110|1035
+Quart de les Valls|39740|-273|1034
+Vila Nova de Muía|41807|-8401|1034
+Amoreira|39344|-9204|1033
+Valdecaballeros|39243|-5190|1033
+Valenzuela|37775|-4220|1032
+la Llosa|39769|-206|1032
+Rego|41423|-8087|1032
+Barriada del Ángel|37925|-4655|1031
+Villamena|36991|-3589|1030
+Villanueva del Rey|38198|-5153|1030
+Palmera|38942|-154|1030
+Penela|40029|-8390|1029
+Montoito|38511|-7598|1029
+Fortaleny|39184|-315|1029
+Ervedosa do Douro|41166|-7473|1029
+Santa Eulália|39007|-7249|1028
+Barranco Molax|38212|-1368|1028
+El Trobal|37108|-5950|1027
+Castañar de Ibor|39626|-5417|1027
+Anais|41699|-8525|1027
+Alvite|40980|-7711|1027
+Ventas de Zafarraya|36957|-4121|1026
+Gavarda|39090|-545|1026
+Areias|41561|-8540|1026
+Roales|41552|-5774|1026
+Casa Palacio|37645|-1669|1025
+El Jau|37196|-3741|1024
+Otívar|36815|-3681|1023
+Galveias|39159|-7998|1022
+Sumacàrcer|39096|-630|1021
+Remolinos|41839|-1177|1021
+Guadajoz|37580|-5667|1020
+Senhorim|40540|-7821|1019
+Dominguizo|40211|-7527|1018
+Estación de Guadix|37317|-3126|1018
+La Seca|41414|-4907|1018
+Sarzedas|39850|-7686|1017
+Arcos|38834|-7515|1016
+La Zarza|37715|-6856|1015
+Ademuz|40063|-1286|1015
+Paços|41480|-8199|1015
+Santorcaz|40472|-3235|1015
+Campaspero|41492|-4194|1015
+São Joaninho|40451|-8126|1014
+Gestaçô|41168|-7929|1013
+Almonacid de Toledo|39754|-3854|1012
+Foros de Vale de Figueira|38720|-8319|1011
+Maribáñez|37134|-5892|1011
+Rebordões (Souto)|41720|-8557|1011
+Codessos|41330|-8348|1011
+Conceição|37146|-7604|1010
+Arenas de San Juan|39219|-3503|1010
+Canedo de Basto|41443|-7958|1010
+Macotera|40831|-5285|1009
+Beas de Granada|37219|-3481|1008
+Zebreira e Segura|39846|-7070|1007
+Relíquias|37702|-8485|1007
+Tornavacas|40256|-5689|1007
+Ain Chouater|31850|-2965|1006
+Saucedilla|39852|-5677|1006
+Fuencaliente|38405|-4305|1006
+Cumieira|41256|-7771|1006
+Izeda|41567|-6721|1006
+Víznar|37231|-3554|1005
+Turégano|41156|-4006|1005
+Pontes|38546|-8820|1004
+Santa Eulalia|40569|-1314|1004
+Castanheira de Pera|40005|-8209|1003
+Pezuela de las Torres|40419|-3177|1003
+Cartaojal|37108|-4513|1002
+Valverde de Mérida|38912|-6220|1002
+Ventosa do Bairro|40399|-8481|1002
+Serreleis|41708|-8751|1002
+Ataíde|41249|-8195|1002
+Lobão da Beira|40522|-8033|1002
+Luceni|41829|-1239|1002
+Cañaveral|39790|-6393|1001
+Monfarracinos|41553|-5706|1001
+Albarracín|40407|-1444|1001
+Ulme|39315|-8430|1000
+Bir Kadour|32372|-7115|1000
+Hamaïmoun احميمون|35123|-5725|1000
+Lmsarah Aït Boughilasse|33513|-4107|1000
+بوغيلاس Boughilas ⴱⵓⵖⵉⵍⴰⵙ|33488|-4035|1000
+Sorihuela del Guadalimar|38240|-3054|1000
+Óbidos|39362|-9157|0
+Bombarral|39267|-9158|0
+Cadaval|39243|-9103|0
+Campelos|39197|-9236|0
+Lourinhã|39243|-9312|0
+A dos Cunhados|39152|-9298|0
+Marmeleira|39264|-8835|0
+Tremês|39359|-8761|0
+Vilar dos Prazeres|39631|-8570|0
+Olival|39712|-8602|0
+Salir do Porto|39496|-9153|0
+Verride|40133|-8707|0
+Souselas|40289|-8423|0
+Taveiro|40203|-8503|0
+Montemor-o-Velho|40173|-8685|0
+Condeixa-a-Nova|40114|-8499|0
+Proença-a-Nova|39750|-7925|0
+Vila Nova de Poiares|40211|-8259|0
+São Pedro de Alva|40302|-8166|0
+Vila Nova de Oliveirinha|40365|-7910|0
+Idanha-a-Nova|39926|-7244|0
+Zebreira|39846|-7070|0
+Vila de Rei|39676|-8144|0
+Mação|39555|-7996|0
+Forte da Casa|38873|-9059|0
+Alhandra|38929|-9008|0
+Sobralinho|38917|-9026|0
+Castanheira do Ribatejo|38993|-8972|0
+Carregado|39023|-8977|0
+Azueira|39006|-9279|0
+Montelavar|38861|-9333|0
+Pero Pinheiro|38857|-9325|0
+Terrugem|38847|-9378|0
+Venda do Pinheiro|38923|-9232|0
+Malveira|38932|-9257|0
+Santa Iria de Azoia|38846|-9086|0
+Caneças|38816|-9222|0
+Famões|38791|-9211|0
+Ramada|38805|-9188|0
+Olival Basto|38791|-9166|0
+Póvoa de Santo Adrião|38800|-9163|0
+Santo António dos Cavaleiros|38813|-9161|0
+São João da Talha|38823|-9098|0
+Bobadela|38808|-9099|0
+Camarate|38803|-9131|0
+Prior Velho|38792|-9122|0
+Moscavide|38778|-9102|0
+Pontinha|38767|-9200|0
+Belas|38776|-9264|0
+Carnaxide|38726|-9246|0
+Queijas|38719|-9263|0
+Linda-a-Velha|38714|-9246|0
+Monte de Caparica|38664|-9198|0
+Charneca de Caparica|38629|-9197|0
+Algés|38703|-9229|0
+Cruz Quebrada-Dafundo|38701|-9246|0
+Caxias|38698|-9272|0
+Paço de Arcos|38695|-9292|0
+Oeiras|38693|-9312|0
+Parede|38692|-9356|0
+Cabanas de Tavira|37135|-7600|0
+Skhirat-Beach|33864|-7055|0
+Tamesna|33832|-6920|0
+Alfirdous|33794|-6830|0
+Bouznika|33783|-7160|0
+Errahma|33534|-7732|0
+Sahel Ouled-Harriz|33398|-7910|0
+Riad Al Jadida رياض الجديدة ⵔⵉⴰⴷ ⴰⵍ ⵊⴰⴷⵉⴷⴰ|33191|-8444|0
+Sidi Bouzid|33230|-8551|0
+Souira Qdima|32040|-9339|0
+Souira Qdima|32040|-9338|0
+Sebt Gzoula سبت جزولة|32105|-9085|0
+Laakarta|32672|-9097|0
+Douar Boukaroune|32172|-6962|0
+Tamansourt|31755|-8109|0
+Oulad Sbah|31628|-8260|0
+Dar El ain|31479|-8073|0
+Anmiter|31277|-7150|0
+Agouim|31156|-7462|0
+Aït Benhaddou|31045|-7131|0
+Tabounte|30896|-6907|0
+Azib tifni|31099|-7858|0
+Imlil|31137|-7921|0
+Sebt Guerdane|30377|-9021|0
+Foum El Oued|30348|-6842|0
+Timtig|30283|-5741|0
+Amezrou|30308|-5824|0
+Tisguine|31457|-6122|0
+Zaouiat Oulmzi|31709|-6301|0
+Skoura|31060|-6558|0
+Al Qasr|32340|-6570|0
+Aït Aatab ⴰⵢⵜ ⵄⵜⴰⴱ آيت عتاب|32110|-6710|0
+Sidi Yahya du Rharb|34300|-6308|0
+Gamna ⴳⴰⵎⵏⴰ كامنا|34541|-5856|0
+Azrou|33442|-5227|0
+Douyet|34033|-5103|0
+Ksar Igli|31552|-4902|0
+Merzouga|31100|-4014|0
+Meski|31859|-4280|0
+Achouria|31509|-4423|0
+Tighiourine|31935|-4408|0
+Tindine|33665|-3624|0
+Boukanoun|34975|-2100|0
+Sidi Boudjenane|34943|-1932|0
+Mourisca do Vouga|40607|-8464|0
+Carvalhos|41066|-8573|0
+São Pedro da Cova|41147|-8507|0
+Fânzeres|41167|-8531|0
+Negrelos (São Tomé)|41349|-8403|0
+Vila do Coronado|41282|-8568|0
+Vila Verde|41649|-8436|0
+Amares|41631|-8351|0
+Terras de Bouro|41719|-8308|0
+Póvoa de Lanhoso|41576|-8270|0
+Gerês|41727|-8163|0
+Montalegre|41823|-7792|0
+Cabeceiras de Basto|41514|-7988|0
+Ribeira de Pena|41522|-7795|0
+Santa Marta de Penaguião|41210|-7785|0
+Baião|41162|-8036|0
+Fermil de Basto|41423|-7989|0
+Celorico de Basto|41388|-8000|0
+Gandarela de Basto|41459|-8033|0
+Pevidém|41427|-8354|0
+Lousada|41277|-8283|0
+Barrosas|41329|-8266|0
+Senhora Aparecida|41289|-8211|0
+Castelo de Paiva|41041|-8272|0
+Vouzela|40723|-8110|0
+Santa Cruz da Trapa|40772|-8142|0
+Oliveira de Frades|40732|-8174|0
+São João do Monte|40598|-8235|0
+Mortágua|40397|-8229|0
+Caramulo|40572|-8167|0
+Torredeita|40644|-8015|0
+Vila Nova de Paiva|40852|-7729|0
+Paranhos da Beira|40477|-7782|0
+São Romão|40400|-7713|0
+Manteigas|40401|-7541|0
+Santa Marinha|40451|-7665|0
+Penalva do Castelo|40674|-7700|0
+Celorico da Beira|40636|-7393|0
+Vila Franca das Naves|40727|-7265|0
+Aguiar da Beira|40817|-7543|0
+Freixo de Espada à Cinta|41091|-6808|0
+Sernancelhe|40900|-7495|0
+Fonte Arcada|40965|-7521|0
+Penedono|40990|-7394|0
+Trevões|41082|-7436|0
+São João da Pesqueira|41148|-7404|0
+Vila Flor|41307|-7152|0
+São Martinho de Anta|41266|-7620|0
+Mouçós|41314|-7696|0
+Pedras Salgadas|41543|-7603|0
+Boticas|41688|-7665|0

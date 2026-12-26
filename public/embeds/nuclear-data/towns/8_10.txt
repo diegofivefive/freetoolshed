@@ -1,0 +1,83 @@
+Georgetown|6803|-58146|310320
+Bridgetown|13098|-59618|110000
+Linden|6010|-58312|60000
+Belle West|6718|-58255|6000
+Mahaica|6682|-57923|5000
+Wakenaam Island|6958|-58454|4000
+Rosignol|6275|-57539|4000
+Speightstown|13250|-59642|2604
+Shieldstown|6270|-57544|2500
+Bathsheba|13213|-59523|1521
+Mabaruma|8202|-59787|1254
+Whitewater|8150|-59880|1200
+Holetown|13186|-59637|1087
+Oistins|13063|-59542|0
+Port Kaituma|7730|-59885|0
+Agatash|6377|-58617|0
+Kumaka|7644|-58953|0
+Charity|7396|-58597|0
+Dartmouth|7364|-58501|0
+Suddie|7109|-58478|0
+Queenstown|7195|-58492|0
+Huist T'Dieren|7049|-58484|0
+Supenaam|6972|-58516|0
+Sparta|6835|-58452|0
+Leguan|6914|-58405|0
+Farm|6870|-58389|0
+Parika|6859|-58423|0
+Vergenogen|6877|-58356|0
+Stewartville|6874|-58297|0
+Kastev|6880|-58315|0
+Windsor Forrest|6846|-58237|0
+Den Amstel|6853|-58254|0
+Peters Hall|6765|-58178|0
+Peter's Hall|6765|-58178|0
+Goed Fortuin|6785|-58193|0
+Good Intent|6714|-58208|0
+Golden Grove|6706|-58188|0
+Tor Bagotville|6757|-58203|0
+Herstelling|6746|-58186|0
+Mocha|6741|-58155|0
+Craig|6687|-58182|0
+Vriesland|6690|-58196|0
+Canal No. 2|6734|-58282|0
+Timehri|6511|-58248|0
+Soesdyke|6544|-58236|0
+St. Cuthbert's Mission|6365|-58090|0
+Better Hope|6817|-58089|0
+Plaisance|6820|-58092|0
+Triumph|6809|-58056|0
+Lusignan|6799|-58037|0
+Nabaclis|6755|-57978|0
+Enmore|6756|-57991|0
+Buxton|6795|-58026|0
+Cane Grove|6625|-57922|0
+Cane Grove 8|6625|-57922|0
+Mahaicony|6573|-57806|0
+Belladrum|6505|-57700|0
+Dundee|6555|-57769|0
+Perth|6555|-57801|0
+Little Biabu|6540|-57877|0
+No. 8|6333|-57569|0
+Woodley Park|6361|-57585|0
+Bush Lot|6409|-57614|0
+Lichfield|6466|-57662|0
+Six Cross Roads|13118|-59477|0
+No. 54 or Union|6032|-57174|0
+No. 47 or Rising Sun|6081|-57191|0
+No. 39 or Eversham|6133|-57212|0
+No. 34 or Tarlogie|6171|-57233|0
+Kildonan Ketting|6203|-57269|0
+Alness|6222|-57293|0
+Bloomfield|6233|-57324|0
+Port Mourant|6251|-57351|0
+Rose Hall|6254|-57356|0
+No. 5 or Albion|6273|-57377|0
+Mibikuri|6109|-57291|0
+Sisters|6177|-57551|0
+Cane Field|6248|-57490|0
+Cumberland|6254|-57494|0
+No. 17 Bohemia|6289|-57456|0
+No. 6|6255|-57544|0
+Ithaca|6228|-57543|0
+Morikaibai|6096|-57953|0

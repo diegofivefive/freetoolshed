@@ -1,0 +1,10 @@
+Rankin Inlet|62803|-92087|2577
+Oxford House|54952|-95266|2424
+Arviat|61107|-94056|2060
+Gillam|56345|-94706|1317
+Shamattawa|55861|-92090|1019
+God's Lake Narrows|54548|-94465|0
+Bird|56505|-94200|0
+Chesterfield Inlet|63343|-90711|0
+Rankin Inlet|62811|-92085|0
+Fort Severn|56019|-87666|0

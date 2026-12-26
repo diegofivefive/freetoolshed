@@ -1,0 +1,281 @@
+Korla|41724|86174|779352
+Golmud|36401|94903|221863
+Luntai|41777|84250|137327
+Tiemenguan|41863|85668|104746
+Nagqu|31479|92050|104490
+Yuli|41343|86258|101866
+Lopnur Town|41343|86258|101866
+Dunhuang|40141|94664|89210
+Qarqan|38144|85527|69236
+Qapugtang|32896|95300|68759
+Guazhou|40518|95781|60500
+Shazhou Town|40136|94669|55071
+Biru|31482|93680|50000
+Yuanquan Town|40512|95783|45618
+Mangnai|38253|90852|42900
+Gyeljé Podrang Ké|33859|95623|34496
+Qumarlêb|34130|95797|33170
+Ruoqiang|39023|88164|30400
+Suzhou Town|40712|94203|22946
+Yueyaquan Town|39937|94738|20025
+Dêngqên|31414|95596|19700
+Zhuanqukou Town|40248|94742|18531
+Amdo|32268|91681|18400
+Lhorong|30744|95824|18200
+Yakla town|31888|93785|17700
+Bagrax|41979|86630|13700
+Aksay|39632|94339|13500
+Qili Town|40115|94597|13181
+Banbar|30936|94707|12500
+Baingoin|31395|90008|11900
+Damxung|30475|91100|11600
+Subeigiin|39513|94876|11300
+Nyainrong|32113|92304|11299
+Xihu Town|40540|94993|10861
+Jengghelde Khoynawe Town|39472|94118|10156
+Dangchengwan Town|39580|95205|10151
+Coqen|31019|85150|9600
+Mogao Town|40176|94805|9420
+Baqên|31921|94052|9300
+Xainza|30933|88708|8300
+Gertse|32305|84060|7500
+Guazhou Town|40464|95671|7137
+Gongzhe Tibetan Ethnic|40410|95574|6750
+Nancha Town|40410|95664|6573
+Lhari|30644|93233|5500
+Huangqu Town|40280|94706|5338
+Guojiabu Town|40197|94766|4043
+Nyima|31787|87234|3900
+Liuyuan Town|41104|95498|3624
+Suoyangcheng Town|40263|95980|3254
+Yangguan Town|39902|94095|3230
+Shuanghu|33191|88835|2700
+Darog township|30071|86937|0
+Cazê township|30038|86469|0
+Jinda|30028|92901|0
+Zhugla township|30065|93603|0
+Zaxoi|30077|91767|0
+Ngarnang|30111|91492|0
+Mamba township|30102|92207|0
+Nyangra township|30054|88695|0
+Rindü township|30079|89103|0
+Mübaqêqên township|30175|87592|0
+Qêqung township|30236|87978|0
+Nyingzhong township|30379|90912|0
+Pundo|30173|91364|0
+Nyangpu|30206|93120|0
+Yuxü township|30205|95386|0
+Yi'ong township|30270|94816|0
+唐古镇|30303|91516|0
+Rongdoi township|30439|92060|0
+Codoi township|30493|92463|0
+Paggai township|30397|94344|0
+Nyiwu township|30486|93984|0
+Yoiqag township|30593|91881|0
+Xênkyêr township|30597|89832|0
+Dêqên town|30523|90109|0
+Wumatang township|30559|91401|0
+Lungring township|30528|91289|0
+Gongtang|30486|91107|0
+Damquka town|30478|91109|0
+Patra township|30506|88654|0
+Gunglung township|30458|85971|0
+Comë township|30436|86900|0
+Rusar township|30203|85953|0
+Bodoi township|30204|84501|0
+Goin'gyibug township|30634|87063|0
+Nyigo township|30732|86127|0
+Targo township|30767|86672|0
+Gyêma township|30798|84359|0
+Gyagog|30954|86940|0
+Latö township|31255|86423|0
+Kyungtsang township|31253|86015|0
+Parjang|31305|84126|0
+Dro'nyin township|31176|87386|0
+Qinglung township|31162|90664|0
+Sinya township|31243|87787|0
+Xungmai town|31400|89010|0
+Mar'yo|31560|88434|0
+Paila town|31405|90834|0
+Mentang township|31418|89749|0
+Phukpa town|31403|90010|0
+Sêrxong|31401|92835|0
+Nagqu town|31471|92072|0
+Namarche township|31530|91415|0
+Nyima township|31541|92731|0
+Dawatang|31537|93111|0
+Tsachu|31527|93281|0
+Biru|31481|93678|0
+Shamchu|31487|93797|0
+Chakda township|31482|94396|0
+Thrido township|31513|94057|0
+Lenchu|31515|93518|0
+Rongbo town|31555|94652|0
+Sertsa township|31542|95270|0
+Sêrcham township|31487|94666|0
+Sadêng township|31260|94484|0
+Karmo township|31258|94914|0
+Nyinmo township|31244|94324|0
+Lhomar town|31321|91875|0
+Taksar|31273|92289|0
+Lumé township|31252|92638|0
+Benkar|31196|94041|0
+Yangshok|31206|93969|0
+Damdoi township|31208|95373|0
+Rayü township|31159|95133|0
+Marxog township|30999|94662|0
+Dowar|31005|94927|0
+Mau township|30929|95199|0
+Coka|30913|94681|0
+Lingti township|30968|92577|0
+Shamong township|31023|91677|0
+Midika|31079|92854|0
+Nyima township|31077|91057|0
+Boqê|30994|90182|0
+Mepa township|30996|89114|0
+Xainza|30929|88706|0
+Zhago township|30978|88234|0
+Drowa township|30927|87697|0
+Khyak|30750|88321|0
+Tarma township|30731|89098|0
+Kyelwa|30724|87428|0
+Namco town|30733|91086|0
+Zabbe township|30667|92367|0
+Arza town|30643|93240|0
+Lhari town|30742|93346|0
+Golug town|30830|91621|0
+Goqung township|30841|93382|0
+Xarma township|30799|92678|0
+Banbar town|30829|94847|0
+Lhazê|30791|95009|0
+Jiling township|30725|94369|0
+Jaggong|30692|93955|0
+Zito|30744|95827|0
+Zhungyaisumdo|30783|95461|0
+Xobando township|30810|95650|0
+Ngülshö township|30929|95560|0
+Shingrong township|30954|95772|0
+Dakrong township|30954|95861|0
+Samdo township|31216|95806|0
+Gyangngön township|31241|95918|0
+Sagang township|31288|95796|0
+Dêngqên|31416|95593|0
+Xêxung township|31410|95626|0
+Chumdo town|30058|95602|0
+Ombu township|31582|86811|0
+Aso township|31877|86062|0
+Nyima town|31796|87237|0
+Cozhêlhoma town|31905|87884|0
+Zhongcang township|32020|85394|0
+Zhide township|32152|88646|0
+Ngochu township|32170|86790|0
+Rongma township|32991|86664|0
+Parling township|32454|89864|0
+Sibnagqênqungo|32464|90614|0
+Gangchen township|32472|93719|0
+Gongri township|32444|94485|0
+曲涌村|32410|95818|0
+Suruk|32505|95294|0
+Drokshok|32531|95726|0
+Chitö|32601|95304|0
+Trandam|32699|93342|0
+Namsé|32786|95615|0
+Gangnyi township|32838|91409|0
+Marrong township|32985|92585|0
+Yachu|33075|89517|0
+Moyun|33169|94269|0
+Zaqen|33068|95169|0
+Yongqu|32929|93148|0
+Damzhung|32961|94178|0
+Atö|32854|94990|0
+Muta township|32333|95062|0
+Dompa|32315|95593|0
+着晓|32331|95973|0
+Marru township|32299|93761|0
+Baqên township|32204|93448|0
+Bezhung|32203|92691|0
+Sokzhung|32310|92733|0
+Damshung|32394|93330|0
+Domar township|32381|89143|0
+Pana town|32262|91678|0
+Trolung|32297|92406|0
+Dardü town|32271|92195|0
+Nyainrong|32113|92295|0
+Cuoma|32161|91452|0
+Serchen|32062|92189|0
+Shakchu|32044|92500|0
+Dzasib town|32027|93580|0
+Mamta township|32076|94199|0
+Arshok township|32086|93420|0
+Bönta township|32081|93262|0
+Bota|32153|95205|0
+Kazhung|32067|95659|0
+Kata township|31914|94951|0
+Ya'nga town|31841|94436|0
+Xagqu town|31807|92829|0
+Lhashé town|31920|94055|0
+Zharen town|31986|91708|0
+Qangma town|31976|90844|0
+Nyima|31746|92069|0
+Kormang township|31698|92426|0
+Maqên township|31776|90135|0
+Jakhyung|31657|90576|0
+Gyälchen township|31652|94293|0
+Drogta township|31673|93857|0
+Qagzê|31670|93157|0
+Daqên township|31747|92746|0
+Zala|31764|93618|0
+Garmé township|31746|94306|0
+Riwar township|31733|93797|0
+Gangé township|31776|95047|0
+Bada township|31652|94781|0
+Chido town|31605|95086|0
+Tsodrel Jangma|33301|87755|0
+Garco township|33235|88351|0
+Jinshan Town|38207|85381|0
+Oyyaylak|36980|84211|0
+藏青工业园乡|36329|95095|0
+Dagur|36444|95752|0
+Golmud|36431|94823|0
+Qarhan|36796|95302|0
+Cha'erhan Administrative Committee|36796|95302|0
+Urt Moron|36909|93159|0
+Mangya|38258|90311|0
+Huatugou|38260|90874|0
+Qaidam|37849|95360|0
+Xitieshan|37321|95558|0
+Chumar Ho|34849|94945|0
+Yuge|34575|95343|0
+Chikdril|34568|95660|0
+Drakgur|34265|94916|0
+Drichu|34306|95500|0
+Yuegai|34130|95801|0
+Marchu township|33998|91553|0
+Tanggulashan|34216|92440|0
+Yanshiping Town|33598|92069|0
+Sewu township|33742|90295|0
+Töma|33714|93174|0
+Zokya|33892|93672|0
+Tötsé|33809|95421|0
+34th XPCC|40644|87694|0
+33th XPCC|40832|87190|0
+31th XPCC|40884|86948|0
+Luoyang|40883|86950|0
+Lopnur|40475|90876|0
+Gongzhe|40410|95574|0
+Aksay Industrial Park|39582|94275|0
+Milan|39243|88898|0
+Ruoqiang Town|39024|88164|0
+Lenghu|38737|93333|0
+Luntai Town|41769|84251|0
+Quli|41923|85459|0
+Shuangfeng|41827|85499|0
+Boguqi|41854|85705|0
+Bagrax|41979|86631|0
+Xihai|41981|86668|0
+Bagrax|41746|86778|0
+Puhui|41430|85891|0
+Shinigha|41613|86180|0
+Yingxia|41738|86106|0
+Lunnan|41481|84253|0
+Xingping|41337|86293|0

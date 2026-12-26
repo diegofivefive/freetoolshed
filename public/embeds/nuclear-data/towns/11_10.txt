@@ -1,0 +1,192 @@
+St. John's|47565|-52707|110525
+Conception Bay South|47514|-52966|27168
+Corner Brook|48953|-57947|19886
+Grand Falls-Windsor|48944|-55653|14171
+Paradise|47526|-52872|13000
+Torbay|47658|-52727|7395
+Portugal Cove - St. Philip's|47574|-52859|7366
+Bay Roberts|47576|-53283|5818
+Saint-Pierre|46778|-56177|5456
+Carbonear|47733|-53237|4739
+Bonavista|48654|-53110|3589
+Bishops Falls|49012|-55499|3341
+Harbour Grace|47694|-53213|3131
+Springdale|49500|-56074|2971
+Spaniard's Bay|47625|-53283|2622
+St. Anthony|51365|-55592|2258
+Twillingate|49649|-54764|2000
+Pouch Cove|47764|-52766|1865
+Gambo|48794|-54202|1816
+Victoria|47768|-53221|1764
+Harbour Breton|47471|-55826|1711
+Upper Island Cove|47644|-53209|1594
+Massey Drive|48936|-57893|1412
+Baie Verte|49939|-56196|1313
+Bay Bulls|47318|-52817|1283
+St. Lawrence|46915|-55394|1244
+Dildo|47569|-53556|1198
+Witless Bay|47272|-52830|1179
+Arnold's Cove|47760|-53983|1003
+Hare Bay|48856|-54007|1000
+Louisbourg|45923|-59964|0
+Lord's Cove|46882|-55674|0
+Point May|46901|-55928|0
+Lawn|46949|-55540|0
+Riverhead|46973|-53515|0
+Burin|47037|-55167|0
+St. Bride's|46922|-54171|0
+Placentia|47244|-53964|0
+Colinet|47220|-53552|0
+Marystown|47166|-55158|0
+Lewin's Cove|47089|-55218|0
+Fox Cove-Mortier|47104|-55113|0
+St. Joseph's|47119|-53510|0
+Grand Bank|47101|-55755|0
+Grand Bank|47101|-55754|0
+Fortune|47073|-55828|0
+Garnish|47232|-55362|0
+Dunville|47270|-53878|0
+Red Harbour|47296|-55009|0
+Holyrood|47384|-53131|0
+Harbour Main-Chapel's Cove-Lakeview|47435|-53161|0
+Boat Harbour|47431|-54854|0
+Long Harbour-Mount Arlington Heights|47433|-53814|0
+Seal Cove|47484|-56062|0
+Ramea|47523|-57387|0
+Port Aux Basques|47578|-59142|0
+Isle aux Morts|47587|-58973|0
+Burnt Islands|47603|-58876|0
+Rose Blanche|47613|-58695|0
+Burgeo|47613|-57610|0
+Margaree|47576|-59059|0
+Fox Roost|47574|-59045|0
+Little Bay East|47556|-54854|0
+North River|47544|-53312|0
+Clarke's Beach|47545|-53280|0
+Terrenceville|47584|-55169|0
+Chapel Arm|47521|-53675|0
+Lamaline|46868|-55803|0
+Point au Gaul|46860|-55751|0
+Glace Bay|46195|-59956|0
+Heart's Desire|47812|-53440|0
+Sunnyside|47860|-53921|0
+Come By Chance|47846|-53984|0
+Salmon Cove|47785|-53162|0
+Codroy Valley|47787|-59238|0
+Southern Harbour|47714|-53969|0
+Flatrock|47709|-52725|0
+Pool's Cove|47682|-55433|0
+Chance Cove|47681|-53829|0
+Rencontre East|47638|-55213|0
+Wabana|47645|-52943|0
+Buchans|48824|-56861|0
+St. Brendan's|48865|-53659|0
+Dover|48872|-53969|0
+Millertown|48814|-56541|0
+Norris Arm|49084|-55267|0
+Indian Bay|49038|-53865|0
+Centreville|49015|-53887|0
+Gander|48959|-54619|0
+Glenwood|48993|-54873|0
+Pasadena|49014|-57599|0
+Gillams|49014|-58069|0
+Meadows|48994|-58056|0
+Mount Moriah|48966|-58045|0
+York Harbour|49063|-58381|0
+McIver's|49077|-58121|0
+Lark Harbour|49102|-58370|0
+Deer Lake|49183|-57432|0
+Botwood|49142|-55344|0
+New-Wes-Valley|49154|-53627|0
+Valleyfield|49128|-53616|0
+Badger's Quay|49124|-53595|0
+Peterview|49123|-55337|0
+Alderburn|49113|-55246|0
+Templeman|49198|-53546|0
+Laurenceton|49195|-55276|0
+Northern Arm|49169|-55385|0
+Brown's Arm|49240|-55186|0
+Lewisporte|49246|-55059|0
+Clarke's Head|49296|-54495|0
+Embree|49301|-55028|0
+Point of Bay|49259|-55246|0
+Cormack|49302|-57395|0
+Trout River|49480|-58130|0
+Comfort Cove-Newstead|49399|-54863|0
+Carmanville|49404|-54288|0
+Frederickton|49428|-54358|0
+South Brook|49429|-56087|0
+Cottrell's Cove|49492|-55282|0
+Horwood|49460|-54518|0
+Musgrave Harbour|49456|-53958|0
+Victoria Cove|49356|-54492|0
+Rodgers Cove|49373|-54506|0
+Deadman's Bay|49349|-53691|0
+Birchy Bay|49336|-54755|0
+Charles Brook|49340|-55253|0
+Glovertown|48674|-54034|0
+Traytown|48661|-53964|0
+Sandringham|48666|-53823|0
+Eastport|48652|-53758|0
+Sandy Cove|48641|-53735|0
+Kippens|48550|-58630|0
+Stephenville|48545|-58587|0
+Little Catalina|48546|-53040|0
+Barachois Brook|48447|-58437|0
+St. George's|48429|-58476|0
+Port Rexton|48391|-53332|0
+Trinity|48369|-53358|0
+Clarenville|48168|-53965|0
+St. Lunaire-Griquet|51520|-55463|0
+St. Lunaire|51504|-55480|0
+Port au Choix|50707|-57359|0
+Jackson's Arm|49867|-56777|0
+Woodstock|49965|-55885|0
+LaScie|49958|-55591|0
+Woody Point|49496|-57921|0
+Norris Point|49519|-57878|0
+Three Arms|49685|-55903|0
+Wild Cove|49669|-54787|0
+Change Islands|49671|-54407|0
+Deep Bay|49672|-54292|0
+Crow Head|49676|-54805|0
+Tilting|49706|-54066|0
+Fogo|49716|-54283|0
+Joe Batt's Arm|49725|-54172|0
+Smith's Harbour|49741|-55974|0
+Nippers Harbour|49790|-55859|0
+Little Harbour|49630|-54712|0
+Merritt's Harbour|49633|-54649|0
+Green Cove|49637|-54592|0
+Salt Harbour|49642|-54624|0
+Cape Cove|49653|-54038|0
+Durrell|49659|-54734|0
+Back Harbour|49660|-54792|0
+Beachside|49641|-55898|0
+Little Bay Islands|49643|-55791|0
+Coffee Cove|49587|-55953|0
+King's Point|49589|-56181|0
+Little Bay|49600|-55953|0
+Lushes Bight|49595|-55716|0
+Tizzard's Harbour|49594|-54803|0
+Purcell's Harbour|49614|-54705|0
+Island Harbour|49618|-54311|0
+Port Albert|49543|-54529|0
+Chanceport|49548|-54808|0
+Bridgeport|49551|-54874|0
+Fairbanks|49552|-54730|0
+Stag Harbour|49580|-54283|0
+Moreton's Harbour|49571|-54864|0
+Valley Pond|49572|-54898|0
+Miles Cove|49541|-55784|0
+Brighton|49543|-55641|0
+Triton|49523|-55612|0
+Port Anson|49536|-55833|0
+Pilley's Island|49506|-55725|0
+Leading Tickles|49504|-55455|0
+Moore's Cove|49499|-55304|0
+Summerford|49500|-54781|0
+Cottlesville|49512|-54868|0
+Virgin Arm-Carter's Cove|49533|-54773|0
+Paradise River|53442|-57290|0
+Williams Harbour|52557|-55774|0
