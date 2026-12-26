@@ -12,17 +12,21 @@ float fbm(vec2 p){ return .5*vnoise(p)+.3*vnoise(p*2.1+7.)+.2*vnoise(p*4.3+3.); 
 vec3 tone(vec3 c){ c=max(c,0.); return pow(c/(c+.62)*1.12, vec3(1./1.9)); }
 float dust(vec4 f,float t,vec2 p){ float a=t-f.y; if(a<0.) return 0.; float n=fbm(p*2.6+vec2(t*.03,0.)); return smoothstep(1.5,7.,f.x)*(1.-exp(-a*1.6))*exp(-a/110.)*smoothstep(.18,.75,n+.12); }
 const vec3 DUST=vec3(.2,.165,.13);
-vec3 skyCol(vec3 bg,vec2 d,float h){ vec3 c=mix(bg,vec3(.012,.018,.032),smoothstep(0.,.5,h)); return c+vec3(.12,.06,.028)*exp(-h*10.)*(.55+.45*dot(normalize(d+1e-5),vec2(-.9,-.42))); }
-`;
-const GROUND_FS = COMMON + `
-in vec3 vP; out vec4 o; uniform sampler2D uNear,uFar,uMid,uReg; uniform float uCam; uniform vec4 uRings[7]; uniform vec3 uRingCol[7]; uniform float uRingOn, uFallOn, uPx, uFog;
-uniform vec4 uF1,uF2,uF3; uniform vec2 uDown; uniform vec2 uDirty; uniform vec3 uBg;
-float cdf(float x){ x=clamp(x,-4.,4.); return .5*(1.+tanh(.8*x+.0712*x*x*x)); }
+uniform vec2 uDown,uDirty; uniform float uFallOn;
 float plume(vec2 k){ // dirty bomb: a simple Gaussian plume, same formula as engine.js
   float x=dot(k,uDown)*1000., y=(k.x*uDown.y-k.y*uDown.x)*1000.; if(x<=20.) return 0.;
   float sy=.08*x/sqrt(1.+.0001*x), sz=.06*x/sqrt(1.+.0015*x);
   return (uDirty.x/uDirty.y)*exp(-.5*(y/sy)*(y/sy))/(sy*sz*uDirty.y)/1000.;
 }
+vec4 trace(vec2 g){ // dirty bomb dust that has arrived: colour and strength
+  float t=uT/3600., ta=length(g)*1000./(uDirty.y/3.6)/3600., lv=log(max(plume(g)*step(.0003,t)*smoothstep(ta*.75,ta*1.05,t),1e-9))/2.302585+3.;
+  return vec4(lv>3.?vec3(1.,.93,.78):lv>2.?vec3(.98,.62,.26):lv>1.?vec3(.78,.31,.16):vec3(.42,.17,.16), lv<0.?0.:.6*uFallOn); }
+vec3 skyCol(vec3 bg,vec2 d,float h){ vec3 c=mix(bg,vec3(.012,.018,.032),smoothstep(0.,.5,h)); return c+vec3(.12,.06,.028)*exp(-h*10.)*(.55+.45*dot(normalize(d+1e-5),vec2(-.9,-.42))); }
+`;
+const GROUND_FS = COMMON + `
+in vec3 vP; out vec4 o; uniform sampler2D uNear,uFar,uMid,uReg; uniform float uCam; uniform vec4 uRings[7]; uniform vec3 uRingCol[7]; uniform float uRingOn, uPx, uFog;
+uniform vec4 uF1,uF2,uF3; uniform vec3 uBg;
+float cdf(float x){ x=clamp(x,-4.,4.); return .5*(1.+tanh(.8*x+.0712*x*x*x)); }
 float rate1(vec2 k){ // WSEG-10 dose rate at one hour, same formula as engine.js
   float x=dot(k,uDown)/1.609344, y=(k.x*uDown.y-k.y*uDown.x)/1.609344;
   float W=uF1.x,s02=uF1.y,sx=uF1.z,Tc=uF1.w,L0=uF2.x,L=uF2.y,n=uF2.z,P=uF2.w,a1=uF3.x,sh=uF3.y,shear=uF3.z,src=uF3.w;
@@ -46,16 +50,17 @@ void main(){
   vec3 L=uBall-vP; float ld=length(L); float lit=uFlash*(.2+max(L.y,0.)/ld)*smoothstep(.0,9.,f.z+uFlash*.02);
   vec3 col=c*(uDay+ (water?.1:0.)) + c*vec3(1.,.86,.66)*lit*7.;
   if(!water){ float em=smoothstep(8.,18.,f.z)*uFire*(1.-smoothstep(30.,90.,f.x)); float s=vnoise(p*34.+vec2(uT*.02,0.)); float s2=vnoise(p*7.); col+=vec3(1.1,.2,.02)*em*smoothstep(.62,.95,s)*(.35+s2); }
+  if(uDirty.x>0.&&!water) c*=1.-.85*step(.0001,uT)*exp(-r*r/.0008)*(.6+.4*n); // soot where it went off
   float d=dust(f,uT,p); col=mix(col,DUST*(uDay+uFlash*2.+.12)*1.35*(.7+.6*n),d*.85);
   // the front on the ground
   float w=max(min(uFront*.035,.11),uPx*1.5); float b=(uFront-r)/w; if(uFront>0.&&uT<400.) col+=vec3(.95,.86,.74)*exp(-b*b*2.)*.6*smoothstep(.15,3.,f.x);
-  if(uFallOn>.5){
+  if(uFallOn>.01){
     bool dy=uDirty.x>0.; float t=uT/3600., r1=dy?plume(g):rate1(g), ta=dy?length(g)*1000./(uDirty.y/3.6)/3600.:arrive(g);
     float now=t>.0003? r1*(dy?1.:pow(max(t,.5),-1.2))*smoothstep(ta*.75,ta*1.05,t):0.;
     float lv=log(max(now,1e-9))/2.302585+(uDirty.x>0.?3.:0.); // decades of R/h
     vec3 fc=lv>3.?vec3(1.,.93,.78):lv>2.?vec3(.98,.62,.26):lv>1.?vec3(.78,.31,.16):vec3(.42,.17,.16);
-    float al=lv<0.?0.:.74; col=mix(col,fc*(water?.55:.7),al*.8);
-    float h1=log(max(r1,1e-9))/2.302585-1.+(uDirty.x>0.?3.:0.); col=mix(col,vec3(.75,.88,1.),line(h1,1.6)*.9);
+    float al=lv<0.?0.:.74; col=mix(col,fc*(water?.55:.7),al*.8*uFallOn);
+    float h1=log(max(r1,1e-9))/2.302585-1.+(uDirty.x>0.?3.:0.); col=mix(col,vec3(.75,.88,1.),line(h1,1.6)*.9*(dy?step(ta,t)*uFallOn:1.));
   }
   col=mix(col,skyCol(uBg,vP.xz-cameraPosition.xz,0.)*(1.+uFlash*6.),smoothstep(.35,1.,length(vP-cameraPosition)/uFog));
   col=tone(col);
@@ -83,6 +88,7 @@ void main(){
   vec3 col=base*vec3(1.02,.98,.94)*sl*uDay*1.3+base*vec3(1.,.86,.66)*(.12+nl)*uFlash*9.*smoothstep(0.,9.,f.z+uFlash*.02);
   float em=smoothstep(8.,18.,f.z)*uFire*(1.-smoothstep(30.,90.,f.x)); col+=vec3(1.,.19,.02)*em*step(.8,fract(rnd*7.3))*(.35+.4*sin(uT*.7+rnd*50.)*.5+.2)*(1.-up*.6);
   col=mix(col,DUST*(uDay+uFlash*2.+.12)*1.35,dust(f,uT,p.xz)*.85*(1.-.35*up));
+  if(uDirty.x>0.&&uFallOn>.01){ vec4 q=trace(g); col=mix(col,q.rgb*.7*mix(.45,1.,up),q.a*.85); }
   vC=col; vW=p; vD=k; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
 }`;
 const BLD_FS = COMMON + `in vec3 vC,vW; flat in float vD; out vec4 o; uniform vec3 uBg; uniform float uFog; void main(){ o=vec4(tone(mix(vC,skyCol(uBg,vW.xz-cameraPosition.xz,0.)*(1.+uFlash*6.),smoothstep(.35,1.,length(vW-cameraPosition)/uFog))),1.); }`;
@@ -117,6 +123,24 @@ void main(){
     t+=st; }
   al*=uCloudA; o=vec4(tone(c)*al*1.,al); if(al<.004) discard;
 }`;
+const PUFF_FS = COMMON + `
+in vec3 vP; out vec4 o; uniform sampler3D uN; uniform vec4 uPf,uPf2; uniform vec3 uLo,uHi; // smoke from an ordinary explosion: no ring, no stem
+float dens(vec3 p){
+  float hy=clamp(p.y/uPf.w,0.,1.); vec2 c=uPf.xy+uDown*uPf2.z*(hy-.4); vec2 g=p.xz-c; float al=dot(g,uDown), ac=g.x*uDown.y-g.y*uDown.x;
+  float w=uPf.z*(.7+.45*hy); vec3 s=vec3(p.x-uPf.x,p.y,p.z-uPf.y)/uPf.z; 
+  float n=texture(uN,s*.21+vec3(0.,-uT*.004,0.)).r*.6+texture(uN,s*.6+.3).r*.3+texture(uN,s*1.5).r*.15;
+  float d=length(vec3(al/(w*uPf2.w),ac/w,max(p.y-uPf.w*.45,0.)/(uPf.w*.55)));
+  return smoothstep(1.05,.35,d+(n-.52)*1.7);
+}
+void main(){
+  vec3 ro=cameraPosition, rd=normalize(vP-ro); vec3 a=(uLo-ro)/rd,b=(uHi-ro)/rd; vec3 mn=min(a,b),mx=max(a,b); float t0=max(max(mn.x,mn.y),max(mn.z,0.)),t1=min(mx.x,min(mx.y,mx.z)); if(t1<=t0) discard;
+  float st=(t1-t0)/36.; float t=t0+st*hash(gl_FragCoord.xy); vec3 c=vec3(0.); float al=0.; vec3 sun=normalize(vec3(-.75,.5,-.35)); float k=uPf2.x*4.5/uPf.z;
+  for(int i=0;i<36;i++){ if(al>.98) break; vec3 p=ro+rd*t; float d=dens(p);
+    if(d>.01){ float sh=exp(-dens(p+sun*uPf.z*.45)*1.6); vec3 l=mix(vec3(.2,.18,.165),vec3(.42,.385,.35),clamp(p.y/uPf.w,0.,1.))*(vec3(1.05,.92,.8)*sh+vec3(.16,.17,.19))*(uDay+.1); l+=vec3(2.6,.9,.2)*uPf2.y*exp(-length(vec3(p.x-uGz.x,p.y,p.z-uGz.z))/.022);
+      float da=1.-exp(-d*k*st); c+=l*da*(1.-al); al+=da*(1.-al); }
+    t+=st; }
+  if(al<.004) discard; o=vec4(tone(c)*al,al);
+}`;
 const VS = `in vec3 position; uniform mat4 modelMatrix,viewMatrix,projectionMatrix; out vec3 vP; void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
 
 function noise3(N) { // tiling fractal noise
@@ -137,7 +161,7 @@ window.makeView = function (canvas) {
   const blank = new T.DataTexture(new Uint8Array([58, 53, 48, 255]), 1, 1); blank.needsUpdate = true;
   const n3 = new T.Data3DTexture(noise3(40), 40, 40, 40); n3.format = T.RedFormat; n3.minFilter = n3.magFilter = T.LinearFilter; n3.wrapS = n3.wrapT = n3.wrapR = T.RepeatWrapping; n3.unpackAlignment = 1; n3.needsUpdate = true;
   const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), V4 = (...a) => new T.Vector4(...a);
-  const U = { uFx: fxTex, uGz: V3(), uT: 0, uFlash: 0, uFront: 0, uHeat: 0, uFire: 0, uDay: 0.62, uBall: V3(0, 1, 0), uNear: blank, uFar: blank, uReg: blank, uMid: blank, uCam: 5, uBld: 1, uRings: Array.from({ length: 7 }, () => V4()), uRingCol: Array.from({ length: 7 }, () => V3(1, 1, 1)), uRingOn: 0, uFallOn: 0, uPx: 0.01, uFog: 200, uF1: V4(1, 1, 1, 1), uF2: V4(1, 1, 1, 1), uF3: V4(1, 1, 1, 0), uDirty: new T.Vector2(0, 16), uDown: new T.Vector2(1, 0), uBg: V3(0.05, 0.047, 0.052), uHot: 0, uBallR: 1, uDomeA: 0, uDomeC: V3(), uN: n3, uC: V4(1, 1, 1, 1), uC2: V4(1, 1, 0, 1), uBox: V3(1, 1, 1), uCloudA: 0, uGlow: 0, uSteps: 44, uGrow: 1 };
+  const U = { uFx: fxTex, uGz: V3(), uT: 0, uFlash: 0, uFront: 0, uHeat: 0, uFire: 0, uDay: 0.62, uBall: V3(0, 1, 0), uNear: blank, uFar: blank, uReg: blank, uMid: blank, uCam: 5, uBld: 1, uRings: Array.from({ length: 7 }, () => V4()), uRingCol: Array.from({ length: 7 }, () => V3(1, 1, 1)), uRingOn: 0, uFallOn: 0, uPx: 0.01, uFog: 200, uF1: V4(1, 1, 1, 1), uF2: V4(1, 1, 1, 1), uF3: V4(1, 1, 1, 0), uDirty: new T.Vector2(0, 16), uDown: new T.Vector2(1, 0), uBg: V3(0.05, 0.047, 0.052), uHot: 0, uBallR: 1, uDomeA: 0, uDomeC: V3(), uN: n3, uC: V4(1, 1, 1, 1), uC2: V4(1, 1, 0, 1), uBox: V3(1, 1, 1), uCloudA: 0, uGlow: 0, uSteps: 44, uGrow: 1, uPf: V4(0, 0, 0.05, 0.1), uPf2: V4(0, 0, 0, 1), uLo: V3(), uHi: V3() };
   const uni = {}; for (const k in U) uni[k] = { value: U[k] };
   const mat = (vs, fs, o = {}) => new T.RawShaderMaterial({ glslVersion: T.GLSL3, vertexShader: vs, fragmentShader: fs.replace("precision highp sampler3D;", "precision highp sampler3D; uniform vec3 cameraPosition;"), uniforms: uni, ...o });
   const pre = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor };
@@ -147,6 +171,7 @@ window.makeView = function (canvas) {
   const ball = new T.Mesh(new T.SphereGeometry(1, 48, 32), mat(VS, BALL_FS, pre)); ball.renderOrder = 4; scene.add(ball);
   const dome = new T.Mesh(new T.SphereGeometry(1, 64, 40), mat(VS, DOME_FS, { ...pre, side: T.DoubleSide })); dome.renderOrder = 3; scene.add(dome);
   const cloud = new T.Mesh(new T.BoxGeometry(1, 1, 1), mat(VS, CLOUD_FS, { ...pre, side: T.BackSide, depthTest: false })); cloud.renderOrder = 5; cloud.frustumCulled = false; scene.add(cloud);
+  const puff = new T.Mesh(new T.BoxGeometry(1, 1, 1), mat(VS, PUFF_FS, { ...pre, side: T.BackSide, depthTest: false })); puff.renderOrder = 5; puff.frustumCulled = false; puff.visible = false; scene.add(puff);
   let recs = null, front = null, bomb = null, ratio = Math.min(devicePixelRatio || 1, 1.75);
 
   const view = { cam, ctl, scene, uni, gl, dirty: true, steps: 44,
@@ -162,15 +187,25 @@ window.makeView = function (canvas) {
     roof(x, y, rad = 0.12) { let m = 0; for (let i = 0; i < recs.n; i++) if (Math.abs(recs.pos[i * 2] / 1000 - x) < rad && Math.abs(recs.pos[i * 2 + 1] / 1000 - y) < rad) { const h = recs.dim[i * 4 + 3] / 10.7; m = Math.max(m, h * h); } return m; },
     setBomb(b, gx, gy) {
       bomb = b; front = [];
-      for (let i = 0; i < FXW; i++) { const u = (i + 0.5) / FXW, r = u * u * RM * 1000, p = E.psiAt(b, r), a = E.arrival(b, r), q = E.fluence(b, r); [Math.min(p, 9000), Math.min(a, 6e4), Math.min(q, 9000), 0].forEach((v, k) => fxData[i * 4 + k] = T.DataUtils.toHalfFloat(v)); front.push([a, r]); }
+      for (let i = 0; i < FXW; i++) { const u = (i + 0.5) / FXW, r = u * u * RM * 1000, p = b.dirty ? Math.min(E.psiAt(b, r), 2) : E.psiAt(b, r), // an ordinary bomb breaks windows and walls but does not level blocks
+         a = E.arrival(b, r), q = b.dirty ? 0 : E.fluence(b, r); [Math.min(p, 9000), Math.min(a, 6e4), Math.min(q, 9000), 0].forEach((v, k) => fxData[i * 4 + k] = T.DataUtils.toHalfFloat(v)); front.push([a, r]); }
       fxTex.needsUpdate = true; uni.uGz.value.set(gx, 0, -gy); view.dirty = true;
     },
     frontAt(t) { if (!front || t <= front[0][0]) return 0; for (let i = 1; i < front.length; i++) if (front[i][0] >= t) { const a = front[i - 1], b = front[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0] || 1); } return RM * 1000; },
     setRings(list) { for (let i = 0; i < 7; i++) { const r = list[i]; uni.uRings.value[i].set(r ? r.km : 0, r ? r.w || 2 : 0, r && r.dash ? 24 : 0, 0); if (r) { const n = parseInt(r.color.slice(1), 16); uni.uRingCol.value[i].set((n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); } } view.dirty = true; },
     setFallout(m, dir) { uni.uDirty.value.set(m.dirty ? m.k : 0, m.W || 16); if (m.dirty) { uni.uDown.value.set(Math.sin(dir), -Math.cos(dir)); view.dirty = true; return; }
       uni.uF1.value.set(m.W, m.s02, m.sx, m.Tc); uni.uF2.value.set(m.L0, m.L, m.n, m.P); uni.uF3.value.set(m.a1, m.sh, m.shear, m.src); uni.uDown.value.set(Math.sin(dir), -Math.cos(dir)); view.dirty = true; },
+    setDirty(t, o) { // an ordinary explosion: a brief local fireball and smoke that blows away. No flash over the city, shock front, stem or cap
+      const s = (k, v) => uni[k].value = v, gz = uni.uGz.value, w = uni.uDown.value, W = uni.uDirty.value.y, p = E.puff(Math.max(t, 0.01), W), k = p.drift / 1000 * 0.85;
+      for (const n of ["uFlash", "uHeat", "uFire", "uFront", "uCloudA", "uGlow", "uDomeA"]) s(n, 0); s("uDay", o.day || 0.62); dome.visible = cloud.visible = false;
+      const hot = t <= 0 ? 0 : 0.62 * Math.exp(-t / 0.9), br = 0.02 * Math.min(1, (t / 0.25) ** 0.4); ball.visible = hot > 0.05; ball.position.set(gz.x, br * 0.5, gz.z); ball.scale.setScalar(Math.max(br, 1e-3)); uni.uBall.value.copy(ball.position); s("uBallR", Math.max(br, 1e-3)); s("uHot", hot);
+      const top = p.top / 1000, r = p.wide / 1000, lean = Math.min(k * 0.5, 0.35), long = 1 + Math.min(k * 0.5, 0.8), cx = gz.x + w.x * k, cz = gz.z + w.y * k, half = r * 1.6 * long + lean;
+      uni.uPf.value.set(cx, cz, r, top); uni.uPf2.value.set(p.thick, Math.exp(-t / 2.5), lean, long); uni.uLo.value.set(cx - half, 0, cz - half); uni.uHi.value.set(cx + half, top * 1.25, cz + half);
+      puff.visible = t > 0 && p.thick > 0.02 && !o.rings && !o.noCloud; puff.position.set(cx, top * 0.625, cz); puff.scale.set(half * 2, top * 1.25, half * 2);
+      s("uFallOn", o.fallout || 0); s("uRingOn", o.rings ? 1 : 0); view.dirty = true; view.cloudTop = top; view.front = 0;
+    },
     setTime(t, o = {}) {
-      const b = bomb, s = (k, v) => uni[k].value = v, gz = uni.uGz.value; s("uT", t);
+      const b = bomb, s = (k, v) => uni[k].value = v, gz = uni.uGz.value; s("uT", t); puff.visible = false; if (b.dirty) return view.setDirty(t, o);
       const H = Math.max(b.h, 0) / 1000, rs = E.rise(t), top = Math.max(E.cloudTop(b.kt) / 1000, H * 1.3), fr = E.fireball(b, t) / 1000, fm = E.fireballMax(b) / 1000;
       const pw = t > 0 ? E.brightness(t, b.kt) : 0; s("uFlash", Math.min(1, pw) * (o.calm ? 0.45 : 1)); s("uHeat", t > 0 ? E.heatDelivered(t, b.kt) : 0);
       const hrs = t / 3600; s("uFire", t <= 0 || o.noFire ? 0 : Math.min(1, Math.max(0, t - 3) / 45) * Math.exp(-hrs / 9)); s("uDay", o.day || 0.62);
@@ -179,7 +214,7 @@ window.makeView = function (canvas) {
       const tm = E.tMax(b.kt), hot = t <= 0 ? 0 : Math.exp(-t / (tm * 9)); ball.userData.hot = hot;
       const a0 = E.arrival(b, 1), Rs = F > 0 ? Math.hypot(F, H) : H * Math.min(1, (t / a0)) ** 0.6; dome.position.set(gz.x, H, gz.z); dome.scale.setScalar(Math.max(Rs, 1e-3)); uni.uDomeC.value.copy(dome.position); s("uDomeA", t > 0 ? 1.1 * Math.exp(-t / (12 * Math.cbrt(b.kt / 20))) : 0); dome.visible = t > 0 && uni.uDomeA.value > 0.01;
       // cloud
-      const gr = Math.min(1, rs), late = Math.min(1, Math.max(0, (t - 150) / 450)), RC = E.cloudRadius(b.kt) / 1000, R = Math.max(fm * 0.95, fm + (RC * 0.72 - fm) * gr ** 1.15 + RC * 0.28 * late), tube = R * (0.5 - 0.1 * late), ring = R - tube, sq = 1 + 1.1 * late + 0.25 * gr, topNow = H + (top - H) * rs + tube / sq, cy = Math.max(topNow - tube / sq * 1.05, tube * 0.6);
+      const gr = Math.min(1, rs), late = Math.min(1, Math.max(0, (t - 150) / 450)), RC = E.cloudRadius(b.kt) / 1000, R = Math.max(fm * 0.95, fm + (RC * 0.72 - fm) * gr ** 1.15 + RC * 0.28 * late), tube = R * (0.5 - 0.1 * late), ring = R - tube, sq = 1 + 1.1 * late + 0.25 * gr, capEnd = RC * 0.4 / 2.35, topNow = H + (Math.max(top - capEnd, H * 1.1) - H) * rs + tube / sq, cy = Math.max(topNow - tube / sq * 1.05, tube * 0.6);
       uni.uC.value.set(topNow, cy, ring, tube); const lift = Math.min(1, Math.max(0, (t - 4 - H * 3) / 14)); uni.uC2.value.set(Math.max(fm * 0.5, R * 0.2), sq, -Math.min(t * 0.09, 14), lift * (E.touchesGround(b) ? 1 : 0.8));
       const bx = Math.max(R * 1.35, 0.1), by = topNow + tube * 0.4; uni.uBox.value.set(bx, by, 0); cloud.position.set(gz.x, by / 2, gz.z); cloud.scale.set(bx * 2, by, bx * 2);
       const ca = t <= 0 ? 0 : Math.min(1, Math.max(0, (t - tm * 3) / (tm * 6))) * Math.max(0, 1 - (t - 900) / 2400) * (o.noCloud ? 0 : 1); s("uCloudA", ca); s("uHot", hot * (1 - 0.0 * ca)); ball.visible = t > 0 && hot > 0.03 && ca < 0.97; if (ca > 0) { ball.position.y = Math.max(cy, 0); } cloud.visible = ca > 0.01; s("uGlow", Math.exp(-t / (14 * (b.kt / 100) ** 0.3)) * 1.6);

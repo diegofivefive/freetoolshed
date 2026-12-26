@@ -43,7 +43,7 @@ input[type="range"] { width: 100%; accent-color: var(--brass); margin: 4px 0; he
 .stage { grid-area: stage; position: relative; overflow: hidden; background: #0b0a09; min-height: 0; } .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline-offset: -3px; touch-action: none; }
 #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 #labels div { position: absolute; transform: translate(-50%, -50%); font-size: 12.5px; line-height: 1.25; white-space: nowrap; text-shadow: 0 0 3px #000, 0 0 7px #000, 0 0 2px #000; }
-#labels .ring { font-weight: 600; } #labels .town { color: #cfc6ba; font-size: 12px; } #labels .town.large { color: #f0ebe3; font-size: 13.5px; font-weight: 500; } #labels .pin { transform: translate(-50%, -100%); text-align: center; font-weight: 600; padding-bottom: 13px; }
+#labels .ring { font-weight: 600; } #labels .town { color: #cfc6ba; font-size: 12px; } #labels .town.large { color: #f0ebe3; font-size: 13.5px; font-weight: 500; } #labels .town.under { transform: translate(-50%, 6px); } #labels .pin { transform: translate(-50%, -100%); text-align: center; font-weight: 600; padding-bottom: 13px; }
 #labels .pin::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 9px; height: 9px; margin-left: -5px; border-radius: 50%; background: currentColor; border: 1px solid #000; }
 .clock { position: absolute; left: 16px; top: 12px; pointer-events: none; text-shadow: 0 0 3px #000, 0 0 8px #000, 0 0 14px rgba(0,0,0,.7); } .clock span { display: block; } #clockTime { font: 600 30px/1.1 var(--head); font-variant-numeric: tabular-nums; } #clockSub { font-size: 14px; color: #ddd5ca; margin-top: 3px; }
 .tap, .viewctl { position: absolute; display: flex; background: rgba(11, 10, 9, .82); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 13px; align-items: center; } .tap { right: 12px; top: 12px; } .viewctl { right: 12px; bottom: 12px; }
@@ -64,7 +64,7 @@ input[type="range"] { width: 100%; accent-color: var(--brass); margin: 4px 0; he
 .order { margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; background: var(--raise); } .order ol { margin: 0; padding-left: 20px; font-size: 14.5px; } .order li { margin-bottom: 6px; } .order b { color: var(--brass); }
 .src { font-size: 12.5px; color: var(--dim); margin-top: 8px; } .kit { margin: 10px 0 0; padding-left: 18px; font-size: 14px; color: var(--dim); } .kit li { margin-bottom: 6px; } .kit b { color: var(--text); font-weight: 500; }
 .seg button em { display: block; font-style: normal; font-size: 12px; color: var(--dim); } .seg { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } .panel .seg.two { grid-template-columns: 1fr 1fr; }
-.isDirty #kt, .isDirty [data-burst] { opacity: .4; pointer-events: none; }
+.isDirty [data-burst] { opacity: .4; pointer-events: none; } .isDirty .setup .seg, .isDirty label:has(#kt) { display: none; }
 details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13.5px; color: var(--dim); line-height: 1.55; } summary { cursor: pointer; color: var(--text); font-weight: 500; font-size: 14.5px; } details p, details ul { margin: 9px 0 0; } details ul { padding-left: 18px; }
 .panel .field { display: block; margin-top: 14px; font-size: 14px; color: var(--dim); } .panel .seg { margin-top: 8px; } .btn { border: 1px solid var(--line); background: var(--raise); border-radius: 6px; padding: 9px 15px; font-weight: 500; min-height: 42px; margin-top: 12px; } .btn:hover { border-color: var(--dim); }
 
@@ -4554,8 +4554,11 @@ function reach(fn, level, max = 4e5) {
 /* ---- Heat. Energy spread over a sphere times how much the air lets through.
    Share of energy given off as heat: 0.35 in the air, 0.18 on the ground (Glasstone and Dolan). ---- */
 const heatShare = (b) => lerp(0.18, 0.35, clamp(b.h / (55 * b.kt ** 0.4), 0, 1));
+// Above 1 Mt the fireball sits high enough that most of the light crosses thin, clean air. Fitted so third-degree burns
+// follow the published 0.67 km x kt^0.41 (stated good to 20 Mt); beyond that it is an extrapolation.
+const clearer = (b) => b.kt <= 1000 ? 1 : lerp(0.5, 1, clamp(b.h / (55 * b.kt ** 0.4), 0, 1)) * ((b.kt / 1000) ** 0.36 - 1) + 1;
 function fluence(b, x) { // cal/cm2
-  const D = Math.hypot(x, Math.max(b.h, 0)) / 1000, q = D / b.vis;
+  const D = Math.hypot(x, Math.max(b.h, 0)) / 1000, q = D / (b.vis * clearer(b));
   return 7.958 * heatShare(b) * b.kt * (1 + 1.9 * q) * exp(-2.9 * q) / (D * D + 1e-4);
 }
 // Exposure for a 50% chance of a burn on bare skin. Bigger bombs deliver heat more slowly, so need more.
@@ -4586,10 +4589,15 @@ function promptDose(b, x) {
 
 /* ---- Fireball and cloud ---- */
 const fireballMax = (b) => 55 * b.kt ** 0.4;           // m, widest (1 Mt: 5,700 ft across at 10 s)
-const touchesGround = (b) => b.h < 54.9 * b.kt ** 0.4;  // below this height local fallout is expected
+const touchesGround = (b) => !b.clear && b.h < 54.9 * b.kt ** 0.4; // below this height local fallout is expected; "clear" marks a test known to have stayed off the ground
 function fireball(b, t) { const m = fireballMax(b), T = 10 * (b.kt / 1000) ** 0.42; return m * clamp((t / T) ** 0.27, 0, 1); }
 const cloudCentre = (kt) => { const y = ln(Math.max(kt, 0.3) / 1000), d = y + 2.42; return Math.max(300, (44 + 6.1 * y - 0.205 * d * Math.abs(d)) * 304.8); };
-const cloudTop = (kt) => cloudCentre(kt) * 1.46;
+// Top of the visible cloud. Above 1 Mt it follows recorded tests: Nectar 1.69 Mt 21.6 km, Bravo 15 Mt 39.6 km,
+// Tsar Bomba 50 Mt 64 km. The 100 Mt value is an extrapolation.
+const TOPS = [[1000, 19020], [1690, 21600], [15000, 39600], [50000, 64000], [100000, 75000]];
+const cloudTop = (kt) => { if (kt <= 1000) return cloudCentre(kt) * 1.46; let i = 1; while (i < TOPS.length - 1 && kt > TOPS[i][0]) i++; const a = TOPS[i - 1], b = TOPS[i]; return lerp(a[1], b[1], ln(kt / a[0]) / ln(b[0] / a[0])); };
+// An ordinary explosion's smoke: metres, seconds. Sized for looks from truck-bomb photographs, not a prediction.
+const puff = (t, windKmh) => ({ top: 40 + 190 * (1 - exp(-t / 40)), wide: 25 + 75 * (1 - exp(-t / 45)) + t * 0.22, drift: Math.max(windKmh, 2) / 3.6 * t, thick: Math.min(1, t / 0.6) * exp(-t / 170) });
 const cloudRadius = (kt) => 1500 * (Math.max(kt, 0.05) / 10) ** 0.42;
 const RISE = [[0, 0], [18, .155], [42, .31], [66, .465], [150, .775], [228, .93], [420, 1]];
 function rise(t) { for (let i = 1; i < RISE.length; i++) if (t < RISE[i][0]) { const a = RISE[i - 1], b = RISE[i]; return lerp(a[1], b[1], (t - a[0]) / (b[0] - a[0])); } return 1; }
@@ -4647,7 +4655,7 @@ function harm(b, x, exposed = 0.1, tough = 1) {
   const dead = 1 - (1 - kb) * (1 - kt) * (1 - kr), hurt = 1 - (1 - cb) * (1 - Math.max(ct, kt)) * (1 - Math.max(kr, probit(d, 200, 0.4)));
   return { dead, injured: Math.max(0, hurt - dead) };
 }
-root.Engine = { PSI, rainShare, dirtyModel, doseFlat, psiAt, windAt, arrival, reach, fluence, burn, tMax, brightness, heatDelivered, heatShare, promptDose, fireballMax, touchesGround, fireball, cloudCentre, cloudTop, cloudRadius, rise, falloutModel, decay, doseBetween, harm, clamp, lerp, cdf,
+root.Engine = { PSI, rainShare, dirtyModel, doseFlat, psiAt, windAt, arrival, reach, fluence, burn, tMax, brightness, heatDelivered, heatShare, promptDose, fireballMax, touchesGround, fireball, cloudCentre, cloudTop, cloudRadius, puff, rise, falloutModel, decay, doseBetween, harm, clamp, lerp, cdf,
   airHeight: (kt) => 240 * cbrt(kt) };
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
@@ -4830,17 +4838,21 @@ float fbm(vec2 p){ return .5*vnoise(p)+.3*vnoise(p*2.1+7.)+.2*vnoise(p*4.3+3.); 
 vec3 tone(vec3 c){ c=max(c,0.); return pow(c/(c+.62)*1.12, vec3(1./1.9)); }
 float dust(vec4 f,float t,vec2 p){ float a=t-f.y; if(a<0.) return 0.; float n=fbm(p*2.6+vec2(t*.03,0.)); return smoothstep(1.5,7.,f.x)*(1.-exp(-a*1.6))*exp(-a/110.)*smoothstep(.18,.75,n+.12); }
 const vec3 DUST=vec3(.2,.165,.13);
-vec3 skyCol(vec3 bg,vec2 d,float h){ vec3 c=mix(bg,vec3(.012,.018,.032),smoothstep(0.,.5,h)); return c+vec3(.12,.06,.028)*exp(-h*10.)*(.55+.45*dot(normalize(d+1e-5),vec2(-.9,-.42))); }
-`;
-const GROUND_FS = COMMON + `
-in vec3 vP; out vec4 o; uniform sampler2D uNear,uFar,uMid,uReg; uniform float uCam; uniform vec4 uRings[7]; uniform vec3 uRingCol[7]; uniform float uRingOn, uFallOn, uPx, uFog;
-uniform vec4 uF1,uF2,uF3; uniform vec2 uDown; uniform vec2 uDirty; uniform vec3 uBg;
-float cdf(float x){ x=clamp(x,-4.,4.); return .5*(1.+tanh(.8*x+.0712*x*x*x)); }
+uniform vec2 uDown,uDirty; uniform float uFallOn;
 float plume(vec2 k){ // dirty bomb: a simple Gaussian plume, same formula as engine.js
   float x=dot(k,uDown)*1000., y=(k.x*uDown.y-k.y*uDown.x)*1000.; if(x<=20.) return 0.;
   float sy=.08*x/sqrt(1.+.0001*x), sz=.06*x/sqrt(1.+.0015*x);
   return (uDirty.x/uDirty.y)*exp(-.5*(y/sy)*(y/sy))/(sy*sz*uDirty.y)/1000.;
 }
+vec4 trace(vec2 g){ // dirty bomb dust that has arrived: colour and strength
+  float t=uT/3600., ta=length(g)*1000./(uDirty.y/3.6)/3600., lv=log(max(plume(g)*step(.0003,t)*smoothstep(ta*.75,ta*1.05,t),1e-9))/2.302585+3.;
+  return vec4(lv>3.?vec3(1.,.93,.78):lv>2.?vec3(.98,.62,.26):lv>1.?vec3(.78,.31,.16):vec3(.42,.17,.16), lv<0.?0.:.6*uFallOn); }
+vec3 skyCol(vec3 bg,vec2 d,float h){ vec3 c=mix(bg,vec3(.012,.018,.032),smoothstep(0.,.5,h)); return c+vec3(.12,.06,.028)*exp(-h*10.)*(.55+.45*dot(normalize(d+1e-5),vec2(-.9,-.42))); }
+`;
+const GROUND_FS = COMMON + `
+in vec3 vP; out vec4 o; uniform sampler2D uNear,uFar,uMid,uReg; uniform float uCam; uniform vec4 uRings[7]; uniform vec3 uRingCol[7]; uniform float uRingOn, uPx, uFog;
+uniform vec4 uF1,uF2,uF3; uniform vec3 uBg;
+float cdf(float x){ x=clamp(x,-4.,4.); return .5*(1.+tanh(.8*x+.0712*x*x*x)); }
 float rate1(vec2 k){ // WSEG-10 dose rate at one hour, same formula as engine.js
   float x=dot(k,uDown)/1.609344, y=(k.x*uDown.y-k.y*uDown.x)/1.609344;
   float W=uF1.x,s02=uF1.y,sx=uF1.z,Tc=uF1.w,L0=uF2.x,L=uF2.y,n=uF2.z,P=uF2.w,a1=uF3.x,sh=uF3.y,shear=uF3.z,src=uF3.w;
@@ -4864,16 +4876,17 @@ void main(){
   vec3 L=uBall-vP; float ld=length(L); float lit=uFlash*(.2+max(L.y,0.)/ld)*smoothstep(.0,9.,f.z+uFlash*.02);
   vec3 col=c*(uDay+ (water?.1:0.)) + c*vec3(1.,.86,.66)*lit*7.;
   if(!water){ float em=smoothstep(8.,18.,f.z)*uFire*(1.-smoothstep(30.,90.,f.x)); float s=vnoise(p*34.+vec2(uT*.02,0.)); float s2=vnoise(p*7.); col+=vec3(1.1,.2,.02)*em*smoothstep(.62,.95,s)*(.35+s2); }
+  if(uDirty.x>0.&&!water) c*=1.-.85*step(.0001,uT)*exp(-r*r/.0008)*(.6+.4*n); // soot where it went off
   float d=dust(f,uT,p); col=mix(col,DUST*(uDay+uFlash*2.+.12)*1.35*(.7+.6*n),d*.85);
   // the front on the ground
   float w=max(min(uFront*.035,.11),uPx*1.5); float b=(uFront-r)/w; if(uFront>0.&&uT<400.) col+=vec3(.95,.86,.74)*exp(-b*b*2.)*.6*smoothstep(.15,3.,f.x);
-  if(uFallOn>.5){
+  if(uFallOn>.01){
     bool dy=uDirty.x>0.; float t=uT/3600., r1=dy?plume(g):rate1(g), ta=dy?length(g)*1000./(uDirty.y/3.6)/3600.:arrive(g);
     float now=t>.0003? r1*(dy?1.:pow(max(t,.5),-1.2))*smoothstep(ta*.75,ta*1.05,t):0.;
     float lv=log(max(now,1e-9))/2.302585+(uDirty.x>0.?3.:0.); // decades of R/h
     vec3 fc=lv>3.?vec3(1.,.93,.78):lv>2.?vec3(.98,.62,.26):lv>1.?vec3(.78,.31,.16):vec3(.42,.17,.16);
-    float al=lv<0.?0.:.74; col=mix(col,fc*(water?.55:.7),al*.8);
-    float h1=log(max(r1,1e-9))/2.302585-1.+(uDirty.x>0.?3.:0.); col=mix(col,vec3(.75,.88,1.),line(h1,1.6)*.9);
+    float al=lv<0.?0.:.74; col=mix(col,fc*(water?.55:.7),al*.8*uFallOn);
+    float h1=log(max(r1,1e-9))/2.302585-1.+(uDirty.x>0.?3.:0.); col=mix(col,vec3(.75,.88,1.),line(h1,1.6)*.9*(dy?step(ta,t)*uFallOn:1.));
   }
   col=mix(col,skyCol(uBg,vP.xz-cameraPosition.xz,0.)*(1.+uFlash*6.),smoothstep(.35,1.,length(vP-cameraPosition)/uFog));
   col=tone(col);
@@ -4901,6 +4914,7 @@ void main(){
   vec3 col=base*vec3(1.02,.98,.94)*sl*uDay*1.3+base*vec3(1.,.86,.66)*(.12+nl)*uFlash*9.*smoothstep(0.,9.,f.z+uFlash*.02);
   float em=smoothstep(8.,18.,f.z)*uFire*(1.-smoothstep(30.,90.,f.x)); col+=vec3(1.,.19,.02)*em*step(.8,fract(rnd*7.3))*(.35+.4*sin(uT*.7+rnd*50.)*.5+.2)*(1.-up*.6);
   col=mix(col,DUST*(uDay+uFlash*2.+.12)*1.35,dust(f,uT,p.xz)*.85*(1.-.35*up));
+  if(uDirty.x>0.&&uFallOn>.01){ vec4 q=trace(g); col=mix(col,q.rgb*.7*mix(.45,1.,up),q.a*.85); }
   vC=col; vW=p; vD=k; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
 }`;
 const BLD_FS = COMMON + `in vec3 vC,vW; flat in float vD; out vec4 o; uniform vec3 uBg; uniform float uFog; void main(){ o=vec4(tone(mix(vC,skyCol(uBg,vW.xz-cameraPosition.xz,0.)*(1.+uFlash*6.),smoothstep(.35,1.,length(vW-cameraPosition)/uFog))),1.); }`;
@@ -4935,6 +4949,24 @@ void main(){
     t+=st; }
   al*=uCloudA; o=vec4(tone(c)*al*1.,al); if(al<.004) discard;
 }`;
+const PUFF_FS = COMMON + `
+in vec3 vP; out vec4 o; uniform sampler3D uN; uniform vec4 uPf,uPf2; uniform vec3 uLo,uHi; // smoke from an ordinary explosion: no ring, no stem
+float dens(vec3 p){
+  float hy=clamp(p.y/uPf.w,0.,1.); vec2 c=uPf.xy+uDown*uPf2.z*(hy-.4); vec2 g=p.xz-c; float al=dot(g,uDown), ac=g.x*uDown.y-g.y*uDown.x;
+  float w=uPf.z*(.7+.45*hy); vec3 s=vec3(p.x-uPf.x,p.y,p.z-uPf.y)/uPf.z; 
+  float n=texture(uN,s*.21+vec3(0.,-uT*.004,0.)).r*.6+texture(uN,s*.6+.3).r*.3+texture(uN,s*1.5).r*.15;
+  float d=length(vec3(al/(w*uPf2.w),ac/w,max(p.y-uPf.w*.45,0.)/(uPf.w*.55)));
+  return smoothstep(1.05,.35,d+(n-.52)*1.7);
+}
+void main(){
+  vec3 ro=cameraPosition, rd=normalize(vP-ro); vec3 a=(uLo-ro)/rd,b=(uHi-ro)/rd; vec3 mn=min(a,b),mx=max(a,b); float t0=max(max(mn.x,mn.y),max(mn.z,0.)),t1=min(mx.x,min(mx.y,mx.z)); if(t1<=t0) discard;
+  float st=(t1-t0)/36.; float t=t0+st*hash(gl_FragCoord.xy); vec3 c=vec3(0.); float al=0.; vec3 sun=normalize(vec3(-.75,.5,-.35)); float k=uPf2.x*4.5/uPf.z;
+  for(int i=0;i<36;i++){ if(al>.98) break; vec3 p=ro+rd*t; float d=dens(p);
+    if(d>.01){ float sh=exp(-dens(p+sun*uPf.z*.45)*1.6); vec3 l=mix(vec3(.2,.18,.165),vec3(.42,.385,.35),clamp(p.y/uPf.w,0.,1.))*(vec3(1.05,.92,.8)*sh+vec3(.16,.17,.19))*(uDay+.1); l+=vec3(2.6,.9,.2)*uPf2.y*exp(-length(vec3(p.x-uGz.x,p.y,p.z-uGz.z))/.022);
+      float da=1.-exp(-d*k*st); c+=l*da*(1.-al); al+=da*(1.-al); }
+    t+=st; }
+  if(al<.004) discard; o=vec4(tone(c)*al,al);
+}`;
 const VS = `in vec3 position; uniform mat4 modelMatrix,viewMatrix,projectionMatrix; out vec3 vP; void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
 
 function noise3(N) { // tiling fractal noise
@@ -4955,7 +4987,7 @@ window.makeView = function (canvas) {
   const blank = new T.DataTexture(new Uint8Array([58, 53, 48, 255]), 1, 1); blank.needsUpdate = true;
   const n3 = new T.Data3DTexture(noise3(40), 40, 40, 40); n3.format = T.RedFormat; n3.minFilter = n3.magFilter = T.LinearFilter; n3.wrapS = n3.wrapT = n3.wrapR = T.RepeatWrapping; n3.unpackAlignment = 1; n3.needsUpdate = true;
   const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), V4 = (...a) => new T.Vector4(...a);
-  const U = { uFx: fxTex, uGz: V3(), uT: 0, uFlash: 0, uFront: 0, uHeat: 0, uFire: 0, uDay: 0.62, uBall: V3(0, 1, 0), uNear: blank, uFar: blank, uReg: blank, uMid: blank, uCam: 5, uBld: 1, uRings: Array.from({ length: 7 }, () => V4()), uRingCol: Array.from({ length: 7 }, () => V3(1, 1, 1)), uRingOn: 0, uFallOn: 0, uPx: 0.01, uFog: 200, uF1: V4(1, 1, 1, 1), uF2: V4(1, 1, 1, 1), uF3: V4(1, 1, 1, 0), uDirty: new T.Vector2(0, 16), uDown: new T.Vector2(1, 0), uBg: V3(0.05, 0.047, 0.052), uHot: 0, uBallR: 1, uDomeA: 0, uDomeC: V3(), uN: n3, uC: V4(1, 1, 1, 1), uC2: V4(1, 1, 0, 1), uBox: V3(1, 1, 1), uCloudA: 0, uGlow: 0, uSteps: 44, uGrow: 1 };
+  const U = { uFx: fxTex, uGz: V3(), uT: 0, uFlash: 0, uFront: 0, uHeat: 0, uFire: 0, uDay: 0.62, uBall: V3(0, 1, 0), uNear: blank, uFar: blank, uReg: blank, uMid: blank, uCam: 5, uBld: 1, uRings: Array.from({ length: 7 }, () => V4()), uRingCol: Array.from({ length: 7 }, () => V3(1, 1, 1)), uRingOn: 0, uFallOn: 0, uPx: 0.01, uFog: 200, uF1: V4(1, 1, 1, 1), uF2: V4(1, 1, 1, 1), uF3: V4(1, 1, 1, 0), uDirty: new T.Vector2(0, 16), uDown: new T.Vector2(1, 0), uBg: V3(0.05, 0.047, 0.052), uHot: 0, uBallR: 1, uDomeA: 0, uDomeC: V3(), uN: n3, uC: V4(1, 1, 1, 1), uC2: V4(1, 1, 0, 1), uBox: V3(1, 1, 1), uCloudA: 0, uGlow: 0, uSteps: 44, uGrow: 1, uPf: V4(0, 0, 0.05, 0.1), uPf2: V4(0, 0, 0, 1), uLo: V3(), uHi: V3() };
   const uni = {}; for (const k in U) uni[k] = { value: U[k] };
   const mat = (vs, fs, o = {}) => new T.RawShaderMaterial({ glslVersion: T.GLSL3, vertexShader: vs, fragmentShader: fs.replace("precision highp sampler3D;", "precision highp sampler3D; uniform vec3 cameraPosition;"), uniforms: uni, ...o });
   const pre = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor };
@@ -4965,6 +4997,7 @@ window.makeView = function (canvas) {
   const ball = new T.Mesh(new T.SphereGeometry(1, 48, 32), mat(VS, BALL_FS, pre)); ball.renderOrder = 4; scene.add(ball);
   const dome = new T.Mesh(new T.SphereGeometry(1, 64, 40), mat(VS, DOME_FS, { ...pre, side: T.DoubleSide })); dome.renderOrder = 3; scene.add(dome);
   const cloud = new T.Mesh(new T.BoxGeometry(1, 1, 1), mat(VS, CLOUD_FS, { ...pre, side: T.BackSide, depthTest: false })); cloud.renderOrder = 5; cloud.frustumCulled = false; scene.add(cloud);
+  const puff = new T.Mesh(new T.BoxGeometry(1, 1, 1), mat(VS, PUFF_FS, { ...pre, side: T.BackSide, depthTest: false })); puff.renderOrder = 5; puff.frustumCulled = false; puff.visible = false; scene.add(puff);
   let recs = null, front = null, bomb = null, ratio = Math.min(devicePixelRatio || 1, 1.75);
 
   const view = { cam, ctl, scene, uni, gl, dirty: true, steps: 44,
@@ -4980,15 +5013,25 @@ window.makeView = function (canvas) {
     roof(x, y, rad = 0.12) { let m = 0; for (let i = 0; i < recs.n; i++) if (Math.abs(recs.pos[i * 2] / 1000 - x) < rad && Math.abs(recs.pos[i * 2 + 1] / 1000 - y) < rad) { const h = recs.dim[i * 4 + 3] / 10.7; m = Math.max(m, h * h); } return m; },
     setBomb(b, gx, gy) {
       bomb = b; front = [];
-      for (let i = 0; i < FXW; i++) { const u = (i + 0.5) / FXW, r = u * u * RM * 1000, p = E.psiAt(b, r), a = E.arrival(b, r), q = E.fluence(b, r); [Math.min(p, 9000), Math.min(a, 6e4), Math.min(q, 9000), 0].forEach((v, k) => fxData[i * 4 + k] = T.DataUtils.toHalfFloat(v)); front.push([a, r]); }
+      for (let i = 0; i < FXW; i++) { const u = (i + 0.5) / FXW, r = u * u * RM * 1000, p = b.dirty ? Math.min(E.psiAt(b, r), 2) : E.psiAt(b, r), // an ordinary bomb breaks windows and walls but does not level blocks
+         a = E.arrival(b, r), q = b.dirty ? 0 : E.fluence(b, r); [Math.min(p, 9000), Math.min(a, 6e4), Math.min(q, 9000), 0].forEach((v, k) => fxData[i * 4 + k] = T.DataUtils.toHalfFloat(v)); front.push([a, r]); }
       fxTex.needsUpdate = true; uni.uGz.value.set(gx, 0, -gy); view.dirty = true;
     },
     frontAt(t) { if (!front || t <= front[0][0]) return 0; for (let i = 1; i < front.length; i++) if (front[i][0] >= t) { const a = front[i - 1], b = front[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0] || 1); } return RM * 1000; },
     setRings(list) { for (let i = 0; i < 7; i++) { const r = list[i]; uni.uRings.value[i].set(r ? r.km : 0, r ? r.w || 2 : 0, r && r.dash ? 24 : 0, 0); if (r) { const n = parseInt(r.color.slice(1), 16); uni.uRingCol.value[i].set((n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); } } view.dirty = true; },
     setFallout(m, dir) { uni.uDirty.value.set(m.dirty ? m.k : 0, m.W || 16); if (m.dirty) { uni.uDown.value.set(Math.sin(dir), -Math.cos(dir)); view.dirty = true; return; }
       uni.uF1.value.set(m.W, m.s02, m.sx, m.Tc); uni.uF2.value.set(m.L0, m.L, m.n, m.P); uni.uF3.value.set(m.a1, m.sh, m.shear, m.src); uni.uDown.value.set(Math.sin(dir), -Math.cos(dir)); view.dirty = true; },
+    setDirty(t, o) { // an ordinary explosion: a brief local fireball and smoke that blows away. No flash over the city, shock front, stem or cap
+      const s = (k, v) => uni[k].value = v, gz = uni.uGz.value, w = uni.uDown.value, W = uni.uDirty.value.y, p = E.puff(Math.max(t, 0.01), W), k = p.drift / 1000 * 0.85;
+      for (const n of ["uFlash", "uHeat", "uFire", "uFront", "uCloudA", "uGlow", "uDomeA"]) s(n, 0); s("uDay", o.day || 0.62); dome.visible = cloud.visible = false;
+      const hot = t <= 0 ? 0 : 0.62 * Math.exp(-t / 0.9), br = 0.02 * Math.min(1, (t / 0.25) ** 0.4); ball.visible = hot > 0.05; ball.position.set(gz.x, br * 0.5, gz.z); ball.scale.setScalar(Math.max(br, 1e-3)); uni.uBall.value.copy(ball.position); s("uBallR", Math.max(br, 1e-3)); s("uHot", hot);
+      const top = p.top / 1000, r = p.wide / 1000, lean = Math.min(k * 0.5, 0.35), long = 1 + Math.min(k * 0.5, 0.8), cx = gz.x + w.x * k, cz = gz.z + w.y * k, half = r * 1.6 * long + lean;
+      uni.uPf.value.set(cx, cz, r, top); uni.uPf2.value.set(p.thick, Math.exp(-t / 2.5), lean, long); uni.uLo.value.set(cx - half, 0, cz - half); uni.uHi.value.set(cx + half, top * 1.25, cz + half);
+      puff.visible = t > 0 && p.thick > 0.02 && !o.rings && !o.noCloud; puff.position.set(cx, top * 0.625, cz); puff.scale.set(half * 2, top * 1.25, half * 2);
+      s("uFallOn", o.fallout || 0); s("uRingOn", o.rings ? 1 : 0); view.dirty = true; view.cloudTop = top; view.front = 0;
+    },
     setTime(t, o = {}) {
-      const b = bomb, s = (k, v) => uni[k].value = v, gz = uni.uGz.value; s("uT", t);
+      const b = bomb, s = (k, v) => uni[k].value = v, gz = uni.uGz.value; s("uT", t); puff.visible = false; if (b.dirty) return view.setDirty(t, o);
       const H = Math.max(b.h, 0) / 1000, rs = E.rise(t), top = Math.max(E.cloudTop(b.kt) / 1000, H * 1.3), fr = E.fireball(b, t) / 1000, fm = E.fireballMax(b) / 1000;
       const pw = t > 0 ? E.brightness(t, b.kt) : 0; s("uFlash", Math.min(1, pw) * (o.calm ? 0.45 : 1)); s("uHeat", t > 0 ? E.heatDelivered(t, b.kt) : 0);
       const hrs = t / 3600; s("uFire", t <= 0 || o.noFire ? 0 : Math.min(1, Math.max(0, t - 3) / 45) * Math.exp(-hrs / 9)); s("uDay", o.day || 0.62);
@@ -4997,7 +5040,7 @@ window.makeView = function (canvas) {
       const tm = E.tMax(b.kt), hot = t <= 0 ? 0 : Math.exp(-t / (tm * 9)); ball.userData.hot = hot;
       const a0 = E.arrival(b, 1), Rs = F > 0 ? Math.hypot(F, H) : H * Math.min(1, (t / a0)) ** 0.6; dome.position.set(gz.x, H, gz.z); dome.scale.setScalar(Math.max(Rs, 1e-3)); uni.uDomeC.value.copy(dome.position); s("uDomeA", t > 0 ? 1.1 * Math.exp(-t / (12 * Math.cbrt(b.kt / 20))) : 0); dome.visible = t > 0 && uni.uDomeA.value > 0.01;
       // cloud
-      const gr = Math.min(1, rs), late = Math.min(1, Math.max(0, (t - 150) / 450)), RC = E.cloudRadius(b.kt) / 1000, R = Math.max(fm * 0.95, fm + (RC * 0.72 - fm) * gr ** 1.15 + RC * 0.28 * late), tube = R * (0.5 - 0.1 * late), ring = R - tube, sq = 1 + 1.1 * late + 0.25 * gr, topNow = H + (top - H) * rs + tube / sq, cy = Math.max(topNow - tube / sq * 1.05, tube * 0.6);
+      const gr = Math.min(1, rs), late = Math.min(1, Math.max(0, (t - 150) / 450)), RC = E.cloudRadius(b.kt) / 1000, R = Math.max(fm * 0.95, fm + (RC * 0.72 - fm) * gr ** 1.15 + RC * 0.28 * late), tube = R * (0.5 - 0.1 * late), ring = R - tube, sq = 1 + 1.1 * late + 0.25 * gr, capEnd = RC * 0.4 / 2.35, topNow = H + (Math.max(top - capEnd, H * 1.1) - H) * rs + tube / sq, cy = Math.max(topNow - tube / sq * 1.05, tube * 0.6);
       uni.uC.value.set(topNow, cy, ring, tube); const lift = Math.min(1, Math.max(0, (t - 4 - H * 3) / 14)); uni.uC2.value.set(Math.max(fm * 0.5, R * 0.2), sq, -Math.min(t * 0.09, 14), lift * (E.touchesGround(b) ? 1 : 0.8));
       const bx = Math.max(R * 1.35, 0.1), by = topNow + tube * 0.4; uni.uBox.value.set(bx, by, 0); cloud.position.set(gz.x, by / 2, gz.z); cloud.scale.set(bx * 2, by, bx * 2);
       const ca = t <= 0 ? 0 : Math.min(1, Math.max(0, (t - tm * 3) / (tm * 6))) * Math.max(0, 1 - (t - 900) / 2400) * (o.noCloud ? 0 : 1); s("uCloudA", ca); s("uHot", hot * (1 - 0.0 * ca)); ball.visible = t > 0 && hot > 0.03 && ca < 0.97; if (ca > 0) { ball.position.y = Math.max(cy, 0); } cloud.visible = ca > 0.01; s("uGlow", Math.exp(-t / (14 * (b.kt / 100) ** 0.3)) * 1.6);
@@ -5021,8 +5064,8 @@ window.makeView = function (canvas) {
 const E = Engine, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], clamp = E.clamp;
 const WEAPONS = [ // published estimates of explosive power
   [0, "Dirty bomb (no nuclear explosion)", "An ordinary explosive that scatters radioactive material. It hurts people with the blast and leaves contamination, but there is no nuclear explosion."],
-  [1, "Smallest practical device (1 kt)", "The low end of what published studies treat as a usable device. Still about 70 times the Oklahoma City bomb."],
-  [10, "Improvised device (10 kt)", "The size US emergency planners use for a terrorist bomb."],
+  [1, "Backpack device, SADM (1 kt)", "The top setting of a 1960s US device that one person could carry. It was never used. Still hundreds of times the Oklahoma City bomb.", 0, { ground: true }],
+  [10, "Improvised device (10 kt)", "The size US emergency planners use for a terrorist bomb. They assume it goes off on the ground.", 0, { ground: true }],
   [15, "Hiroshima, 1945 (15 kt)", "Exploded about 580 m above the city.", 580],
   [21, "Nagasaki, 1945 (21 kt)", "Exploded about 500 m above the city.", 503],
   [90, "US submarine warhead, W76-1 (90 kt)", "The most common warhead on US submarines."],
@@ -5031,8 +5074,8 @@ const WEAPONS = [ // published estimates of explosive power
   [800, "Russian land missile, SS-25 (800 kt)", "One warhead per missile. Newer types are replacing it."],
   [1200, "US gravity bomb, B83 (1.2 Mt)", "The largest US bomb in recent service."],
   [5000, "Chinese land missile, DF-5A (5 Mt)", "Upper end of published estimates."],
-  [50000, "Tsar Bomba, tested 1961 (50 Mt)", "The largest explosion ever set off, over an Arctic island. Too big and heavy to be a practical weapon.", 4000],
-  [100000, "Tsar Bomba's full design (100 Mt)", "Never built at full size. The test was deliberately halved to cut fallout."] ];
+  [50000, "Tsar Bomba, tested 1961 (50 Mt)", "The largest explosion ever set off, over an Arctic island. Too big and heavy to be a practical weapon. The rebounding blast pushed the fireball up before it could touch the ground, and only about 3% of the energy came from fission, so it left little fallout for its size.", 4000, { clear: true, fission: 0.03 }],
+  [100000, "Tsar Bomba's full design (100 Mt)", "Never built at full size. The test was deliberately halved to cut fallout. Nothing this large has been tested, so every distance here is an extrapolation."] ];
 const K = Math.log(172800 / 0.25 + 1), tOf = (s) => 0.25 * (Math.exp(K * s) - 1), sOf = (t) => Math.log(t / 0.25 + 1) / K;
 const CITIES = [["nyc", "New York", "United States", 40.7484, -73.9857], ["ldn", "London", "United Kingdom", 51.5074, -0.1278], ["was", "Washington", "United States", 38.8895, -77.0353], ["lax", "Los Angeles", "United States", 34.0522, -118.2437], ["chi", "Chicago", "United States", 41.8819, -87.6278], ["par", "Paris", "France", 48.8566, 2.3522], ["mow", "Moscow", "Russia", 55.752, 37.6175], ["bei", "Beijing", "China", 39.9042, 116.4074], ["tyo", "Tokyo", "Japan", 35.6812, 139.7671], ["del", "Delhi", "India", 28.6315, 77.2167], ["hir", "Hiroshima", "Japan", 34.39468, 132.45462], ["nag", "Nagasaki", "Japan", 32.77372, 129.86325]].map(([id, name, sub, lat, lon]) => ({ id, name, sub, lat, lon }));
 const S = { kt: 90, ground: false, gx: 0, gy: 0, yx: 2.6, yy: -2.4, mode: "watch", unit: "mi", tap: "you", t: 0, playing: false, speed: "auto", wind: 24, dir: 65, rain: 0, cover: 1, go: 10, stay: 24, days: 14, strength: 300, cam: "follow" };
@@ -5047,26 +5090,26 @@ const speed = (ms) => S.unit === "mi" ? Math.round(sig(ms * 2.23694)).toLocaleSt
 const press = (p) => S.unit === "mi" ? (p < 10 ? p.toFixed(1).replace(".0", "") : Math.round(sig(p))) + " psi" : Math.round(sig(p * 6.895)) + " kPa";
 const secs = (t) => t < 10 ? t.toFixed(1) + " seconds" : t < 90 ? Math.round(t) + " seconds" : (t / 60).toFixed(t < 600 ? 1 : 0) + " minutes";
 const hours = (h) => h < 1 ? Math.round(h * 60) + " minutes" : h < 10 ? h.toFixed(1) + " hours" : Math.round(h) + " hours";
-const size = (kt) => kt <= 0 ? "no nuclear explosion" : kt >= 1000 ? sig(kt / 1000, 2) + " megatons" : sig(kt, kt < 100 ? 2 : 3) + " kilotons";
+const size = (kt) => kt <= 0 ? "no nuclear explosion" : kt >= 1000 ? sig(kt / 1000, 2) + (sig(kt / 1000, 2) === 1 ? " megaton" : " megatons") : sig(kt, kt < 100 ? 2 : 3) + (sig(kt, 2) === 1 ? " kiloton" : " kilotons");
 const count = (n) => n < 0.5 ? "0" : n < 100 ? "under 100" : n >= 1e6 ? (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + " million" : Math.round(sig(n)).toLocaleString();
 function clock(t) { if (t < 1) return t.toFixed(2) + " s"; if (t < 60) return t.toFixed(1) + " s"; if (t < 3600) return Math.floor(t / 60) + " min " + String(Math.floor(t % 60)).padStart(2, "0") + " s"; const h = t / 3600; return h < 24 ? Math.floor(h) + " h " + String(Math.floor(h * 60 % 60)).padStart(2, "0") + " min" : Math.floor(h) + " hours"; }
 
 /* ---- model ---- */
 const youDist = () => Math.hypot(S.yx - S.gx, S.yy - S.gy) * 1000;
-const fission = () => S.kt <= 25 ? 1 : 0.5;
+const extra = () => WEAPONS[wpn] && WEAPONS[wpn][4] || {}, fission = () => extra().fission || (S.kt <= 25 ? 1 : 0.5);
 function rebuild() {
   dirty = S.kt <= 0;
-  bomb = { kt: Math.max(S.kt, 0.001), h: dirty || S.ground ? 0 : airburst(), vis: 20 };
+  bomb = { kt: Math.max(S.kt, 0.001), h: dirty || S.ground ? 0 : airburst(), vis: 20, dirty, clear: !S.ground && extra().clear };
   fall = dirty ? E.dirtyModel(S.strength, S.wind) : E.falloutModel(S.kt, fission(), S.wind, 0.23, S.rain); people = null;
-  if (view) { view.setBomb(bomb, S.gx, S.gy); view.setFallout(fall, S.dir * Math.PI / 180); view.setRings(zones().map((z) => ({ km: z.r / 1000, color: z.color, dash: z.dash }))); }
+  if (view) { view.setBomb(bomb, S.gx, S.gy); view.setFallout(fall, S.dir * Math.PI / 180); view.setRings(zones().filter((z) => !dirty || z.key === "blast").map((z) => ({ km: z.r / 1000, color: z.color, dash: z.dash }))); }
   dirtyPanel = true;
 }
 function zones() {
   const b = bomb, R = (f, l) => E.reach(f, l), p = (l) => R((x) => E.psiAt(b, x), l);
   if (dirty) return [
     { key: "blast", name: "Explosion damage", color: "#ff5a36", r: 120, text: "From the ordinary explosive, not from radiation. People nearby are killed or injured by the blast itself." },
-    { key: "hot", name: "Contaminated area", color: "#ff9a4d", r: E.reach((x) => fall.rate1(x / 1000, 0), 0.01, 3e4), text: "Over 10 milliroentgen an hour. Responders close this off. Staying here for days adds up, so people are moved out." },
-    { key: "trace", name: "Detectable dust", color: "#e6cf9f", dash: 1, r: E.reach((x) => fall.rate1(x / 1000, 0), 0.001, 6e4), text: "Measurable but low. The main cost here is cleaning, not illness." } ];
+    { key: "hot", name: "Contaminated area", color: "#d9835c", r: E.reach((x) => fall.rate1(x / 1000, 0), 0.01, 3e4), text: "Over 10 milliroentgen an hour. Responders close this off. Staying here for days adds up, so people are moved out." },
+    { key: "trace", name: "Detectable dust", color: "#b0695f", r: E.reach((x) => fall.rate1(x / 1000, 0), 0.001, 6e4), text: "Measurable but low. The main cost here is cleaning, not illness." } ];
   return [
     { key: "fire", name: "Fireball", color: "#fff1d6", r: b.h > E.fireballMax(b) ? 0 : Math.sqrt(E.fireballMax(b) ** 2 - b.h ** 2), text: "Everything is vaporized or melted." },
     { key: "p20", name: "Almost total destruction", color: "#ff5a36", r: p(20), text: `${press(20)}: even heavy concrete buildings are wrecked. Nearly everyone dies.` },
@@ -5077,6 +5120,10 @@ function zones() {
 }
 function countPeople() { // residents in 250 m squares out to 32 km, then in 1 km squares out to 128 km
   if (people) return people; if (!grid) return null; const zs = zones(), inz = zs.map(() => 0), LUT = [], step = 100, far = 2e5; let dead = 0, hurt = 0, lo = 0, hi = 0;
+  if (dirty) { // people under the plume, not in a circle: each 250 m square is sampled at 36 points
+    const a = S.dir * Math.PI / 180, sn = Math.sin(a), cs = Math.cos(a), lim = zs.map((z) => z.key === "hot" ? 0.01 : z.key === "trace" ? 0.001 : 1e9), top = zs[2].r / 1000 + 0.3;
+    for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const n = grid[j * 256 + i], cx = (i - 127.5) * 0.25 - S.gx, cy = (j - 127.5) * 0.25 - S.gy; if (!n || Math.hypot(cx, cy) > top) continue; for (let q = 0; q < 36; q++) { const x = cx + (q % 6 - 2.5) / 24, y = cy + (Math.floor(q / 6) - 2.5) / 24, v = fall.rate1(x * sn + y * cs, x * cs - y * sn); lim.forEach((l, k) => { if (v >= l) inz[k] += n / 36; }); } }
+    return people = { dead, hurt, lo, hi, inz }; }
   const cases = [[0.1, 1], [0.05, 1.3], [0.25, 0.78]]; for (let r = 0; r <= far; r += step) LUT.push(cases.map(([ex, m]) => E.harm(bomb, r + 1, ex, m)));
   const sweep = (g, km, ring) => { for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const n = g[j * 256 + i]; if (!n) continue; const cx = (i - 127.5) * km, cy = (j - 127.5) * km; if (ring && Math.max(Math.abs(cx), Math.abs(cy)) < 32 - km) continue; const x = cx - S.gx, y = cy - S.gy, r = Math.hypot(x, y) * 1000, h = LUT[Math.min(LUT.length - 1, Math.round(r / step))]; dead += n * h[0].dead; hurt += n * h[0].injured; lo += n * h[1].dead; hi += n * h[2].dead; zs.forEach((z, k) => { if (r <= z.r) inz[k] += n; }); } };
   sweep(grid, 0.25); if (wide && Math.max(zoneR("p1"), zoneR("burn")) > 2.6e4) sweep(wide, 1, true);
@@ -5089,7 +5136,8 @@ function youFall() { if (dirty) { const a = S.dir * Math.PI / 180, dx = S.yx - S
 /* ---- panels ---- */
 const HOW = () => `<details><summary>Where the numbers come from</summary>
 <ul><li><b>Blast:</b> H. L. Brode's published fit for any burst height, 1987. Arrival times: Defense Nuclear Agency standard.</li>
-<li><b>Heat and burns:</b> Glasstone and Dolan, <i>The Effects of Nuclear Weapons</i>, 1977, for clear air.</li>
+<li><b>Heat and burns:</b> Glasstone and Dolan, <i>The Effects of Nuclear Weapons</i>, 1977, for clear air. Above 1 megaton, burn distances follow a published rule that is good to about 20 megatons.</li>
+<li><b>Cloud height:</b> above 1 megaton, taken from recorded tests: Nectar and Bravo in 1954 and the Tsar Bomba in 1961.</li>
 <li><b>Prompt radiation:</b> published scaling, matched to the Hiroshima and Nagasaki dose reconstruction.</li>
 <li><b>Fallout:</b> the WSEG-10 model (1959), as documented by Hanifen, 1980. It assumes one steady wind, so real patterns are patchier. Rain follows the scavenging figures in Glasstone and Dolan. A dirty bomb uses a standard plume model instead, sized by published emergency planning.</li>
 <li><b>People:</b> the European Commission's GHS-POP 2025 population map (where people live, so mostly nighttime), with casualty rates from the US Office of Technology Assessment, 1979.</li>
@@ -5100,9 +5148,9 @@ const HOW = () => `<details><summary>Where the numbers come from</summary>
 function stageOf() { if (dirty) return S.t <= 0 ? -1 : S.t < 60 ? 0 : S.t < 1800 ? 1 : 3; const t = S.t, tm = E.tMax(S.kt); if (t <= 0) return -1; if (t < tm * 6) return 0; if (view && view.front < zones()[3].r / 1000) return 1; if (t < 900) return 2; return 3; }
 function dirtyWatch() {
   const hot = zones()[1].r, yr = E.doseFlat(fall.rate1(0.15, 0), 8760);
-  return `<h2>Dirty bomb in ${esc(city.name)}</h2><p class="lede">A dirty bomb is ordinary explosive packed with radioactive material. There is no nuclear explosion: no fireball, no blast wave across the city, no mushroom cloud. The explosion itself does the killing, and the radioactive dust it scatters makes an area expensive and slow to clean up.</p>
-  <ol class="steps"><li class="${S.t > 0 && S.t < 60 ? "on" : ""}"><b>The explosion<em>at once</em></b>A normal bomb blast. People within about ${dist(120)} are killed or hurt by it. Nobody can tell radiation is involved yet.</li>
-  <li class="${S.t >= 60 && S.t < 1800 ? "on" : ""}"><b>The dust spreads<em>minutes</em></b>The wind carries a thin plume downwind. The thickest part passes in about 10 to 15 minutes. Get inside, close the windows, and stay until you are told otherwise.</li>
+  return `<h2>Dirty bomb in ${esc(city.name)}</h2><p class="lede">A dirty bomb is ordinary explosive packed with radioactive material. There is no nuclear explosion: no flash that burns people, no blast wave across the city, no mushroom cloud. You would see one ordinary explosion and smoke blowing away. The explosion itself does the killing, and the radioactive dust it scatters makes an area expensive and slow to clean up.</p>
+  <ol class="steps"><li class="${S.t > 0 && S.t < 60 ? "on" : ""}"><b>The explosion<em>at once</em></b>A normal bomb blast. People within about ${dist(120)} are killed or hurt by it, and nearby windows break. Nobody can tell radiation is involved yet.</li>
+  <li class="${S.t >= 60 && S.t < 1800 ? "on" : ""}"><b>The dust spreads<em>minutes</em></b>The wind carries a thin plume downwind. You mostly can't see it, so the colors on the map mark where it goes. The thickest part passes in about 10 to 15 minutes. Get inside, close the windows, and stay until you are told otherwise.</li>
   <li class="${S.t >= 1800 ? "on" : ""}"><b>Weeks to years<em>cleanup</em></b>Radiation levels stay roughly steady, because the materials used last for years, not hours. An area reaching about ${dist(hot)} downwind would need control, and parts of it would stay closed for months or longer.</li></ol>
   <p class="note">For comparison, the only official US planning study of this kind expected about 180 deaths at a site, all from the explosion, and roughly 36 city blocks contaminated.</p>
   <label class="field"><span>How much dust it spreads <output id="strengthOut">${strengthName()}</output></span><input type="range" data-in="strength" min="30" max="3000" step="30" value="${S.strength}"></label>
@@ -5126,8 +5174,8 @@ function damagePanel() {
   const z = zones(), c = countPeople();
   return `<h2>${dirty ? "What the dust covers" : "Who and what is in reach"}</h2>${dirty ? `<p class="lede">Almost everyone hurt is hurt by the explosive itself, so the toll depends on its size and on how many people are nearby, not on the radiation. The only official US planning study of such an attack expected about 180 deaths and 270 people needing treatment at each site, with up to 20,000 people carrying detectable dust.</p>` : c ? `<div class="big"><div><span>Killed</span><b>${count(c.dead)}</b><small>${count(c.lo)} to ${count(c.hi)}</small></div><div><span>Injured</span><b>${count(c.hurt)}</b><small>many with no hospital left</small></div></div>` : `<p class="lede">${load.noPeople ? "The population map couldn't be loaded, so there are no casualty estimates here. The distances below still hold." : "Loading the population map…"}</p>`}
   <p class="note">${dirty ? "Radiation sickness is not expected: the dust is spread far too thinly." : `Estimates for the first day, from blast, burns and prompt radiation, using where people live. ${zonesReachEdge() ? "The outer ring runs past the edge of the population map, so some injuries are missing. " : ""}Fires and fallout would add more.`}</p>
-  <table class="zones">${z.map((q, i) => q.r > 30 ? `<tr><td><i class="${q.dash ? "dash" : ""}" style="border-color:${q.color}"></i><b>${q.name}</b><small>${q.text}</small></td><td>${dist(q.r)}${c ? `<small>${count(c.inz[i])} people</small>` : ""}</td></tr>` : q.key === "fire" ? `<tr><td><b>Fireball</b><small>It doesn't reach the ground at this height.</small></td><td></td></tr>` : "").join("")}</table>
-  <p class="note">Distances are measured along the ground from the point below the explosion. Blast distances are good to about 20%, and radiation to about 200 m.</p>${HOW()}`;
+  <table class="zones">${z.map((q, i) => q.r > 30 ? `<tr><td><i class="${q.dash ? "dash" : ""}" style="border-color:${q.color}"></i><b>${q.name}</b><small>${q.text}</small></td><td>${dist(q.r)}${dirty && q.key !== "blast" ? "<small>downwind</small>" : ""}${c && !(dirty && q.key === "blast") ? `<small>${count(c.inz[i])} people</small>` : ""}</td></tr>` : q.key === "fire" ? `<tr><td><b>Fireball</b><small>It doesn't reach the ground at this height.</small></td><td></td></tr>` : "").join("")}</table>
+  <p class="note">${dirty ? "The dust falls in a strip along the wind, not in a circle. Buildings break it up, so the real edges are patchier. Change the wind under Fallout." : "Distances are measured along the ground from the point below the explosion. Blast distances are good to about 20%, and radiation to about 200 m."}</p>${HOW()}`;
 }
 const rem = (d) => d < 1 ? "under 1 rem" : Math.round(sig(d)).toLocaleString() + " rem";
 const stayDose = (f, hoursThere) => { const a = Math.max(f.arrive, dirty ? 0.02 : 0.25); return dirty ? E.doseFlat(f.r1, hoursThere) : E.doseBetween(f.r1, a, a + hoursThere); };
@@ -5139,14 +5187,14 @@ function falloutPanel() {
   if (dirty) return `<h2>Where the dust goes</h2><p class="lede">The wind carries the dust in a narrow plume. Unlike fallout from a nuclear explosion, it barely fades: these materials stay radioactive for years, so the map below is roughly what the area looks like for a long time.</p>
   ${windFields()}${youFallHtml(f)}
   <p class="note">A plume model for flat open ground. Buildings break the plume up, so the real pattern is patchier.</p>${HOW()}`;
-  return `<h2>Radioactive dust</h2><p class="lede">${local ? `The cloud drops dust that gives off radiation. In the first hours and days, a strip reaching about ${dist(down)} downwind gets more than 10 roentgens an hour. Emergency planners treat that as dangerous.` : "A burst this high leaves little fallout nearby, because the fireball never touches soil. Hiroshima was like this. Switch to a ground burst to see the difference."}</p>
+  return `<h2>Radioactive dust</h2><p class="lede">${local ? `The cloud drops dust that gives off radiation. In the first hours and days, a strip reaching about ${dist(down)} downwind gets more than 10 roentgens an hour. Emergency planners treat that as dangerous.` : extra().clear ? "The 1961 test left little fallout for its size: the fireball never touched soil, and about 97% of the energy came from fusion. Switch to a ground burst to see the difference." : "A burst this high leaves little fallout nearby, because the fireball never touches soil. Hiroshima was like this. Switch to a ground burst to see the difference."}</p>
   ${local ? "" : `<button type="button" class="btn" data-act="ground">Explode it on the ground</button>`}
   ${windFields()}
   ${local ? `<h3>At your spot</h3><div id="youFall">${youFallHtml(f)}</div>
   <div class="seg two" role="group" aria-label="Where you shelter">${COVER.map((c) => `<button type="button" data-cover="${c[1]}" aria-pressed="${S.cover === c[1]}">${c[0]}</button>`).join("")}</div>
   <label class="field"><span>Time spent there <output id="stayOut">${hours(S.stay)}</output></span><input type="range" data-in="stay" min="1" max="336" value="${S.stay}"></label>
   <p class="note">Radiation from fallout fades fast. After 7 hours it's a tenth as strong as it was at one hour, and after 2 days a hundredth. That is why the first day indoors matters most.</p>` : ""}
-  <p class="note">Assumes one steady wind and ${fission() === 1 ? "all" : "half"} the energy from fission. Real fallout is patchier, and rain can create hot spots.</p>${HOW()}`;
+  <p class="note">Assumes one steady wind and ${fission() === 1 ? "all" : fission() === 0.5 ? "half" : "about " + Math.round(fission() * 100) + "% of"} the energy comes from fission. Real fallout is patchier, and rain can create hot spots.</p>${HOW()}`;
 }
 function windFields() {
   const r = E.rainShare(S.kt);
@@ -5162,7 +5210,17 @@ function youFallHtml(f) {
   return `<div class="big"><div><span>Dust arrives after about</span><b>${hours(f.arrive)}</b></div><div><span>Dose while there</span><b>${rem(d)}</b></div></div><p class="note" style="color:var(--text)">${say}</p>
   <p class="note">Staying a whole year at this spot would give about ${rem(yr)}. US guidance moves people out of an area where the first year would give more than 2 rem, so this spot ${yr > 2 ? "would be evacuated for a long time" : "would probably not need long-term evacuation"}.</p>`;
 }
+function dirtyYou() {
+  const r = youDist(), f = youFall(), mr = f.r1 * 1000, on = (a, z) => S.t > 0 && S.t >= a && S.t < z ? "on" : "", arr = f.arrive * 3600, yr = E.doseFlat(f.r1, 8760);
+  const hit = mr >= 10 ? "Heavily dusted. Responders would close this area." : mr >= 1 ? "Measurable dust, well below the level that makes anyone ill." : mr >= 0.05 ? "Traces only, found with instruments." : "Outside the plume with this wind.";
+  return `<h2>${dist(r)} from the explosion</h2><p class="lede">${r <= 120 ? "This close, the explosion itself is the danger." : r <= 500 ? "You hear a loud bang and may be cut by breaking glass. Responders tell everyone this close to stay indoors at first." : "You hear a bang, or nothing. The explosion can't hurt you here."}</p>
+  <ol class="steps"><li class="${on(0, 60)}"><b>The explosion<em>at once</em></b>${r <= 120 ? "Blast and flying debris can kill or injure." : "No burns, no radiation from the explosion itself and no wall of wind. This isn't a nuclear explosion."}</li>
+  <li class="${on(60, 1800)}"><b>The dust<em>${mr >= 0.05 ? "after " + (arr < 90 ? "about a minute" : hours(f.arrive)) : "minutes"}</em></b>${hit}${mr >= 0.05 ? ` (${mr < 1 ? "under 1" : Math.round(sig(mr)).toLocaleString()} mR per hour)` : ""}</li>
+  <li class="${on(1800, 1e9)}"><b>Afterward<em>days to years</em></b>${yr > 2 ? "Get inside, take off your outer clothes and wash. You would be told to leave, and the area would stay closed until it is cleaned." : "Stay inside until you're told it's safe. Long-term evacuation is unlikely here."}</li></ol>
+  <button type="button" class="btn" data-act="look">Watch from here</button><p class="note">Click the map to move your spot.</p>${HOW()}`;
+}
 function youPanel() {
+  if (dirty) return dirtyYou();
   const r = youDist(), b = bomb, p = E.psiAt(b, r), q = E.fluence(b, r), ta = E.arrival(b, r), d = E.promptDose(b, r), w = E.windAt(b, r), f = youFall(), t = S.t, on = (a, z) => t > 0 && t >= a && t < z ? "on" : "";
   const B = E.burn, heat = q >= B.third(b.kt) ? "Third-degree burns on bare skin in direct view. Dry leaves, paper and dark curtains catch fire." : q >= B.second(b.kt) ? "Blistering second-degree burns on bare skin in direct view." : q >= B.first(b.kt) ? "Like a bad sunburn on bare skin in direct view." : "You feel warmth, but it doesn't burn. Looking at it can still dazzle or blind you for a while.";
   const blast = p >= 20 ? "Even heavy concrete buildings are wrecked." : p >= 10 ? "Most large buildings collapse or are badly damaged." : p >= 5 ? "Houses are flattened. Larger buildings lose walls and floors." : p >= 3 ? "Houses are badly damaged, and many collapse." : p >= 1 ? "Windows shatter inward and doors and roofs are damaged. Stay away from glass." : p >= 0.3 ? "Many windows break." : "You hear a long, deep boom.";
@@ -5195,7 +5253,7 @@ function pastPanel() {
   <p class="note">The simulator assumes modern building types and people spread evenly in each band. In 1945 most homes were wooden, many people were outdoors, and hills shielded parts of Nagasaki. A firestorm burned much of Hiroshima, which the simulator doesn't model.</p>
   <p class="note">The records themselves are uncertain. These come from <i>The Effects of Nuclear Weapons</i>, 1977. Other counts, which include people who died later in 1945, run to about 140,000 for Hiroshima and 70,000 for Nagasaki.</p>${HOW()}`;
 }
-function marks() { const k = S.mode === "watch" ? stageOf() : S.mode === "you" ? [E.tMax(S.kt) * 6, 60, E.arrival(bomb, youDist()), E.arrival(bomb, youDist()) + 20].filter((x) => S.t >= x).length + (S.t > 0 ? 10 : 0) : 0; if (k !== lastStage) { lastStage = k; dirtyPanel = true; } }
+function marks() { const k = S.mode === "watch" || dirty ? stageOf() : S.mode === "you" && !dirty ? [E.tMax(S.kt) * 6, 60, E.arrival(bomb, youDist()), E.arrival(bomb, youDist()) + 20].filter((x) => S.t >= x).length + (S.t > 0 ? 10 : 0) : 0; if (k !== lastStage) { lastStage = k; dirtyPanel = true; } }
 
 /* ---- labels over the model ---- */
 const lab = new Map();
@@ -5206,16 +5264,17 @@ function label(id, cls, html, x, y, h, color) {
 function drawLabels() {
   lab.forEach((e) => e.seen = false); const D = view.cam.position.distanceTo(view.ctl.target), used = [];
   if (S.cam !== "look") { const p = label("you", "pin", spot ? esc(spot) : "You", S.yx, S.yy, 0, "#9fd0f5"); if (p.ok) used.push(p); }
+  const own = D > 22 && S.cam !== "look" ? label("home", "town large under", esc(city.name), 0, 0, 0) : null; if (own && own.ok) used.push({ x: own.x, y: own.y + 0.03 }); // sits below its point, clear of the "You" marker
   const corner = (p) => p.x > 0.62 && p.y > 0.8; // the camera buttons sit there
-  if (S.t <= 0) label("gz", "pin", S.ground ? "Explosion" : "Below the explosion", S.gx, S.gy, 0, "#ff9a6b");
-  if (ringsOn()) { const a = Math.atan2(view.cam.position.x - view.ctl.target.x, -(view.cam.position.z - view.ctl.target.z)); zones().forEach((z, i) => { if (z.r < 30) return; for (let k = 0; k < 10; k++) { const an = -Math.PI * 0.5 + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 0.42 + i * 0.12, x = S.gx + Math.cos(an) * z.r / 1000, y = S.gy + Math.sin(an) * z.r / 1000, p = view.project(x, y); if (!p.ok || corner(p) || p.x < (innerWidth < 860 ? .23 : .1) || p.x > (innerWidth < 860 ? .77 : .9) || p.y < .1 || p.y > (innerWidth < 860 ? .76 : .93) || p.y < .2 && p.x < .4 || used.some((u) => Math.abs(u.x - p.x) < 0.25 && Math.abs(u.y - p.y) < 0.045)) continue; used.push(p); label("z" + i, "ring", z.name, x, y, 0, z.color); break; } }); }
+  if (S.t <= 0 && D < 60) { const p = label("gz", "pin", S.ground || dirty ? "Explosion" : "Below the explosion", S.gx, S.gy, 0, "#ff9a6b"); if (p.ok) used.push(p); }
+  if (ringsOn()) { const a = Math.atan2(view.cam.position.x - view.ctl.target.x, -(view.cam.position.z - view.ctl.target.z)); zones().forEach((z, i) => { if (z.r < 30) return; for (let k = 0; k < 10; k++) { if (dirty && i && k) break; const an = dirty && i ? Math.PI / 2 - S.dir * Math.PI / 180 : -Math.PI * 0.5 + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 0.42 + i * 0.12, x = S.gx + Math.cos(an) * z.r / 1000, y = S.gy + Math.sin(an) * z.r / 1000, p = view.project(x, y); if (!p.ok || corner(p) || p.x < (innerWidth < 860 ? .23 : .1) || p.x > (innerWidth < 860 ? .77 : .9) || p.y < .1 || p.y > (innerWidth < 860 ? .76 : .93) || p.y < .2 && p.x < .4 || used.some((u) => Math.abs(u.x - p.x) < 0.25 && Math.abs(u.y - p.y) < 0.045)) continue; used.push(p); label("z" + i, "ring", z.name, x, y, 0, z.color); break; } }); }
   if (D > 22) { // bigger places first; smaller ones appear as you zoom in
     const phone = innerWidth < 860, dx = phone ? 0.24 : 0.12, least = D < 70 ? 0 : D < 140 ? 2500 : D < 260 ? 8000 : D < 600 ? 40000 : D < 1200 ? 150000 : 500000; let n = 0;
-    const seen = new Set();
-    for (const [name, x, y, k] of [[city.name, 0, 0, 1e9], ...towns]) { if (k < least || n > (phone ? 16 : 44)) break; if (seen.has(name)) continue; if (Math.hypot(x, y) > D * 1.6) continue; const p = view.project(x, y); if (!p.ok || corner(p) || p.y < .16 || p.x < .04 || p.x > .96 || used.some((u) => Math.abs(u.x - p.x) < dx && Math.abs(u.y - p.y) < 0.05)) continue; used.push(p); seen.add(name); n++; label("t" + name + Math.round(x), "town" + (k >= 100000 ? " large" : ""), esc(name), x, y, 0); } }
+    const seen = new Set([city.name]);
+    for (const [name, x, y, k] of towns) { if (k < least || n > (phone ? 16 : 44)) break; if (seen.has(name)) continue; if (Math.hypot(x, y) > D * 1.6) continue; const p = view.project(x, y); if (!p.ok || corner(p) || p.y < .16 || p.x < .04 || p.x > .96 || used.some((u) => Math.abs(u.x - p.x) < dx && Math.abs(u.y - p.y) < 0.05)) continue; used.push(p); seen.add(name); n++; label("t" + name + Math.round(x), "town" + (k >= 100000 ? " large" : ""), esc(name), x, y, 0); } }
   lab.forEach((e, k) => { if (!e.seen) { e.remove(); lab.delete(k); } });
 }
-function legend() { const l = $("#legend"), on = (S.mode === "fallout" || S.mode === "survive" && dirty) && (dirty || E.touchesGround(bomb)); l.hidden = !on; if (on) l.innerHTML = dirty ? `<b>Outdoor radiation</b><i style="background:#ffeeca"></i>Over 1 R per hour<br><i style="background:#f3b96f"></i>100 to 1,000 mR<br><i style="background:#c8744f"></i>10 to 100 mR, area closed<br><i style="background:#8d5048"></i>1 to 10 mR` : `<b>Outdoor radiation now</b><i style="background:#ffeeca"></i>Over 1,000 R per hour<br><i style="background:#f3b96f"></i>100 to 1,000<br><i style="background:#c8744f"></i>10 to 100, dangerous<br><i style="background:#8d5048"></i>1 to 10<br><i style="background:none;border-top:2px solid #bfe0ff;height:3px;vertical-align:3px"></i>10 R per hour at 1 hour`; }
+let legendWas; function legend() { const l = $("#legend"), on = (S.mode === "fallout" || dirty && (S.t > 15 || S.mode === "survive")) && (dirty || E.touchesGround(bomb)); const key = on + "," + dirty; if (key === legendWas) return; legendWas = key; l.hidden = !on; if (on) l.innerHTML = dirty ? `<b>Outdoor radiation</b><i style="background:#ffeeca"></i>Over 1 R per hour<br><i style="background:#f3b96f"></i>100 to 1,000 mR<br><i style="background:#c8744f"></i>10 to 100 mR, closed<br><i style="background:#8d5048"></i>1 to 10 mR` : `<b>Outdoor radiation now</b><i style="background:#ffeeca"></i>Over 1,000 R per hour<br><i style="background:#f3b96f"></i>100 to 1,000<br><i style="background:#c8744f"></i>10 to 100, dangerous<br><i style="background:#8d5048"></i>1 to 10<br><i style="background:none;border-top:2px solid #bfe0ff;height:3px;vertical-align:3px"></i>10 R per hour at 1 hour`; }
 
 /* ---- camera ---- */
 let camGoal = null, camK = 0.06;
@@ -5225,22 +5284,24 @@ function goal() {
   const asp = Math.min(1, view.cam.aspect * 0.9), outer = Math.max(zoneR("p1"), zoneR("burn"), zoneR("hot"), zoneR("trace")), hard = Math.max(zoneR("p5"), zoneR("blast"), zoneR("hot") * 0.3);
   if (S.cam === "look") { const h = Math.max(view.roof(S.yx, S.yy, 0.16) + 25, 45) / 1000, dx = S.gx - S.yx, dy = S.gy - S.yy, l = Math.hypot(dx, dy) || 1; return { p: new THREE.Vector3(S.yx, h, -S.yy), t: new THREE.Vector3(S.yx + dx / l * 0.5, h + 0.09, -(S.yy + dy / l * 0.5)) }; }
   if (S.cam === "region") { const far = Math.max(150, youDist() / 1000 * 1.5); return aim(S.gx + (S.yx - S.gx) * 0.5 * (far > 151), 0, S.gy + (S.yy - S.gy) * 0.5 * (far > 151), far * 1.7 / asp, 1.54, 0); }
-  if (S.mode === "fallout" && E.touchesGround(bomb)) { const L = clamp(E.reach((x) => fall.rate1(x / 1000, 0), dirty ? 0.01 : 10, dirty ? 3e4 : 2e6) / 1000, dirty ? 1.5 : 25, 900), a = S.dir * Math.PI / 180, top = S.cam === "top"; return aim(S.gx + Math.sin(a) * L * 0.42, 0, S.gy + Math.cos(a) * L * 0.42, L * 1.65 / asp, top ? 1.54 : 1.05, 0); }
+  if ((S.mode === "fallout" || dirty && ringsOn()) && E.touchesGround(bomb)) { const L = clamp(E.reach((x) => fall.rate1(x / 1000, 0), dirty ? 0.01 : 10, dirty ? 3e4 : 2e6) / 1000, dirty ? 1.5 : 25, 900), a = S.dir * Math.PI / 180, top = S.cam === "top"; return aim(S.gx + Math.sin(a) * L * 0.42, 0, S.gy + Math.cos(a) * L * 0.42, L * 1.65 / asp, top ? 1.54 : 1.05, 0); }
   if (ringsOn() || S.cam === "top") { const R = outer / 1000; return aim(S.gx, 0, S.gy, R * 2.9 / asp, S.cam === "top" ? 1.54 : 1.1, 0); }
+  if (dirty) { // close in on the explosion, then back off to show where the dust goes
+    const a = S.dir * Math.PI / 180, L = clamp(zoneR("hot") / 1000, 0.8, 4), k = clamp((S.t - 12) / 240, 0, 1), g = k * k * (3 - 2 * k), m = L * 0.5 * g; return aim(S.gx + Math.sin(a) * m, 0.05 * (1 - g), S.gy + Math.cos(a) * m, (0.95 + (L * 2.1 - 0.95) * g) / asp, 0.42 + 0.45 * g, 0.55); }
   const r5 = Math.max(hard / 1000, 0.6), H = bomb.h / 1000, k = clamp((S.t - 1.5) / 38, 0, 1), base = Math.max(2.6, r5 * 1.7 + H), wide = Math.max(outer / 1000 * 1.35, view.cloudTop * 2.15 || 0, base);
   const g = k * k * (3 - 2 * k), d = (base + (wide - base) * g) / asp; return aim(S.gx, H * 0.35 + (Math.max(view.cloudTop || 0, H) * 0.42 - H * 0.35) * g, S.gy, d, 0.36 - 0.08 * g, 0.55);
 }
 function moveCam(snap) { if (S.cam === "free") return; const g = goal(); if (snap) { view.ctl.target.copy(g.t); view.cam.position.copy(g.p); } else { view.ctl.target.lerp(g.t, camK); view.cam.position.lerp(g.p, camK); } if (g.p.distanceTo(view.cam.position) > g.p.distanceTo(g.t) * 0.002) view.dirty = true; view.ctl.minDistance = S.cam === "look" ? 0.05 : 0.4; view.ctl.maxPolarAngle = S.cam === "look" ? 2.4 : 1.545; const fov = S.cam === "look" ? 62 : 42; if (view.cam.fov !== fov) view.cam.fov = fov; }
-function shake() { if (S.cam !== "look" || calm || !S.playing) return; const a = S.t - E.arrival(bomb, youDist()); if (a < 0 || a > 2) return; const k = Math.min(1, E.psiAt(bomb, youDist()) / 6) * (1 - a / 2) ** 2 * 0.012; view.cam.position.x += (Math.random() - 0.5) * k; view.cam.position.y += (Math.random() - 0.5) * k; view.dirty = true; }
+function shake() { if (S.cam !== "look" || calm || dirty || !S.playing) return; const a = S.t - E.arrival(bomb, youDist()); if (a < 0 || a > 2) return; const k = Math.min(1, E.psiAt(bomb, youDist()) / 6) * (1 - a / 2) ** 2 * 0.012; view.cam.position.x += (Math.random() - 0.5) * k; view.cam.position.y += (Math.random() - 0.5) * k; view.dirty = true; }
 function setCam(c, snap) { S.cam = c; $("#vFollow").setAttribute("aria-pressed", c === "follow"); $("#vTop").setAttribute("aria-pressed", c === "top"); $("#vRegion").setAttribute("aria-pressed", c === "region"); $("#vYou").setAttribute("aria-pressed", c === "look"); view.dirty = true; if (snap) moveCam(true); }
 
 /* ---- time ---- */
 function setT(t) { S.t = clamp(t, 0, 172800); $("#scrub").value = Math.round(sOf(S.t) * 10000); $("#scrub").setAttribute("aria-valuetext", clock(S.t)); showT(); }
 function showT() {
-  const f = S.mode === "fallout" || S.mode === "survive" && dirty; if (view) view.setTime(S.t, { rings: ringsOn(), fallout: f && (dirty || E.touchesGround(bomb)), noFire: f || ringsOn(), noCloud: f && S.t > 600 || ringsOn() || S.cam === "top" || S.cam === "region", calm });
+  const f = S.mode === "fallout" || S.mode === "survive" && dirty; if (view) view.setTime(S.t, { rings: ringsOn(), fallout: dirty ? (f || ringsOn() ? 1 : 0.75 * clamp((S.t - 15) / 30, 0, 1)) : f && E.touchesGround(bomb), noFire: f || ringsOn(), noCloud: f && S.t > 600 || ringsOn() || S.cam === "top" || S.cam === "region", calm });
   $("#clockTime").textContent = S.t <= 0 ? "Before" : clock(S.t);
   const F = view ? view.front : 0; $("#clockSub").textContent = dirty ? (S.t <= 0 ? "Press Start to set it off" : S.t < 60 ? "An ordinary explosion, with radioactive dust in it" : S.t < 1800 ? "The dust drifts downwind" : "The dust has settled. It stays for years") : S.t <= 0 ? "Press Start to set it off" : F > 0 && S.t < 240 && E.psiAt(bomb, F * 1000) > 0.1 ? `Blast wave is ${dist(F * 1000)} out: ${press(E.psiAt(bomb, F * 1000))}` : F <= 0 ? "Blast wave hasn't reached the ground yet" : S.t < 240 ? "The cloud is still climbing" : S.t < 1800 ? "The cloud levels off and drifts" : S.mode === "fallout" && E.touchesGround(bomb) ? "Fallout spreads with the wind" : "Fires burn in the wreckage";
-  marks();
+  marks(); legend();
 }
 function playUi() { $("#play").textContent = S.playing ? "Pause" : S.t <= 0 || S.t >= 172800 ? "Start" : "Resume"; }
 let last = 0, slowN = 0;
@@ -5264,14 +5325,14 @@ function survivePanel() {
   <p class="lede">${dirty ? "After a dirty bomb the radiation risk is low and the right move is simple: get inside, stay there, and wait to be told more." : "Nothing here is a substitute for official instructions. It shows what each measure does, and what it does not do, using this scenario at your spot."}</p>
   <div class="order"><ol><li><b>Get inside</b> the nearest solid building. Do not stop to collect things or to drive somewhere better unless it is very close.</li>
   <li><b>Go down or in</b>, to a basement or the middle of the building, away from windows and the roof.</li>
-  <li><b>Stay 24 hours</b> at least, unless officials tell you to move. Fallout radiation drops fast.</li></ol>
+  ${dirty ? "<li><b>Stay until you're told</b> it is safe or told to leave. This dust doesn't fade within a day, so officials may move people out after checking.</li>" : "<li><b>Stay 24 hours</b> at least, unless officials tell you to move. Fallout radiation drops fast.</li>"}</ol>
   <p class="src">US federal advice, Ready.gov and FEMA.</p></div>
   ${local ? `${card("Where you shelter", `<p class="note">Walls and earth block the radiation coming off dust on the ground. These are typical reductions used by US planners.</p>
     <div class="seg" role="group" aria-label="Where you shelter">${SHELTER.map(([n, v]) => `<button type="button" data-cover="${v}" aria-pressed="${S.cover === v}">${n}<em>÷${v}</em></button>`).join("")}</div>
     <div class="big"><div><span>Two days outdoors</span><b>${rem(out)}</b></div><div><span>Two days where you chose</span><b>${rem(inside)}</b></div></div>`)}
   ${card("When you get inside", `<label class="field"><span>You take cover after <output id="goOut">${S.go < 60 ? S.go + " minutes" : hours(S.go / 60)}</output></span><input type="range" data-in="go" min="1" max="360" value="${S.go}"></label>
     <p class="note">${wait > 1 ? `At your spot the dust arrives about ${secs(wait * 60) === "0 seconds" ? "soon" : hours(f.arrive)} after the explosion, so taking cover within that time costs you almost nothing.` : "The dust is already arriving at your spot, so every minute outside counts."} Two days starting outdoors and then moving in: about ${rem(first)}.</p>
-    <p class="src">If better shelter is 5 minutes away, go now. If it is 15 minutes away, published work suggests leaving a poor shelter after about 30 minutes, not before.</p>`)}` : `<p class="note">This burst leaves little fallout at your spot, so sheltering here is mainly about blast and fire. The measures below still matter if the wind shifts.</p>`}
+    ${dirty ? "" : `<p class="src">If better shelter is 5 minutes away, go now. If it is 15 minutes away, published work suggests leaving a poor shelter after about 30 minutes, not before.</p>`}`)}` : `<p class="note">This burst leaves little fallout at your spot, so sheltering here is mainly about blast and fire. The measures below still matter if the wind shifts.</p>`}
   ${card("Masks and covering your face", `<p class="note">Breathing dust is a small part of the danger compared with the radiation shining from dust on the ground, which no mask stops. A mask still helps keep dust out of you, and off your face.</p>
     <table class="zones"><tr><td><b>Dry cloth over nose and mouth</b><small>Better than nothing while you move inside. Do not wet it: with some materials that makes it worse.</small></td><td>Rough</td></tr>
     <tr><td><b>Dust mask or N95</b><small>Filters fine dust. Rated to cut what you breathe in by about ten times when it fits well.</small></td><td>÷10</td></tr>
@@ -5280,7 +5341,7 @@ function survivePanel() {
     <p class="src">Ratings are OSHA assigned protection factors, for a fitted mask. None of them reduce gamma radiation at all.</p>`)}
   ${card("Clothing", `<p class="note">A Tyvek suit, rain gear or even a long coat and hat stops dust landing on your skin and hair, which makes cleaning up far easier. None of it shields you from gamma radiation, so it does not lower the doses above.</p>
     <p class="note"><b>Taking off your outer layer of clothing removes up to 90% of the radioactive material.</b> Bag it, put it far from people, then wash with soap and plenty of water. Do not scrub or use conditioner, which holds dust in hair.</p><p class="src">CDC self-decontamination guidance.</p>`)}
-  ${card("Medicines", `<table class="zones">
+  ${card("Medicines", `${dirty ? `<p class="note">Potassium iodide is unlikely to help after a dirty bomb, because radioactive iodine is unlikely to be in one.</p>` : ""}<table class="zones">
     <tr><td><b>Potassium iodide (KI)</b><small>Fills the thyroid with ordinary iodine so it cannot take up radioactive iodine. It protects the thyroid only, and nothing else in the body. One dose lasts 24 hours and works best within 24 hours before, or a few hours after, exposure. Adults 130 mg; 12 to 18 years 65 mg; 3 to 12 years 65 mg; 1 month to 3 years 32 mg; under 1 month 16 mg. Take it only when officials say to, whatever your age; over 40 the thyroid risk is lowest, so US guidance is to take it only if the exposure is large enough to threaten the thyroid. Table salt and iodine supplements are not a substitute.</small></td><td>Thyroid</td></tr>
     <tr><td><b>Prussian blue</b><small>Prescription only. Traps radioactive cesium and thallium in the gut, cutting the time cesium stays in the body from about 110 days to about 30. The artist's pigment of the same name is not a medicine.</small></td><td>By prescription</td></tr>
     <tr><td><b>DTPA</b><small>Given by a doctor. Helps the body clear plutonium, americium and curium. Works best in the first day.</small></td><td>By doctor</td></tr>
@@ -5292,7 +5353,7 @@ function survivePanel() {
     <li><b>Prescription medicines</b> for at least a week, plus a first aid kit and a torch.</li>
     <li><b>Plastic sheeting and tape</b> for broken windows, and bags for contaminated clothes.</li>
     <li><b>A clean change of clothes</b> per person, kept inside.</li></ul><p class="src">Ready.gov and CDC.</p>`)}
-  ${card("Afterwards", `<p class="note">Fallout fades quickly: a tenth of its strength after 7 hours, a hundredth after 2 days. That is why the first day indoors matters most and why rescuers can come in later. ${local ? `Where you are, a whole year outdoors would give about ${rem(dirty ? E.doseFlat(f.r1, 8760) : E.doseBetween(f.r1, Math.max(f.arrive, 0.25), 8760))}.` : ""}</p>
+  ${card("Afterwards", `<p class="note">${dirty ? "This dust hardly fades on its own. It has to be washed off, scraped up or fenced off, which can take months." : "Fallout fades quickly: a tenth of its strength after 7 hours, a hundredth after 2 days. That is why the first day indoors matters most and why rescuers can come in later."} ${local ? `Where you are, a whole year outdoors would give about ${rem(dirty ? E.doseFlat(f.r1, 8760) : E.doseBetween(f.r1, Math.max(f.arrive, 0.25), 8760))}.` : ""}</p>
     <p class="note">US guidance moves people out of areas where the first year would give more than 2 rem, and later years more than 0.5 rem. A dose of 10 rem raises a person's lifetime cancer risk by roughly half a percent to one percent; most of the people in that area will not get cancer from it.</p><p class="src">EPA Protective Action Guides.</p>`)}
   ${HOW()}`;
 }
@@ -5360,7 +5421,7 @@ function boot() {
   $$("[data-tap]").forEach((b) => b.onclick = () => { S.tap = b.dataset.tap; press1("[data-tap]", "tap", S.tap); });
   $$("[data-burst]").forEach((b) => b.onclick = () => { S.ground = b.dataset.burst === "ground"; changed(); });
   picker(); shareUi();
-  $("#weapon").onchange = (e) => { wpn = +e.target.value; if (wpn >= 0) S.kt = WEAPONS[wpn][0]; if (S.kt <= 0 && S.mode === "past") setMode("watch"); changed(); dirtyPanel = true; };
+  $("#weapon").onchange = (e) => { wpn = +e.target.value; if (wpn >= 0) { S.kt = WEAPONS[wpn][0]; if (S.kt > 0) S.ground = !!extra().ground; if (S.kt <= 0 || dirty) { S.t = 0; S.playing = false; playUi(); } } if (S.kt <= 0 && S.mode === "past") setMode("watch"); changed(); dirtyPanel = true; };
   $("#kt").oninput = (e) => { S.kt = sig(ktOf(+e.target.value), 2); wpn = -1; changed(); };
   $("#scrub").oninput = (e) => { S.playing = false; setT(tOf(e.target.value / 10000)); playUi(); };
   $("#speed").onchange = (e) => { S.speed = e.target.value; };

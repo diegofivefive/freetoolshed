@@ -47,8 +47,11 @@ function reach(fn, level, max = 4e5) {
 /* ---- Heat. Energy spread over a sphere times how much the air lets through.
    Share of energy given off as heat: 0.35 in the air, 0.18 on the ground (Glasstone and Dolan). ---- */
 const heatShare = (b) => lerp(0.18, 0.35, clamp(b.h / (55 * b.kt ** 0.4), 0, 1));
+// Above 1 Mt the fireball sits high enough that most of the light crosses thin, clean air. Fitted so third-degree burns
+// follow the published 0.67 km x kt^0.41 (stated good to 20 Mt); beyond that it is an extrapolation.
+const clearer = (b) => b.kt <= 1000 ? 1 : lerp(0.5, 1, clamp(b.h / (55 * b.kt ** 0.4), 0, 1)) * ((b.kt / 1000) ** 0.36 - 1) + 1;
 function fluence(b, x) { // cal/cm2
-  const D = Math.hypot(x, Math.max(b.h, 0)) / 1000, q = D / b.vis;
+  const D = Math.hypot(x, Math.max(b.h, 0)) / 1000, q = D / (b.vis * clearer(b));
   return 7.958 * heatShare(b) * b.kt * (1 + 1.9 * q) * exp(-2.9 * q) / (D * D + 1e-4);
 }
 // Exposure for a 50% chance of a burn on bare skin. Bigger bombs deliver heat more slowly, so need more.
@@ -79,10 +82,15 @@ function promptDose(b, x) {
 
 /* ---- Fireball and cloud ---- */
 const fireballMax = (b) => 55 * b.kt ** 0.4;           // m, widest (1 Mt: 5,700 ft across at 10 s)
-const touchesGround = (b) => b.h < 54.9 * b.kt ** 0.4;  // below this height local fallout is expected
+const touchesGround = (b) => !b.clear && b.h < 54.9 * b.kt ** 0.4; // below this height local fallout is expected; "clear" marks a test known to have stayed off the ground
 function fireball(b, t) { const m = fireballMax(b), T = 10 * (b.kt / 1000) ** 0.42; return m * clamp((t / T) ** 0.27, 0, 1); }
 const cloudCentre = (kt) => { const y = ln(Math.max(kt, 0.3) / 1000), d = y + 2.42; return Math.max(300, (44 + 6.1 * y - 0.205 * d * Math.abs(d)) * 304.8); };
-const cloudTop = (kt) => cloudCentre(kt) * 1.46;
+// Top of the visible cloud. Above 1 Mt it follows recorded tests: Nectar 1.69 Mt 21.6 km, Bravo 15 Mt 39.6 km,
+// Tsar Bomba 50 Mt 64 km. The 100 Mt value is an extrapolation.
+const TOPS = [[1000, 19020], [1690, 21600], [15000, 39600], [50000, 64000], [100000, 75000]];
+const cloudTop = (kt) => { if (kt <= 1000) return cloudCentre(kt) * 1.46; let i = 1; while (i < TOPS.length - 1 && kt > TOPS[i][0]) i++; const a = TOPS[i - 1], b = TOPS[i]; return lerp(a[1], b[1], ln(kt / a[0]) / ln(b[0] / a[0])); };
+// An ordinary explosion's smoke: metres, seconds. Sized for looks from truck-bomb photographs, not a prediction.
+const puff = (t, windKmh) => ({ top: 40 + 190 * (1 - exp(-t / 40)), wide: 25 + 75 * (1 - exp(-t / 45)) + t * 0.22, drift: Math.max(windKmh, 2) / 3.6 * t, thick: Math.min(1, t / 0.6) * exp(-t / 170) });
 const cloudRadius = (kt) => 1500 * (Math.max(kt, 0.05) / 10) ** 0.42;
 const RISE = [[0, 0], [18, .155], [42, .31], [66, .465], [150, .775], [228, .93], [420, 1]];
 function rise(t) { for (let i = 1; i < RISE.length; i++) if (t < RISE[i][0]) { const a = RISE[i - 1], b = RISE[i]; return lerp(a[1], b[1], (t - a[0]) / (b[0] - a[0])); } return 1; }
@@ -140,6 +148,6 @@ function harm(b, x, exposed = 0.1, tough = 1) {
   const dead = 1 - (1 - kb) * (1 - kt) * (1 - kr), hurt = 1 - (1 - cb) * (1 - Math.max(ct, kt)) * (1 - Math.max(kr, probit(d, 200, 0.4)));
   return { dead, injured: Math.max(0, hurt - dead) };
 }
-root.Engine = { PSI, rainShare, dirtyModel, doseFlat, psiAt, windAt, arrival, reach, fluence, burn, tMax, brightness, heatDelivered, heatShare, promptDose, fireballMax, touchesGround, fireball, cloudCentre, cloudTop, cloudRadius, rise, falloutModel, decay, doseBetween, harm, clamp, lerp, cdf,
+root.Engine = { PSI, rainShare, dirtyModel, doseFlat, psiAt, windAt, arrival, reach, fluence, burn, tMax, brightness, heatDelivered, heatShare, promptDose, fireballMax, touchesGround, fireball, cloudCentre, cloudTop, cloudRadius, puff, rise, falloutModel, decay, doseBetween, harm, clamp, lerp, cdf,
   airHeight: (kt) => 240 * cbrt(kt) };
 })(typeof window !== "undefined" ? window : globalThis);
