@@ -55,7 +55,7 @@ details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px
 
 @media (max-width: 860px) {
   html, body { height: auto; } .app { height: auto; min-height: 0; display: grid; grid-template: "bar" auto "stage" 440px "time" auto "setup" auto "panel" auto / minmax(0, 1fr); }
-  .bar { padding: 6px 8px; gap: 6px; flex-wrap: wrap; } .bar > .tabs { width: 100%; justify-content: space-between; } .right { width: 100%; justify-content: space-between; } .tabs button { padding: 9px 8px; font-size: 14.5px; } .found { max-height: 260px; } .loading { left: 12px; top: 68px; font-size: 12.5px; } .level button { padding: 5px 9px; }
+  .bar { padding: 6px 8px; gap: 6px; flex-wrap: wrap; } .bar > .tabs { width: 100%; flex-wrap: wrap; justify-content: flex-start; row-gap: 0; } .right { width: 100%; justify-content: space-between; } .tabs button { padding: 9px 6px; font-size: 14px; } .found { max-height: 260px; } .loading { left: 12px; top: 68px; font-size: 12.5px; } .level button { padding: 5px 9px; }
   .setup, .panel { border-right: 0; padding-left: 16px; padding-right: 16px; } .setup { border-top: 1px solid var(--line); } .panel { overflow: visible; }
   .time { padding: 10px 12px 8px; gap: 10px; } .play { min-width: 92px; padding: 0 10px; } .speed span { display: none; } .speed select { width: 84px; padding: 8px 5px; }
   .extra { display: none; } .tap span { display: none; } .tap { top: auto; bottom: 54px; right: 8px; } .viewctl { right: 8px; bottom: 8px; } .tap button, .viewctl button { padding: 9px 10px; } .legend { top: 74px; bottom: auto; left: 8px; font-size: 11.5px; line-height: 1.45; padding: 7px 10px; max-width: 176px; }
